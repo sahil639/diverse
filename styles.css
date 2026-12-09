@@ -88,13 +88,12 @@ svg { display: block; }
 .g28 { width: 28px; height: 28px; border-radius: 50%; background: #000; display: grid; place-items: center; box-shadow: 0 0 0 1px rgba(255,255,255,0.1); }
 .g28 .slot { display: grid; place-items: center; transform: scale(.82); }
 
-.proto-head { display: flex; align-items: center; gap: 12px; padding: 0 4px; }
+.proto-head { display: flex; align-items: center; gap: 12px; padding: 0 4px; margin-bottom: 16px; }
 .proto-head .num {
   flex: none; font-family: "Doto", monospace; font-weight: 900; font-size: 13px; color: var(--lime);
   padding: 3px 8px; border-radius: 8px; background: rgba(201, 249, 85, 0.1);
 }
 .proto-head h2 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
-.proto-desc { margin: 10px 4px 18px 50px; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; max-width: 520px; }
 
 .views { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .view {
@@ -423,6 +422,5 @@ svg { display: block; }
 }
 
 @media (max-width: 600px) {
-  .proto-desc { margin-left: 4px; }
-  .proto { padding: 12px; }
+    .proto { padding: 12px; }
 }
