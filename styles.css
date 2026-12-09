@@ -459,17 +459,6 @@ svg { display: block; }
 .la-d .key:not(.lime) { font-weight: 400; font-size: 12px; }
 .la-d .key.lime { font-weight: 600; }
 
-/* ───────────── Rules ───────────── */
-.rules { padding: 0 clamp(20px, 4vw, 56px) clamp(64px, 8vw, 112px); }
-.rules-head h2 { margin: 0 0 32px; font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -0.03em; font-weight: 600; line-height: 1.08; max-width: 820px; }
-.rule-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
-@media (max-width: 1000px) { .rule-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px)  { .rule-grid { grid-template-columns: minmax(0, 1fr); } }
-.rule { background: var(--bg); padding: 28px 26px 30px; }
-.rule span { font-family: "Doto", monospace; font-weight: 900; color: var(--lime); font-size: 14px; }
-.rule h3 { margin: 14px 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
-.rule p { margin: 0; font-size: 14px; color: var(--ink-2); }
-
 .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 24px clamp(20px, 4vw, 56px) 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
 
 @media (prefers-reduced-motion: reduce) {
