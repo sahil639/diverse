@@ -16,6 +16,7 @@ const ic = {
   bolt: `<svg class="ic f" viewBox="0 0 24 24"><path d="M13.2 2.5 4.8 13.4h6.1l-1 8.1 8.4-10.9h-6.1z"/></svg>`,
   stop: `<svg class="ic f" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.2"/></svg>`,
   send: `<svg class="ic s" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-6.5 18-4.5-7-7-4.5z"/></svg>`,
+  close: `<svg class="ic s" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>`,
 };
 
 const glyph = (w = 14, h = 10) => `<img src="${GLYPH}" alt="" style="width:${w}px;height:${h}px" />`;
@@ -585,9 +586,9 @@ function frame(view, W, H, expanded) {
     case 'compact':
       return expanded
         ? { cx: 208.5, cy: 103, ay: 0.44, s: Math.min(W * 0.86 / 371, H * 0.7 / 160) }
-        : { cx: 208.5, cy: 41, ay: 0.36, s: Math.min(W * 0.64 / 230, 2.6) };
+        : { cx: 208.5, cy: 41, ay: 0.36, s: Math.min(W * 0.64 / 230, 4) };
     case 'minimal':
-      return { cx: 208.5, cy: 41, ay: 0.36, s: Math.min(W * 0.7 / 250, 2.4) };
+      return { cx: 208.5, cy: 41, ay: 0.36, s: Math.min(W * 0.7 / 250, 3.6) };
     case 'lock':
       return { cx: 208.5, cy: 664, s: Math.min(W * 0.74 / 371, H * 0.62 / 160) };
     default:
@@ -601,6 +602,7 @@ const players = [];
 let playing = true;
 let pausedAt = 0;
 
+let uid = 0;
 class Player {
   constructor(article, def) {
     this.article = article;
@@ -609,6 +611,11 @@ class Player {
     this.vp = article.querySelector('.viewport');
     this.root = article.querySelector('.device-scale');
     this.root.innerHTML = phoneShell(def.card, def.expanded || '');
+    this.root.querySelectorAll('[id]').forEach((n) => {
+      const id = `${n.id}-${++uid}`;
+      this.root.querySelectorAll(`[fill="url(#${n.id})"]`).forEach((r) => r.setAttribute('fill', `url(#${id})`));
+      n.id = id;
+    });
     this.screen = this.root.querySelector('.screen');
     this.lw = article.querySelector('.lw-glyph');
 
@@ -706,3 +713,66 @@ document.querySelectorAll('[data-allview]').forEach((b) =>
 
 /* pause when the tab is hidden so timers don't jump */
 document.addEventListener('visibilitychange', () => setPlaying(!document.hidden));
+
+/* ───────── detail drawer: click a card to open the same prototype, larger ───────── */
+const drawer = document.getElementById('drawer');
+const drawerBody = drawer.querySelector('.drawer-body');
+let detail = null, opener = null;
+
+function openDetail(card) {
+  const src = players.find((p) => p.article === card);
+  if (!src) return;
+  if (detail) closeDetail(false);
+  opener = document.activeElement;
+  const head = card.querySelector('.proto-head');
+  drawerBody.innerHTML = `
+    <article class="proto proto-detail" data-proto="${card.dataset.proto}">
+      <header class="drawer-head">
+        <div class="proto-head">${head.innerHTML}</div>
+        <button class="drawer-close" type="button" aria-label="Close details">${ic.close}</button>
+      </header>
+      <div class="viewport">
+        <div class="device-scale"></div>
+        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
+      </div>
+      <div class="views" role="group" aria-label="Presentation"></div>
+      <ol class="steps" aria-label="Call states"></ol>
+    </article>`;
+  drawer.querySelector('.drawer-panel').setAttribute('aria-label', `${head.querySelector('h2').textContent} in detail`);
+  const article = drawerBody.querySelector('.proto');
+  detail = new Player(article, DEFS[card.dataset.proto]);
+  detail.setView(src.view, false);
+  detail.go(src.i);
+  players.push(detail);
+  drawer.hidden = false;
+  document.documentElement.classList.add('drawer-open');
+  requestAnimationFrame(() => { drawer.classList.add('open'); detail.camera(false); });
+  article.querySelector('.drawer-close').addEventListener('click', () => closeDetail());
+  article.querySelector('.drawer-close').focus({ preventScroll: true });
+}
+function closeDetail(restore = true) {
+  if (!detail) return;
+  players.splice(players.indexOf(detail), 1);
+  detail = null;
+  drawer.classList.remove('open');
+  document.documentElement.classList.remove('drawer-open');
+  const done = () => { if (!detail) { drawer.hidden = true; drawerBody.innerHTML = ''; } };
+  if (restore) { setTimeout(done, 450); opener?.focus?.({ preventScroll: true }); } else done();
+}
+
+document.querySelectorAll('.stage .proto').forEach((card) => {
+  const vp = card.querySelector('.viewport');
+  vp.tabIndex = 0;
+  vp.setAttribute('role', 'button');
+  vp.setAttribute('aria-label', `Open ${card.querySelector('h2').textContent} in detail`);
+  vp.insertAdjacentHTML('beforeend', '<span class="vp-open" aria-hidden="true">Open details</span>');
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('.views, .steps, button')) return; // the card's own controls keep working
+    openDetail(card);
+  });
+  vp.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(card); }
+  });
+});
+drawer.querySelector('.drawer-scrim').addEventListener('click', () => closeDetail());
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && detail) closeDetail(); });
