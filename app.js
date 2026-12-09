@@ -472,26 +472,31 @@ const aura = {
     swap(root.querySelector('[data-k=who]'), s.who);
     swap(root.querySelector('[data-k=pills]'), s.pills);
     s.live.typed = (t) => s.say.text(t);
-    player.auraWords = 0;
   },
   frame(root, s, t, player) {
     const card = root.querySelector('.la-e');
     if (!card._blobs) card._blobs = [...card.querySelectorAll('.e-aura i')];
-    const n = s.say.count(t);
-    const typing = n < s.say.total;
-    if (n > (player.auraWords || 0)) { player.auraWords = n; player.auraE = Math.min(1.25, (player.auraE || 0) + 0.65); }
-    player.auraE = (player.auraE || 0) * 0.93;
-    const e = player.auraE + (typing ? 0.18 : 0);
-    const calm = s.key === 'done' ? 0.45 : 1;
-    const lean = ((n / s.say.total) - 0.5) * 70; // aura follows the writing
-    const T = performance.now() / 1000;
+    // One continuous flow from left to right. Typing eases the current a little faster;
+    // nothing jumps, so the light glides instead of flashing.
+    const now = performance.now() / 1000;
+    const dt = Math.min(0.05, now - (player.auraT || now));
+    player.auraT = now;
+    const typing = s.say.count(t) < s.say.total;
+    const target = s.key === 'done' ? 0.035 : typing ? 0.11 : 0.07;
+    player.auraV = (player.auraV ?? target) + (target - (player.auraV ?? target)) * Math.min(1, dt * 1.5);
+    player.auraP = (player.auraP || 0) + player.auraV * dt;
+    const calmT = s.key === 'done' ? 0.55 : 1;
+    player.auraC = (player.auraC ?? calmT) + (calmT - (player.auraC ?? calmT)) * Math.min(1, dt * 1.2);
+    const calm = player.auraC;
+    const SPAN = 1.7; // blobs wrap well outside the card, so the loop never shows
     card._blobs.forEach((el, i) => {
       const b = AURA_BLOBS[i];
-      const x = b.x * 371 - b.w / 2 + Math.sin(T * b.sp + b.ph) * 26 + lean * (0.6 + 0.4 * Math.sin(b.ph));
-      const y = 161 - b.h * 0.42 - e * 20 * calm + Math.sin(T * b.sp * 1.3 + b.ph) * 8;
-      const sc = (0.85 + e * 0.4 + Math.sin(T * b.sp * 1.9 + b.ph) * 0.12) * (0.75 + 0.25 * calm);
-      el.style.transform = `translate(${x}px, ${y}px) scale(${sc})`;
-      el.style.opacity = String(Math.min(1, (0.5 + e * 0.5 + Math.sin(T * b.sp + b.ph * 2) * 0.15) * calm));
+      const u = ((i / card._blobs.length) * SPAN + player.auraP) % SPAN - 0.35; // evenly spaced, one shared current
+      const x = u * 371 - b.w / 2 + Math.sin(now * 0.5 * b.sp + b.ph) * 14;
+      const y = 161 - b.h * 0.62 - 10 * calm + Math.sin(now * 0.6 * b.sp + b.ph) * 7;
+      const sc = (1 + Math.sin(now * 0.45 * b.sp + b.ph) * 0.08) * (0.8 + 0.2 * calm);
+      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+      el.style.opacity = String((0.86 + Math.sin(now * 0.35 * b.sp + b.ph) * 0.08) * calm);
     });
   },
 };
