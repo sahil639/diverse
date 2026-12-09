@@ -513,31 +513,17 @@ function loop(now) {
 }
 requestAnimationFrame(loop);
 
-/* global controls */
-const toggle = document.getElementById('toggleAll');
-toggle.addEventListener('click', () => {
+/* pause / resume (used when the tab is hidden so timers don't jump) */
+function setPlaying(on) {
   const now = performance.now();
-  if (playing) {
-    playing = false;
-    pausedAt = now;
-  } else {
-    const d = now - pausedAt;
-    players.forEach((p) => (p.start += d));
-    playing = true;
-  }
-  toggle.setAttribute('aria-pressed', String(playing));
-  toggle.querySelector('span').textContent = playing ? 'Pause all' : 'Play all';
-});
-document.getElementById('restartAll').addEventListener('click', () => {
-  if (!playing) toggle.click();
-  players.forEach((p) => p.go(0));
-});
+  if (on === playing) return;
+  if (!on) pausedAt = now;
+  else players.forEach((p) => (p.start += now - pausedAt));
+  playing = on;
+}
 document.querySelectorAll('[data-allview]').forEach((b) =>
   b.addEventListener('click', () => players.forEach((p) => p.setView(b.dataset.allview)))
 );
 
 /* pause when the tab is hidden so timers don't jump */
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden && playing) { toggle.click(); toggle.dataset.auto = '1'; }
-  else if (!document.hidden && toggle.dataset.auto) { delete toggle.dataset.auto; if (!playing) toggle.click(); }
-});
+document.addEventListener('visibilitychange', () => setPlaying(!document.hidden));
