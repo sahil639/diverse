@@ -87,8 +87,58 @@ function phoneShell(card, expandedInner = '') {
     </div>
     <div class="home-ind"></div>
   </div></div>
-  ${otherDevices()}`;
+  ${otherDevices()}
+  ${androidPhone()}`;
 }
+
+/* ───────── Android (Pixel, 360 × 800 dp) ─────────
+   Follows the Figma "Green card on Android" flow: one ongoing notification carries the call,
+   with a Live Update chip in the status bar (Android 16+) in place of the Dynamic Island.
+   The prototype's card is the notification's custom content, under the system header. */
+const anIc = {
+  phone: (s = 14, c = '#fff') => `<svg viewBox="0 0 24 24" style="width:${s}px;height:${s}px;fill:${c}"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 0 0-1.02.24l-2.2 2.2a15.07 15.07 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg>`,
+  chev: `<svg viewBox="0 0 20 20" style="width:20px;height:20px"><path d="M6 12.5 10 8.5l4 4" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  status: `<svg viewBox="0 0 14 14" style="width:13px"><path d="M13 1v12H1z" fill="#fff"/></svg>
+    <svg viewBox="0 0 16 13" style="width:15px"><path d="M8 12.5 15.6 3.2A11.8 11.8 0 0 0 8 .5 11.8 11.8 0 0 0 .4 3.2z" fill="#fff"/></svg>
+    <svg viewBox="0 0 9 15" style="width:8px"><rect x="2.5" y="0" width="4" height="2" rx=".5" fill="#fff"/><rect x="0" y="1.5" width="9" height="13.5" rx="1.6" fill="#fff"/></svg>`,
+};
+const AWORD = { dots: 'Ongoing', needs: 'Needs you', rec: 'Recording', send: 'Sending', done: 'Call ended' };
+function androidChip(s) {
+  const L = s.live || {};
+  switch (s.g) {
+    case 'needs': return `${anIc.phone()}${L.cd ? '<span data-live="cd"></span>' : '<span>Needs you</span>'}`;
+    case 'rec': return `<i class="an-rdot"></i><span data-live="${L.rec ? 'rec' : L.r ? 'r' : 'aclock'}"></span>`;
+    case 'done': return '';
+    default: return `${anIc.phone()}<span data-live="aclock"></span>`;
+  }
+}
+const appDots = ['#e8eaed', '#fbbc04', '#00b140', '#4285f4', '#ea4335', '#a142f4', '#24c1e0', '#ff7043', '#5f6368', '#188038', '#e52592', '#f1f3f4'];
+function androidPhone() {
+  return `
+  <div class="dev droid"><div class="droid-screen" data-mode="lock">
+    <div class="an-wall"></div>
+    <div class="an-status"><span class="an-clock">2:13</span><span class="an-chip slot" data-k="chip"></span><span class="an-icons">${anIc.status}</span></div>
+    <i class="an-cam"></i>
+    <svg class="an-lockic" viewBox="0 0 14 18"><path d="M3 7V5a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 13 8.5v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 1 16V8.5A1.5 1.5 0 0 1 2.5 7zm1.8 0h4.4V5a2.2 2.2 0 0 0-4.4 0z"/></svg>
+    <div class="an-time"><div class="t">2:13</div><div class="d">Thu, 26 Nov</div></div>
+    <div class="an-home">
+      <div class="an-apps">${appDots.map((c) => `<i style="background:${c}"></i>`).join('')}</div>
+      <div class="an-search"><b>G</b></div>
+    </div>
+    <div class="an-notif">
+      <div class="an-head">
+        <img class="an-app" src="${GLYPH}" alt="" />
+        <span>Equal AI</span><span>•</span><span class="an-word slot" data-k="aword"></span>
+        <span class="an-tchip">${anIc.phone(12, '#00b140')}<span data-live="aclock"></span></span>
+        <i class="an-sp"></i>${anIc.chev}
+      </div>
+      <div class="an-dock"></div>
+    </div>
+    <div class="an-short"><span></span><span class="fp"></span><span></span></div>
+    <i class="an-nav"></i>
+  </div></div>`;
+}
+const toSec = (v) => { const m = /^(\d+):(\d\d)$/.exec(String(v || '')); return m ? +m[1] * 60 + +m[2] : 0; };
 
 /* ───────── iPad, Apple Watch and CarPlay (placed far from the phone; the camera cuts between them) ───────── */
 /* Watch and CarPlay share one custom layout, as Apple requires; CarPlay shows no controls. */
@@ -639,8 +689,26 @@ const VIEWS = [
   { key: 'watch', label: 'Apple Watch' },
   { key: 'car', label: 'CarPlay' },
 ];
+const VIEWS_ANDROID = [
+  { key: 'an-chip', label: 'Live Update chip' },
+  { key: 'an-heads', label: 'Heads-up' },
+  { key: 'an-lock', label: 'Lock screen' },
+  { key: 'an-context', label: 'In context' },
+];
 const DEVICE = { ipad: { x: 3000, y: 0 }, watch: { x: 5000, y: 0 }, car: { x: 7000, y: 0 } };
-const groupOf = (v) => (DEVICE[v] ? v : 'phone');
+const DROID = { x: 9000, y: 0 }; // 384 × 824 incl. 12 dp bezel; screen at +12
+const isAndroid = (v) => v.startsWith('an-');
+const groupOf = (v) => (isAndroid(v) ? 'android' : DEVICE[v] ? v : 'phone');
+/* matching view when switching platform */
+const TO_ANDROID = { compact: 'an-chip', minimal: 'an-chip', lock: 'an-lock', context: 'an-context', ipad: 'an-lock', watch: 'an-lock', car: 'an-lock' };
+const TO_IOS = { 'an-chip': 'compact', 'an-heads': 'lock', 'an-lock': 'lock', 'an-context': 'context' };
+let platform = localStorage.getItem('diverse-platform') === 'android' ? 'android' : 'ios';
+const viewOptions = () => {
+  const opt = (v) => `<option value="${v.key}">${v.label}</option>`;
+  if (platform === 'android') return `<optgroup label="Android phone">${VIEWS_ANDROID.map(opt).join('')}</optgroup>`;
+  return `<optgroup label="iPhone">${VIEWS.filter((v) => !DEVICE[v.key]).map(opt).join('')}</optgroup>
+    <optgroup label="Other devices">${VIEWS.filter((v) => DEVICE[v.key]).map(opt).join('')}</optgroup>`;
+};
 function frame(view, W, H, expanded) {
   switch (view) {
     case 'compact':
@@ -657,6 +725,14 @@ function frame(view, W, H, expanded) {
       return { cx: DEVICE.watch.x + 121.5, cy: 152, s: Math.min(W * 0.62 / 300, H * 0.8 / 304) };
     case 'car': // 800 × 480 Standard CarPlay display, 20 pt bezel
       return { cx: DEVICE.car.x + 420, cy: 260, s: Math.min(W * 0.95 / 840, H * 0.92 / 520) };
+    case 'an-chip': // status bar: clock + Live Update chip
+      return { cx: DROID.x + 12 + 110, cy: 32, ay: 0.4, s: Math.min(W * 0.72 / 220, 4) };
+    case 'an-heads': // heads-up over the home screen
+      return { cx: DROID.x + 192, cy: 12 + 52 + 130, ay: 0.5, s: Math.min(W * 0.84 / 360, H * 0.7 / 300) };
+    case 'an-lock':
+      return { cx: DROID.x + 192, cy: 12 + 236 + 130, ay: 0.5, s: Math.min(W * 0.84 / 360, H * 0.7 / 300) };
+    case 'an-context':
+      return { cx: DROID.x + 192, cy: 412, s: Math.min(W * 0.92 / 384, H * 0.94 / 824) };
     default:
       return { cx: 208.5, cy: 438, s: Math.min(W * 0.92 / 417, H * 0.94 / 876) };
   }
@@ -669,11 +745,9 @@ let playing = true;
 let pausedAt = 0;
 
 const pickers = (def) => {
-  const opt = (v) => `<option value="${v.key}">${v.label}</option>`;
-  const phone = VIEWS.filter((v) => !DEVICE[v.key]), other = VIEWS.filter((v) => DEVICE[v.key]);
   return `
     <label class="pick"><span class="pick-k">View</span>
-      <select class="pick-view"><optgroup label="iPhone">${phone.map(opt).join('')}</optgroup><optgroup label="Other devices">${other.map(opt).join('')}</optgroup></select></label>
+      <select class="pick-view">${viewOptions()}</select></label>
     <label class="pick"><span class="pick-k">State</span>
       <select class="pick-state">${def.states.map((st, i) => `<option value="${i}">${st.label}</option>`).join('')}</select></label>`;
 };
@@ -707,17 +781,25 @@ class Player {
     this.pickView.addEventListener('change', () => this.setView(this.pickView.value));
     this.pickState.addEventListener('change', () => this.go(+this.pickState.value));
 
+    this.droid = this.root.querySelector('.droid-screen');
     this.liveCache = new Map();
     new ResizeObserver(() => this.camera(false)).observe(this.vp);
     this.go(0);
-    this.setView('lock', false);
+    this.setView(platform === 'android' ? 'an-lock' : 'lock', false);
+  }
+  setPlatform() {
+    this.pickView.innerHTML = viewOptions();
+    const v = platform === 'android' ? (isAndroid(this.view) ? this.view : TO_ANDROID[this.view]) : (isAndroid(this.view) ? TO_IOS[this.view] : this.view);
+    this.setView(v || (platform === 'android' ? 'an-lock' : 'lock'));
   }
   setView(v, animate = true) {
     const cut = animate && this.view && groupOf(this.view) !== groupOf(v);
     this.view = v;
-    const dock = this.root.querySelector(v === 'ipad' ? '.ipad-dock' : '.la-dock');
+    const dock = this.root.querySelector(v === 'ipad' ? '.ipad-dock' : isAndroid(v) ? '.an-dock' : '.la-dock');
     if (this.card.parentElement !== dock) dock.appendChild(this.card);
+    this.droid.dataset.mode = v === 'an-heads' ? 'home' : 'lock';
     this.article.dataset.view = v;
+    this.article.dataset.platform = isAndroid(v) ? 'android' : 'ios';
     this.screen.dataset.view = v;
     this.pickView.value = v;
     if (cut) { // another device: cut, don't fly across the canvas
@@ -753,6 +835,13 @@ class Player {
     this.root.querySelectorAll('[data-k=smg]').forEach((n) => swap(n, SG[this.state.g]));
     this.root.querySelectorAll('[data-k=sml]').forEach((n) => swap(n, this.state.label.replace(/^Equal /, '').replace(/^./, (c) => c.toUpperCase())));
     this.root.querySelectorAll('[data-k=smt]').forEach((n) => swap(n, this.state.diTxt ? '' : this.state.di));
+    // Android: Live Update chip + notification header. The call clock keeps running across states.
+    this.droid.dataset.g = this.state.g;
+    swap(this.droid.querySelector('[data-k=chip]'), androidChip(this.state));
+    swap(this.droid.querySelector('[data-k=aword]'), AWORD[this.state.g]);
+    const L = this.state.live || {};
+    const base = this.lastClock || 0;
+    this.clockFn = L.timer || L.t || ((x) => mmss(base + x));
     if (this.view === 'compact') this.camera();
 
     this.pickState.value = String(this.i);
@@ -763,7 +852,10 @@ class Player {
     const el = now - this.start;
     const t = el / 1000;
     (this.ring ||= this.root.querySelector('.other-ring'))?.setAttribute('stroke-dashoffset', (69.1 * (1 - (299 - t) / 300)).toFixed(2)); // timer minimal: ring runs down
-    const live = { ...(this.state.live || {}), other: (x) => mss(299 - x) };
+    const live = {
+      ...(this.state.live || {}), other: (x) => mss(299 - x),
+      aclock: (x) => { const v = this.clockFn(x); this.lastClock = toSec(v); return v; },
+    };
     for (const k in live) {
       const v = live[k](t);
       if (this.liveCache.get(k) === v) continue;
@@ -795,10 +887,31 @@ function setPlaying(on) {
   playing = on;
 }
 const allPick = document.querySelector('.all-view');
-allPick.innerHTML = `<optgroup label="iPhone">${VIEWS.filter((v) => !DEVICE[v.key]).map((v) => `<option value="${v.key}">${v.label}</option>`).join('')}</optgroup>
-  <optgroup label="Other devices">${VIEWS.filter((v) => DEVICE[v.key]).map((v) => `<option value="${v.key}">${v.label}</option>`).join('')}</optgroup>`;
-allPick.value = 'lock';
+allPick.innerHTML = viewOptions();
+allPick.value = platform === 'android' ? 'an-lock' : 'lock';
 allPick.addEventListener('change', () => players.forEach((p) => p.setView(allPick.value)));
+
+/* platform switcher: iOS ↔ Android */
+const platBtns = [...document.querySelectorAll('.plat button')];
+function setPlatform(p) {
+  platform = p;
+  localStorage.setItem('diverse-platform', p);
+  document.documentElement.dataset.platform = p;
+  platBtns.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.platform === p)));
+  const was = allPick.value;
+  allPick.innerHTML = viewOptions();
+  allPick.value = p === 'android' ? (TO_ANDROID[was] || was) : (TO_IOS[was] || was);
+  players.forEach((pl) => pl.setPlatform());
+}
+platBtns.forEach((b) => b.addEventListener('click', () => b.dataset.platform !== platform && setPlatform(b.dataset.platform)));
+document.querySelector('.plat').addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const next = platform === 'ios' ? 'android' : 'ios';
+  setPlatform(next);
+  platBtns.find((b) => b.dataset.platform === next).focus();
+});
+document.documentElement.dataset.platform = platform;
+platBtns.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.platform === platform)));
 
 /* pause when the tab is hidden so timers don't jump */
 document.addEventListener('visibilitychange', () => setPlaying(!document.hidden));
@@ -834,7 +947,7 @@ function openDetail(card) {
   players.push(detail);
   drawer.hidden = false;
   document.documentElement.classList.add('drawer-open');
-  requestAnimationFrame(() => { drawer.classList.add('open'); detail.camera(false); });
+  requestAnimationFrame(() => { drawer.classList.add('open'); detail?.camera(false); });
   article.querySelector('.drawer-close').addEventListener('click', () => closeDetail());
   article.querySelector('.drawer-close').focus({ preventScroll: true });
 }

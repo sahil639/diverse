@@ -29,7 +29,24 @@ svg { display: block; }
 .doto { font-family: "Doto", ui-monospace, monospace; font-weight: 900; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
 
 /* ───────────── Stage ───────────── */
-.allviews { max-width: 1180px; margin: 0 auto 20px; padding: 32px clamp(20px, 4vw, 56px) 0; }
+.allviews { max-width: 1180px; margin: 0 auto 20px; padding: 32px clamp(20px, 4vw, 56px) 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+/* Platform switcher: a two-segment control with a sliding thumb */
+.plat {
+  position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; height: 40px; padding: 3px; border-radius: 20px;
+  background: #141416; border: 1px solid var(--line);
+}
+.plat::before {
+  content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 17px;
+  background: var(--lime); transition: transform .35s var(--ease);
+}
+html[data-platform="android"] .plat::before { transform: translateX(100%); }
+.plat button {
+  position: relative; z-index: 1; min-width: 84px; padding: 0 16px; border: 0; border-radius: 17px; background: none; cursor: pointer;
+  font-size: 13.5px; font-weight: 500; color: var(--ink-2); transition: color .25s;
+}
+.plat button[aria-checked="true"] { color: #111214; }
+.plat button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 
 .stage {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
@@ -548,6 +565,75 @@ svg { display: block; }
 .sm[data-proto="pulse"] .sm-fx i:first-child, .sm[data-proto="pulse"] .sm-fx i:last-child { opacity: .35; }
 @keyframes smbar { 0%, 100% { height: 22%; } 50% { height: 90%; } }
 @media (prefers-reduced-motion: reduce) { .sm-fx, .sm-fx i { animation: none !important; } }
+
+/* ───────────── Android · Pixel 360 × 800 dp (from the Figma "Green card on Android" flow) ───────────── */
+.droid {
+  left: 9000px; width: 384px; height: 824px; padding: 12px; border-radius: 44px;
+  background: #1b1c1f; box-shadow: inset 0 0 0 1.5px #3b3d42, inset 0 0 0 5px #0d0d0f, 0 30px 60px rgba(0,0,0,.4);
+}
+.droid::before, .droid::after { content: ""; position: absolute; right: -3px; width: 3px; border-radius: 0 2px 2px 0; background: #2a2b2f; }
+.droid::before { top: 170px; height: 64px; }
+.droid::after { top: 260px; height: 110px; }
+.droid-screen {
+  position: relative; width: 360px; height: 800px; border-radius: 32px; overflow: hidden; isolation: isolate;
+  background: #0a1226; font-family: "Roboto", system-ui, sans-serif; color: #fff;
+}
+.an-wall { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #0b1733 0%, #173664 55%, #0a1226 100%); }
+.an-wall::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--ease);
+  background: linear-gradient(180deg, #2f4a86 0%, #6f86c4 55%, #a9b6e2 100%); }
+.droid-screen[data-mode="home"] .an-wall::after { opacity: 1; }
+.an-status { position: absolute; top: 0; left: 0; right: 0; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 20px; font-size: 14px; font-weight: 500; z-index: 3; }
+.an-icons { margin-left: auto; display: flex; align-items: center; gap: 5px; }
+.an-cam { position: absolute; top: 12px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #000; box-shadow: inset 0 0 0 2px #15161a; z-index: 4; }
+/* Live Update chip (Android 16): the status bar's version of the Dynamic Island */
+.an-chip {
+  display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 10px 0 8px; border-radius: 12px;
+  background: #00b140; color: #fff; font: 500 12px/16px "DM Sans", sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+  transition: background-color .35s, color .35s, opacity .35s, transform .45s var(--spring);
+}
+.an-chip svg { flex: none; }
+.droid-screen[data-g="needs"] .an-chip { background: #ffb547; color: #1d1300; }
+.droid-screen[data-g="needs"] .an-chip svg { fill: #1d1300 !important; }
+.droid-screen[data-g="rec"] .an-chip { background: #e5483b; }
+.droid-screen[data-g="done"] .an-chip { opacity: 0; transform: scale(.6); }
+.an-rdot { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: an-blink 1.1s ease-in-out infinite; }
+@keyframes an-blink { 50% { opacity: .35; } }
+.an-lockic { position: absolute; top: 56px; left: 172px; width: 16px; height: 20px; fill: #fff; transition: opacity .4s; }
+.an-time { position: absolute; top: 92px; left: 24px; transition: opacity .4s, transform .6s var(--ease); }
+.an-time .t { font-size: 72px; line-height: 88px; font-weight: 400; letter-spacing: -0.01em; }
+.an-time .d { margin-left: 2px; font: 500 16px/20px "DM Sans", sans-serif; color: rgba(255,255,255,.85); }
+.an-short { position: absolute; left: 28px; right: 28px; bottom: 28px; display: flex; justify-content: space-between; align-items: center; transition: opacity .4s; }
+.an-short span { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.12); }
+.an-short .fp { width: 44px; height: 44px; background: none; border: 1.5px solid rgba(255,255,255,.35); }
+.an-home { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; z-index: 0; }
+.an-apps { position: absolute; left: 34px; right: 34px; top: 420px; display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 26px; justify-items: center; }
+.an-apps i { width: 52px; height: 52px; border-radius: 50%; }
+.an-search { position: absolute; left: 16px; right: 16px; bottom: 44px; height: 48px; border-radius: 24px; background: rgba(255,255,255,.92); display: flex; align-items: center; padding: 0 18px; }
+.an-search b { font: 600 18px/1 "Roboto", sans-serif; color: #4285f4; }
+.an-nav { position: absolute; left: 50%; bottom: 10px; width: 108px; height: 4px; margin-left: -54px; border-radius: 2px; background: rgba(255,255,255,.8); }
+.droid-screen[data-mode="home"] .an-home { opacity: 1; }
+.droid-screen[data-mode="home"] .an-time,
+.droid-screen[data-mode="home"] .an-lockic,
+.droid-screen[data-mode="home"] .an-short { opacity: 0; }
+/* One ongoing notification, updated in place; the prototype card is its custom content */
+.an-notif {
+  position: absolute; left: 8px; top: 236px; width: 344px; z-index: 2; padding-bottom: 6px; border-radius: 24px;
+  background: #fff; color: #000; box-shadow: 0 4px 8px rgba(0,0,0,.16);
+  transition: top .65s var(--ease), box-shadow .4s;
+}
+.droid-screen[data-mode="home"] .an-notif { top: 52px; box-shadow: 0 10px 28px rgba(0,0,0,.28); }
+.an-head { display: flex; align-items: center; gap: 6px; height: 40px; padding: 6px 12px 0 16px; font: 400 12px/18px "DM Sans", sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
+.an-app { width: 12px; height: 9px; filter: brightness(0); margin-right: 2px; }
+.an-word { color: #00b140; transition: color .3s; }
+.droid-screen[data-g="needs"] .an-word { color: #b86a00; }
+.droid-screen[data-g="rec"] .an-word { color: #d33b2f; }
+.droid-screen[data-g="done"] .an-word { color: #5f6368; }
+.an-tchip { display: inline-flex; align-items: center; gap: 4px; padding: 1px 10px 1px 8px; border: 1px solid rgba(0,0,0,.1); border-radius: 10px; font-variant-numeric: tabular-nums; transition: opacity .3s; }
+.droid-screen[data-g="done"] .an-tchip { display: none; }
+.an-sp { flex: 1; }
+/* card at 90 %: 371 → 334 dp inside the 344 dp notification */
+.an-dock { padding: 0 5px; font-family: "DM Sans", system-ui, sans-serif; color: var(--ink); }
+.an-dock > * { width: 371px !important; zoom: 0.9; }
 
 /* ───────────── detail drawer ───────────── */
 .stage .viewport { cursor: zoom-in; }
