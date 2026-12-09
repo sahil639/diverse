@@ -86,6 +86,56 @@ function phoneShell(card, expandedInner = '') {
       <span><svg viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.5-2h5L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.2"/></svg></span>
     </div>
     <div class="home-ind"></div>
+  </div></div>
+  ${otherDevices()}`;
+}
+
+/* ───────── iPad, Apple Watch and CarPlay (placed far from the phone; the camera cuts between them) ───────── */
+/* Watch and CarPlay share one custom layout, as Apple requires; CarPlay shows no controls. */
+const smallLA = (where) => `
+  <div class="sm sm-${where}">
+    <div class="sm-fx" aria-hidden="true">${'<i></i>'.repeat(28)}</div>
+    <div class="sm-top">
+      <span class="sm-g slot" data-k="smg"></span>
+      <span class="sm-label slot" data-k="sml"></span>
+      <span class="sm-trail slot" data-k="smt"></span>
+    </div>
+    <p class="sm-text"></p>
+  </div>`;
+function otherDevices() {
+  return `
+  <div class="dev ipad"><div class="ipad-screen">
+    <div class="wall"></div>
+    <div class="ipad-status"><span>9:41 Wed 9 Dec</span><span class="icons">${statusIcons}</span></div>
+    <svg class="lock-icon" viewBox="0 0 14 18"><path d="M3 7V5a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 13 8.5v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 1 16V8.5A1.5 1.5 0 0 1 2.5 7zm1.8 0h4.4V5a2.2 2.2 0 0 0-4.4 0z"/></svg>
+    <div class="lock-time ipad-time"><div class="date">Wednesday 9 December</div><div class="time">9:41</div></div>
+    <div class="ipad-dock"></div>
+    <div class="home-ind"></div>
+  </div></div>
+
+  <div class="dev watch">
+    <i class="watch-crown"></i><i class="watch-btn"></i>
+    <div class="watch-screen">
+      <div class="watch-time">10:09</div>
+      <div class="watch-la">${smallLA('watch')}</div>
+      <div class="watch-card"><span class="wc-k">Weather</span><span class="wc-v">24°</span><span class="wc-s">Clear · H 29° L 18°</span></div>
+      <div class="watch-card peek"></div>
+    </div>
+  </div>
+
+  <div class="dev car"><div class="car-screen">
+    <div class="car-side">
+      <span class="car-clock">9:41</span>
+      <span class="car-sig">5G</span>
+      <span class="car-app" style="background:linear-gradient(160deg,#5fd36b,#2c9b3c)"></span>
+      <span class="car-app" style="background:linear-gradient(160deg,#ff6a7a,#e0303f)"></span>
+      <span class="car-app equal"><img src="${GLYPH}" alt="" /></span>
+      <span class="car-dash"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="car-map"><i class="car-route"></i><i class="car-me"></i><span class="car-eta"><b>12 min</b> · 4.2 km</span></div>
+    <div class="car-la">${smallLA('car')}</div>
+    <div class="car-tile"><span class="ct-art"></span><span><b>Nights</b><br>Frank Ocean</span></div>
+    <div class="car-tile tall"><span class="ct-k">Up next</span><b>Design review</b><span class="ct-s">11:30 · Studio</span></div>
   </div></div>`;
 }
 
@@ -514,8 +564,8 @@ const aura = {
 /* Same call as Aura, but the card ends in a halftone audio waveform in brand lime.
    It loops on its own clock and never reacts to the words. */
 const PULSE = { W: 371, H: 96, gap: 4.4, r: 1.45, res: 3 };
-function pulseAmp(x, T) {
-  const u = x / PULSE.W;
+function pulseAmp(x, T, W = PULSE.W) {
+  const u = x / W;
   const env = Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, u))), 0.7); // fades at both ends
   const swell = 0.7 + 0.3 * Math.sin(T * 0.9 - u * 5.2);                  // slow travelling crest
   const v = 0.5 * Math.sin(x * 0.085 - T * 2.4)
@@ -524,13 +574,14 @@ function pulseAmp(x, T) {
   return Math.min(1, env * swell * (0.12 + 1.15 * Math.abs(v)));
 }
 function drawPulse(cv, T) {
-  const { W, H, gap, r, res } = PULSE;
+  const { H, gap, r, res } = PULSE;
+  const W = cv.width / res;
   const ctx = cv._ctx || (cv._ctx = cv.getContext('2d'));
   ctx.setTransform(res, 0, 0, res, 0, 0);
   ctx.clearRect(0, 0, W, H);
   const mid = H / 2, half = mid - 1;
   for (let x = gap; x < W - gap / 2; x += gap) {
-    const a = pulseAmp(x, T) * half;
+    const a = pulseAmp(x, T, W) * half;
     for (let d = 0; d <= half; d += gap) {
       const k = 1 - d / (a + 0.001);             // 1 at the centre line, 0 at the wave's edge
       if (k <= -0.25) break;
@@ -563,6 +614,11 @@ const pulse = {
   },
   frame(root) {
     const cv = root.querySelector('.f-wave');
+    const w = cv.parentElement.offsetWidth || PULSE.W;
+    if (cv.width !== w * PULSE.res) {
+      cv.width = w * PULSE.res; cv._still = false;
+      root.querySelector('.f-glow').width = w;
+    }
     if (cv._still) return;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     drawPulse(cv, still ? 1.2 : performance.now() / 1000);
@@ -580,7 +636,12 @@ const VIEWS = [
   { key: 'minimal', label: 'Minimal & limited width' },
   { key: 'lock', label: 'Lock Screen' },
   { key: 'context', label: 'In context' },
+  { key: 'ipad', label: 'iPad' },
+  { key: 'watch', label: 'Apple Watch' },
+  { key: 'car', label: 'CarPlay' },
 ];
+const DEVICE = { ipad: { x: 3000, y: 0 }, watch: { x: 5000, y: 0 }, car: { x: 7000, y: 0 } };
+const groupOf = (v) => (DEVICE[v] ? v : 'phone');
 function frame(view, W, H, expanded) {
   switch (view) {
     case 'compact':
@@ -591,6 +652,12 @@ function frame(view, W, H, expanded) {
       return { cx: 208.5, cy: 41, ay: 0.36, s: Math.min(W * 0.7 / 250, 3.6) };
     case 'lock':
       return { cx: 208.5, cy: 664, s: Math.min(W * 0.74 / 371, H * 0.62 / 160) };
+    case 'ipad': // 834 × 1194 iPad (11"), 20 pt bezel; frame its lower half so the 425 pt card reads
+      return { cx: DEVICE.ipad.x + 437, cy: 1234, ay: 0.97, s: Math.min(W * 0.94 / 874, H * 0.9 / 560) };
+    case 'watch': // 45 mm, 198 × 242 screen
+      return { cx: DEVICE.watch.x + 123, cy: 145, s: Math.min(W * 0.62 / 250, H * 0.86 / 290) };
+    case 'car': // 800 × 480 Standard CarPlay display, 20 pt bezel
+      return { cx: DEVICE.car.x + 420, cy: 260, s: Math.min(W * 0.95 / 840, H * 0.92 / 520) };
     default:
       return { cx: 208.5, cy: 438, s: Math.min(W * 0.92 / 417, H * 0.94 / 876) };
   }
@@ -602,6 +669,7 @@ const players = [];
 let playing = true;
 let pausedAt = 0;
 
+const SM_TEXT = { ledge: '.a-body', caption: '.b-main', base: '.c-body', glow: '.d-body', aura: '.e-body', pulse: '.e-body' };
 let uid = 0;
 class Player {
   constructor(article, def) {
@@ -617,6 +685,10 @@ class Player {
       n.id = id;
     });
     this.screen = this.root.querySelector('.screen');
+    this.card = this.root.querySelector('.la-dock').firstElementChild;
+    this.key = article.dataset.proto;
+    this.smText = [...this.root.querySelectorAll('.sm-text')];
+    this.root.querySelectorAll('.sm').forEach((n) => (n.dataset.proto = this.key));
     this.lw = article.querySelector('.lw-glyph');
 
     this.views = article.querySelector('.views');
@@ -636,11 +708,17 @@ class Player {
     this.setView('lock', false);
   }
   setView(v, animate = true) {
+    const cut = animate && this.view && groupOf(this.view) !== groupOf(v);
     this.view = v;
+    const dock = this.root.querySelector(v === 'ipad' ? '.ipad-dock' : '.la-dock');
+    if (this.card.parentElement !== dock) dock.appendChild(this.card);
     this.article.dataset.view = v;
     this.screen.dataset.view = v;
     this.views.querySelectorAll('.view').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
-    this.camera(animate);
+    if (cut) { // another device: cut, don't fly across the canvas
+      this.camera(false);
+      this.root.animate([{ opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 420, easing: 'ease-out' });
+    } else this.camera(animate);
   }
   camera(animate = true) {
     const W = this.vp.clientWidth, H = this.vp.clientHeight;
@@ -665,6 +743,11 @@ class Player {
     swap(tr, this.state.di);
     swap(this.root.querySelector('[data-k=mg]'), SG[this.state.g]);
     swap(this.lw, SG[this.state.g]);
+    // Watch + CarPlay layout: state glyph, state, the compact trailing value, and the live line
+    this.root.querySelectorAll('.sm').forEach((n) => (n.dataset.g = this.state.g));
+    this.root.querySelectorAll('[data-k=smg]').forEach((n) => swap(n, SG[this.state.g]));
+    this.root.querySelectorAll('[data-k=sml]').forEach((n) => swap(n, this.state.label.replace(/^Equal /, '').replace(/^./, (c) => c.toUpperCase())));
+    this.root.querySelectorAll('[data-k=smt]').forEach((n) => swap(n, this.state.diTxt ? '' : this.state.di));
     if (this.view === 'compact') this.camera();
 
     this.stepBtns.forEach((b, j) => {
@@ -688,6 +771,10 @@ class Player {
       this.root.querySelectorAll(`[data-live="${k}"]`).forEach((n) => (n.textContent = v));
     }
     if (this.def.frame) this.def.frame(this.root, this.state, t, this);
+    if (this.view === 'watch' || this.view === 'car') {
+      const txt = (this.card.querySelector(SM_TEXT[this.key])?.textContent || '').replace(/\s+/g, ' ').trim();
+      if (txt !== this.smLast) { this.smLast = txt; this.smText.forEach((n) => (n.textContent = txt)); }
+    }
   }
 }
 
