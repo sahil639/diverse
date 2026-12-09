@@ -135,7 +135,7 @@ svg { display: block; }
   background: #000; isolation: isolate;
 }
 .wall { position: absolute; inset: 0; z-index: -1; overflow: hidden;
-  background: linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0) 34%), #0a1020 url("assets/wallpaper.webp") center / cover no-repeat; }
+  background: linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0) 34%), #000 url("assets/wallpaper.jpg") center / cover no-repeat; }
 .wall .arc { display: none; }
 .arc {
   position: absolute; left: -22%; width: 144%; height: 60%; border-radius: 50%;
