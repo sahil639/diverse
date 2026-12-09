@@ -499,7 +499,7 @@ const aura = {
     player.auraP = (player.auraP || 0) + player.auraV * dt;
     const calmT = s.key === 'done' ? 1 : 0;
     player.auraC = (player.auraC ?? calmT) + (calmT - (player.auraC ?? calmT)) * Math.min(1, dt * 1.2);
-    const d = flowPath(now, 112 + player.auraC * 16);           // settles lower when the call is done
+    const d = flowPath(now, 140 + player.auraC * 10);           // settles lower when the call is done
     const tx = ((player.auraP * FLOW_W) % FLOW_W) - FLOW_W;       // -371 → 0, then loops
     card._flow.forEach(({ svg, path }) => {
       path.setAttribute('d', d);
