@@ -353,14 +353,17 @@ svg { display: block; }
 .di.expanded .di-compact { opacity: 0; }
 .di.expanded .di-exp { opacity: 1; transition-delay: 0.22s; }
 
-/* minimal: another app owns the Island, Equal detaches into a circle */
+/* minimal (two Live Activities, per Apple): both use the minimal presentation.
+   The timer is attached to the Island: the 126.67 pt hardware pill, centred on the screen (x 196.5),
+   grows a 36.67 pt minimal slot on its leading side. Equal is the detached 36.67 pt circle, 6 pt to the right. */
 .di-other, .di-min { position: absolute; top: 0; height: 36.67px; background: #000; opacity: 0; transition: opacity .3s, transform .55s var(--spring); }
 .di-other {
-  left: 75px; width: 200px; border-radius: 19px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px;
-  color: #ffb547; font: 600 14px system-ui, sans-serif; font-variant-numeric: tabular-nums; transform: scaleX(.9);
+  left: 96.5px; width: 163.33px; border-radius: 18.33px; display: flex; align-items: center; padding: 0;
+  color: #ffb547; transform: scaleX(.9);
 }
-.di-other svg { width: 18px; height: 18px; fill: none; stroke: #ffb547; stroke-width: 2.2; stroke-linecap: round; }
-.di-min { left: 281px; width: 36.67px; border-radius: 50%; display: grid; place-items: center; transform: translateX(-40px) scale(.5); }
+.di-other svg { width: 36.67px; height: 36.67px; flex: none; }
+.di-other [data-live="other"] { display: none; }
+.di-min { left: 265.83px; width: 36.67px; border-radius: 50%; display: grid; place-items: center; transform: translateX(-40px) scale(.5); }
 .di-min .slot { display: grid; place-items: center; }
 .screen[data-view="minimal"] .di { opacity: 0; transform: translateX(-50%) scale(.85); }
 .screen[data-view="minimal"] .di-other { opacity: 1; transform: none; transition-delay: .15s; }

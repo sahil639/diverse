@@ -72,7 +72,7 @@ function phoneShell(card, expandedInner = '') {
         <div class="di-exp">${expandedInner}</div>
       </div>
       <div class="di-other">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>
+        <svg viewBox="0 0 36.67 36.67" aria-hidden="true"><circle cx="18.33" cy="18.33" r="11" fill="none" stroke="rgba(255,181,71,0.25)" stroke-width="2.6"/><circle class="other-ring" cx="18.33" cy="18.33" r="11" fill="none" stroke="#ffb547" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="69.1" stroke-dashoffset="0" transform="rotate(-90 18.33 18.33)"/><path d="M18.33 13.5v5l3 2" fill="none" stroke="#ffb547" stroke-width="2" stroke-linecap="round"/></svg>
         <span data-live="other">4:59</span>
       </div>
       <div class="di-min"><span class="slot" data-k="mg"></span></div>
@@ -664,6 +664,7 @@ class Player {
     if (playing && el >= this.state.dur) { this.go(this.i + 1); return; }
     this.stepBtns[this.i].querySelector('.bar').style.width = `${Math.min(100, (el / this.state.dur) * 100)}%`;
     const t = el / 1000;
+    (this.ring ||= this.root.querySelector('.other-ring'))?.setAttribute('stroke-dashoffset', (69.1 * (1 - (299 - t) / 300)).toFixed(2)); // timer minimal: ring runs down
     const live = { ...(this.state.live || {}), other: (x) => mss(299 - x) };
     for (const k in live) {
       const v = live[k](t);
