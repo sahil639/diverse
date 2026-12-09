@@ -394,6 +394,108 @@ const glow = {
   },
 };
 
+/* ───────── 05 · Aura ───────── */
+/* The transcript types word by word; every new word kicks the aura's energy,
+   and the aura leans toward where the sentence is being written. */
+const typer = (text, wps, delay = 0.25) => {
+  const w = text.split(' ');
+  return {
+    total: w.length,
+    count: (t) => Math.max(0, Math.min(w.length, Math.floor((t - delay) * wps) + 1)),
+    text(t) { return w.slice(0, this.count(t)).join(' '); },
+  };
+};
+const AURA_BLOBS = [
+  { x: 0.02, w: 130, h: 90, sp: 0.9, ph: 0.0, c: 'a3' },
+  { x: 0.2, w: 110, h: 70, sp: 1.4, ph: 1.7, c: 'a1' },
+  { x: 0.45, w: 90, h: 60, sp: 0.8, ph: 3.1, c: 'a3' },
+  { x: 0.66, w: 130, h: 85, sp: 1.2, ph: 4.4, c: 'a1' },
+  { x: 0.88, w: 120, h: 95, sp: 0.75, ph: 5.6, c: 'a2' },
+  { x: 1.0, w: 90, h: 70, sp: 1.6, ph: 2.4, c: 'a1' },
+];
+const aura = {
+  card: `
+    <div class="la-e" data-state="ident">
+      <div class="e-aura">${AURA_BLOBS.map((b) => `<i style="width:${b.w}px;height:${b.h}px;background:var(--${b.c})"></i>`).join('')}</div>
+      <div class="e-shade"></div>
+      <div class="e-head">
+        <div class="e-who slot" data-k="who"></div>
+        <div class="e-meta"><span class="sig"><i></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.6s"></i></span><span data-live="timer"></span></div>
+      </div>
+      <p class="e-body"><span data-live="typed"></span><span class="e-caret"></span></p>
+      <div class="e-pills slot" data-k="pills"></div>
+    </div>`,
+  states: [
+    {
+      key: 'ident', label: 'Identifying', dur: 3600, g: 'dots',
+      who: `<span class="e-logo">${glyph(12, 9)}</span>+91 98765 43210`,
+      say: typer('Equal is identifying who the caller is...', 3.2),
+      pills: `<span class="e-pill">${ic.phone}Takeover</span><span class="e-pill">${ic.mic}Send audio instruction</span>`,
+      di: `<span class="doto" style="color:#c9f955" data-live="timer"></span>`,
+      live: { timer: (t) => mmss(1 + t) },
+    },
+    {
+      key: 'caller', label: 'Caller speaking', dur: 4600, g: 'dots',
+      who: `<span class="e-logo">${glyph(12, 9)}</span>Blue Dart courier`,
+      say: typer('“Hi, I have a parcel for you. Can I come by after 7 PM today?”', 3.4),
+      pills: `<span class="e-pill">${ic.phone}Takeover</span><span class="e-pill">${ic.mic}Send audio instruction</span>`,
+      di: `<span class="doto" style="color:#c9f955" data-live="timer"></span>`,
+      live: { timer: (t) => mmss(6 + t) },
+    },
+    {
+      key: 'needs', label: 'Needs you', dur: 4200, g: 'needs',
+      who: `<span class="e-logo">${glyph(12, 9)}</span>Blue Dart courier`,
+      say: typer('Today after 7 PM, or tomorrow morning? Equal picks tomorrow if you’re busy.', 4),
+      pills: `<span class="e-pill">Today, 7 PM</span><span class="e-pill">Tomorrow AM</span><span class="e-pill e-mic">${ic.mic}</span>`,
+      di: `<span class="doto" style="color:#ffb547" data-live="cd"></span>`,
+      live: { timer: (t) => mmss(11 + t), cd: (t) => mss(20 - t) },
+    },
+    {
+      key: 'you', label: 'You speaking', dur: 4200, g: 'rec',
+      who: `<span class="e-logo">${glyph(12, 9)}</span>You · caller on hold`,
+      say: typer('“Tomorrow morning please, any time before 11.”', 2.8, 0.4),
+      pills: `<span class="e-pill">${ic.trash}Discard</span><span class="e-pill e-solid">Send to Equal ${ic.send}</span>`,
+      di: `<span class="reddot"></span><span class="doto" style="color:#ff7a6e" data-live="rec"></span>`,
+      live: { timer: (t) => mmss(16 + t), rec: (t) => mss(1 + t) },
+    },
+    {
+      key: 'done', label: 'Done', dur: 4000, g: 'done',
+      who: `<span class="e-logo">${glyph(12, 9)}</span>Blue Dart courier`,
+      say: typer('Redelivery booked for tomorrow, 9–11 AM. Courier confirmed.', 4),
+      pills: `<span class="e-pill">${ic.mic}Instruct again</span><span class="e-pill e-solid">See summary</span>`,
+      di: `<span style="color:#c9f955">Done ✓</span>`, diTxt: true,
+      live: { timer: () => '01:05' },
+    },
+  ],
+  apply(root, s, player) {
+    root.querySelector('.la-e').dataset.state = s.key;
+    swap(root.querySelector('[data-k=who]'), s.who);
+    swap(root.querySelector('[data-k=pills]'), s.pills);
+    s.live.typed = (t) => s.say.text(t);
+    player.auraWords = 0;
+  },
+  frame(root, s, t, player) {
+    const card = root.querySelector('.la-e');
+    if (!card._blobs) card._blobs = [...card.querySelectorAll('.e-aura i')];
+    const n = s.say.count(t);
+    const typing = n < s.say.total;
+    if (n > (player.auraWords || 0)) { player.auraWords = n; player.auraE = Math.min(1.25, (player.auraE || 0) + 0.65); }
+    player.auraE = (player.auraE || 0) * 0.93;
+    const e = player.auraE + (typing ? 0.18 : 0);
+    const calm = s.key === 'done' ? 0.45 : 1;
+    const lean = ((n / s.say.total) - 0.5) * 70; // aura follows the writing
+    const T = performance.now() / 1000;
+    card._blobs.forEach((el, i) => {
+      const b = AURA_BLOBS[i];
+      const x = b.x * 371 - b.w / 2 + Math.sin(T * b.sp + b.ph) * 26 + lean * (0.6 + 0.4 * Math.sin(b.ph));
+      const y = 161 - b.h * 0.42 - e * 20 * calm + Math.sin(T * b.sp * 1.3 + b.ph) * 8;
+      const sc = (0.85 + e * 0.4 + Math.sin(T * b.sp * 1.9 + b.ph) * 0.12) * (0.75 + 0.25 * calm);
+      el.style.transform = `translate(${x}px, ${y}px) scale(${sc})`;
+      el.style.opacity = String(Math.min(1, (0.5 + e * 0.5 + Math.sin(T * b.sp + b.ph * 2) * 0.15) * calm));
+    });
+  },
+};
+
 /* ───────── views (camera framing in phone coordinates; phone is 417 × 876 incl. 12 pt bezel) ───────── */
 const VIEWS = [
   { key: 'compact', label: 'Compact' },
@@ -417,7 +519,7 @@ function frame(view, W, H, expanded) {
 }
 
 /* ───────── player engine ───────── */
-const DEFS = { ledge, caption, base, glow };
+const DEFS = { ledge, caption, base, glow, aura };
 const players = [];
 let playing = true;
 let pausedAt = 0;
@@ -500,6 +602,7 @@ class Player {
       this.liveCache.set(k, v);
       this.root.querySelectorAll(`[data-live="${k}"]`).forEach((n) => (n.textContent = v));
     }
+    if (this.def.frame) this.def.frame(this.root, this.state, t, this);
   }
 }
 
