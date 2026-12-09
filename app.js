@@ -496,6 +496,65 @@ const aura = {
   },
 };
 
+/* ───────── 06 · Pulse ───────── */
+/* Same call as Aura, but the card ends in a halftone audio waveform in brand lime.
+   It loops on its own clock and never reacts to the words. */
+const PULSE = { W: 371, H: 46, gap: 4.4, r: 1.4, res: 3 };
+function pulseAmp(x, T) {
+  const u = x / PULSE.W;
+  const env = Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, u))), 0.7); // fades at both ends
+  const swell = 0.7 + 0.3 * Math.sin(T * 0.9 - u * 5.2);                  // slow travelling crest
+  const v = 0.5 * Math.sin(x * 0.085 - T * 2.4)
+          + 0.32 * Math.sin(x * 0.19 + T * 3.7)
+          + 0.18 * Math.sin(x * 0.41 - T * 5.3);
+  return Math.min(1, env * swell * (0.12 + 1.15 * Math.abs(v)));
+}
+function drawPulse(cv, T) {
+  const { W, H, gap, r, res } = PULSE;
+  const ctx = cv._ctx || (cv._ctx = cv.getContext('2d'));
+  ctx.setTransform(res, 0, 0, res, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const mid = H / 2, half = mid - 1;
+  for (let x = gap; x < W - gap / 2; x += gap) {
+    const a = pulseAmp(x, T) * half;
+    for (let d = 0; d <= half; d += gap) {
+      const k = 1 - d / (a + 0.001);             // 1 at the centre line, 0 at the wave's edge
+      if (k <= -0.25) break;
+      const size = r * Math.max(0.35, Math.min(1, 0.45 + k));
+      const alpha = Math.max(0.12, Math.min(1, 0.25 + k * 0.85));
+      ctx.fillStyle = `rgba(201,249,85,${alpha})`;
+      ctx.beginPath(); ctx.arc(x, mid - d, size, 0, 6.283); ctx.fill();
+      if (d) { ctx.beginPath(); ctx.arc(x, mid + d, size, 0, 6.283); ctx.fill(); }
+    }
+  }
+}
+const pulse = {
+  card: `
+    <div class="la-e la-f" data-state="ident">
+      <div class="e-head">
+        <div class="e-who slot" data-k="who"></div>
+        <div class="e-meta"><span class="sig"><i></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.6s"></i></span><span data-live="timer"></span></div>
+      </div>
+      <p class="e-body"><span data-live="typed"></span><span class="e-caret"></span></p>
+      <div class="e-pills slot" data-k="pills"></div>
+      <canvas class="f-wave" width="${PULSE.W * PULSE.res}" height="${PULSE.H * PULSE.res}" aria-hidden="true"></canvas>
+    </div>`,
+  states: aura.states.map((s) => ({ ...s, live: { ...s.live } })),
+  apply(root, s) {
+    root.querySelector('.la-f').dataset.state = s.key;
+    swap(root.querySelector('[data-k=who]'), s.who);
+    swap(root.querySelector('[data-k=pills]'), s.pills);
+    s.live.typed = (t) => s.say.text(t);
+  },
+  frame(root) {
+    const cv = root.querySelector('.f-wave');
+    if (cv._still) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    drawPulse(cv, still ? 1.2 : performance.now() / 1000);
+    cv._still = still;
+  },
+};
+
 /* ───────── views (camera framing in phone coordinates; phone is 417 × 876 incl. 12 pt bezel) ───────── */
 const VIEWS = [
   { key: 'compact', label: 'Compact' },
@@ -519,7 +578,7 @@ function frame(view, W, H, expanded) {
 }
 
 /* ───────── player engine ───────── */
-const DEFS = { ledge, caption, base, glow, aura };
+const DEFS = { ledge, caption, base, glow, aura, pulse };
 const players = [];
 let playing = true;
 let pausedAt = 0;
