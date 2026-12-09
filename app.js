@@ -504,7 +504,7 @@ const aura = {
 /* ───────── 06 · Pulse ───────── */
 /* Same call as Aura, but the card ends in a halftone audio waveform in brand lime.
    It loops on its own clock and never reacts to the words. */
-const PULSE = { W: 371, H: 46, gap: 4.4, r: 1.4, res: 3 };
+const PULSE = { W: 371, H: 96, gap: 4.4, r: 1.45, res: 3 };
 function pulseAmp(x, T) {
   const u = x / PULSE.W;
   const env = Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, u))), 0.7); // fades at both ends
@@ -541,8 +541,9 @@ const pulse = {
         <div class="e-meta"><span class="sig"><i></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.6s"></i></span><span data-live="timer"></span></div>
       </div>
       <p class="e-body"><span data-live="typed"></span><span class="e-caret"></span></p>
-      <div class="e-pills slot" data-k="pills"></div>
+      <canvas class="f-glow" width="${PULSE.W}" height="${PULSE.H}" aria-hidden="true"></canvas>
       <canvas class="f-wave" width="${PULSE.W * PULSE.res}" height="${PULSE.H * PULSE.res}" aria-hidden="true"></canvas>
+      <div class="e-pills slot" data-k="pills"></div>
     </div>`,
   states: aura.states.map((s) => ({ ...s, live: { ...s.live } })),
   apply(root, s) {
@@ -556,6 +557,10 @@ const pulse = {
     if (cv._still) return;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     drawPulse(cv, still ? 1.2 : performance.now() / 1000);
+    const glow = root.querySelector('.f-glow');
+    const g = glow._ctx || (glow._ctx = glow.getContext('2d'));
+    g.clearRect(0, 0, glow.width, glow.height);
+    g.drawImage(cv, 0, 0, glow.width, glow.height); // blurred copy in CSS = a glow that follows the wave
     cv._still = still;
   },
 };
