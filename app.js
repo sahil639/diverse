@@ -64,7 +64,7 @@ const statusIcons = `
 
 function phoneShell(card, expandedInner = '') {
   return `
-  <div class="phone"><div class="screen">
+  <div class="phone"><img class="dev-img" src="assets/mock-iphone.webp" alt="" /><div class="screen">
     <div class="wall"><i class="arc top"></i><i class="arc bot"></i></div>
     <div class="status"><span class="clock">9:41</span><span class="icons">${statusIcons}</span></div>
     <div class="isl-wrap">
@@ -104,7 +104,7 @@ const smallLA = (where) => `
   </div>`;
 function otherDevices() {
   return `
-  <div class="dev ipad"><div class="ipad-screen">
+  <div class="dev ipad"><img class="dev-img" src="assets/mock-ipad.webp" alt="" /><div class="ipad-screen">
     <div class="wall"></div>
     <div class="ipad-status"><span>9:41 Wed 9 Dec</span><span class="icons">${statusIcons}</span></div>
     <svg class="lock-icon" viewBox="0 0 14 18"><path d="M3 7V5a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 13 8.5v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 1 16V8.5A1.5 1.5 0 0 1 2.5 7zm1.8 0h4.4V5a2.2 2.2 0 0 0-4.4 0z"/></svg>
@@ -113,8 +113,7 @@ function otherDevices() {
     <div class="home-ind"></div>
   </div></div>
 
-  <div class="dev watch">
-    <i class="watch-crown"></i><i class="watch-btn"></i>
+  <div class="dev watch"><img class="dev-img" src="assets/mock-watch.webp" alt="" />
     <div class="watch-screen">
       <div class="watch-time">10:09</div>
       <div class="watch-la">${smallLA('watch')}</div>
@@ -652,10 +651,10 @@ function frame(view, W, H, expanded) {
       return { cx: 208.5, cy: 41, ay: 0.36, s: Math.min(W * 0.7 / 250, 3.6) };
     case 'lock':
       return { cx: 208.5, cy: 664, s: Math.min(W * 0.74 / 371, H * 0.62 / 160) };
-    case 'ipad': // 834 × 1194 iPad (11"), 20 pt bezel; frame its lower half so the 425 pt card reads
-      return { cx: DEVICE.ipad.x + 437, cy: 1234, ay: 0.97, s: Math.min(W * 0.94 / 874, H * 0.9 / 560) };
-    case 'watch': // 45 mm, 198 × 242 screen
-      return { cx: DEVICE.watch.x + 123, cy: 145, s: Math.min(W * 0.62 / 250, H * 0.86 / 290) };
+    case 'ipad': // iPad Pro 11" (834 × 1210), 20 pt inset; frame its lower half so the 425 pt card reads
+      return { cx: DEVICE.ipad.x + 437, cy: 1262, ay: 0.97, s: Math.min(W * 0.94 / 874, H * 0.9 / 560) };
+    case 'watch': // Ultra 49 mm, 205 × 256 screen
+      return { cx: DEVICE.watch.x + 121.5, cy: 152, s: Math.min(W * 0.62 / 300, H * 0.8 / 304) };
     case 'car': // 800 × 480 Standard CarPlay display, 20 pt bezel
       return { cx: DEVICE.car.x + 420, cy: 260, s: Math.min(W * 0.95 / 840, H * 0.92 / 520) };
     default:
@@ -669,6 +668,15 @@ const players = [];
 let playing = true;
 let pausedAt = 0;
 
+const pickers = (def) => {
+  const opt = (v) => `<option value="${v.key}">${v.label}</option>`;
+  const phone = VIEWS.filter((v) => !DEVICE[v.key]), other = VIEWS.filter((v) => DEVICE[v.key]);
+  return `
+    <label class="pick"><span class="pick-k">View</span>
+      <select class="pick-view"><optgroup label="iPhone">${phone.map(opt).join('')}</optgroup><optgroup label="Other devices">${other.map(opt).join('')}</optgroup></select></label>
+    <label class="pick"><span class="pick-k">State</span>
+      <select class="pick-state">${def.states.map((st, i) => `<option value="${i}">${st.label}</option>`).join('')}</select></label>`;
+};
 const SM_TEXT = { ledge: '.a-body', caption: '.b-main', base: '.c-body', glow: '.d-body', aura: '.e-body', pulse: '.e-body' };
 let uid = 0;
 class Player {
@@ -691,16 +699,13 @@ class Player {
     this.root.querySelectorAll('.sm').forEach((n) => (n.dataset.proto = this.key));
     this.lw = article.querySelector('.lw-glyph');
 
+    // Controls: two pickers (view, call state). Nothing advances on its own.
     this.views = article.querySelector('.views');
-    this.views.innerHTML = VIEWS.map((v) => `<button class="view" type="button" data-v="${v.key}">${v.label}</button>`).join('');
-    this.views.addEventListener('click', (e) => { const b = e.target.closest('.view'); if (b) this.setView(b.dataset.v); });
-
-    this.steps = article.querySelector('.steps');
-    this.steps.innerHTML = def.states
-      .map((s, i) => `<li><button class="step" type="button" data-i="${i}"><span>${s.label}</span><i class="bar"></i></button></li>`)
-      .join('');
-    this.stepBtns = [...this.steps.querySelectorAll('.step')];
-    this.steps.addEventListener('click', (e) => { const b = e.target.closest('.step'); if (b) this.go(+b.dataset.i); });
+    this.views.innerHTML = pickers(def);
+    this.pickView = this.views.querySelector('.pick-view');
+    this.pickState = this.views.querySelector('.pick-state');
+    this.pickView.addEventListener('change', () => this.setView(this.pickView.value));
+    this.pickState.addEventListener('change', () => this.go(+this.pickState.value));
 
     this.liveCache = new Map();
     new ResizeObserver(() => this.camera(false)).observe(this.vp);
@@ -714,7 +719,7 @@ class Player {
     if (this.card.parentElement !== dock) dock.appendChild(this.card);
     this.article.dataset.view = v;
     this.screen.dataset.view = v;
-    this.views.querySelectorAll('.view').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    this.pickView.value = v;
     if (cut) { // another device: cut, don't fly across the canvas
       this.camera(false);
       this.root.animate([{ opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 420, easing: 'ease-out' });
@@ -750,17 +755,12 @@ class Player {
     this.root.querySelectorAll('[data-k=smt]').forEach((n) => swap(n, this.state.diTxt ? '' : this.state.di));
     if (this.view === 'compact') this.camera();
 
-    this.stepBtns.forEach((b, j) => {
-      if (j === this.i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
-      b.querySelector('.bar').style.width = '0';
-    });
+    this.pickState.value = String(this.i);
     this.tick(this.start);
     setTimeout(() => { this.liveCache.clear(); this.tick(playing ? performance.now() : pausedAt); }, 220);
   }
   tick(now) {
     const el = now - this.start;
-    if (playing && el >= this.state.dur) { this.go(this.i + 1); return; }
-    this.stepBtns[this.i].querySelector('.bar').style.width = `${Math.min(100, (el / this.state.dur) * 100)}%`;
     const t = el / 1000;
     (this.ring ||= this.root.querySelector('.other-ring'))?.setAttribute('stroke-dashoffset', (69.1 * (1 - (299 - t) / 300)).toFixed(2)); // timer minimal: ring runs down
     const live = { ...(this.state.live || {}), other: (x) => mss(299 - x) };
@@ -794,9 +794,11 @@ function setPlaying(on) {
   else players.forEach((p) => (p.start += now - pausedAt));
   playing = on;
 }
-document.querySelectorAll('[data-allview]').forEach((b) =>
-  b.addEventListener('click', () => players.forEach((p) => p.setView(b.dataset.allview)))
-);
+const allPick = document.querySelector('.all-view');
+allPick.innerHTML = `<optgroup label="iPhone">${VIEWS.filter((v) => !DEVICE[v.key]).map((v) => `<option value="${v.key}">${v.label}</option>`).join('')}</optgroup>
+  <optgroup label="Other devices">${VIEWS.filter((v) => DEVICE[v.key]).map((v) => `<option value="${v.key}">${v.label}</option>`).join('')}</optgroup>`;
+allPick.value = 'lock';
+allPick.addEventListener('change', () => players.forEach((p) => p.setView(allPick.value)));
 
 /* pause when the tab is hidden so timers don't jump */
 document.addEventListener('visibilitychange', () => setPlaying(!document.hidden));
@@ -822,8 +824,7 @@ function openDetail(card) {
         <div class="device-scale"></div>
         <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
       </div>
-      <div class="views" role="group" aria-label="Presentation"></div>
-      <ol class="steps" aria-label="Call states"></ol>
+      <div class="views" role="group" aria-label="Presentation and call state"></div>
     </article>`;
   drawer.querySelector('.drawer-panel').setAttribute('aria-label', `${head.querySelector('h2').textContent} in detail`);
   const article = drawerBody.querySelector('.proto');
@@ -854,7 +855,7 @@ document.querySelectorAll('.stage .proto').forEach((card) => {
   vp.setAttribute('aria-label', `Open ${card.querySelector('h2').textContent} in detail`);
   vp.insertAdjacentHTML('beforeend', '<span class="vp-open" aria-hidden="true">Open details</span>');
   card.addEventListener('click', (e) => {
-    if (e.target.closest('.views, .steps, button')) return; // the card's own controls keep working
+    if (e.target.closest('.views, button')) return; // the card's own controls keep working
     openDetail(card);
   });
   vp.addEventListener('keydown', (e) => {

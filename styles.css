@@ -29,18 +29,7 @@ svg { display: block; }
 .doto { font-family: "Doto", ui-monospace, monospace; font-weight: 900; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
 
 /* ───────────── Stage ───────────── */
-.allviews {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-  max-width: 1180px; margin: 0 auto 20px; padding: 32px clamp(20px, 4vw, 56px) 0;
-  font-size: 12.5px; color: var(--ink-3);
-}
-.allviews span { margin-right: 6px; }
-.allviews button {
-  height: 30px; padding: 0 12px; border-radius: 9px; cursor: pointer;
-  background: transparent; border: 1px solid var(--line); color: var(--ink-2); font-size: 12px;
-  transition: color .2s, border-color .2s;
-}
-.allviews button:hover { color: var(--ink); border-color: rgba(255,255,255,.18); }
+.allviews { max-width: 1180px; margin: 0 auto 20px; padding: 32px clamp(20px, 4vw, 56px) 0; }
 
 .stage {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
@@ -88,50 +77,40 @@ svg { display: block; }
 }
 .proto-head h2 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
 
-.views { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-.view {
-  height: 32px; padding: 0 12px; border-radius: 9px; cursor: pointer;
-  background: #18191c; border: 1px solid rgba(255,255,255,0.07);
-  font-size: 12px; font-weight: 500; color: var(--ink-2);
-  transition: color .2s, border-color .2s, background .2s;
+.views { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Picker: a pill with a small key, the chosen value and a chevron; the native select keeps it accessible */
+.pick {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; min-width: 0;
+  height: 40px; padding: 0 34px 0 14px; border-radius: 20px; cursor: pointer;
+  background: #141416; border: 1px solid var(--line); transition: border-color .2s;
 }
-.view:hover { color: var(--ink); }
-.view[aria-pressed="true"] { color: var(--ink); border-color: var(--lime); background: rgba(201,249,85,0.06); }
-.view:focus-visible, .step:focus-visible, .allviews button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.pick:hover { border-color: rgba(255,255,255,.18); }
+.pick:focus-within { border-color: var(--lime); }
+.pick::after {
+  content: ""; position: absolute; right: 15px; top: 50%; width: 7px; height: 7px; margin-top: -5px; pointer-events: none;
+  border-right: 1.6px solid var(--ink-2); border-bottom: 1.6px solid var(--ink-2); transform: rotate(45deg);
+}
+.pick-k { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.pick select {
+  appearance: none; -webkit-appearance: none; min-width: 0; max-width: 100%; margin: 0; padding: 0; border: 0; outline: none;
+  background: transparent; color: var(--ink); font: 500 13.5px/1 "DM Sans", system-ui, sans-serif; cursor: pointer;
+}
+.pick select option, .pick select optgroup { background: #141416; color: #f2f3f5; }
 
-.steps {
-  list-style: none; margin: 0; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px;
-  border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; background: #111214;
-}
-.step {
-  position: relative; overflow: hidden;
-  height: 30px; padding: 0 12px; border-radius: 8px;
-  background: #1a1b1e; border: 1px solid rgba(255,255,255,0.06);
-  font-size: 12px; font-weight: 500; color: var(--ink-2); cursor: pointer;
-  transition: color 0.2s, background 0.25s, border-color 0.2s;
-}
-.step:hover { color: var(--ink); }
-.step .bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: rgba(0,0,0,0.35); }
-.step[aria-current="step"] { color: #111214; background: var(--lime); border-color: var(--lime); font-weight: 600; }
-.step span { position: relative; }
+/* Card footer: title on the left, the two pickers on the right */
+.stage .proto { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px; }
+.stage .proto .viewport { margin-bottom: 6px; }
+.stage .proto .viewport { flex: 0 0 100%; }
+.stage .proto .proto-head { flex: 1 1 auto; margin: 0; }
+.stage .proto .views { flex: 0 1 auto; justify-content: flex-end; }
 
 /* ───────────── iPhone mockup (drawn at 1×, 393 × 852 pt screen) ───────────── */
-.phone {
-  position: relative; width: 417px; height: 876px; border-radius: 68px; padding: 12px;
-  background: linear-gradient(145deg, #3a3b3f, #17181a 40%, #2a2b2e);
-  box-shadow:
-    0 0 0 1.5px #4a4b50 inset,
-    0 0 0 6px #0b0b0c inset,
-    0 40px 80px -20px rgba(0,0,0,0.7),
-    0 0 0 1px rgba(255,255,255,0.04);
-}
-.phone::before, .phone::after { /* side buttons */
-  content: ""; position: absolute; width: 4px; border-radius: 2px; background: #2a2b2e;
-}
-.phone::before { left: -3px; top: 170px; height: 64px; box-shadow: 0 86px 0 #2a2b2e; }
-.phone::after { right: -3px; top: 230px; height: 100px; }
+.phone { position: relative; width: 417px; height: 876px; padding: 12px; }
+/* Real device mockups: each image is placed so its screen sits exactly under ours */
+.dev-img { position: absolute; z-index: 0; max-width: none; height: auto; pointer-events: none; user-select: none; }
+.phone > .dev-img { left: -405.8px; top: -51.8px; width: 1227px; }
 .screen {
-  position: relative; width: 393px; height: 852px; border-radius: 56px; overflow: hidden;
+  position: relative; z-index: 1; width: 393px; height: 852px; border-radius: 56px; overflow: hidden;
   background: #000; isolation: isolate;
 }
 .wall { position: absolute; inset: 0; z-index: -1; overflow: hidden;
@@ -468,10 +447,9 @@ svg { display: block; }
 
 /* ───────────── iPad · Apple Watch · CarPlay (1 pt = 1 px before the camera scales) ───────────── */
 .dev { position: absolute; top: 0; }
-.ipad { left: 3000px; width: 874px; height: 1234px; padding: 20px; border-radius: 46px;
-  background: linear-gradient(145deg, #3a3b3f, #17181a 40%, #2a2b2e);
-  box-shadow: 0 0 0 1.5px #4a4b50 inset, 0 0 0 8px #0b0b0c inset, 0 40px 80px -20px rgba(0,0,0,.7); }
-.ipad-screen { position: relative; width: 834px; height: 1194px; border-radius: 26px; overflow: hidden; background: #000; isolation: isolate; }
+.ipad { left: 3000px; width: 874px; height: 1250px; padding: 20px; }
+.ipad > .dev-img { left: -514.1px; top: -137.1px; width: 1904px; }
+.ipad-screen { position: relative; z-index: 1; width: 834px; height: 1210px; border-radius: 30px; overflow: hidden; background: #000; isolation: isolate; }
 .ipad-status { position: absolute; top: 0; left: 0; right: 0; height: 32px; padding: 10px 22px 0; display: flex; justify-content: space-between;
   font: 600 14px/1 system-ui, -apple-system, sans-serif; color: #fff; }
 .ipad-status .icons { display: flex; gap: 6px; align-items: center; }
@@ -481,25 +459,22 @@ svg { display: block; }
 .ipad-time .date { font-size: 24px; }
 .ipad-time .time { font-size: 136px; }
 /* iPadOS Lock Screen Live Activity: 425 × 84–160 on the 11-inch iPad */
-.ipad-dock { position: absolute; left: 204.5px; width: 425px; top: 958px; }
+.ipad-dock { position: absolute; left: 204.5px; width: 425px; top: 974px; }
 .ipad-dock > * { width: 425px !important; }
 .ipad .home-ind { width: 300px; }
 
-.watch { left: 5000px; width: 236px; height: 290px; border-radius: 62px; padding: 24px 19px;
-  background: linear-gradient(150deg, #2f3034, #111214 45%, #26272b);
-  box-shadow: 0 0 0 1.5px #45464b inset, 0 0 0 7px #050506 inset, 0 30px 60px -20px rgba(0,0,0,.7); }
-.watch-crown { position: absolute; right: -9px; top: 70px; width: 11px; height: 40px; border-radius: 4px; background: linear-gradient(90deg, #3a3b40, #1c1d20); }
-.watch-btn { position: absolute; right: -5px; top: 140px; width: 6px; height: 56px; border-radius: 3px; background: #2a2b2f; }
-.watch-screen { position: relative; width: 198px; height: 242px; border-radius: 44px; overflow: hidden; background: #000; font-family: system-ui, -apple-system, sans-serif; }
-.watch-time { position: absolute; top: 9px; right: 22px; font-size: 17px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
-/* watchOS Smart Stack Live Activity: 184 × 80.5 on 45 mm */
-.watch-la { position: absolute; left: 7px; top: 38px; width: 184px; height: 80.5px; border-radius: 22px; overflow: hidden; }
-.watch-card { position: absolute; left: 7px; top: 124px; width: 184px; height: 80.5px; border-radius: 22px; background: #1c1c1e;
+.watch { left: 5000px; width: 243px; height: 304px; padding: 24px 19px; }
+.watch > .dev-img { left: -201.67px; top: -114px; width: 666.67px; }
+.watch-screen { position: relative; z-index: 1; width: 205px; height: 256px; border-radius: 58px; overflow: hidden; background: #000; font-family: system-ui, -apple-system, sans-serif; }
+.watch-time { position: absolute; top: 12px; right: 30px; font-size: 17px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
+/* watchOS Smart Stack Live Activity: 198 × 81.5 on 49 mm Ultra 3 */
+.watch-la { position: absolute; left: 3.5px; top: 42px; width: 198px; height: 81.5px; border-radius: 24px; overflow: hidden; }
+.watch-card { position: absolute; left: 3.5px; top: 129px; width: 198px; height: 81.5px; border-radius: 24px; background: #1c1c1e;
   padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; align-content: start; column-gap: 6px; }
 .wc-k { font-size: 12px; font-weight: 600; color: #6fb4ff; }
 .wc-v { grid-row: span 2; font-size: 30px; font-weight: 500; color: #fff; line-height: 1; align-self: center; }
 .wc-s { font-size: 12px; color: rgba(255,255,255,.6); margin-top: 4px; }
-.watch-card.peek { top: 210px; opacity: .55; transform: scale(.94); }
+.watch-card.peek { top: 216px; opacity: .55; transform: scale(.94); }
 
 .car { left: 7000px; width: 840px; height: 520px; padding: 20px; border-radius: 30px; background: #0b0b0c;
   box-shadow: 0 0 0 1.5px #2b2c30 inset, 0 30px 70px -20px rgba(0,0,0,.8); }
