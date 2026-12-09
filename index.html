@@ -35,60 +35,76 @@
   <section class="hero">
     <p class="eyebrow">Prototypes · Call Live Activity</p>
     <h1>Equal picks up. <span>You stay in control.</span></h1>
-    <p class="lede">Four animated directions for the call Live Activity, each running through a real call: Equal answers, needs a quick answer from you, takes your instruction, passes it on, and reports back. Each one is built to Apple's 371&nbsp;×&nbsp;84–160&nbsp;pt Lock Screen size, with the matching Dynamic Island state below it.</p>
+    <p class="lede">Four animated directions for the call Live Activity, each playing through a real call: Equal answers, needs a quick answer from you, takes your instruction, passes it on, and reports back. Switch any card between Compact, Minimal, Lock Screen and In context to see every presentation Apple requires.</p>
   </section>
 
+  <div class="allviews" role="group" aria-label="Show every prototype as">
+    <span>Show all as</span>
+    <button type="button" data-allview="compact">Compact</button>
+    <button type="button" data-allview="minimal">Minimal &amp; limited width</button>
+    <button type="button" data-allview="lock">Lock Screen</button>
+    <button type="button" data-allview="context">In context</button>
+  </div>
+
   <main class="stage" id="stage">
-    <!-- 01 · Ledge -->
     <article class="proto" data-proto="ledge">
+      <div class="viewport">
+        <div class="device-scale"></div>
+        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
+        <span class="vp-note slot"></span>
+      </div>
       <header class="proto-head">
         <span class="num">01</span>
-        <div>
-          <h2>Ledge</h2>
-          <p>A colour strip under the card shows the call's state. Grey means Equal has it, lime means it needs you, red means it's recording, blue means it's being passed on.</p>
-        </div>
+        <h2>Ledge</h2>
       </header>
-      <div class="device-slot"><div class="device-scale"></div></div>
-      <ol class="steps" aria-label="States"></ol>
+      <p class="proto-desc">A colour strip under the card shows the call's state. Grey means Equal has it, lime means it needs you, red means it's recording, blue means it's being passed on.</p>
+      <div class="views" role="group" aria-label="Presentation"></div>
+      <ol class="steps" aria-label="Call states"></ol>
     </article>
 
-    <!-- 02 · Live caption -->
     <article class="proto" data-proto="caption">
+      <div class="viewport">
+        <div class="device-scale"></div>
+        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
+        <span class="vp-note slot"></span>
+      </div>
       <header class="proto-head">
         <span class="num">02</span>
-        <div>
-          <h2>Live caption</h2>
-          <p>The card shows what was just said on the call. A glowing edge marks the state, and a single mic button stays bottom-right in every state.</p>
-        </div>
+        <h2>Live caption</h2>
       </header>
-      <div class="device-slot"><div class="device-scale"></div></div>
-      <ol class="steps" aria-label="States"></ol>
+      <p class="proto-desc">The card shows what was just said on the call. A glowing edge marks the state, and one mic button stays bottom-right in every state.</p>
+      <div class="views" role="group" aria-label="Presentation"></div>
+      <ol class="steps" aria-label="Call states"></ol>
     </article>
 
-    <!-- 03 · Lime base -->
     <article class="proto" data-proto="base">
+      <div class="viewport">
+        <div class="device-scale"></div>
+        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
+        <span class="vp-note slot"></span>
+      </div>
       <header class="proto-head">
         <span class="num">03</span>
-        <div>
-          <h2>Lime base</h2>
-          <p>The card keeps Equal's lime brand colour, and the actions sit on the lime base. When the caller needs a decision, the Dynamic Island expands to alert you.</p>
-        </div>
+        <h2>Lime base</h2>
       </header>
-      <div class="device-slot"><div class="device-scale"></div></div>
-      <ol class="steps" aria-label="States"></ol>
+      <p class="proto-desc">The card keeps Equal's lime brand colour, with the actions on the lime base. When the caller needs a decision, the Dynamic Island expands to alert you.</p>
+      <div class="views" role="group" aria-label="Presentation"></div>
+      <ol class="steps" aria-label="Call states"></ol>
     </article>
 
-    <!-- 04 · Island -->
-    <article class="proto" data-proto="island">
+    <article class="proto" data-proto="glow">
+      <div class="viewport">
+        <div class="device-scale"></div>
+        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
+        <span class="vp-note slot"></span>
+      </div>
       <header class="proto-head">
         <span class="num">04</span>
-        <div>
-          <h2>Island presentations</h2>
-          <p>The presentations not yet designed: a compact view that pairs the state with a timer, a minimal view with a live glyph, an expanded view on long-press, and a 28&nbsp;pt glyph for limited width.</p>
-        </div>
+        <h2>Glow</h2>
       </header>
-      <div class="device-slot"><div class="device-scale"></div></div>
-      <ol class="steps" aria-label="States"></ol>
+      <p class="proto-desc">A quiet dark card with a soft glow along the bottom edge. The glow's colour changes with the state, so the card reads at a glance without a status label.</p>
+      <div class="views" role="group" aria-label="Presentation"></div>
+      <ol class="steps" aria-label="Call states"></ol>
     </article>
   </main>
 
