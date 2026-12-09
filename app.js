@@ -405,18 +405,31 @@ const typer = (text, wps, delay = 0.25) => {
     text(t) { return w.slice(0, this.count(t)).join(' '); },
   };
 };
-const AURA_BLOBS = [
-  { x: 0.02, w: 130, h: 90, sp: 0.9, ph: 0.0, c: 'a3' },
-  { x: 0.2, w: 110, h: 70, sp: 1.4, ph: 1.7, c: 'a1' },
-  { x: 0.45, w: 90, h: 60, sp: 0.8, ph: 3.1, c: 'a3' },
-  { x: 0.66, w: 130, h: 85, sp: 1.2, ph: 4.4, c: 'a1' },
-  { x: 0.88, w: 120, h: 95, sp: 0.75, ph: 5.6, c: 'a2' },
-  { x: 1.0, w: 90, h: 70, sp: 1.6, ph: 2.4, c: 'a1' },
-];
+/* One flowing shape: a long ribbon whose top edge is a slow wave, filled with a
+   repeating gradient. It slides left to right and loops on a 371 pt period, so the seam never shows.
+   A second copy with less blur sits on top in plus-lighter to brighten it. */
+const FLOW_W = 371;
+function flowPath(now, base) {
+  const pts = [];
+  for (let x = 0; x <= FLOW_W * 3; x += 12) {
+    const k = (x / FLOW_W) * Math.PI * 2;
+    const y = base - 13 * Math.sin(k + now * 0.7) - 7 * Math.sin(2 * k - now * 1.1 + 1.3) - 4 * Math.sin(3 * k + now * 1.6 + 2.1);
+    pts.push(`${x},${y.toFixed(1)}`);
+  }
+  return `M0,220 L${pts.join(' L')} L${FLOW_W * 3},220 Z`;
+}
+const flowSvg = (cls, id) => `
+  <svg class="e-flow ${cls}" width="${FLOW_W * 3}" height="220" viewBox="0 0 ${FLOW_W * 3} 220" aria-hidden="true">
+    <defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${FLOW_W}" y2="0" spreadMethod="repeat">
+      <stop offset="0" style="stop-color:var(--a3)"/><stop offset=".33" style="stop-color:var(--a1)"/>
+      <stop offset=".66" style="stop-color:var(--a2)"/><stop offset="1" style="stop-color:var(--a3)"/>
+    </linearGradient></defs>
+    <path fill="url(#${id})"/>
+  </svg>`;
 const aura = {
   card: `
     <div class="la-e" data-state="ident">
-      <div class="e-aura">${AURA_BLOBS.map((b) => `<i style="width:${b.w}px;height:${b.h}px;background:var(--${b.c})"></i>`).join('')}</div>
+      <div class="e-aura">${flowSvg('base', 'eflowA')}${flowSvg('top', 'eflowB')}</div>
       <div class="e-shade"></div>
       <div class="e-head">
         <div class="e-who slot" data-k="who"></div>
@@ -475,9 +488,8 @@ const aura = {
   },
   frame(root, s, t, player) {
     const card = root.querySelector('.la-e');
-    if (!card._blobs) card._blobs = [...card.querySelectorAll('.e-aura i')];
-    // One continuous flow from left to right. Typing eases the current a little faster;
-    // nothing jumps, so the light glides instead of flashing.
+    if (!card._flow) card._flow = [...card.querySelectorAll('.e-flow')].map((svg) => ({ svg, path: svg.querySelector('path') }));
+    // One shape glides left to right. Typing eases the current a little faster; nothing jumps.
     const now = performance.now() / 1000;
     const dt = Math.min(0.05, now - (player.auraT || now));
     player.auraT = now;
@@ -485,20 +497,16 @@ const aura = {
     const target = s.key === 'done' ? 0.035 : typing ? 0.11 : 0.07;
     player.auraV = (player.auraV ?? target) + (target - (player.auraV ?? target)) * Math.min(1, dt * 1.5);
     player.auraP = (player.auraP || 0) + player.auraV * dt;
-    const calmT = s.key === 'done' ? 0.55 : 1;
+    const calmT = s.key === 'done' ? 1 : 0;
     player.auraC = (player.auraC ?? calmT) + (calmT - (player.auraC ?? calmT)) * Math.min(1, dt * 1.2);
-    const calm = player.auraC;
-    const SPAN = 1.7; // blobs wrap well outside the card, so the loop never shows
-    card._blobs.forEach((el, i) => {
-      const b = AURA_BLOBS[i];
-      const u = ((i / card._blobs.length) * SPAN + player.auraP) % SPAN - 0.35; // evenly spaced, one shared current
-      const x = u * 371 - b.w / 2 + Math.sin(now * 0.5 * b.sp + b.ph) * 14;
-      const y = 161 - b.h * 0.62 - 10 * calm + Math.sin(now * 0.6 * b.sp + b.ph) * 7;
-      const sc = (1 + Math.sin(now * 0.45 * b.sp + b.ph) * 0.08) * (0.8 + 0.2 * calm);
-      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(3)})`;
-      el.style.opacity = String((0.86 + Math.sin(now * 0.35 * b.sp + b.ph) * 0.08) * calm);
+    const d = flowPath(now, 112 + player.auraC * 16);           // settles lower when the call is done
+    const tx = ((player.auraP * FLOW_W) % FLOW_W) - FLOW_W;       // -371 → 0, then loops
+    card._flow.forEach(({ svg, path }) => {
+      path.setAttribute('d', d);
+      svg.style.transform = `translateX(${tx.toFixed(1)}px)`;
     });
   },
+
 };
 
 /* ───────── 06 · Pulse ───────── */
