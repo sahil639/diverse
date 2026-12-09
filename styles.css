@@ -134,7 +134,9 @@ svg { display: block; }
   position: relative; width: 393px; height: 852px; border-radius: 56px; overflow: hidden;
   background: #000; isolation: isolate;
 }
-.wall { position: absolute; inset: 0; z-index: -1; background: #000; overflow: hidden; }
+.wall { position: absolute; inset: 0; z-index: -1; overflow: hidden;
+  background: linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0) 34%), #0a1020 url("assets/wallpaper.webp") center / cover no-repeat; }
+.wall .arc { display: none; }
 .arc {
   position: absolute; left: -22%; width: 144%; height: 60%; border-radius: 50%;
   background: radial-gradient(closest-side, #060607 80%, #2a2c45 89%, #6d6ff5 95%, #c3c5ff 98.5%, transparent 100%);
