@@ -396,10 +396,10 @@ const glow = {
 
 /* ───────── views (camera framing in phone coordinates; phone is 417 × 876 incl. 12 pt bezel) ───────── */
 const VIEWS = [
-  { key: 'compact', label: 'Compact', note: 'Compact · leading + trailing read as one unit' },
-  { key: 'minimal', label: 'Minimal & limited width', note: 'Minimal · another app’s activity holds the Island' },
-  { key: 'lock', label: 'Lock Screen', note: 'Lock Screen · 371 × 160 pt' },
-  { key: 'context', label: 'In context', note: 'In context · iPhone 393 × 852 pt' },
+  { key: 'compact', label: 'Compact' },
+  { key: 'minimal', label: 'Minimal & limited width' },
+  { key: 'lock', label: 'Lock Screen' },
+  { key: 'context', label: 'In context' },
 ];
 function frame(view, W, H, expanded) {
   switch (view) {
@@ -431,7 +431,6 @@ class Player {
     this.root = article.querySelector('.device-scale');
     this.root.innerHTML = phoneShell(def.card, def.expanded || '');
     this.screen = this.root.querySelector('.screen');
-    this.note = article.querySelector('.vp-note');
     this.lw = article.querySelector('.lw-glyph');
 
     this.views = article.querySelector('.views');
@@ -455,7 +454,6 @@ class Player {
     this.article.dataset.view = v;
     this.screen.dataset.view = v;
     this.views.querySelectorAll('.view').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
-    swap(this.note, VIEWS.find((x) => x.key === v).note);
     this.camera(animate);
   }
   camera(animate = true) {
