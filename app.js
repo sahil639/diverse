@@ -92,53 +92,82 @@ function phoneShell(card, expandedInner = '') {
 }
 
 /* ───────── Android (Pixel, 360 × 800 dp) ─────────
-   Follows the Figma "Green card on Android" flow: one ongoing notification carries the call,
-   with a Live Update chip in the status bar (Android 16+) in place of the Dynamic Island.
-   The prototype's card is the notification's custom content, under the system header. */
+   The four Green Card moments from the Figma "Green Card · AI actions" frame. The card stands on its own,
+   straight on the system call screen (no notification around it), in the Android Green Card layout:
+   caller row with the equal ai mark, one line of what matters, up to two action chips, "View in app".
+   Each prototype only lends the card its own surface, type and colour. */
 const anIc = {
   phone: (s = 14, c = '#fff') => `<svg viewBox="0 0 24 24" style="width:${s}px;height:${s}px;fill:${c}"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 0 0-1.02.24l-2.2 2.2a15.07 15.07 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg>`,
-  chev: `<svg viewBox="0 0 20 20" style="width:20px;height:20px"><path d="M6 12.5 10 8.5l4 4" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  end: (s = 24, c = '#fff') => `<svg viewBox="0 0 24 24" style="width:${s}px;height:${s}px;fill:${c}"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85a1 1 0 0 1-.7.28 1 1 0 0 1-.71-.29L.29 13.08A1 1 0 0 1 0 12.37c0-.28.11-.53.29-.71A16.92 16.92 0 0 1 12 7c4.57 0 8.72 1.8 11.71 4.67.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48a1 1 0 0 1-.71.29 1 1 0 0 1-.7-.28 11.3 11.3 0 0 0-2.67-1.85 1 1 0 0 1-.56-.9v-3.1A15.3 15.3 0 0 0 12 9z"/></svg>`,
   status: `<svg viewBox="0 0 14 14" style="width:13px"><path d="M13 1v12H1z" fill="#fff"/></svg>
     <svg viewBox="0 0 16 13" style="width:15px"><path d="M8 12.5 15.6 3.2A11.8 11.8 0 0 0 8 .5 11.8 11.8 0 0 0 .4 3.2z" fill="#fff"/></svg>
     <svg viewBox="0 0 9 15" style="width:8px"><rect x="2.5" y="0" width="4" height="2" rx=".5" fill="#fff"/><rect x="0" y="1.5" width="9" height="13.5" rx="1.6" fill="#fff"/></svg>`,
 };
-const AWORD = { dots: 'Ongoing', needs: 'Needs you', rec: 'Recording', send: 'Sending', done: 'Call ended' };
-function androidChip(s) {
-  const L = s.live || {};
-  switch (s.g) {
-    case 'needs': return `${anIc.phone()}${L.cd ? '<span data-live="cd"></span>' : '<span>Needs you</span>'}`;
-    case 'rec': return `<i class="an-rdot"></i><span data-live="${L.rec ? 'rec' : L.r ? 'r' : 'aclock'}"></span>`;
-    case 'done': return '';
-    default: return `${anIc.phone()}<span data-live="aclock"></span>`;
-  }
+const AVATAR = {
+  rahul: `<span class="gc-av"><span class="gc-face">R</span><i class="gc-badge"><img src="${GLYPH}" alt="" /></i></span>`,
+  equal: `<span class="gc-av gc-eq"><img src="${GLYPH}" alt="" /></span>`,
+};
+/* by moment: Ringing · saved contact, Equal is connecting you (after Takeover), Outgoing · connecting you, On the call */
+const MOMENTS = {
+  'an-ring': { label: 'Ringing · saved contact', screen: 'ring', sub: 'Connecting you to Rahul', av: 'rahul', name: 'Rahul', msg: 'Rahul asked for you. Answer to join.' },
+  'an-takeover': { label: 'Equal is connecting you', screen: 'ring', sub: 'Connecting you to +91 92182 98120', av: 'equal', name: '+91 92182 98120', msg: 'Answer to take over. Equal will step out.' },
+  'an-out': { label: 'Outgoing · connecting you', screen: 'ring', sub: 'Connecting you to Dr. Mehta’s Clinic', av: 'equal', name: 'Dr. Mehta’s Clinic', msg: 'They need your OK. Answer to join.' },
+  'an-call': { label: 'On the call', screen: 'call', av: 'rahul', name: 'Rahul', msg: 'Lunch tomorrow, 1 PM, at the café near your office.', chips: ['Add to calendar', 'Remind me 12:30'] },
+};
+let gcId = 0;
+const GC_FX = {
+  glow: () => `<i class="d-glow"></i>`,
+  aura: () => {
+    const id = `gcflow${++gcId}`;
+    return `<div class="gc-aura">${flowSvg('base', id + 'a').replace('<path ', `<path d="${flowPath(1.2, 150)}" `)}${flowSvg('top', id + 'b').replace('<path ', `<path d="${flowPath(1.2, 150)}" `)}</div><div class="e-shade"></div>`;
+  },
+  pulse: () => `<canvas class="wv-glow gc-wv" width="344" height="${PULSE.H}" aria-hidden="true"></canvas><canvas class="wv gc-wv" data-wave="pulse" width="${344 * PULSE.res}" height="${PULSE.H * PULSE.res}" aria-hidden="true"></canvas>`,
+  halftone: () => `<canvas class="wv-glow gc-wv" width="344" height="${HT.H}" aria-hidden="true"></canvas><canvas class="wv gc-wv" data-wave="dots" width="${344 * HT.res}" height="${HT.H * HT.res}" aria-hidden="true"></canvas>`,
+};
+function greenCard(skin, m) {
+  return `
+    <div class="gc" data-skin="${skin}"><div class="gc-in">
+      <div class="gc-main">
+        <div class="gc-fx" aria-hidden="true">${GC_FX[skin] ? GC_FX[skin]() : ''}</div>
+        <div class="gc-panel">
+          <div class="gc-head">
+            <span class="gc-who">${AVATAR[m.av]}<span>${m.name}</span></span>
+            <span class="gc-brand">${glyph(15, 11)}<span>equal ai</span></span>
+          </div>
+          <p class="gc-msg">${m.msg}</p>
+        </div>
+        ${m.chips ? `<div class="gc-chips">${m.chips.map((c, i) => `<span class="gc-chip${i ? '' : ' p'}">${c}</span>`).join('')}</div>` : ''}
+      </div>
+      <div class="gc-foot">View in app <svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></div>
+    </div></div>`;
 }
-const appDots = ['#e8eaed', '#fbbc04', '#00b140', '#4285f4', '#ea4335', '#a142f4', '#24c1e0', '#ff7043', '#5f6368', '#188038', '#e52592', '#f1f3f4'];
 function androidPhone() {
   return `
-  <div class="dev droid"><div class="droid-screen" data-mode="lock">
+  <div class="dev droid"><div class="droid-screen" data-screen="ring">
     <div class="an-wall"></div>
-    <div class="an-status"><span class="an-clock">2:13</span><span class="an-chip slot" data-k="chip"></span><span class="an-icons">${anIc.status}</span></div>
+    <div class="an-status"><span class="an-clock">2:13</span><span class="an-icons">${anIc.status}</span></div>
     <i class="an-cam"></i>
-    <svg class="an-lockic" viewBox="0 0 14 18"><path d="M3 7V5a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 13 8.5v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 1 16V8.5A1.5 1.5 0 0 1 2.5 7zm1.8 0h4.4V5a2.2 2.2 0 0 0-4.4 0z"/></svg>
-    <div class="an-time"><div class="t">2:13</div><div class="d">Thu, 26 Nov</div></div>
-    <div class="an-home">
-      <div class="an-apps">${appDots.map((c) => `<i style="background:${c}"></i>`).join('')}</div>
-      <div class="an-search"><b>G</b></div>
-    </div>
-    <div class="an-notif">
-      <div class="an-head">
-        <img class="an-app" src="${GLYPH}" alt="" />
-        <span>Equal AI</span><span>•</span><span class="an-word slot" data-k="aword"></span>
-        <span class="an-tchip">${anIc.phone(12, '#00b140')}<span data-live="aclock"></span></span>
-        <i class="an-sp"></i>${anIc.chev}
+    <div class="an-ring">
+      <div class="an-k">Incoming call</div>
+      <span class="an-big"><img src="${GLYPH}" alt="" /></span>
+      <div class="an-title">Equal AI</div>
+      <div class="an-sub" data-k="ansub"></div>
+      <div class="an-answer">
+        <span><i class="an-btn dec">${anIc.end(26, '#5c1a14')}</i>Decline</span>
+        <span><i class="an-btn ans">${anIc.phone(26, '#0d3d1f')}</i>Answer</span>
       </div>
-      <div class="an-dock"></div>
     </div>
-    <div class="an-short"><span></span><span class="fp"></span><span></span></div>
+    <div class="an-incall">
+      <span class="an-face">R</span>
+      <div class="an-title">Rahul</div>
+      <div class="an-timer" data-live="ctimer"></div>
+      <div class="an-pad">${['Keypad', 'Mute', 'Speaker', 'Add call', 'Hold', 'More'].map((l) => `<span><i></i>${l}</span>`).join('')}</div>
+      <span class="an-end">${anIc.end(24, '#5c1a14')}</span>
+    </div>
+    <div class="gc-dock slot"></div>
     <i class="an-nav"></i>
   </div></div>`;
 }
-const toSec = (v) => { const m = /^(\d+):(\d\d)$/.exec(String(v || '')); return m ? +m[1] * 60 + +m[2] : 0; };
 
 /* ───────── iPad, Apple Watch and CarPlay (placed far from the phone; the camera cuts between them) ───────── */
 /* Watch and CarPlay share one custom layout, as Apple requires; CarPlay shows no controls. */
@@ -412,7 +441,7 @@ const base = {
     {
       key: 'done', label: 'Done', dur: 3800, g: 'done',
       who: `<span class="c-avatar">R</span>Rahul`,
-      meta: `Ended · 01:12`,
+      meta: `Ended · <span class="doto">01:12</span>`,
       body: 'Fee waived. Rahul moved you to Friday,&nbsp;4&nbsp;PM.',
       base: `<span class="c-act" style="opacity:.6;font-weight:500">Equal handled this call</span><span class="c-send">See summary</span>`,
       di: `<span style="color:#c9f955">Done ✓</span>`, diTxt: true,
@@ -679,6 +708,145 @@ const pulse = {
   },
 };
 
+/* ───────── 07 · Halftone ───────── */
+/* A black card whose top half ends in a dotted equaliser that stands on a lit baseline,
+   tall at both ends and quiet under the words. Lime while Equal works, blue while you speak.
+   The footer is a separate dark strip: Takeover on the left, the main action on the right. */
+const HT = { H: 50, gap: 4.6, r: 1.35, res: 3 };
+function htAmp(x, T, W, calm) {
+  const u = Math.min(1, Math.max(0, x / W));
+  const edge = Math.pow(Math.abs(2 * u - 1), 1.3);                      // tall at both ends, low in the middle
+  const env = (0.1 + 0.9 * edge) * Math.pow(Math.sin(Math.PI * u), 0.22); // and a soft fade at the very edges
+  const v = 0.5 * Math.sin(x * 0.11 - T * 2.6) + 0.3 * Math.sin(x * 0.27 + T * 3.9) + 0.2 * Math.sin(x * 0.53 - T * 5.7);
+  return Math.min(1, env * (0.25 + 1.45 * Math.abs(v)) * (calm ? 0.4 : 1));
+}
+function drawHalftone(cv, T, rgb, calm) {
+  const { H, gap, r, res } = HT;
+  const W = cv.width / res;
+  const ctx = cv._ctx || (cv._ctx = cv.getContext('2d'));
+  ctx.setTransform(res, 0, 0, res, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const base = H - 2.5;
+  for (let x = gap / 2; x < W; x += gap) {
+    const h = htAmp(x, T, W, calm) * (H - 6);
+    for (let d = 0; d <= h + 0.01; d += gap) {
+      const k = 1 - d / (h + 0.001);                                      // 1 on the baseline, 0 at the top of the bar
+      ctx.fillStyle = `rgba(${rgb},${d === 0 ? 0.95 : Math.max(0.12, 0.12 + 0.7 * k)})`;
+      ctx.beginPath(); ctx.arc(x, base - d, r * (0.7 + 0.3 * Math.max(0, k)), 0, 6.283); ctx.fill();
+    }
+  }
+}
+/* Draws every dotted wave inside `wrap` (a card), with its blurred copy as the glow. */
+function paintWaves(wrap, T) {
+  if (!wrap) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) T = 1.2;
+  wrap.querySelectorAll('canvas.wv').forEach((cv) => {
+    const kind = cv.dataset.wave;
+    const P = kind === 'pulse' ? PULSE : HT;
+    const w = cv.parentElement.offsetWidth || 344;
+    const glow = cv.previousElementSibling;
+    if (cv.width !== Math.round(w * P.res)) { cv.width = Math.round(w * P.res); cv._still = false; if (glow) glow.width = w; }
+    if (cv._still) return;
+    const rgb = getComputedStyle(cv).getPropertyValue('--wv').trim() || '201,249,85';
+    if (kind === 'pulse') drawPulse(cv, T); else drawHalftone(cv, T, rgb, cv.dataset.calm === '1');
+    if (glow && glow.classList.contains('wv-glow')) {
+      const g = glow._ctx || (glow._ctx = glow.getContext('2d'));
+      g.clearRect(0, 0, glow.width, glow.height);
+      g.drawImage(cv, 0, 0, glow.width, glow.height);
+    }
+    cv._still = still;
+  });
+}
+const htIc = {
+  bars: `<svg class="h-bars" viewBox="0 0 12 14"><path d="M2 4v6M6 1v12M10 4v6"/></svg>`,
+  audio: `<svg class="h-audio" viewBox="0 0 24 20"><path d="M1.5 7v6M4.5 4v12M7.5 1.5v17M10.5 5v10"/><rect x="15" y="2" width="5" height="9.5" rx="2.5"/><path d="M13 9.5a4.5 4.5 0 0 0 9 0M17.5 14v4"/></svg>`,
+  phone: `<svg class="h-phone" viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 0 0-1.02.24l-2.2 2.2a15.07 15.07 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg>`,
+};
+/* the newest words of a transcript stay in the accent colour until more arrive */
+const htTyper = (text, wps, delay = 0.2, tail = 3) => {
+  const w = text.split(' ');
+  const n = (t) => Math.max(0, Math.min(w.length, Math.floor((t - delay) * wps) + 1));
+  return {
+    head: (t) => { const k = n(t); return w.slice(0, Math.max(0, k - tail)).join(' ') + (k > tail ? ' ' : ''); },
+    tail: (t) => { const k = n(t); return w.slice(Math.max(0, k - tail), k).join(' '); },
+  };
+};
+const htTakeover = `<span class="h-act">${htIc.phone}Takeover</span>`;
+const halftone = {
+  card: `
+    <div class="la-h" data-state="ident">
+      <div class="h-top">
+        <canvas class="wv-glow h-wv" width="371" height="${HT.H}" aria-hidden="true"></canvas>
+        <canvas class="wv h-wv" data-wave="dots" width="${371 * HT.res}" height="${HT.H * HT.res}" aria-hidden="true"></canvas>
+        <div class="h-head">
+          <div class="h-who slot" data-k="who"></div>
+          <div class="h-meta slot" data-k="meta"></div>
+        </div>
+        <p class="h-body"><span data-live="hA"></span><span class="h-new" data-live="hB"></span></p>
+      </div>
+      <div class="h-foot"><div class="slot" data-k="foot"></div></div>
+    </div>`,
+  states: [
+    {
+      key: 'ident', label: 'Identifying', dur: 3600, g: 'dots',
+      who: `<span class="h-ic"></span><span class="h-title">Promotional call</span>`,
+      meta: `${htIc.bars}<span data-live="timer"></span>`,
+      say: htTyper('Equal is identifying who the caller is...', 3.2, 0.2, 0),
+      foot: `${htTakeover}<span class="h-btn">${htIc.audio}Send audio instruction</span>`,
+      di: `<span class="doto" style="color:#c9f955" data-live="timer"></span>`,
+      live: { timer: (t) => mmss(1 + t) },
+    },
+    {
+      key: 'quiet', label: 'Identifying · text actions', dur: 3600, g: 'dots',
+      who: `<span class="h-ic"></span><span class="h-title">Promotional call</span>`,
+      meta: `${htIc.bars}<span data-live="timer"></span>`,
+      say: htTyper('Equal is identifying who the caller is...', 3.2, 0.2, 0),
+      foot: `${htTakeover}<span class="h-btn">${htIc.audio}Send audio instruction</span>`,
+      di: `<span class="doto" style="color:#c9f955" data-live="timer"></span>`,
+      live: { timer: (t) => mmss(1 + t) },
+    },
+    {
+      key: 'listen', label: 'Listening', dur: 4200, g: 'rec',
+      who: `<span class="h-ic"></span><span class="h-title"><b>Caller on hold.</b> Equal is holding the line…</span>`,
+      meta: `<span class="h-dot"></span>Listening · <span data-live="r"></span>`,
+      say: htTyper('Tomorrow morning, before 11 please', 2.6, 0.3, 3),
+      foot: `<span class="h-act">Discard</span><span class="h-right"><span class="h-btn">Send to Equal</span><span class="h-stop"><i></i></span></span>`,
+      di: `<span class="reddot"></span><span class="doto" style="color:#ff7a6e" data-live="r"></span>`,
+      live: { r: (t) => mss(6 + t) },
+    },
+    {
+      key: 'pass', label: 'Passing it on', dur: 3800, g: 'send',
+      who: `<span class="h-ic"></span><span class="h-title">Blue Dart courier</span>`,
+      meta: `${htIc.bars}<span data-live="timer"></span>`,
+      say: htTyper('Equal: “Could you come tomorrow, any time before 11?”', 3.4, 0.2, 0),
+      foot: `<span class="h-act h-dim">Your words, in Equal’s voice</span>${htTakeover}`,
+      di: `<span style="color:#eceef2">Sending</span>`, diTxt: true,
+      live: { timer: (t) => mmss(18 + t) },
+    },
+    {
+      key: 'done', label: 'Done', dur: 3800, g: 'done',
+      who: `<span class="h-ic"></span><span class="h-title">Blue Dart courier</span>`,
+      meta: `Done · <span class="doto">01:05</span>`,
+      say: htTyper('Redelivery booked for tomorrow, 9–11 AM, as you asked.', 4, 0.2, 0),
+      foot: `<span class="h-act">${htIc.audio}Instruct again</span><span class="h-btn">See summary</span>`,
+      di: `<span style="color:#c9f955">Done ✓</span>`, diTxt: true,
+      live: {},
+    },
+  ],
+  apply(root, s) {
+    const card = root.querySelector('.la-h');
+    card.dataset.state = s.key;
+    card.querySelector('.wv').dataset.calm = s.key === 'done' ? '1' : '0';
+    swap(root.querySelector('[data-k=who]'), s.who);
+    swap(root.querySelector('[data-k=meta]'), s.meta);
+    swap(root.querySelector('[data-k=foot]'), s.foot);
+    s.live.hA = (t) => s.say.head(t);
+    s.live.hB = (t) => s.say.tail(t);
+  },
+  frame(root) { paintWaves(root.querySelector('.la-h'), performance.now() / 1000); },
+};
+
 /* ───────── views (camera framing in phone coordinates; phone is 417 × 876 incl. 12 pt bezel) ───────── */
 const VIEWS = [
   { key: 'compact', label: 'Compact' },
@@ -689,23 +857,19 @@ const VIEWS = [
   { key: 'watch', label: 'Apple Watch' },
   { key: 'car', label: 'CarPlay' },
 ];
-const VIEWS_ANDROID = [
-  { key: 'an-chip', label: 'Live Update chip' },
-  { key: 'an-heads', label: 'Heads-up' },
-  { key: 'an-lock', label: 'Lock screen' },
-  { key: 'an-context', label: 'In context' },
-];
+const VIEWS_ANDROID = Object.entries(MOMENTS).map(([key, m]) => ({ key, label: m.label }));
 const DEVICE = { ipad: { x: 3000, y: 0 }, watch: { x: 5000, y: 0 }, car: { x: 7000, y: 0 } };
 const DROID = { x: 9000, y: 0 }; // 384 × 824 incl. 12 dp bezel; screen at +12
 const isAndroid = (v) => v.startsWith('an-');
 const groupOf = (v) => (isAndroid(v) ? 'android' : DEVICE[v] ? v : 'phone');
 /* matching view when switching platform */
-const TO_ANDROID = { compact: 'an-chip', minimal: 'an-chip', lock: 'an-lock', context: 'an-context', ipad: 'an-lock', watch: 'an-lock', car: 'an-lock' };
-const TO_IOS = { 'an-chip': 'compact', 'an-heads': 'lock', 'an-lock': 'lock', 'an-context': 'context' };
+const AN_DEFAULT = 'an-ring';
+const TO_ANDROID = (v) => (isAndroid(v) ? v : AN_DEFAULT);
+const TO_IOS = (v) => (isAndroid(v) ? 'lock' : v);
 let platform = localStorage.getItem('diverse-platform') === 'android' ? 'android' : 'ios';
 const viewOptions = () => {
   const opt = (v) => `<option value="${v.key}">${v.label}</option>`;
-  if (platform === 'android') return `<optgroup label="Android phone">${VIEWS_ANDROID.map(opt).join('')}</optgroup>`;
+  if (platform === 'android') return `<optgroup label="Android · Green Card">${VIEWS_ANDROID.map(opt).join('')}</optgroup>`;
   return `<optgroup label="iPhone">${VIEWS.filter((v) => !DEVICE[v.key]).map(opt).join('')}</optgroup>
     <optgroup label="Other devices">${VIEWS.filter((v) => DEVICE[v.key]).map(opt).join('')}</optgroup>`;
 };
@@ -725,21 +889,17 @@ function frame(view, W, H, expanded) {
       return { cx: DEVICE.watch.x + 121.5, cy: 152, s: Math.min(W * 0.62 / 300, H * 0.8 / 304) };
     case 'car': // 800 × 480 Standard CarPlay display, 20 pt bezel
       return { cx: DEVICE.car.x + 420, cy: 260, s: Math.min(W * 0.95 / 840, H * 0.92 / 520) };
-    case 'an-chip': // status bar: clock + Live Update chip
-      return { cx: DROID.x + 12 + 110, cy: 32, ay: 0.4, s: Math.min(W * 0.72 / 220, 4) };
-    case 'an-heads': // heads-up over the home screen
-      return { cx: DROID.x + 192, cy: 12 + 52 + 130, ay: 0.5, s: Math.min(W * 0.84 / 360, H * 0.7 / 300) };
-    case 'an-lock':
-      return { cx: DROID.x + 192, cy: 12 + 236 + 130, ay: 0.5, s: Math.min(W * 0.84 / 360, H * 0.7 / 300) };
-    case 'an-context':
-      return { cx: DROID.x + 192, cy: 412, s: Math.min(W * 0.92 / 384, H * 0.94 / 824) };
+    case 'an-ring': case 'an-takeover': case 'an-out': // caller block + Green Card on the full-screen ring
+      return { cx: DROID.x + 192, cy: 12 + 300, s: Math.min(W * 0.9 / 360, H * 0.94 / 330) };
+    case 'an-call': // in-call screen: caller, timer, Green Card with chips
+      return { cx: DROID.x + 192, cy: 12 + 240, s: Math.min(W * 0.9 / 360, H * 0.94 / 400) };
     default:
       return { cx: 208.5, cy: 438, s: Math.min(W * 0.92 / 417, H * 0.94 / 876) };
   }
 }
 
 /* ───────── player engine ───────── */
-const DEFS = { ledge, caption, base, glow, aura, pulse };
+const DEFS = { ledge, caption, base, glow, aura, pulse, halftone };
 const players = [];
 let playing = true;
 let pausedAt = 0;
@@ -751,7 +911,7 @@ const pickers = (def) => {
     <label class="pick"><span class="pick-k">State</span>
       <select class="pick-state">${def.states.map((st, i) => `<option value="${i}">${st.label}</option>`).join('')}</select></label>`;
 };
-const SM_TEXT = { ledge: '.a-body', caption: '.b-main', base: '.c-body', glow: '.d-body', aura: '.e-body', pulse: '.e-body' };
+const SM_TEXT = { ledge: '.a-body', caption: '.b-main', base: '.c-body', glow: '.d-body', aura: '.e-body', pulse: '.e-body', halftone: '.h-body' };
 let uid = 0;
 class Player {
   constructor(article, def) {
@@ -785,19 +945,18 @@ class Player {
     this.liveCache = new Map();
     new ResizeObserver(() => this.camera(false)).observe(this.vp);
     this.go(0);
-    this.setView(platform === 'android' ? 'an-lock' : 'lock', false);
+    this.setView(platform === 'android' ? AN_DEFAULT : 'lock', false);
   }
   setPlatform() {
     this.pickView.innerHTML = viewOptions();
-    const v = platform === 'android' ? (isAndroid(this.view) ? this.view : TO_ANDROID[this.view]) : (isAndroid(this.view) ? TO_IOS[this.view] : this.view);
-    this.setView(v || (platform === 'android' ? 'an-lock' : 'lock'));
+    this.setView(platform === 'android' ? TO_ANDROID(this.view) : TO_IOS(this.view));
   }
   setView(v, animate = true) {
     const cut = animate && this.view && groupOf(this.view) !== groupOf(v);
     this.view = v;
-    const dock = this.root.querySelector(v === 'ipad' ? '.ipad-dock' : isAndroid(v) ? '.an-dock' : '.la-dock');
+    const dock = this.root.querySelector(v === 'ipad' ? '.ipad-dock' : '.la-dock');
     if (this.card.parentElement !== dock) dock.appendChild(this.card);
-    this.droid.dataset.mode = v === 'an-heads' ? 'home' : 'lock';
+    if (isAndroid(v)) this.moment(MOMENTS[v]);
     this.article.dataset.view = v;
     this.article.dataset.platform = isAndroid(v) ? 'android' : 'ios';
     this.screen.dataset.view = v;
@@ -806,6 +965,11 @@ class Player {
       this.camera(false);
       this.root.animate([{ opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 420, easing: 'ease-out' });
     } else this.camera(animate);
+  }
+  moment(m) {
+    this.droid.dataset.screen = m.screen;
+    if (m.sub) this.droid.querySelector('[data-k=ansub]').textContent = m.sub;
+    swap(this.droid.querySelector('.gc-dock'), greenCard(this.key, m));
   }
   camera(animate = true) {
     const W = this.vp.clientWidth, H = this.vp.clientHeight;
@@ -835,13 +999,6 @@ class Player {
     this.root.querySelectorAll('[data-k=smg]').forEach((n) => swap(n, SG[this.state.g]));
     this.root.querySelectorAll('[data-k=sml]').forEach((n) => swap(n, this.state.label.replace(/^Equal /, '').replace(/^./, (c) => c.toUpperCase())));
     this.root.querySelectorAll('[data-k=smt]').forEach((n) => swap(n, this.state.diTxt ? '' : this.state.di));
-    // Android: Live Update chip + notification header. The call clock keeps running across states.
-    this.droid.dataset.g = this.state.g;
-    swap(this.droid.querySelector('[data-k=chip]'), androidChip(this.state));
-    swap(this.droid.querySelector('[data-k=aword]'), AWORD[this.state.g]);
-    const L = this.state.live || {};
-    const base = this.lastClock || 0;
-    this.clockFn = L.timer || L.t || ((x) => mmss(base + x));
     if (this.view === 'compact') this.camera();
 
     this.pickState.value = String(this.i);
@@ -854,7 +1011,7 @@ class Player {
     (this.ring ||= this.root.querySelector('.other-ring'))?.setAttribute('stroke-dashoffset', (69.1 * (1 - (299 - t) / 300)).toFixed(2)); // timer minimal: ring runs down
     const live = {
       ...(this.state.live || {}), other: (x) => mss(299 - x),
-      aclock: (x) => { const v = this.clockFn(x); this.lastClock = toSec(v); return v; },
+      ctimer: (x) => mmss(194 + x), // Android in-call timer
     };
     for (const k in live) {
       const v = live[k](t);
@@ -862,7 +1019,8 @@ class Player {
       this.liveCache.set(k, v);
       this.root.querySelectorAll(`[data-live="${k}"]`).forEach((n) => (n.textContent = v));
     }
-    if (this.def.frame) this.def.frame(this.root, this.state, t, this);
+    if (isAndroid(this.view)) paintWaves(this.droid.querySelector('.gc-dock'), now / 1000);
+    else if (this.def.frame) this.def.frame(this.root, this.state, t, this);
     if (this.view === 'watch' || this.view === 'car') {
       const txt = (this.card.querySelector(SM_TEXT[this.key])?.textContent || '').replace(/\s+/g, ' ').trim();
       if (txt !== this.smLast) { this.smLast = txt; this.smText.forEach((n) => (n.textContent = txt)); }
@@ -888,7 +1046,7 @@ function setPlaying(on) {
 }
 const allPick = document.querySelector('.all-view');
 allPick.innerHTML = viewOptions();
-allPick.value = platform === 'android' ? 'an-lock' : 'lock';
+allPick.value = platform === 'android' ? AN_DEFAULT : 'lock';
 allPick.addEventListener('change', () => players.forEach((p) => p.setView(allPick.value)));
 
 /* platform switcher: iOS ↔ Android */
@@ -900,7 +1058,7 @@ function setPlatform(p) {
   platBtns.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.platform === p)));
   const was = allPick.value;
   allPick.innerHTML = viewOptions();
-  allPick.value = p === 'android' ? (TO_ANDROID[was] || was) : (TO_IOS[was] || was);
+  allPick.value = p === 'android' ? TO_ANDROID(was) : TO_IOS(was);
   players.forEach((pl) => pl.setPlatform());
 }
 platBtns.forEach((b) => b.addEventListener('click', () => b.dataset.platform !== platform && setPlatform(b.dataset.platform)));

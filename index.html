@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>diverse — Equal AI call Live Activity prototypes</title>
-  <meta name="description" content="Animated prototypes of Equal AI's call Live Activity: Lock Screen cards and Dynamic Island presentations on iOS, and the ongoing notification with a Live Update chip on Android." />
+  <meta name="description" content="Animated prototypes of Equal AI's call Live Activity: Lock Screen cards and Dynamic Island presentations on iOS, and the Green Card on Android call screens." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Doto:wght@900&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=32" />
 </head>
 <body>
   <div class="allviews">
@@ -90,6 +90,17 @@
       </header>
       <div class="views" role="group" aria-label="Presentation and call state"></div>
     </article>
+    <article class="proto" data-proto="halftone">
+      <div class="viewport">
+        <div class="device-scale"></div>
+        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
+      </div>
+      <header class="proto-head">
+        <span class="num">07</span>
+        <h2>Halftone</h2>
+      </header>
+      <div class="views" role="group" aria-label="Presentation and call state"></div>
+    </article>
   </main>
 
   <div class="drawer" id="drawer" hidden>
@@ -99,11 +110,20 @@
     </div>
   </div>
 
+  <section class="flow-link">
+    <a href="android-flow.html">
+      <span class="fl-k">Android prototype</span>
+      <span class="fl-t">Walk through the full Android call flow</span>
+      <span class="fl-s">Incoming and outgoing AI calls, from Equal picking up to the outcome, as in the Figma flow.</span>
+      <span class="fl-go" aria-hidden="true">→</span>
+    </a>
+  </section>
+
   <footer class="foot">
     <span>diverse · prototypes for Equal AI</span>
     <span>Designed with Tibba</span>
   </footer>
 
-  <script src="app.js?v=30"></script>
+  <script src="app.js?v=32"></script>
 </body>
 </html>

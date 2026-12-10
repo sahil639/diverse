@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Android call flow · Equal AI clickable prototype</title>
+  <meta name="description" content="Clickable Android prototype of Equal AI's incoming and outgoing AI call flows: ongoing notification, Live Update chip, call ring with the Green Card, in-call screen and after-call outcomes." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="android-flow.css?v=3" />
+</head>
+<body>
+  <header class="af-top">
+    <a class="af-back" href="index.html">&larr; Back to all prototypes</a>
+    <h1 class="af-h1">Android call flow <span>· clickable</span></h1>
+    <div class="af-controls">
+      <div class="af-seg" role="radiogroup" aria-label="Flow">
+        <button type="button" role="radio" data-flow="in" aria-checked="true">Incoming call</button>
+        <button type="button" role="radio" data-flow="out" aria-checked="false">Outgoing AI call</button>
+      </div>
+      <div class="af-seg" role="radiogroup" aria-label="Phone state">
+        <button type="button" role="radio" data-lock="1" aria-checked="true">Locked</button>
+        <button type="button" role="radio" data-lock="0" aria-checked="false">Unlocked</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="af-main">
+    <section class="af-stagecol" aria-label="Phone">
+      <div class="af-devicefit" id="deviceFit">
+        <div class="af-device" id="device">
+          <div class="af-bezel">
+            <div class="af-screen" id="screen" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+      <p class="af-hint" id="phoneHint"></p>
+    </section>
+
+    <aside class="af-panel" aria-label="Current step">
+      <div class="af-card">
+        <div class="af-col" id="stepCol"></div>
+        <h2 class="af-title" id="stepTitle"></h2>
+        <div class="af-tags" id="stepTags"></div>
+        <p class="af-desc" id="stepDesc"></p>
+        <p class="af-variant" id="stepVariant"></p>
+        <div class="af-events" id="events"></div>
+        <div class="af-restart-row">
+          <button type="button" class="af-ghost" id="restart">Restart flow</button>
+        </div>
+      </div>
+      <nav class="af-card af-steps" aria-label="All steps">
+        <h3 class="af-steps-h">Steps <span>tap to jump</span></h3>
+        <div id="stepList"></div>
+      </nav>
+    </aside>
+  </main>
+
+  <script src="android-flow.js?v=3"></script>
+</body>
+</html>
