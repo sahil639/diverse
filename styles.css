@@ -342,6 +342,7 @@ html[data-platform="android"] .plat::before { transform: translateX(100%); }
 }
 .di-compact img { width: 14px; height: 10px; }
 .di-compact .tr { font-size: 15px; line-height: 1; display: flex; align-items: center; gap: 6px; }
+.di-compact .di-num { font-family: "DM Sans", sans-serif; font-weight: 600; font-size: 13.5px; font-variant-numeric: tabular-nums; }
 .di-compact .tr.txt { font-family: "DM Sans", sans-serif; font-weight: 600; font-size: 12.5px; }
 .reddot { width: 7px; height: 7px; border-radius: 50%; background: #ff5a4c; animation: blink 1s infinite; display: inline-block; }
 .di-exp { position: absolute; inset: 0; padding: 14px 16px; opacity: 0; transition: opacity 0.25s 0s; }
@@ -795,12 +796,6 @@ html.drawer-open { overflow: hidden; }
     .proto { padding: 12px; }
 }
 
-/* Timers and countdowns use the same dotted face as the compact Island, in every card */
-.e-meta [data-live], .c-meta [data-live], .pill [data-live], .a-ledge [data-live], .d-body [data-live],
-.h-meta [data-live] {
-  font-family: "Doto", ui-monospace, monospace; font-weight: 900; letter-spacing: 0.02em; font-variant-numeric: tabular-nums;
-}
-
 /* Link to the Android flow prototype, at the bottom of the page */
 .flow-link { max-width: 1180px; margin: 8px auto 40px; padding: 0 clamp(20px, 4vw, 56px); }
 .flow-link a {
@@ -809,7 +804,7 @@ html.drawer-open { overflow: hidden; }
 }
 .flow-link a:hover { border-color: rgba(201,249,85,.35); background: #101110; }
 .flow-link a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
-.fl-k { font-family: "Doto", monospace; font-weight: 900; font-size: 13px; color: var(--lime); }
+.fl-k { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lime); }
 .fl-t { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
 .fl-s { font-size: 14px; color: var(--ink-2); }
 .fl-go { position: absolute; right: 24px; top: 50%; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: #111214; font-size: 18px; transition: transform .3s var(--ease); }

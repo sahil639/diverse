@@ -312,7 +312,7 @@ const caption = {
       faded: 'Equal asked if anyone’s home to receive it.',
       main: words('Courier has your parcel and wants to book a redelivery slot.'),
       act: `<span class="ghost">${ic.phone}Take over</span><span class="orb">${ic.mic}</span>`,
-      di: `<span class="doto" style="color:#c9f955" data-live="t"></span>`,
+      di: `<span class="di-num" style="color:#c9f955" data-live="t"></span>`,
       live: { t: (t) => mmss(24 + t) },
     },
     {
@@ -332,7 +332,7 @@ const caption = {
       faded: 'Equal is holding the line…',
       main: `<span data-live="typed"></span><span class="caret"></span>`,
       act: `<span class="ghost">Discard</span><span class="b-left"><span class="chip solid">Send to Equal</span><span class="orb hot">${ic.stop}</span></span>`,
-      di: `<span class="reddot"></span><span class="doto" style="color:#ff7a6e" data-live="r"></span>`,
+      di: `<span class="reddot"></span><span class="di-num" style="color:#ff7a6e" data-live="r"></span>`,
       live: {
         r: (t) => mss(1 + t),
         typed: (t) => {
@@ -408,7 +408,7 @@ const base = {
       meta: `<span class="sig"><i></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.6s"></i></span><span data-live="t"></span>`,
       body: 'Equal is identifying who the caller is…', shimmer: true,
       base: `<span class="c-act">${ic.phone}Take over</span><span class="c-act">${ic.mic}Send audio instruction</span>`,
-      di: `<span class="doto" style="color:#c9f955" data-live="t"></span>`,
+      di: `<span class="di-num" style="color:#c9f955" data-live="t"></span>`,
       live: { t: (t) => mmss(1 + t) },
     },
     {
@@ -417,7 +417,7 @@ const base = {
       meta: `<span class="sig"><i></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.6s"></i></span><span data-live="t"></span>`,
       body: 'Rahul is asking about a ₹300 rescheduling fee. Open to decide.',
       base: `<span class="c-act">${ic.phone}Take over</span><span class="c-act">${ic.mic}Send audio instruction</span>`,
-      di: `<span class="doto" style="color:#c9f955" data-live="t"></span>`,
+      di: `<span class="di-num" style="color:#c9f955" data-live="t"></span>`,
       live: { t: (t) => mmss(6 + t) },
     },
     {
@@ -426,7 +426,7 @@ const base = {
       meta: `<span data-live="t"></span>`,
       body: 'Rahul is asking about a ₹300 rescheduling fee. Open to decide.',
       base: `<span class="c-rec"><span class="dot"></span><span data-live="r" style="font-variant-numeric:tabular-nums"></span>${wave(26)}</span><span class="c-act">${ic.trash}</span><span class="c-send">Send to Equal ${ic.send}</span>`,
-      di: `<span class="reddot"></span><span class="doto" style="color:#ff7a6e" data-live="r"></span>`,
+      di: `<span class="reddot"></span><span class="di-num" style="color:#ff7a6e" data-live="r"></span>`,
       live: { t: (t) => mmss(11 + t), r: (t) => mmss(2 + t) },
     },
     {
@@ -441,7 +441,7 @@ const base = {
     {
       key: 'done', label: 'Done', dur: 3800, g: 'done',
       who: `<span class="c-avatar">R</span>Rahul`,
-      meta: `Ended · <span class="doto">01:12</span>`,
+      meta: `Ended · 01:12`,
       body: 'Fee waived. Rahul moved you to Friday,&nbsp;4&nbsp;PM.',
       base: `<span class="c-act" style="opacity:.6;font-weight:500">Equal handled this call</span><span class="c-send">See summary</span>`,
       di: `<span style="color:#c9f955">Done ✓</span>`, diTxt: true,
@@ -573,7 +573,7 @@ const aura = {
       who: `<span class="e-logo">${glyph(12, 9)}</span>+91 98765 43210`,
       say: typer('Equal is identifying who the caller is...', 3.2),
       pills: `<span class="e-pill">${ic.phone}Takeover</span><span class="e-pill">${ic.mic}Send audio instruction</span>`,
-      di: `<span class="doto" style="color:#c9f955" data-live="timer"></span>`,
+      di: `<span class="di-num" style="color:#c9f955" data-live="timer"></span>`,
       live: { timer: (t) => mmss(1 + t) },
     },
     {
@@ -581,7 +581,7 @@ const aura = {
       who: `<span class="e-logo">${glyph(12, 9)}</span>Blue Dart courier`,
       say: typer('“Hi, I have a parcel for you. Can I come by after 7 PM today?”', 3.4),
       pills: `<span class="e-pill">${ic.phone}Takeover</span><span class="e-pill">${ic.mic}Send audio instruction</span>`,
-      di: `<span class="doto" style="color:#c9f955" data-live="timer"></span>`,
+      di: `<span class="di-num" style="color:#c9f955" data-live="timer"></span>`,
       live: { timer: (t) => mmss(6 + t) },
     },
     {
@@ -589,7 +589,7 @@ const aura = {
       who: `<span class="e-logo">${glyph(12, 9)}</span>Blue Dart courier`,
       say: typer('Today after 7 PM, or tomorrow morning? Equal picks tomorrow if you’re busy.', 4),
       pills: `<span class="e-pill">Today, 7 PM</span><span class="e-pill">Tomorrow AM</span><span class="e-pill e-mic">${ic.mic}</span>`,
-      di: `<span class="doto" style="color:#ffb547" data-live="cd"></span>`,
+      di: `<span class="di-num" style="color:#ffb547" data-live="cd"></span>`,
       live: { timer: (t) => mmss(11 + t), cd: (t) => mss(20 - t) },
     },
     {
@@ -597,7 +597,7 @@ const aura = {
       who: `<span class="e-logo">${glyph(12, 9)}</span>You · caller on hold`,
       say: typer('“Tomorrow morning please, any time before 11.”', 2.8, 0.4),
       pills: `<span class="e-pill">${ic.trash}Discard</span><span class="e-pill e-solid">Send to Equal ${ic.send}</span>`,
-      di: `<span class="reddot"></span><span class="doto" style="color:#ff7a6e" data-live="rec"></span>`,
+      di: `<span class="reddot"></span><span class="di-num" style="color:#ff7a6e" data-live="rec"></span>`,
       live: { timer: (t) => mmss(16 + t), rec: (t) => mss(1 + t) },
     },
     {
@@ -794,7 +794,7 @@ const halftone = {
       meta: `${htIc.bars}<span data-live="timer"></span>`,
       say: htTyper('Equal is identifying who the caller is...', 3.2, 0.2, 0),
       foot: `${htTakeover}<span class="h-btn">${htIc.audio}Send audio instruction</span>`,
-      di: `<span class="doto" style="color:#c9f955" data-live="timer"></span>`,
+      di: `<span class="di-num" style="color:#c9f955" data-live="timer"></span>`,
       live: { timer: (t) => mmss(1 + t) },
     },
     {
@@ -803,7 +803,7 @@ const halftone = {
       meta: `${htIc.bars}<span data-live="timer"></span>`,
       say: htTyper('Equal is identifying who the caller is...', 3.2, 0.2, 0),
       foot: `${htTakeover}<span class="h-btn">${htIc.audio}Send audio instruction</span>`,
-      di: `<span class="doto" style="color:#c9f955" data-live="timer"></span>`,
+      di: `<span class="di-num" style="color:#c9f955" data-live="timer"></span>`,
       live: { timer: (t) => mmss(1 + t) },
     },
     {
@@ -812,7 +812,7 @@ const halftone = {
       meta: `<span class="h-dot"></span>Listening · <span data-live="r"></span>`,
       say: htTyper('Tomorrow morning, before 11 please', 2.6, 0.3, 3),
       foot: `<span class="h-act">Discard</span><span class="h-right"><span class="h-btn">Send to Equal</span><span class="h-stop"><i></i></span></span>`,
-      di: `<span class="reddot"></span><span class="doto" style="color:#ff7a6e" data-live="r"></span>`,
+      di: `<span class="reddot"></span><span class="di-num" style="color:#ff7a6e" data-live="r"></span>`,
       live: { r: (t) => mss(6 + t) },
     },
     {
@@ -827,7 +827,7 @@ const halftone = {
     {
       key: 'done', label: 'Done', dur: 3800, g: 'done',
       who: `<span class="h-ic"></span><span class="h-title">Blue Dart courier</span>`,
-      meta: `Done · <span class="doto">01:05</span>`,
+      meta: `Done · 01:05`,
       say: htTyper('Redelivery booked for tomorrow, 9–11 AM, as you asked.', 4, 0.2, 0),
       foot: `<span class="h-act">${htIc.audio}Instruct again</span><span class="h-btn">See summary</span>`,
       di: `<span style="color:#c9f955">Done ✓</span>`, diTxt: true,
