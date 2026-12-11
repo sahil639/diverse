@@ -87,7 +87,10 @@ function cardShell(p) {
       <div class="cc-acts slot" data-k="acts"></div>
     </div>`;
 }
-const pickupBtn = () => `<button type="button" class="cc-key cc-pick" data-act="pickup">${IC.phone}<span>Pickup</span></button>`;
+// icon-only next to a nudge on iOS (room is tight); labelled when it has the row to itself
+const pickupBtn = (icon) => icon
+  ? `<button type="button" class="cc-key cc-pick icon" data-act="pickup" aria-label="Pickup">${IC.phone}</button>`
+  : `<button type="button" class="cc-key cc-pick" data-act="pickup">${IC.phone}<span>Pickup</span></button>`;
 const micBtn = (v) => {
   if (v.noMic) return '';
   if (v.voice === 'rec') return `<button type="button" class="cc-key cc-mic on" data-act="mic" aria-label="Stop and send">${IC.stop}</button>`;
@@ -124,7 +127,7 @@ function actsHTML(v, p) {
     const pick = open.find(([n]) => n.ui !== 'done') || open[0];
     // no nudge yet: Pickup takes the whole row; the nudge slides in beside it when the backend sends one
     const mid = voice || (pick ? nudgeBtn(pick[0], pick[1]) : '');
-    return `<div class="cc-row">${v.noPickup ? '' : pickupBtn()}${mid}${micBtn(v)}</div>`;
+    return `<div class="cc-row">${v.noPickup ? '' : pickupBtn(!!mid)}${mid}${micBtn(v)}</div>`;
   }
   // Android: nudges stack, Pickup + mic below; the voice key replaces the mic row's middle
   const stack = open.length ? `<div class="cc-stack">${open.map(([n, i]) => nudgeBtn(n, i)).join('')}</div>` : '';
@@ -214,7 +217,9 @@ function fit() {
     sc.style.left = `${(f.clientWidth - W * s) / 2}px`;
   });
 }
-new ResizeObserver(fit).observe(document.querySelector('.cc-devices'));
+const fitRO = new ResizeObserver(fit);
+document.querySelectorAll('.cc-fit').forEach((f) => fitRO.observe(f));
+addEventListener('resize', fit);
 
 const callsNav = $('.cc-calls');
 callsNav.innerHTML = CALLS.map((c, i) => `<button type="button" data-c="${i}" aria-pressed="${i === 0}"><b>${esc(c.title)}</b><span>${esc(c.sub)}</span></button>`).join('');

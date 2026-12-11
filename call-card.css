@@ -122,6 +122,8 @@
 
 /* Pickup: the one bright key, always the same green, always there */
 .cc-pick { flex: none; font-weight: 600; color: #111214; background: linear-gradient(180deg, #d7ff72, #b4e53a); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 2px 6px rgba(155,226,45,.25); }
+.cc-pick.icon { width: 40px; padding: 0; justify-content: center; }
+.cc-pick.icon .i { width: 18px; height: 18px; }
 .cc-primary { font-weight: 600; }
 .cc-nudge { flex: 1; }
 .cc-nudge .i { color: var(--c); }
@@ -164,9 +166,11 @@
 .cc[data-p="ios"] .cc-who span { display: none; }
 .cc[data-p="ios"] .cc-sum { -webkit-line-clamp: 2; height: 42px; }
 .cc[data-p="ios"] .cc-acts { margin-top: auto; }
-.cc[data-p="ios"] .cc-post { flex-direction: row; align-items: center; justify-content: space-between; }
-.cc[data-p="ios"] .cc-post .cc-key { flex: 1; }
-.cc[data-p="ios"] .cc-post .cc-link { align-self: center; flex: none; }
+.cc[data-p="ios"] .cc-post { flex-direction: row; align-items: stretch; gap: 8px; }
+/* after the call on iOS: the action and View summary split the row evenly, both centred */
+.cc[data-p="ios"] .cc-post > * { flex: 1 1 0; min-width: 0; height: 40px; justify-content: center; }
+.cc[data-p="ios"] .cc-post .cc-link { align-self: stretch; padding: 0 12px; border-radius: 14px; }
+.cc[data-p="ios"] .cc-post .cc-key { padding: 0 10px; gap: 6px; font-size: 12.5px; }
 .cc[data-p="ios"][data-state="ended"] .cc-sum,
 .cc[data-p="ios"][data-state="picked"] .cc-sum { -webkit-line-clamp: 2; }
 
@@ -297,6 +301,18 @@
   .cc-fit { height: 640px; }
   .cc-side { grid-template-columns: 1fr; }
 }
+/* desktop: the whole page fits one screen; the right column scrolls on its own */
+@media (min-width: 1181px) {
+  .cc-page { height: 100vh; min-height: 0; overflow: hidden; }
+  .cc-top { padding-top: 22px; }
+  .cc-main { grid-template-columns: 220px minmax(0, 1fr) 290px; gap: 28px; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; padding-top: 28px; padding-bottom: 24px; }
+  .cc-calls { position: static; align-self: start; }
+  .cc-devices { min-height: 0; height: 100%; gap: 12px; }
+  .cc-dev { height: 100%; min-height: 0; }
+  .cc-fit { height: 100%; min-height: 0; overflow: hidden; }
+  .cc-side { position: static; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; scrollbar-width: thin; scrollbar-color: #2a2c30 transparent; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cc-glow, .cc-vdots i, .cc-dots i, .cc-mic.on, .cc-inc-btns .ans { animation: none !important; }
 }
