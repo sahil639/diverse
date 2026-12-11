@@ -122,7 +122,8 @@ function actsHTML(v, p) {
   if (p === 'ios') {
     // one nudge: the first that isn't done yet, else the last used
     const pick = open.find(([n]) => n.ui !== 'done') || open[0];
-    const mid = voice || (pick ? nudgeBtn(pick[0], pick[1]) : '<span class="cc-key cc-ghost">Nudges show up here</span>');
+    // no nudge yet: leave the space empty; the nudge slides in when the backend sends one
+    const mid = voice || (pick ? nudgeBtn(pick[0], pick[1]) : '<span class="cc-gap"></span>');
     return `<div class="cc-row">${v.noPickup ? '' : pickupBtn()}${mid}${micBtn(v)}</div>`;
   }
   // Android: nudges stack, Pickup + mic below; the voice key replaces the mic row's middle
