@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Call Card · Equal AI</title>
+  <meta name="description" content="One Call Card for the iOS Live Activity and the Android card, built on the Glow direction: colour shows state, with Pickup, voice and contextual nudges." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <script>try { if (localStorage.getItem('diverse-font') === 'rounded') document.documentElement.dataset.font = 'rounded'; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Doto:wght@900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=35" />
+  <link rel="stylesheet" href="call-card.css?v=1" />
+</head>
+<body class="cc-page">
+  <header class="cc-top">
+    <a class="cc-back" href="index.html">← All concepts</a>
+    <div class="cc-title">
+      <h1>Call Card</h1>
+      <p>One card for the iOS Live Activity and the Android card. Glow surface, colour for state, Pickup always in reach.</p>
+    </div>
+    <div class="plat fontsw" role="radiogroup" aria-label="Typeface">
+      <button type="button" role="radio" data-font="dm" aria-checked="true">DM Sans</button>
+      <button type="button" role="radio" data-font="rounded" aria-checked="false">SF Rounded</button>
+    </div>
+  </header>
+
+  <nav class="cc-calls" aria-label="Calls"></nav>
+
+  <main class="cc-main">
+    <section class="cc-devices">
+      <figure class="cc-dev" data-p="ios">
+        <div class="cc-fit"><div class="cc-scale" id="ios"></div></div>
+        <figcaption>
+          <span class="cc-cap">iOS · Live Activity <em>371 × 160, one nudge</em></span>
+          <span class="cc-isl" aria-hidden="true">
+            <span class="cc-isl-c"><span class="cc-dots sm"></span><span class="doto cc-isl-t" data-live="clock"></span></span>
+            <span class="cc-isl-m"><span class="cc-dots sm"></span></span>
+          </span>
+        </figcaption>
+      </figure>
+      <figure class="cc-dev" data-p="android">
+        <div class="cc-fit"><div class="cc-scale" id="android"></div></div>
+        <figcaption><span class="cc-cap">Android · call card <em>344 wide, nudges stack</em></span></figcaption>
+      </figure>
+    </section>
+
+    <aside class="cc-side" aria-live="polite">
+      <div class="cc-now">
+        <span class="cc-swatch"></span>
+        <span class="cc-now-word"></span>
+      </div>
+      <h2 class="cc-step-title"></h2>
+      <p class="cc-step-note"></p>
+      <p class="cc-try">Try it: hold or tap the mic, tap a nudge, tap Pickup.</p>
+      <div class="cc-legend">
+        <h3>Colour is the state</h3>
+        <ul>
+          <li data-color="lime"><i></i>Equal is handling it</li>
+          <li data-color="amber"><i></i>Needs you · ringing you</li>
+          <li data-color="blue"><i></i>You’re speaking</li>
+          <li data-color="neutral"><i></i>On the call · ended</li>
+          <li data-color="red"><i></i>Something failed</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="cc-timeline">
+    <div class="cc-transport">
+      <button type="button" class="cc-btn" data-t="prev" aria-label="Previous step">‹</button>
+      <button type="button" class="cc-btn cc-play" data-t="play" aria-label="Play">▶</button>
+      <button type="button" class="cc-btn" data-t="next" aria-label="Next step">›</button>
+    </div>
+    <ol class="cc-steps"></ol>
+  </footer>
+
+  <script src="call-card-data.js?v=1"></script>
+  <script src="call-card.js?v=1"></script>
+</body>
+</html>

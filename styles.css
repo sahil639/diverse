@@ -817,3 +817,10 @@ html.drawer-open { overflow: hidden; }
 .fl-s { font-size: 14px; color: var(--ink-2); }
 .fl-go { position: absolute; right: 24px; top: 50%; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: #111214; font-size: 18px; transition: transform .3s var(--ease); }
 .flow-link a:hover .fl-go { transform: translateX(4px); }
+
+/* link to the Call Card page, at the top */
+.cc-new-link { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px; border-radius: 20px;
+  border: 1px solid rgba(201,249,85,.35); background: #12140d; color: var(--ink); text-decoration: none; font-size: 13.5px; font-weight: 500; }
+.cc-new-link b { color: var(--lime); font-weight: 600; }
+.cc-new-link:hover { background: #181b10; }
+.cc-new-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); }
