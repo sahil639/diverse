@@ -13,13 +13,17 @@
   --spring: cubic-bezier(0.34, 1.36, 0.5, 1);
 }
 
+/* Typeface: DM Sans by default; the switch at the top swaps in SF Pro Rounded. Doto stays as it is. */
+:root { --font: "DM Sans", system-ui, sans-serif; }
+html[data-font="rounded"] { --font: ui-rounded, "SF Pro Rounded", "SF Compact Rounded", system-ui, -apple-system, sans-serif; }
+
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: var(--font);
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   line-height: 1.5;
@@ -41,6 +45,10 @@ svg { display: block; }
   background: var(--lime); transition: transform .35s var(--ease);
 }
 html[data-platform="android"] .plat::before { transform: translateX(100%); }
+html[data-font="rounded"] .plat.fontsw::before { transform: translateX(100%); }
+.plat.fontsw button { min-width: 96px; }
+.fontsw [data-font="dm"] { font-family: "DM Sans", system-ui, sans-serif; }
+.fontsw [data-font="rounded"] { font-family: ui-rounded, "SF Pro Rounded", "SF Compact Rounded", system-ui, -apple-system, sans-serif; }
 .plat button {
   position: relative; z-index: 1; min-width: 84px; padding: 0 16px; border: 0; border-radius: 17px; background: none; cursor: pointer;
   font-size: 13.5px; font-weight: 500; color: var(--ink-2); transition: color .25s;
@@ -110,7 +118,7 @@ html[data-platform="android"] .plat::before { transform: translateX(100%); }
 .pick-k { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
 .pick select {
   appearance: none; -webkit-appearance: none; min-width: 0; max-width: 100%; margin: 0; padding: 0; border: 0; outline: none;
-  background: transparent; color: var(--ink); font: 500 13.5px/1 "DM Sans", system-ui, sans-serif; cursor: pointer;
+  background: transparent; color: var(--ink); font: 500 13.5px/1 var(--font); cursor: pointer;
 }
 .pick select option, .pick select optgroup { background: #141416; color: #f2f3f5; }
 
@@ -147,14 +155,14 @@ html[data-platform="android"] .plat::before { transform: translateX(100%); }
 .status {
   position: absolute; top: 0; left: 0; right: 0; height: 54px;
   display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 40px;
-  font: 600 16px/1 system-ui, -apple-system, sans-serif; color: #fff; z-index: 3;
+  font: 600 16px/1 var(--font); color: #fff; z-index: 3;
 }
 .status .icons { display: flex; gap: 6px; align-items: center; }
 .status .icons svg { height: 12px; fill: #fff; }
 
 .lock-time {
   position: absolute; top: 96px; left: 0; right: 0; text-align: center; color: rgba(255,255,255,0.92);
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--font);
 }
 .lock-time .date { font-size: 19px; font-weight: 600; letter-spacing: 0.01em; }
 .lock-time .time { font-size: 104px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; margin-top: 2px; }
@@ -342,8 +350,8 @@ html[data-platform="android"] .plat::before { transform: translateX(100%); }
 }
 .di-compact img { width: 14px; height: 10px; }
 .di-compact .tr { font-size: 15px; line-height: 1; display: flex; align-items: center; gap: 6px; }
-.di-compact .di-num { font-family: "DM Sans", sans-serif; font-weight: 600; font-size: 13.5px; font-variant-numeric: tabular-nums; }
-.di-compact .tr.txt { font-family: "DM Sans", sans-serif; font-weight: 600; font-size: 12.5px; }
+.di-compact .di-num { font-family: var(--font); font-weight: 600; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.di-compact .tr.txt { font-family: var(--font); font-weight: 600; font-size: 12.5px; }
 .reddot { width: 7px; height: 7px; border-radius: 50%; background: #ff5a4c; animation: blink 1s infinite; display: inline-block; }
 .di-exp { position: absolute; inset: 0; padding: 14px 16px; opacity: 0; transition: opacity 0.25s 0s; }
 .di.expanded { width: 371px; height: 160px; border-radius: 44px; }
@@ -375,7 +383,7 @@ html[data-platform="android"] .plat::before { transform: translateX(100%); }
 .sg-dots i:nth-child(3), .sg-dots i:nth-child(5) { animation-delay: 0.3s; }
 .sg-dots i:nth-child(6) { animation-delay: 0.45s; }
 @keyframes dotpulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-.sg-needs { width: 16px; height: 16px; border-radius: 50%; background: #ffb547; color: #1a1000; font: 800 11px/16px system-ui, sans-serif; text-align: center; }
+.sg-needs { width: 16px; height: 16px; border-radius: 50%; background: #ffb547; color: #1a1000; font: 800 11px/16px var(--font); text-align: center; }
 .sg-done { width: 16px; height: 16px; border-radius: 50%; background: #c9f955; display: grid; place-items: center; }
 .sg-done svg { width: 10px; height: 10px; fill: none; stroke: #111; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -469,7 +477,7 @@ html[data-platform="android"] .plat::before { transform: translateX(100%); }
 .ipad > .dev-img { left: -514.1px; top: -137.1px; width: 1904px; }
 .ipad-screen { position: relative; z-index: 1; width: 834px; height: 1210px; border-radius: 30px; overflow: hidden; background: #000; isolation: isolate; }
 .ipad-status { position: absolute; top: 0; left: 0; right: 0; height: 32px; padding: 10px 22px 0; display: flex; justify-content: space-between;
-  font: 600 14px/1 system-ui, -apple-system, sans-serif; color: #fff; }
+  font: 600 14px/1 var(--font); color: #fff; }
 .ipad-status .icons { display: flex; gap: 6px; align-items: center; }
 .ipad-status .icons svg { height: 12px; fill: #fff; }
 .ipad .lock-icon { top: 46px; }
@@ -483,7 +491,7 @@ html[data-platform="android"] .plat::before { transform: translateX(100%); }
 
 .watch { left: 5000px; width: 243px; height: 304px; padding: 24px 19px; }
 .watch > .dev-img { left: -201.67px; top: -114px; width: 666.67px; }
-.watch-screen { position: relative; z-index: 1; width: 205px; height: 256px; border-radius: 58px; overflow: hidden; background: #000; font-family: system-ui, -apple-system, sans-serif; }
+.watch-screen { position: relative; z-index: 1; width: 205px; height: 256px; border-radius: 58px; overflow: hidden; background: #000; font-family: var(--font); }
 .watch-time { position: absolute; top: 12px; right: 30px; font-size: 17px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
 /* watchOS Smart Stack Live Activity: 198 × 81.5 on 49 mm Ultra 3 */
 .watch-la { position: absolute; left: 3.5px; top: 42px; width: 198px; height: 81.5px; border-radius: 24px; overflow: hidden; }
@@ -496,7 +504,7 @@ html[data-platform="android"] .plat::before { transform: translateX(100%); }
 
 .car { left: 7000px; width: 840px; height: 520px; padding: 20px; border-radius: 30px; background: #0b0b0c;
   box-shadow: 0 0 0 1.5px #2b2c30 inset, 0 30px 70px -20px rgba(0,0,0,.8); }
-.car-screen { position: relative; width: 800px; height: 480px; border-radius: 12px; overflow: hidden; background: #000; font-family: system-ui, -apple-system, sans-serif; color: #fff; }
+.car-screen { position: relative; width: 800px; height: 480px; border-radius: 12px; overflow: hidden; background: #000; font-family: var(--font); color: #fff; }
 .car-side { position: absolute; left: 0; top: 0; bottom: 0; width: 76px; background: #111113; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 12px; }
 .car-clock { font-size: 16px; font-weight: 600; }
 .car-sig { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.6); margin-bottom: 6px; }
@@ -528,7 +536,7 @@ html[data-platform="android"] .plat::before { transform: translateX(100%); }
 
 /* Shared Watch + CarPlay layout. No controls: CarPlay disables them while driving. */
 .sm { --c: #c9f955; position: relative; width: 100%; height: 100%; padding: 9px 12px 10px; overflow: hidden;
-  display: flex; flex-direction: column; gap: 4px; background: #1c1c1e; color: #fff; font-family: system-ui, -apple-system, sans-serif; }
+  display: flex; flex-direction: column; gap: 4px; background: #1c1c1e; color: #fff; font-family: var(--font); }
 .sm[data-g="needs"] { --c: #ffb547; }
 .sm[data-g="rec"] { --c: #ff6a5c; }
 .sm[data-g="send"] { --c: #6fb4ff; }
@@ -577,10 +585,10 @@ html[data-platform="android"] .plat::before { transform: translateX(100%); }
 .droid::after { top: 260px; height: 110px; }
 .droid-screen {
   position: relative; width: 360px; height: 800px; border-radius: 32px; overflow: hidden; isolation: isolate;
-  background: #0a1226; font-family: "DM Sans", system-ui, sans-serif; color: #fff;
+  background: #0a1226; font-family: var(--font); color: #fff;
 }
 .an-wall { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #0a2a5c 0%, #0f2347 45%, #111c30 100%); }
-.an-status { position: absolute; top: 0; left: 0; right: 0; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 20px; font: 500 14px/1 "Roboto", system-ui, sans-serif; z-index: 3; }
+.an-status { position: absolute; top: 0; left: 0; right: 0; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 20px; font: 500 14px/1 var(--font); z-index: 3; }
 .an-icons { margin-left: auto; display: flex; align-items: center; gap: 5px; }
 .an-cam { position: absolute; top: 12px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #000; box-shadow: inset 0 0 0 2px #15161a; z-index: 4; }
 .an-nav { position: absolute; left: 50%; bottom: 10px; width: 108px; height: 4px; margin-left: -54px; border-radius: 2px; background: rgba(255,255,255,.8); }

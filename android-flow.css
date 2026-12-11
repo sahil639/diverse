@@ -13,12 +13,15 @@
   --ease: cubic-bezier(.2, .8, .2, 1);
   --ease-out: cubic-bezier(.05, .7, .1, 1);
 }
+/* Typeface: DM Sans by default; the switch at the top swaps in SF Pro Rounded. Doto stays as it is. */
+:root { --font: "DM Sans", system-ui, sans-serif; }
+html[data-font="rounded"] { --font: ui-rounded, "SF Pro Rounded", "SF Compact Rounded", system-ui, -apple-system, sans-serif; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font);
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
@@ -139,7 +142,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .af-screen {
   position: relative; width: 360px; height: 800px; border-radius: 36px; overflow: hidden;
   background: #0a1430; color: #fff; isolation: isolate;
-  font-family: 'DM Sans', Roboto, system-ui, sans-serif; font-optical-sizing: auto;
+  font-family: var(--font); font-optical-sizing: auto;
   -webkit-user-select: none; user-select: none;
 }
 .af-screen button { -webkit-tap-highlight-color: transparent; }

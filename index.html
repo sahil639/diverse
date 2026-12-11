@@ -6,16 +6,21 @@
   <title>diverse — Equal AI call Live Activity prototypes</title>
   <meta name="description" content="Animated prototypes of Equal AI's call Live Activity: Lock Screen cards and Dynamic Island presentations on iOS, and the Green Card on Android call screens." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <script>try { if (localStorage.getItem('diverse-font') === 'rounded') document.documentElement.dataset.font = 'rounded'; } catch (e) {}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Doto:wght@900&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=33" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Doto:wght@900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=34" />
 </head>
 <body>
   <div class="allviews">
     <div class="plat" role="radiogroup" aria-label="Platform">
       <button type="button" role="radio" data-platform="ios" aria-checked="true">iOS</button>
       <button type="button" role="radio" data-platform="android" aria-checked="false">Android</button>
+    </div>
+    <div class="plat fontsw" role="radiogroup" aria-label="Typeface">
+      <button type="button" role="radio" data-font="dm" aria-checked="true">DM Sans</button>
+      <button type="button" role="radio" data-font="rounded" aria-checked="false">SF Rounded</button>
     </div>
     <label class="pick"><span class="pick-k">Show all as</span><select class="all-view"></select></label>
   </div>
@@ -124,6 +129,6 @@
     <span>Designed with Tibba</span>
   </footer>
 
-  <script src="app.js?v=33"></script>
+  <script src="app.js?v=34"></script>
 </body>
 </html>

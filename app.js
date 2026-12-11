@@ -1050,7 +1050,7 @@ allPick.value = platform === 'android' ? AN_DEFAULT : 'lock';
 allPick.addEventListener('change', () => players.forEach((p) => p.setView(allPick.value)));
 
 /* platform switcher: iOS ↔ Android */
-const platBtns = [...document.querySelectorAll('.plat button')];
+const platBtns = [...document.querySelectorAll('.plat:not(.fontsw) button')];
 function setPlatform(p) {
   platform = p;
   localStorage.setItem('diverse-platform', p);
@@ -1062,7 +1062,7 @@ function setPlatform(p) {
   players.forEach((pl) => pl.setPlatform());
 }
 platBtns.forEach((b) => b.addEventListener('click', () => b.dataset.platform !== platform && setPlatform(b.dataset.platform)));
-document.querySelector('.plat').addEventListener('keydown', (e) => {
+document.querySelector('.plat:not(.fontsw)').addEventListener('keydown', (e) => {
   if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
   const next = platform === 'ios' ? 'android' : 'ios';
   setPlatform(next);
@@ -1070,6 +1070,24 @@ document.querySelector('.plat').addEventListener('keydown', (e) => {
 });
 document.documentElement.dataset.platform = platform;
 platBtns.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.platform === platform)));
+
+/* typeface switcher: DM Sans ↔ SF Pro Rounded (Doto is untouched) */
+const fontBtns = [...document.querySelectorAll('.fontsw button')];
+function setFont(f) {
+  if (f === 'rounded') document.documentElement.dataset.font = 'rounded';
+  else delete document.documentElement.dataset.font;
+  try { localStorage.setItem('diverse-font', f); } catch (e) {}
+  fontBtns.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.font === f)));
+  players.forEach((p) => p.camera(false));
+}
+fontBtns.forEach((b) => b.addEventListener('click', () => setFont(b.dataset.font)));
+document.querySelector('.fontsw').addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const next = document.documentElement.dataset.font === 'rounded' ? 'dm' : 'rounded';
+  setFont(next);
+  fontBtns.find((b) => b.dataset.font === next).focus();
+});
+fontBtns.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.font === (document.documentElement.dataset.font === 'rounded' ? 'rounded' : 'dm'))));
 
 /* pause when the tab is hidden so timers don't jump */
 document.addEventListener('visibilitychange', () => setPlaying(!document.hidden));
