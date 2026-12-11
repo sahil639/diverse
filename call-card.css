@@ -134,7 +134,10 @@
 .cc-nudge.confirm { color: #ffc97a; background: rgba(255,181,71,.12); box-shadow: inset 0 0 0 1px rgba(255,181,71,.5); }
 .cc-nudge.confirm .i { color: #ffb547; }
 .cc-undo { margin-left: auto; flex: none; padding: 4px 10px; border: 0; border-radius: 9px; background: rgba(255,255,255,.1); color: #fff; font: 600 12px/1 var(--font); cursor: pointer; }
-.cc-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--c); transform-origin: 0 50%; opacity: .8; }
+/* countdown: the pill fills with the state colour and drains right to left (Sending in 3 · Undo, nudge Undo) */
+.cc-bar { position: absolute; inset: 0; z-index: 0; pointer-events: none; transform-origin: 0 50%;
+  background: color-mix(in srgb, var(--c) 52%, transparent); }
+.cc-key:has(.cc-bar) > :not(.cc-bar) { position: relative; z-index: 1; }
 
 .cc-mic { flex: none; width: 40px; padding: 0; justify-content: center; touch-action: none; user-select: none; -webkit-user-select: none; }
 .cc-mic .i { width: 18px; height: 18px; }
