@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Doto:wght@900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=35" />
-  <link rel="stylesheet" href="call-card.css?v=4" />
+  <link rel="stylesheet" href="call-card.css?v=6" />
 </head>
 <body class="cc-page">
   <header class="cc-top">
@@ -26,9 +26,9 @@
     </div>
   </header>
 
-  <nav class="cc-calls" aria-label="Calls"></nav>
-
   <main class="cc-main">
+    <nav class="cc-calls" aria-label="Calls"></nav>
+
     <section class="cc-devices">
       <figure class="cc-dev" data-p="ios">
         <div class="cc-fit"><div class="cc-scale" id="ios"></div></div>
@@ -46,7 +46,17 @@
       </figure>
     </section>
 
-    <aside class="cc-side" aria-live="polite">
+    <aside class="cc-side">
+      <div class="cc-timeline">
+        <div class="cc-transport">
+          <button type="button" class="cc-btn" data-t="prev" aria-label="Previous step">‹</button>
+          <button type="button" class="cc-btn cc-play" data-t="play" aria-label="Play">▶</button>
+          <button type="button" class="cc-btn" data-t="next" aria-label="Next step">›</button>
+          <span class="cc-tl-k">Steps</span>
+        </div>
+        <ol class="cc-steps"></ol>
+      </div>
+      <div class="cc-explain" aria-live="polite">
       <div class="cc-now">
         <span class="cc-swatch"></span>
         <span class="cc-now-word"></span>
@@ -64,19 +74,11 @@
           <li data-color="red"><i></i>Something failed</li>
         </ul>
       </div>
+      </div>
     </aside>
   </main>
 
-  <footer class="cc-timeline">
-    <div class="cc-transport">
-      <button type="button" class="cc-btn" data-t="prev" aria-label="Previous step">‹</button>
-      <button type="button" class="cc-btn cc-play" data-t="play" aria-label="Play">▶</button>
-      <button type="button" class="cc-btn" data-t="next" aria-label="Next step">›</button>
-    </div>
-    <ol class="cc-steps"></ol>
-  </footer>
-
   <script src="call-card-data.js?v=1"></script>
-  <script src="call-card.js?v=4"></script>
+  <script src="call-card.js?v=5"></script>
 </body>
 </html>

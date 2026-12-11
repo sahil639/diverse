@@ -12,7 +12,7 @@
 /* ───────── top ───────── */
 .cc-top {
   display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
-  max-width: 1320px; width: 100%; margin: 0 auto; padding: 28px clamp(20px, 3vw, 40px) 0;
+  max-width: 1600px; width: 100%; margin: 0 auto; padding: 28px clamp(20px, 3vw, 40px) 0;
 }
 .cc-back { color: var(--ink-2); text-decoration: none; font-size: 13.5px; }
 .cc-back:hover { color: var(--ink); }
@@ -20,12 +20,10 @@
 .cc-title h1 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
 .cc-title p { margin: 2px 0 0; color: var(--ink-2); font-size: 14px; }
 
-.cc-calls {
-  display: flex; gap: 8px; flex-wrap: wrap;
-  max-width: 1320px; width: 100%; margin: 18px auto 0; padding: 0 clamp(20px, 3vw, 40px);
-}
+/* left column: the calls, stacked */
+.cc-calls { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 8px; }
 .cc-calls button {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 10px 16px; min-width: 200px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 14px 16px; width: 100%;
   border-radius: 14px; border: 1px solid var(--line); background: #121214; cursor: pointer; text-align: left;
   transition: border-color .2s, background .2s;
 }
@@ -36,9 +34,10 @@
 .cc-calls button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 
 /* ───────── main ───────── */
+/* three columns on desktop: calls · phones · steps */
 .cc-main {
-  flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start;
-  max-width: 1320px; width: 100%; margin: 0 auto; padding: 20px clamp(20px, 3vw, 40px);
+  flex: 1; display: grid; grid-template-columns: 240px minmax(0, 1fr) 300px; gap: 32px; align-items: start;
+  max-width: 1600px; width: 100%; margin: 0 auto; padding: 24px clamp(20px, 3vw, 40px) 40px;
 }
 .cc-devices { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .cc-dev { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
@@ -132,7 +131,6 @@
 .cc-nudge.done .i { color: #8a8d93; }
 .cc-nudge.confirm { color: #ffc97a; background: rgba(255,181,71,.12); box-shadow: inset 0 0 0 1px rgba(255,181,71,.5); }
 .cc-nudge.confirm .i { color: #ffb547; }
-.cc-gap { flex: 1; }
 .cc-undo { margin-left: auto; flex: none; padding: 4px 10px; border: 0; border-radius: 9px; background: rgba(255,255,255,.1); color: #fff; font: 600 12px/1 var(--font); cursor: pointer; }
 .cc-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--c); transform-origin: 0 50%; opacity: .8; }
 
@@ -183,8 +181,9 @@
 .cc[data-p="android"] .cc-key { height: auto; min-height: 44px; padding: 10px 14px; border-radius: 16px; font-size: 14px; }
 .cc[data-p="android"] .cc-nudge > span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .cc[data-p="android"] .cc-pick { padding: 0 18px; }
-.cc[data-p="android"] .cc-row .cc-pick:only-child,
-.cc[data-p="android"] .cc-row .cc-pick:first-child:nth-last-child(2) { flex: 1; justify-content: center; }
+/* Pickup alone with the mic (no nudge yet): it stretches across the row, on both platforms */
+.cc-row .cc-pick:only-child,
+.cc-row .cc-pick:first-child:nth-last-child(2) { flex: 1; justify-content: center; }
 .cc[data-p="android"] .cc-mic { width: 48px; padding: 0; }
 .cc[data-p="android"] .cc-row:empty { display: none; }
 
@@ -253,8 +252,9 @@
 .cc-dscreen[data-screen="incoming"] .cc-adock { top: 262px; }
 .cc-dscreen[data-screen="incall"] .cc-adock { top: 268px; }
 
-/* ───────── side panel ───────── */
-.cc-side { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 12px; padding-top: 10px; }
+/* ───────── right column: steps, then what this step shows ───────── */
+.cc-side { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 24px; }
+.cc-explain { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
 .cc-now { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--c); font-weight: 500; }
 .cc-swatch { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 14px var(--g); transition: background .4s; }
 .cc-step-title { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
@@ -265,33 +265,37 @@
 .cc-legend li { display: flex; align-items: center; gap: 10px; }
 .cc-legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 
-/* ───────── timeline ───────── */
-.cc-timeline {
-  position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 16px;
-  padding: 12px clamp(20px, 3vw, 40px); border-top: 1px solid var(--line);
-  background: rgba(10,10,11,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-}
-.cc-transport { display: flex; gap: 6px; flex: none; }
+/* ───────── steps (vertical) ───────── */
+.cc-timeline { display: flex; flex-direction: column; gap: 12px; }
+.cc-transport { display: flex; align-items: center; gap: 6px; }
+.cc-tl-k { margin-left: auto; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); }
 .cc-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: #141416; cursor: pointer; font-size: 16px; line-height: 1; }
 .cc-btn.cc-play { background: var(--lime); color: #111214; border: 0; font-size: 12px; }
 .cc-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
-.cc-steps { flex: 1; display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
-.cc-steps li { flex: 1 0 auto; }
+.cc-steps { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: st; }
 .cc-steps button {
-  width: 100%; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 12px;
-  border: 1px solid var(--line); background: #121214; cursor: pointer; font-size: 12.5px; color: var(--ink-2); white-space: nowrap;
+  width: 100%; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: #121214; cursor: pointer; font-size: 13px; color: var(--ink-2); text-align: left;
 }
-.cc-steps button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+.cc-steps button::before { counter-increment: st; content: counter(st, decimal-leading-zero); font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; width: 18px; }
+.cc-steps button i { order: 2; margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+.cc-steps button span { order: 1; }
+.cc-steps button:hover { border-color: rgba(255,255,255,.18); }
 .cc-steps button[aria-current="true"] { color: var(--ink); border-color: var(--c); background: var(--tint); }
 .cc-steps button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 
-@media (max-width: 1100px) {
+/* narrower: calls in a row on top, phones, then steps and notes side by side */
+@media (max-width: 1180px) {
   .cc-main { grid-template-columns: 1fr; }
-  .cc-side { position: static; }
+  .cc-calls { position: static; flex-direction: row; flex-wrap: wrap; }
+  .cc-calls button { width: auto; min-width: 200px; flex: 1; }
+  .cc-side { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .cc-explain { padding-top: 0; border-top: 0; }
 }
 @media (max-width: 720px) {
   .cc-devices { grid-template-columns: 1fr; }
   .cc-fit { height: 640px; }
+  .cc-side { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cc-glow, .cc-vdots i, .cc-dots i, .cc-mic.on, .cc-inc-btns .ans { animation: none !important; }
