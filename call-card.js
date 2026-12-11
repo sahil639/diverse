@@ -170,17 +170,42 @@ function iosPhone() {
     <div class="home-ind"></div>
   </div></div>`;
 }
-const appDots = ['#e8eaed', '#fbbc04', '#00b140', '#4285f4', '#ea4335', '#a142f4', '#24c1e0', '#ff7043', '#5f6368', '#188038', '#e52592', '#f1f3f4'];
+/* Pixel home screen: real app logos (Iconify "logos" set, saved in assets/apps); Phone, Messages and Camera are drawn */
+const APP = (f) => `<img src="assets/apps/${f}.svg" alt="" />`;
+const GLYPH = {
+  phone: '<svg viewBox="0 0 24 24"><path fill="#0b57d0" d="M19.2 15.4c-1.1 0-2.2-.2-3.2-.5a.9.9 0 0 0-.9.2l-2 2a13.6 13.6 0 0 1-5.9-5.9l2-2a.9.9 0 0 0 .2-.9 10.2 10.2 0 0 1-.5-3.2.9.9 0 0 0-.9-.9H4.8a.9.9 0 0 0-.9.9 15.3 15.3 0 0 0 15.3 15.3.9.9 0 0 0 .9-.9V16.3a.9.9 0 0 0-.9-.9z"/></svg>',
+  messages: '<svg viewBox="0 0 24 24"><path fill="#fff" d="M5 4.5h14A1.5 1.5 0 0 1 20.5 6v9a1.5 1.5 0 0 1-1.5 1.5H8.6L5 19.8V6A1.5 1.5 0 0 1 5 4.5z"/><path fill="#1a73e8" d="M8 9h8v1.4H8zm0 2.8h5.5v1.4H8z"/></svg>',
+  camera: '<svg viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="12" rx="3" fill="#3c4043"/><path fill="#3c4043" d="M8.5 6.5 10 4.5h4l1.5 2z"/><circle cx="12" cy="12.5" r="3.6" fill="#e8eaed"/><circle cx="12" cy="12.5" r="2.2" fill="#3c4043"/><circle cx="17.6" cy="9" r=".9" fill="#fbbc04"/></svg>',
+};
+const homeApps = [
+  ['Play Store', APP('google-play-icon')], ['YouTube', APP('youtube-icon')], ['Maps', APP('google-maps')],
+  ['Gmail', APP('google-gmail')], ['Calendar', APP('google-calendar')],
+];
+const dockApps = [
+  ['Phone', GLYPH.phone, 'phone'], ['Messages', GLYPH.messages, 'msg'], ['Chrome', APP('chrome')],
+  ['Photos', APP('google-photos')], ['Camera', GLYPH.camera, 'cam'],
+];
+const appIcon = ([label, art, kind], withLabel) =>
+  `<span class="cc-app"><i class="cc-ico ${kind || ''}">${art}</i>${withLabel ? `<b>${label}</b>` : ''}</span>`;
+const pixelStatus = `<span class="cc-dicons">
+  <svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 13.5 15.2 4.3A11.6 11.6 0 0 0 8 1.8 11.6 11.6 0 0 0 .8 4.3z"/></svg>
+  <svg viewBox="0 0 16 16"><path fill="currentColor" d="M14.5 1.5v13h-13z"/></svg>
+  <svg viewBox="0 0 10 16" class="bat"><rect x="1" y="2" width="8" height="13" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="3.5" y=".6" width="3" height="1.6" rx=".5" fill="currentColor"/><rect x="2.4" y="6" width="5.2" height="7.6" rx=".6" fill="currentColor"/></svg>
+</span>`;
 function androidPhone() {
   return `
-  <div class="cc-droid"><div class="cc-dscreen" data-screen="home">
+  <div class="cc-droid"><img class="cc-pixel" src="assets/mock-pixel.webp" alt="" /><div class="cc-dscreen" data-screen="home">
     <div class="cc-dwall"></div>
-    <div class="cc-dstatus"><span>2:13</span><span class="cc-chip">${IC.phone}<span data-live="clock"></span></span><span class="cc-dicons">●●</span></div>
+    <div class="cc-dstatus"><span>2:13</span><span class="cc-chip">${IC.phone}<span data-live="clock"></span></span>${pixelStatus}</div>
     <i class="cc-cam"></i>
     <div class="cc-home">
-      <div class="cc-date">Thursday, Dec 11<span>24°C</span></div>
-      <div class="cc-apps">${appDots.map((c) => `<i style="background:${c}"></i>`).join('')}</div>
-      <div class="cc-search"><b>G</b></div>
+      <div class="cc-glance"><b>Thursday, Dec 11</b><span><i class="cc-wx"></i>24°C</span></div>
+      <div class="cc-apps">${homeApps.map((a) => appIcon(a, true)).join('')}</div>
+      <div class="cc-dock">${dockApps.map((a) => appIcon(a, false)).join('')}</div>
+      <div class="cc-search">${APP('google-icon')}<span class="cc-search-r">
+        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#4285f4"/><path d="M6 11a6 6 0 0 0 12 0" fill="none" stroke="#34a853" stroke-width="1.8"/><path d="M12 17v3" stroke="#ea4335" stroke-width="1.8"/></svg>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4" fill="#4285f4"/><path d="M4 9V7a3 3 0 0 1 3-3h2" fill="none" stroke="#ea4335" stroke-width="2"/><path d="M15 4h2a3 3 0 0 1 3 3v2" fill="none" stroke="#fbbc04" stroke-width="2"/><path d="M20 15v2a3 3 0 0 1-3 3h-2" fill="none" stroke="#34a853" stroke-width="2"/><path d="M9 20H7a3 3 0 0 1-3-3v-2" fill="none" stroke="#4285f4" stroke-width="2"/></svg>
+      </span></div>
     </div>
     <div class="cc-incoming">
       <div class="cc-inc-k">Incoming call</div>
@@ -211,7 +236,7 @@ const dscreen = $('.cc-dscreen', droidRoot);
 function fit() {
   document.querySelectorAll('.cc-fit').forEach((f) => {
     const sc = f.firstElementChild;
-    const W = sc.id === 'ios' ? 417 : 384, H = sc.id === 'ios' ? 876 : 824;
+    const W = sc.id === 'ios' ? 417 : 404, H = sc.id === 'ios' ? 876 : 841;
     const s = Math.min(f.clientWidth / W, f.clientHeight / H);
     sc.style.transform = `scale(${s})`;
     sc.style.left = `${(f.clientWidth - W * s) / 2}px`;

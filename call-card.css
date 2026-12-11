@@ -44,7 +44,7 @@
 .cc-fit { position: relative; width: 100%; height: min(72vh, 780px); min-height: 440px; }
 .cc-scale { position: absolute; top: 0; transform-origin: 0 0; }
 #ios { width: 417px; height: 876px; }
-#android { width: 384px; height: 824px; }
+#android { width: 404px; height: 841px; }
 .cc-dev figcaption { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-2); }
 .cc-cap em { font-style: normal; color: var(--ink-3); margin-left: 6px; }
 
@@ -205,28 +205,42 @@
 #ios .la-dock { top: 560px; }
 
 /* ───────── Android phone ───────── */
-.cc-droid { width: 384px; height: 824px; padding: 12px; border-radius: 48px; background: #0d0e10;
-  box-shadow: inset 0 0 0 1.5px #2a2c30, inset 0 0 0 4px #050506, 0 30px 60px rgba(0,0,0,.4); }
-.cc-dscreen { position: relative; width: 360px; height: 800px; border-radius: 36px; overflow: hidden; background: #0b0c0e; font-family: "Roboto", var(--font); color: #e8eaed; }
-.cc-dwall { position: absolute; inset: 0; background:
-  radial-gradient(120% 60% at 80% 0%, #1f6b64 0%, transparent 60%),
-  radial-gradient(90% 60% at 0% 100%, #16405a 0%, transparent 70%),
-  linear-gradient(180deg, #0f3b3a, #0a1c26); transition: opacity .5s; }
-.cc-dstatus { position: absolute; top: 0; left: 0; right: 0; height: 36px; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 0 20px; font-size: 13px; font-weight: 500; }
-.cc-dicons { margin-left: auto; letter-spacing: 2px; font-size: 9px; opacity: .8; }
+/* Pixel frame (assets/mock-pixel.webp, 404 × 841 at this scale) sits over a 360 × 800 screen */
+.cc-droid { position: relative; width: 404px; height: 841px; }
+.cc-pixel { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; user-select: none; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); }
+.cc-dscreen { position: absolute; left: 20.2px; top: 19.5px; width: 360px; height: 800px; border-radius: 48px; overflow: hidden; background: #0b0c0e; font-family: "Roboto", var(--font); color: #e8eaed; }
+.cc-dwall { position: absolute; inset: 0; transition: opacity .5s;
+  background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,0) 30%), #2a2f3a url("assets/wallpaper-android.jpg") 42% center / cover no-repeat; }
+.cc-dstatus { position: absolute; top: 0; left: 0; right: 0; height: 56px; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 0 26px 0 30px; font-size: 14px; font-weight: 500; }
+.cc-dicons { margin-left: auto; display: flex; align-items: center; gap: 5px; }
+.cc-dicons svg { width: 14px; height: 14px; }
+.cc-dicons svg.bat { width: 9px; height: 15px; }
 .cc-chip { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 8px; border-radius: 10px; background: #1e8e3e; font-size: 11.5px; font-variant-numeric: tabular-nums; }
 .cc-chip .i { width: 11px; height: 11px; }
-.cc-cam { position: absolute; top: 10px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #000; z-index: 4; box-shadow: 0 0 0 2px #111; }
+.cc-cam { position: absolute; top: 20px; left: 50%; width: 17px; height: 17px; margin-left: -8.5px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #2a2d33 0 2px, #050506 3px); z-index: 4; box-shadow: 0 0 0 1.5px #000; }
 .cc-nav { position: absolute; bottom: 8px; left: 50%; width: 108px; height: 4px; margin-left: -54px; border-radius: 2px; background: rgba(255,255,255,.75); z-index: 4; }
 
 .cc-home, .cc-incoming, .cc-incall { position: absolute; inset: 0; transition: opacity .45s var(--ease); }
-.cc-home { padding: 0 22px; }
-.cc-date { position: absolute; top: 330px; left: 26px; right: 26px; font-size: 26px; font-weight: 400; display: flex; justify-content: space-between; align-items: baseline; opacity: .92; }
-.cc-date span { font-size: 15px; opacity: .8; }
-.cc-apps { position: absolute; left: 30px; right: 30px; bottom: 112px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 0; justify-items: center; }
-.cc-apps i { width: 50px; height: 50px; border-radius: 50%; opacity: .9; }
-.cc-search { position: absolute; left: 20px; right: 20px; bottom: 40px; height: 52px; border-radius: 26px; background: rgba(32,36,40,.82); display: flex; align-items: center; padding: 0 18px; }
-.cc-search b { font-weight: 700; color: #8ab4f8; }
+.cc-home { padding: 0; }
+.cc-glance { position: absolute; top: 70px; left: 26px; right: 26px; display: flex; flex-direction: column; gap: 4px; text-shadow: 0 1px 8px rgba(0,0,0,.25); }
+.cc-glance b { font-size: 24px; font-weight: 400; letter-spacing: -0.01em; }
+.cc-glance span { display: flex; align-items: center; gap: 6px; font-size: 14px; opacity: .9; }
+.cc-wx { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe082, #fbbc04 60%); box-shadow: 6px 4px 0 -2px #e8eaed; }
+.cc-apps, .cc-dock { position: absolute; left: 14px; right: 14px; display: grid; grid-template-columns: repeat(5, 1fr); justify-items: center; }
+.cc-apps { bottom: 202px; }
+.cc-dock { bottom: 108px; }
+.cc-app { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.cc-app b { font-weight: 400; font-size: 11.5px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.5); white-space: nowrap; }
+.cc-ico { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); overflow: hidden; }
+.cc-ico img { width: 30px; height: 30px; }
+.cc-ico svg { width: 30px; height: 30px; }
+.cc-ico.phone { background: #d3e3fd; }
+.cc-ico.msg { background: #1a73e8; }
+.cc-ico.cam { background: #e8eaed; }
+.cc-search { position: absolute; left: 20px; right: 20px; bottom: 36px; height: 54px; border-radius: 27px; background: #f1f3f4; display: flex; align-items: center; padding: 0 16px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+.cc-search > img { width: 24px; height: 24px; }
+.cc-search-r { margin-left: auto; display: flex; gap: 16px; }
+.cc-search-r svg { width: 22px; height: 22px; }
 
 .cc-incoming, .cc-incall { background: linear-gradient(180deg, #1b1d20, #0e0f11); opacity: 0; pointer-events: none; text-align: center; }
 .cc-inc-k { margin-top: 64px; font-size: 13px; color: #9aa0a6; }
@@ -255,7 +269,7 @@
 .cc-dscreen[data-screen="incall"] .cc-home { opacity: 0; }
 
 /* where the card sits: over home at the top; between caller and Answer/Decline when ringing; under the timer in the call */
-.cc-adock { position: absolute; left: 8px; right: 8px; top: 44px; z-index: 2; transition: top .5s var(--ease); }
+.cc-adock { position: absolute; left: 8px; right: 8px; top: 56px; z-index: 2; transition: top .5s var(--ease); }
 .cc-dscreen[data-screen="incoming"] .cc-adock { top: 262px; }
 .cc-dscreen[data-screen="incall"] .cc-adock { top: 268px; }
 
