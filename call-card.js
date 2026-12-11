@@ -95,7 +95,8 @@ const micBtn = (v) => {
   if (v.noMic) return '';
   if (v.voice === 'rec') return `<button type="button" class="cc-key cc-mic on" data-act="mic" aria-label="Stop and send">${IC.stop}</button>`;
   if (v.voice === 'denied') return `<button type="button" class="cc-key cc-mic err" data-act="mic" aria-label="Allow microphone">${IC.mic}</button>`;
-  return `<button type="button" class="cc-key cc-mic" data-act="mic" aria-label="Hold to tell Equal">${IC.mic}</button>`;
+  // the label only shows when the mic has the row to itself (e.g. while Equal is ringing you)
+  return `<button type="button" class="cc-key cc-mic" data-act="mic" aria-label="Hold to tell Equal">${IC.mic}<span class="cc-mic-l">Hold to tell Equal</span></button>`;
 };
 function nudgeBtn(n, i) {
   if (n.ui === 'confirm') return `<button type="button" class="cc-key cc-nudge confirm" data-act="nudge" data-i="${i}">${IC.warn}<span>${esc(n.confirm)}</span></button>`;

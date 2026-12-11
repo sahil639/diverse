@@ -141,6 +141,10 @@
 
 .cc-mic { flex: none; width: 40px; padding: 0; justify-content: center; touch-action: none; user-select: none; -webkit-user-select: none; }
 .cc-mic .i { width: 18px; height: 18px; }
+.cc-mic-l { display: none; }
+/* alone in its row: the mic stretches across, with its label */
+.cc .cc-row > .cc-mic:only-child { flex: 1; width: auto; padding: 0 14px; gap: 8px; }
+.cc-row > .cc-mic:only-child .cc-mic-l { display: inline; }
 .cc-mic.on { background: var(--c); color: #0b1020; box-shadow: 0 0 0 0 var(--c); animation: micping 1.4s ease-out infinite; }
 .cc-mic.err { color: var(--c); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 50%, transparent); }
 @keyframes micping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 55%, transparent); } 100% { box-shadow: 0 0 0 9px transparent; } }
