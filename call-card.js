@@ -155,7 +155,7 @@ function iosPhone() {
   <div class="phone"><img class="dev-img" src="assets/mock-iphone.webp" alt="" /><div class="screen">
     <div class="wall"></div>
     <div class="status"><span class="clock">9:41</span><span class="icons">${statusIcons}</span></div>
-    <div class="cc-di"><span class="cc-dots sm"></span><span class="doto" data-live="clock"></span></div>
+    <div class="cc-di"><span class="cc-dots cc-sm">${DOTS}</span><span class="doto" data-live="clock"></span></div>
     <svg class="lock-icon" viewBox="0 0 14 18"><path d="M3 7V5a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 13 8.5v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 1 16V8.5A1.5 1.5 0 0 1 2.5 7zm1.8 0h4.4V5a2.2 2.2 0 0 0-4.4 0z"/></svg>
     <div class="lock-time"><div class="date">Thursday 11 December</div><div class="time">9:41</div></div>
     <div class="la-dock">${cardShell('ios')}</div>

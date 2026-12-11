@@ -56,14 +56,11 @@
 .cc-isl-t { font-size: 11px; color: var(--c); }
 
 /* ───────── Equal's dots ───────── */
-.cc-dots { display: inline-grid; grid-template-columns: repeat(3, 5px); gap: 3px; flex: none; }
+/* proportions from assets/equal-glyph.svg: 3 × 2 dots, dot 3.6 in a 14 × 10 box */
+.cc-dots { display: inline-grid; grid-template-columns: repeat(3, 5px); column-gap: 2px; row-gap: 3.3px; flex: none; }
 .cc-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--c); transition: background-color .5s var(--ease); }
-.cc-dots.sm { grid-template-columns: repeat(3, 3.5px); gap: 2px; }
-.cc-dots.sm i { width: 3.5px; height: 3.5px; }
-.cc-dots.sm:empty::before { content: ""; }
-/* .sm in the markup is empty; fill it with CSS dots */
-.cc-dots.sm:empty { width: 14.5px; height: 9px; background:
-  radial-gradient(circle, var(--c) 1.6px, transparent 1.9px) 0 0 / 5.5px 5.5px; }
+.cc-dots.cc-sm { grid-template-columns: repeat(3, 3.6px); column-gap: 1.4px; row-gap: 2.4px; }
+.cc-dots.cc-sm i { width: 3.6px; height: 3.6px; }
 /* while you speak, the dots breathe like a level meter */
 .cc[data-voice="rec"] .cc-dots i, html[data-cc="blue"] .cc-dots i { animation: dotlvl 0.9s ease-in-out infinite; }
 .cc-dots i:nth-child(2) { animation-delay: .15s !important; } .cc-dots i:nth-child(3) { animation-delay: .3s !important; }
