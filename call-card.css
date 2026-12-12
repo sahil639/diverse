@@ -57,7 +57,8 @@
 /* ───────── Equal's dots ───────── */
 /* proportions from assets/equal-glyph.svg: 3 × 2 dots, dot 3.6 in a 14 × 10 box */
 .cc-dots { display: inline-grid; grid-template-columns: repeat(3, 5px); column-gap: 2px; row-gap: 3.3px; flex: none; }
-.cc-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--c); transition: background-color .5s var(--ease); }
+/* the Equal logo stays brand green in every state; colour-as-state lives in the status, glow and buttons */
+.cc-dots i { width: 5px; height: 5px; border-radius: 50%; background: #c9f955; }
 .cc-dots.cc-sm { grid-template-columns: repeat(3, 3.6px); column-gap: 1.4px; row-gap: 2.4px; }
 .cc-dots.cc-sm i { width: 3.6px; height: 3.6px; }
 /* while you speak, the dots breathe like a level meter */
@@ -121,11 +122,13 @@
 .cc-key:focus-visible, .cc-undo:focus-visible, .cc-link:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
 
 /* Pickup: the one bright key, always the same green, always there */
-.cc-pick { flex: none; font-weight: 600; color: #111214; background: linear-gradient(180deg, #d7ff72, #b4e53a); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 2px 6px rgba(155,226,45,.25); }
+/* Pickup is a dark key everywhere; the mic (Instruct) is the green one */
+.cc-pick { flex: none; font-weight: 600; }
 .cc-pick.icon { width: 40px; padding: 0; justify-content: center; }
 .cc-pick.icon .i { width: 18px; height: 18px; }
 .cc-primary { font-weight: 600; }
-.cc-nudge { flex: 1; }
+/* the nudge reads lighter than the dark mic key beside it */
+.cc-nudge { flex: 1; background: linear-gradient(180deg, #45464a, #37393b); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 2px 2px rgba(0,0,0,.45); }
 .cc-nudge .i { color: var(--c); }
 .cc-nudge.sent { background: var(--tint); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent); cursor: default; }
 .cc-nudge.sent .i { color: var(--c); }
@@ -141,6 +144,7 @@
 
 .cc-mic { flex: none; width: 40px; padding: 0; justify-content: center; touch-action: none; user-select: none; -webkit-user-select: none; }
 .cc-mic .i { width: 18px; height: 18px; }
+.cc-mic:not(.on):not(.err) { color: #111214; background: linear-gradient(180deg, #d7ff72, #b4e53a); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 2px 6px rgba(155,226,45,.25); }
 .cc-mic-l { display: none; }
 /* alone in its row: the mic stretches across, with its label */
 .cc .cc-row > .cc-mic:only-child { flex: 1; width: auto; padding: 0 14px; gap: 8px; }
@@ -197,6 +201,11 @@
 .cc-row .cc-pick:first-child:nth-last-child(2) { flex: 1; justify-content: center; }
 .cc[data-p="android"] .cc-mic { width: 48px; padding: 0; }
 .cc[data-p="android"] .cc-row:empty { display: none; }
+/* swapped row: Pickup goes dark and icon-only, the mic becomes the wide green "Instruct via voice" key */
+.cc .cc-row.swap .cc-pick { flex: none; width: 40px; padding: 0; justify-content: center; }
+.cc[data-p="android"] .cc-row.swap .cc-pick { width: 48px; }
+.cc .cc-row.swap .cc-mic { flex: 1; width: auto; padding: 0 14px; gap: 8px; font-weight: 600; }
+.cc .cc-row.swap .cc-mic-l { display: inline; }
 
 /* ───────── iPhone extras ───────── */
 .cc-di {

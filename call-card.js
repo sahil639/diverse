@@ -91,16 +91,16 @@ function cardShell(p) {
 const pickupBtn = (icon) => icon
   ? `<button type="button" class="cc-key cc-pick icon" data-act="pickup" aria-label="Pickup">${IC.phone}</button>`
   : `<button type="button" class="cc-key cc-pick" data-act="pickup">${IC.phone}<span>Pickup</span></button>`;
-const micBtn = (v) => {
+const micBtn = (v, label = 'Hold to tell Equal') => {
   if (v.noMic) return '';
   if (v.voice === 'rec') return `<button type="button" class="cc-key cc-mic on" data-act="mic" aria-label="Stop and send">${IC.stop}</button>`;
   if (v.voice === 'denied') return `<button type="button" class="cc-key cc-mic err" data-act="mic" aria-label="Allow microphone">${IC.mic}</button>`;
   // the label only shows when the mic has the row to itself (e.g. while Equal is ringing you)
-  return `<button type="button" class="cc-key cc-mic" data-act="mic" aria-label="Hold to tell Equal">${IC.mic}<span class="cc-mic-l">Hold to tell Equal</span></button>`;
+  return `<button type="button" class="cc-key cc-mic" data-act="mic" aria-label="Hold to tell Equal">${IC.mic}<span class="cc-mic-l">${label}</span></button>`;
 };
 function nudgeBtn(n, i) {
   if (n.ui === 'confirm') return `<button type="button" class="cc-key cc-nudge confirm" data-act="nudge" data-i="${i}">${IC.warn}<span>${esc(n.confirm)}</span></button>`;
-  if (n.ui === 'undo') return `<span class="cc-key cc-nudge sent" data-i="${i}">${IC.check}<span>${esc(n.text)}</span><button type="button" class="cc-undo" data-act="undo" data-i="${i}">Undo</button><i class="cc-bar"></i></span>`;
+  if (n.ui === 'undo') return `<span class="cc-key cc-nudge sent" data-i="${i}">${IC.check}<span>${esc(n.text)}</span><button type="button" class="cc-undo" data-act="undo" data-i="${i}">Undo</button><i class="cc-bar" style="transform:scaleX(0)"></i></span>`;
   if (n.ui === 'done') return `<span class="cc-key cc-nudge done" data-i="${i}">${IC.check}<span>${esc(n.text)}</span></span>`;
   return `<button type="button" class="cc-key cc-nudge" data-act="nudge" data-i="${i}">${IC.spark}<span>${esc(n.text)}</span></button>`;
 }
@@ -108,7 +108,7 @@ function nudgeBtn(n, i) {
 function voiceKey(v) {
   switch (v.voice) {
     case 'rec': return `<span class="cc-key cc-voice rec">${voiceDots()}<span class="cc-vt" data-live="rec"></span></span>`;
-    case 'sending': return `<span class="cc-key cc-voice sending"><span class="cc-vtxt">Sending in <b data-live="cd">3</b> · “${esc(call.reply)}”</span><button type="button" class="cc-undo" data-act="unsend">Undo</button><i class="cc-bar"></i></span>`;
+    case 'sending': return `<span class="cc-key cc-voice sending"><span class="cc-vtxt">Sending in <b data-live="cd">3</b> · “${esc(call.reply)}”</span><button type="button" class="cc-undo" data-act="unsend">Undo</button><i class="cc-bar" style="transform:scaleX(0)"></i></span>`;
     case 'sent': return `<span class="cc-key cc-voice sent">${IC.check}<span>Sent to Equal</span></span>`;
     case 'denied': return `<button type="button" class="cc-key cc-voice denied" data-act="allow">${IC.warn}<span>Allow microphone to talk to Equal</span></button>`;
     default: return '';
@@ -128,11 +128,16 @@ function actsHTML(v, p) {
     const pick = open.find(([n]) => n.ui !== 'done') || open[0];
     // no nudge yet: Pickup takes the whole row; the nudge slides in beside it when the backend sends one
     const mid = voice || (pick ? nudgeBtn(pick[0], pick[1]) : '');
-    return `<div class="cc-row">${v.noPickup ? '' : pickupBtn(!!mid)}${mid}${micBtn(v)}</div>`;
+    return actRow(v, mid);
   }
   // Android: nudges stack, Pickup + mic below; the voice key replaces the mic row's middle
   const stack = open.length ? `<div class="cc-stack">${open.map(([n, i]) => nudgeBtn(n, i)).join('')}</div>` : '';
-  return `${stack}<div class="cc-row">${v.noPickup ? '' : pickupBtn()}${voice || (v.noPickup ? '' : '')}${micBtn(v)}</div>`;
+  return `${stack}${actRow(v, voice)}`;
+}
+/* Pickup + mic with nothing between them: they swap. Instruct (the mic) is the wide green key, Pickup a dark icon */
+function actRow(v, mid) {
+  const swap = !mid && !v.noPickup && !v.noMic && !v.voice;
+  return `<div class="cc-row${swap ? ' swap' : ''}">${v.noPickup ? '' : pickupBtn(!!mid || swap)}${mid}${micBtn(v, swap ? 'Instruct via voice' : undefined)}</div>`;
 }
 function whoHTML(v) {
   if (v.anon) return `<b>${esc(call.caller.unknown || call.caller.number)}</b><span>Unknown caller</span>`;
@@ -317,14 +322,14 @@ function tick(now) {
   if (v.voice === 'sending') {
     const left = 3 - (now - ui.vt0) / 1000;
     setLive('cd', String(Math.max(1, Math.ceil(left))));
-    document.querySelectorAll('.cc-voice.sending .cc-bar').forEach((b) => (b.style.transform = `scaleX(${Math.max(0, left / 3)})`));
+    document.querySelectorAll('.cc-voice.sending .cc-bar').forEach((b) => (b.style.transform = `scaleX(${Math.min(1, 1 - left / 3)})`));
     if (left <= 0) { ui.voice = 'sent'; ui.vt0 = now; render(); }
   }
   if (v.voice === 'sent' && now - ui.vt0 > 2200 && ui.voice === 'sent') { ui.voice = null; render(); }
   // nudge undo windows: 5 s, then done
   if (ui.nudgeT) for (const i in ui.nudgeT) {
     const left = 5 - (now - ui.nudgeT[i]) / 1000;
-    document.querySelectorAll(`.cc-nudge.sent[data-i="${i}"] .cc-bar`).forEach((b) => (b.style.transform = `scaleX(${Math.max(0, left / 5)})`));
+    document.querySelectorAll(`.cc-nudge.sent[data-i="${i}"] .cc-bar`).forEach((b) => (b.style.transform = `scaleX(${Math.min(1, 1 - left / 5)})`));
     if (left <= 0) { delete ui.nudgeT[i]; ui.nudge[i] = 'done'; render(); }
   }
   if (ui.ring === 'ringing' && now - ui.ringT > 4500) { ui.ring = 'picked'; render(); }
