@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Activity options · Equal AI</title>
+  <meta name="description" content="Animated prototypes of Equal AI's call Live Activity: Lock Screen cards and Dynamic Island presentations on iOS, and the Green Card on Android call screens." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <script>try { if (localStorage.getItem('diverse-font') === 'rounded') document.documentElement.dataset.font = 'rounded'; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Doto:wght@900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=36" />
+</head>
+<body>
+  <div class="allviews">
+    <a class="la-back" href="index.html">← All designs</a>
+    <div class="plat" role="radiogroup" aria-label="Platform">
+      <button type="button" role="radio" data-platform="ios" aria-checked="true">iOS</button>
+      <button type="button" role="radio" data-platform="android" aria-checked="false">Android</button>
+    </div>
+    <div class="plat fontsw" role="radiogroup" aria-label="Typeface">
+      <button type="button" role="radio" data-font="dm" aria-checked="true">DM Sans</button>
+      <button type="button" role="radio" data-font="rounded" aria-checked="false">SF Rounded</button>
+    </div>
+    <label class="pick"><span class="pick-k">Show all as</span><select class="all-view"></select></label>
+  </div>
+
+  <main class="stage" id="stage">
+    <article class="proto" data-proto="ledge">
+      <div class="viewport">
+        <div class="device-scale"></div>
+        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
+      </div>
+      <header class="proto-head">
+        <span class="num">01</span>
+        <h2>Ledge</h2>
+      </header>
+      <div class="views" role="group" aria-label="Presentation and call state"></div>
+    </article>
+
+    <article class="proto" data-proto="caption">
+      <div class="viewport">
+        <div class="device-scale"></div>
+        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
+      </div>
+      <header class="proto-head">
+        <span class="num">02</span>
+        <h2>Live caption</h2>
+      </header>
+      <div class="views" role="group" aria-label="Presentation and call state"></div>
+    </article>
+
+    <article class="proto" data-proto="base">
+      <div class="viewport">
+        <div class="device-scale"></div>
+        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
+      </div>
+      <header class="proto-head">
+        <span class="num">03</span>
+        <h2>Lime base</h2>
+      </header>
+      <div class="views" role="group" aria-label="Presentation and call state"></div>
+    </article>
+
+    <article class="proto" data-proto="glow">
+      <div class="viewport">
+        <div class="device-scale"></div>
+        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
+      </div>
+      <header class="proto-head">
+        <span class="num">04</span>
+        <h2>Glow</h2>
+      </header>
+      <div class="views" role="group" aria-label="Presentation and call state"></div>
+    </article>
+    <article class="proto" data-proto="aura">
+      <div class="viewport">
+        <div class="device-scale"></div>
+        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
+      </div>
+      <header class="proto-head">
+        <span class="num">05</span>
+        <h2>Aura</h2>
+      </header>
+      <div class="views" role="group" aria-label="Presentation and call state"></div>
+    </article>
+    <article class="proto" data-proto="pulse">
+      <div class="viewport">
+        <div class="device-scale"></div>
+        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
+      </div>
+      <header class="proto-head">
+        <span class="num">06</span>
+        <h2>Pulse</h2>
+      </header>
+      <div class="views" role="group" aria-label="Presentation and call state"></div>
+    </article>
+    <article class="proto" data-proto="halftone">
+      <div class="viewport">
+        <div class="device-scale"></div>
+        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
+      </div>
+      <header class="proto-head">
+        <span class="num">07</span>
+        <h2>Halftone</h2>
+      </header>
+      <div class="views" role="group" aria-label="Presentation and call state"></div>
+    </article>
+  </main>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-scrim"></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true">
+      <div class="drawer-body"></div>
+    </div>
+  </div>
+
+  <section class="flow-link">
+    <a href="android-flow.html">
+      <span class="fl-k">Android prototype</span>
+      <span class="fl-t">Walk through the full Android call flow</span>
+      <span class="fl-s">Incoming and outgoing AI calls, from Equal picking up to the outcome, as in the Figma flow.</span>
+      <span class="fl-go" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <footer class="foot">
+    <span>diverse · prototypes for Equal AI</span>
+    <span>Designed with Tibba</span>
+  </footer>
+
+  <script src="app.js?v=34"></script>
+</body>
+</html>

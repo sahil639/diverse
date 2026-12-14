@@ -3,133 +3,96 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>diverse — Equal AI call Live Activity prototypes</title>
-  <meta name="description" content="Animated prototypes of Equal AI's call Live Activity: Lock Screen cards and Dynamic Island presentations on iOS, and the Green Card on Android call screens." />
+  <title>diverse · Equal AI design prototypes</title>
+  <meta name="description" content="Every Equal AI design prototype in one place: the Call Card, the call and message flows, Outbound · Guided, the Live Activity options and the Android call flow." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <script>try { if (localStorage.getItem('diverse-font') === 'rounded') document.documentElement.dataset.font = 'rounded'; } catch (e) {}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Doto:wght@900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=35" />
+  <link rel="stylesheet" href="hub.css?v=2" />
 </head>
 <body>
-  <div class="allviews">
-    <div class="plat" role="radiogroup" aria-label="Platform">
-      <button type="button" role="radio" data-platform="ios" aria-checked="true">iOS</button>
-      <button type="button" role="radio" data-platform="android" aria-checked="false">Android</button>
+  <div class="wrap">
+    <header class="head">
+      <div class="logo" aria-label="Equal AI"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="intro">Design prototypes for Equal AI, an assistant that answers and makes calls for you. Each one is a single page: open it, click through the states, and read the notes beside the phone.</p>
+    </header>
+
+    <div class="cols">
+      <aside>
+        <p class="label">/ Filters</p>
+        <details class="group" open>
+          <summary><svg class="chev" viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" /></svg><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Set</summary>
+          <ul class="filters" data-key="set"></ul>
+        </details>
+        <details class="group" open>
+          <summary><svg class="chev" viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" /></svg><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5" /><path d="M11 18h2" /></svg>Platform</summary>
+          <ul class="filters" data-key="platform"></ul>
+        </details>
+        <button id="clear" type="button" hidden>Clear filters</button>
+      </aside>
+
+      <main>
+        <div class="labels"><p class="label">/ Date</p><p class="label">/ Name</p></div>
+        <ul class="list" id="list"></ul>
+        <p id="none" hidden>Nothing matches these filters.</p>
+      </main>
     </div>
-    <div class="plat fontsw" role="radiogroup" aria-label="Typeface">
-      <button type="button" role="radio" data-font="dm" aria-checked="true">DM Sans</button>
-      <button type="button" role="radio" data-font="rounded" aria-checked="false">SF Rounded</button>
-    </div>
-    <label class="pick"><span class="pick-k">Show all as</span><select class="all-view"></select></label>
-    <a class="cc-new-link" href="call-card.html"><span class="cc-new-dot"></span>New · Call Card <b>→</b></a>
+
+    <p class="credit">diverse · prototypes for Equal AI · Designed with <a href="https://sahil639.github.io/Moxx-lab/index.html">Tibba</a></p>
   </div>
 
-  <main class="stage" id="stage">
-    <article class="proto" data-proto="ledge">
-      <div class="viewport">
-        <div class="device-scale"></div>
-        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
-      </div>
-      <header class="proto-head">
-        <span class="num">01</span>
-        <h2>Ledge</h2>
-      </header>
-      <div class="views" role="group" aria-label="Presentation and call state"></div>
-    </article>
+  <script>
+  (() => {
+    const DESIGNS = [
+      { href: 'flows.html', date: '2026.12.14', set: 'Call cards', platform: ['iOS'],
+        name: 'Call and message flows: every state from the Figma flows',
+        desc: 'Incoming call, outgoing AI call and messages, before, during and after. Each state shows the Lock Screen and the unlocked Dynamic Island or banner; a dropdown switches between the three.' },
+      { href: 'outbound-guided.html', date: '2026.12.14', set: 'Call cards', platform: ['Android'],
+        name: 'Outbound · Guided: introduce Equal to Mom',
+        desc: 'An Android experiment: the home-screen card, the call with Mom and private notes mid-call, plus use-case chats. Review notes beside the phone jump between states.' },
+      { href: 'call-card.html', date: '2026.12.11', set: 'Call cards', platform: ['iOS', 'Android'],
+        name: 'Call Card: one Glow card for the Live Activity and the Android card',
+        desc: 'Colour shows the call’s state; Pickup, voice instructions and backend nudges sit in one row. Three scripted calls play through on an iPhone and a Pixel, step by step.' },
+      { href: 'android-flow.html', date: '2026.12.10', set: 'Live Activity options', platform: ['Android'],
+        name: 'Android call flow: incoming and outgoing AI calls, clickable',
+        desc: 'The ongoing notification, the Live Update chip, the call ring with the Green Card, the in-call screen and the after-call outcomes.' },
+      { href: 'live-activity.html', date: '2026.12.09', set: 'Live Activity options', platform: ['iOS', 'Android'],
+        name: 'Live Activity options: seven ways to show a call Equal is handling',
+        desc: 'Ledge, Live caption, Lime base, Glow, Aura, Pulse and Halftone, each on the Lock Screen, Dynamic Island, iPad, Apple Watch and CarPlay.' },
+    ];
+    const list = document.getElementById('list');
+    list.innerHTML = DESIGNS.map((d, i) => `
+      <li data-set="${d.set}" data-platform="${d.platform.join('|')}">
+        <div class="entry"><span class="sq" aria-hidden="true"></span><span class="no">${d.date}</span><a class="name" href="${d.href}">${d.name}</a><button class="more" type="button" aria-expanded="false" aria-controls="d${i}" aria-label="About this design"><span aria-hidden="true">+</span></button></div>
+        <p class="desc" id="d${i}" hidden>${d.desc} <a href="${d.href}">Open →</a></p>
+      </li>`).join('');
 
-    <article class="proto" data-proto="caption">
-      <div class="viewport">
-        <div class="device-scale"></div>
-        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
-      </div>
-      <header class="proto-head">
-        <span class="num">02</span>
-        <h2>Live caption</h2>
-      </header>
-      <div class="views" role="group" aria-label="Presentation and call state"></div>
-    </article>
+    const count = (key, v) => DESIGNS.filter((d) => [].concat(d[key]).includes(v)).length;
+    document.querySelectorAll('.filters').forEach((ul) => {
+      const key = ul.dataset.key;
+      const vals = [...new Set(DESIGNS.flatMap((d) => [].concat(d[key])))];
+      ul.innerHTML = vals.map((v) => `<li><label><input type="checkbox" value="${v}"><span>${v} (${count(key, v)})</span></label></li>`).join('');
+    });
 
-    <article class="proto" data-proto="base">
-      <div class="viewport">
-        <div class="device-scale"></div>
-        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
-      </div>
-      <header class="proto-head">
-        <span class="num">03</span>
-        <h2>Lime base</h2>
-      </header>
-      <div class="views" role="group" aria-label="Presentation and call state"></div>
-    </article>
-
-    <article class="proto" data-proto="glow">
-      <div class="viewport">
-        <div class="device-scale"></div>
-        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
-      </div>
-      <header class="proto-head">
-        <span class="num">04</span>
-        <h2>Glow</h2>
-      </header>
-      <div class="views" role="group" aria-label="Presentation and call state"></div>
-    </article>
-    <article class="proto" data-proto="aura">
-      <div class="viewport">
-        <div class="device-scale"></div>
-        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
-      </div>
-      <header class="proto-head">
-        <span class="num">05</span>
-        <h2>Aura</h2>
-      </header>
-      <div class="views" role="group" aria-label="Presentation and call state"></div>
-    </article>
-    <article class="proto" data-proto="pulse">
-      <div class="viewport">
-        <div class="device-scale"></div>
-        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
-      </div>
-      <header class="proto-head">
-        <span class="num">06</span>
-        <h2>Pulse</h2>
-      </header>
-      <div class="views" role="group" aria-label="Presentation and call state"></div>
-    </article>
-    <article class="proto" data-proto="halftone">
-      <div class="viewport">
-        <div class="device-scale"></div>
-        <div class="lw" aria-hidden="true"><span class="g28"><span class="slot lw-glyph"></span></span><span>Limited width · 28 pt</span></div>
-      </div>
-      <header class="proto-head">
-        <span class="num">07</span>
-        <h2>Halftone</h2>
-      </header>
-      <div class="views" role="group" aria-label="Presentation and call state"></div>
-    </article>
-  </main>
-
-  <div class="drawer" id="drawer" hidden>
-    <div class="drawer-scrim"></div>
-    <div class="drawer-panel" role="dialog" aria-modal="true">
-      <div class="drawer-body"></div>
-    </div>
-  </div>
-
-  <section class="flow-link">
-    <a href="android-flow.html">
-      <span class="fl-k">Android prototype</span>
-      <span class="fl-t">Walk through the full Android call flow</span>
-      <span class="fl-s">Incoming and outgoing AI calls, from Equal picking up to the outcome, as in the Figma flow.</span>
-      <span class="fl-go" aria-hidden="true">→</span>
-    </a>
-  </section>
-
-  <footer class="foot">
-    <span>diverse · prototypes for Equal AI</span>
-    <span>Designed with Tibba</span>
-  </footer>
-
-  <script src="app.js?v=34"></script>
+    const clear = document.getElementById('clear');
+    function apply() {
+      const on = (key) => [...document.querySelectorAll(`.filters[data-key="${key}"] input:checked`)].map((i) => i.value);
+      const sets = on('set'), plats = on('platform');
+      let shown = 0;
+      list.querySelectorAll(':scope > li').forEach((li) => {
+        const ok = (!sets.length || sets.includes(li.dataset.set)) && (!plats.length || plats.some((p) => li.dataset.platform.split('|').includes(p)));
+        li.hidden = !ok; if (ok) shown++;
+      });
+      document.getElementById('none').hidden = shown > 0;
+      clear.hidden = !sets.length && !plats.length;
+    }
+    document.addEventListener('change', (e) => { if (e.target.closest('.filters')) apply(); });
+    clear.addEventListener('click', () => { document.querySelectorAll('.filters input').forEach((i) => (i.checked = false)); apply(); });
+    list.addEventListener('click', (e) => {
+      const b = e.target.closest('.more'); if (!b) return;
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+    });
+  })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Call and message flows · Equal AI</title>
+  <meta name="description" content="Clickable prototypes of Equal AI's incoming call, outgoing AI call and messages flows on iPhone: every state from the Figma flows, before, during and after." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <script>try { if (localStorage.getItem('diverse-font') === 'rounded') document.documentElement.dataset.font = 'rounded'; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=36" />
+  <link rel="stylesheet" href="flows.css?v=1" />
+</head>
+<body>
+  <div class="fl-page">
+    <header class="fl-top">
+      <a class="la-back" href="index.html">← All designs</a>
+      <label class="pick fl-pick"><span class="pick-k">Prototype</span>
+        <select id="flowSel" aria-label="Prototype">
+          <option value="incoming">Incoming call</option>
+          <option value="outgoing">Outgoing AI call</option>
+          <option value="messages">Messages</option>
+        </select>
+      </label>
+      <p class="fl-intro" id="flowIntro"></p>
+    </header>
+
+    <main class="fl-main">
+      <nav class="fl-nav" id="flowNav" aria-label="States"></nav>
+
+      <section class="fl-devices" aria-label="iPhone">
+        <figure class="fl-dev">
+          <figcaption class="fl-cap" id="capLock">Locked · Lock Screen</figcaption>
+          <div class="fl-fit"><div class="fl-scale" id="lockPhone"></div></div>
+        </figure>
+        <figure class="fl-dev">
+          <figcaption class="fl-cap" id="capOpen">Unlocked · Dynamic Island</figcaption>
+          <div class="fl-fit"><div class="fl-scale" id="openPhone"></div></div>
+        </figure>
+      </section>
+
+      <aside class="fl-side" aria-live="polite">
+        <div class="fl-transport">
+          <button type="button" class="fl-tbtn" id="prevBtn" aria-label="Previous state">←</button>
+          <span class="fl-count" id="stateCount"></span>
+          <button type="button" class="fl-tbtn" id="nextBtn" aria-label="Next state">→</button>
+        </div>
+        <div class="fl-detail" id="detail"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="flows-data.js?v=1"></script>
+  <script src="flows.js?v=1"></script>
+</body>
+</html>

@@ -1,15 +1,13 @@
 # diverse
 
-Animated prototypes of Equal AI's call Live Activity (Equal AI × Tibba).
+Design prototypes for Equal AI (Equal AI × Tibba). Static pages, no build step.
 
-A single static page (`index.html`, `styles.css`, `app.js`) with no build step. Each prototype plays inside an iPhone mockup on the Lock Screen, with the matching Dynamic Island state underneath:
-
-1. **Ledge**: a colour strip under the card shows the call's state.
-2. **Live caption**: glowing edge, live caption text, a single mic button.
-3. **Lime base**: lime brand base, and the Island expands to alert you.
-4. **Island presentations**: compact, minimal, expanded and limited-width (28 pt) views.
-
-Cards follow Apple's Live Activity sizes (371 × 84–160 pt on a 393 × 852 pt iPhone).
+- `index.html`: the index, linking every design.
+- `call-card.html`: the unified Call Card (Glow), iOS Live Activity and Android card.
+- `flows.html`: the incoming call, outgoing AI call and messages flows from Figma, clickable on an iPhone. A dropdown switches between them.
+- `outbound-guided.html`: Outbound · Guided, the Android "Introduce Equal to Mom" experiment, on the Pixel mockup.
+- `live-activity.html`: the seven Live Activity design options (Ledge, Live caption, Lime base, Glow, Aura, Pulse, Halftone).
+- `android-flow.html`: the Android call flow.
 
 ## Run locally
 
