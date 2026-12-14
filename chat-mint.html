@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mom’s chat · Mint promo · Equal AI</title>
+<title>Outbound · Guided · Mint promo · Equal AI</title>
 <meta name="claude:search" content="An interactive Android phone prototype of a home-screen card experiment in which an AI call assistant offers to call the user's mother and introduce itself. The whole flow is clickable: play voice notes, watch the call with the mother unfold line by line, and send private notes to the assistant mid-call. A review panel beside the phone jumps between states, including outcomes like no answer or an early hang-up. A toggle switches to a second experiment: use-case chats (Deliveries, Spam calls, Family) on the home screen, each with a playable demo call, an instruction to set and real calls. Green and warm peach styling.">
 <style>
 
@@ -1687,6 +1687,78 @@ body{background:#0a0a0b;color:#eceef2}
 #v-ct .compose span,#v-ct .compose input{border-radius:999px;background:#f4f7f5;box-shadow:inset 0 0 0 1px #e3ebe6}
 #v-ct .compose button{background:linear-gradient(135deg,var(--g3) -20%,var(--g2) 45%,var(--g1));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 16px -8px rgba(0,150,60,.7)}
 #v-ct .compose button:disabled{opacity:.45}
+
+
+/* ───── Mint promo: the home card and the guided screens (preview, call, first-call) in the same style ───── */
+#screen{--x-bg:linear-gradient(180deg,#b9f1dc 0%,#d9f7ea 220px,#eef8f3 460px,#f6f8f7 100%);--x-halo:rgba(184,239,63,.5);--x-hero:radial-gradient(120% 140% at 100% 0%,rgba(184,239,63,.55) 0%,rgba(184,239,63,0) 50%),linear-gradient(135deg,#c9f4de 0%,#e6fbef 60%,#f4fde3 100%);--x-ink:#0d2a1c;--x-ink-2:#1f3a2d;--x-meta:#3d6b55;--x-accent:#00a83c;--x-accent-ink:#00862f;--x-soft:#dff8ec;--x-line:rgba(0,140,70,.14);--x-quote:#eafaf2;--x-eq-bub:linear-gradient(160deg,#ebfcf3,#d3f6e4);--x-wave-off:#a8d9c0;--x-grad:linear-gradient(95deg,#00b140 0%,#3fd15a 55%,#b8ef3f 100%);--x-glow:0 10px 22px -10px rgba(0,170,70,.75);--x-shadow:0 1px 2px rgba(16,60,40,.05),0 8px 24px -12px rgba(16,90,60,.22);--x-r-card:20px}
+/* home */
+#v-home{background:var(--x-bg)}
+#v-home .h-head{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 1px 0 rgba(255,255,255,.8)}
+#v-home .search,#v-home .more{box-shadow:0 0 0 1px var(--x-line),var(--x-shadow)}
+#v-home .dots i.on{background:var(--x-accent)}
+#v-home .bnav{box-shadow:0 0 0 1px var(--x-line),0 12px 28px -12px rgba(20,90,40,.35)}
+#v-home .bn.on{background:var(--x-soft);color:var(--x-accent-ink)}
+#v-home .hcard.c11{background:var(--x-hero);box-shadow:0 0 0 1.5px var(--x-line),var(--x-shadow);border-radius:var(--x-r-card)}
+#v-home .c11-t{color:var(--x-ink)}
+#v-home .c11-btn{color:#fff;background:var(--x-grad);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),var(--x-glow);padding:0 20px 0 16px}
+#v-home .c11-btn i{color:#fff}
+#v-home .hcard.c11 .hc-x{background:rgba(255,255,255,.7);color:var(--x-ink)}
+#v-home .hcard.c11 .duo .orb,#v-home .hcard.c11 .duo-mom{box-shadow:0 0 0 3px #fff,0 8px 18px -8px rgba(20,90,40,.45)}
+#v-home .hcard.c11 .duo-link i{background:var(--x-accent);opacity:.5}
+/* guided screens: light instead of the dark green */
+#screen .gd.v11{background:var(--x-bg);color:var(--x-ink)}
+#screen .gd.v11::before{content:"";position:absolute;right:-70px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,var(--x-halo),transparent 65%);pointer-events:none}
+#screen .gd.v11 .gd-x{color:var(--x-ink)}
+#screen .gd.v11 .gd-prog i{background:rgba(0,90,30,.12)}
+#screen .gd.v11 .gd-prog i.on,#screen .gd.v11 .gd-prog i.seg b{background:var(--x-accent)}
+#screen .gd.v11 .gd-prog i.live u{background:var(--x-accent)}
+#screen .gd.v11.scrolled .gd-top{background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#screen .gd.v11 .v11-ready{background:#fff;color:var(--x-ink-2);box-shadow:0 0 0 1px var(--x-line),var(--x-shadow)}
+#screen .gd.v11 .v11-ready i{background:var(--x-accent);box-shadow:0 0 0 3px var(--x-soft)}
+#screen .gd.v11 .duo .orb,#screen .gd.v11 .duo-mom{box-shadow:0 0 0 4px #fff,0 14px 30px -14px rgba(20,90,40,.5)}
+#screen .gd.v11 .duo-link i{background:var(--x-accent);opacity:.45}
+#screen .gd.v11 .gd-h{color:var(--x-ink);font-weight:800;letter-spacing:-.02em}
+#screen .gd.v11 .gd-kick{color:var(--x-accent);font-weight:800}
+#screen .gd.v11 .gd-p,#screen .gd.v11 .gd-st{color:var(--x-meta)}
+#screen .gd.v11 .gd-card{background:#fff;border-radius:var(--x-r-card);box-shadow:0 0 0 1.5px var(--x-line),var(--x-shadow)}
+#screen .gd.v11 .say-q{background:var(--x-quote);color:var(--x-ink);border-radius:16px;font-size:14.5px;line-height:21px}
+#screen .gd.v11 .say-q::before{color:var(--x-accent)}
+#screen .gd.v11 .say-meta span,#screen .gd.v11 .say-meta button{background:#fff;color:var(--x-ink);box-shadow:0 0 0 1px var(--x-line),0 3px 8px -6px rgba(20,90,40,.4)}
+#screen .gd.v11 .say-meta .on{background:var(--x-soft);color:var(--x-accent-ink);box-shadow:inset 0 0 0 1.5px var(--x-accent)}
+#screen .gd.v11 .au,#v-ct .au{background:var(--x-soft);box-shadow:none;border-radius:16px}
+#screen .gd.v11 .au-pb{width:32px;height:32px;border-radius:50%;color:#fff;background:var(--x-grad);box-shadow:var(--x-glow)}
+#screen .gd.v11 .au-pb i{width:20px;height:20px}
+#screen .gd.v11 .au-wave i{background:var(--x-wave-off)}
+#screen .gd.v11 .au-wave i.on{background:var(--x-accent)}
+#screen .gd.v11 .au-sp{background:#fff;color:var(--x-accent-ink);box-shadow:0 0 0 1px var(--x-line)}
+#screen .gd.v11 .au-t{color:var(--x-meta)}
+#screen .gd.v11 .v11-tick{color:var(--x-meta)}
+#screen .gd.v11 .v11-tick i{color:var(--x-accent)}
+/* primary: the gradient pill */
+#screen .gd.v11 .btn-ink,#screen .gd.v11 .v11-c.join{position:relative;color:#fff;background:var(--x-grad);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 8px rgba(0,90,30,.2),var(--x-glow);font-weight:700;text-shadow:0 1px 1px rgba(0,80,30,.2);transition:transform .14s ease}
+#screen .gd.v11 .btn-ink::after,#screen .gd.v11 .v11-c.join::after{content:"";position:absolute;left:18px;right:18px;top:4px;height:40%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));pointer-events:none}
+#screen .gd.v11 .btn-ink:active,#screen .gd.v11 .v11-c.join:active{transform:scale(.97)}
+#screen .gd.v11 .btn-ink i,#screen .gd.v11 .v11-c.join i{color:#fff}
+/* the call */
+#screen .gd.v11 .v11-stage .pr{background:radial-gradient(circle,var(--x-halo),transparent 70%);box-shadow:0 0 0 2px var(--x-line)}
+#screen .gd.v11 .v11-stage .duo-mom{box-shadow:0 0 0 5px #fff,0 22px 40px -18px rgba(20,90,40,.55)}
+#screen .gd.v11 .v11-stage .st-orb{box-shadow:0 0 0 3px #fff}
+#screen .gd.v11 .v11-wave i{background:linear-gradient(180deg,#a6e83a,#00a83c)}
+#screen .gd.v11 .gm{background:#fff;box-shadow:0 0 0 1px var(--x-line),var(--x-shadow);border-radius:6px 20px 20px 20px}
+#screen .gd.v11 .gm.eq{background:var(--x-eq-bub);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),var(--x-shadow);border-radius:20px 6px 20px 20px}
+#screen .gd.v11 .gm p{color:var(--x-ink)}
+#screen .gd.v11 .gm small{color:#c25a2a;font-weight:700}
+#screen .gd.v11 .gm.eq small{color:var(--x-accent-ink)}
+#screen .gd.v11 .day{background:rgba(255,255,255,.75);color:var(--x-meta);box-shadow:0 0 0 1px var(--x-line)}
+#screen .gd.v11 .gd-wait{color:var(--x-meta)}
+#screen .gd.v11 .v11-chip{background:#fff;color:var(--x-ink);font-weight:600;box-shadow:0 0 0 1px var(--x-line),0 4px 10px -7px rgba(20,90,40,.45)}
+#screen .gd.v11 .v11-chip .emo{display:inline-grid;place-items:center;width:24px;height:24px;margin-left:-4px;border-radius:50%;background:var(--x-soft);font-size:13px}
+#screen .gd.v11 .v11-c{background:#fff;color:var(--x-ink);box-shadow:0 0 0 1px var(--x-line),var(--x-shadow)}
+#screen .gd.v11 .v11-c.on{background:var(--x-soft);color:var(--x-accent-ink);box-shadow:inset 0 0 0 1.5px var(--x-accent)}
+#screen .gd.v11 .gd-tap.l:active{background:linear-gradient(90deg,rgba(0,120,40,.06),rgba(0,120,40,0))}
+
+/* mint: a small tag on the home card's button, like the reference's corner badge */
+#v-home .c11-btn::after{content:"New";position:absolute;right:-10px;top:-10px;height:18px;padding:0 7px;border-radius:9px 9px 9px 3px;background:#fff;color:#00862f;font:700 10px/18px var(--font);box-shadow:0 0 0 1px rgba(0,140,70,.3)}
 
 </style>
 </head>
@@ -3390,7 +3462,7 @@ body{background:#0a0a0b;color:#eceef2}
   setVer(savedVer || '11dec');
   hydrate(); syncExp(); fit(); window.addEventListener('resize', fit);
   const start = (location.hash || '').slice(1);
-  go(NOW[start] ? start : 'chat-done');
+  go(NOW[start] ? start : 'card');
   window.__proto = { go, S: () => S, C: () => C, sendNote: k => sendNote(NOTES[k]) };
 })();
 </script>
