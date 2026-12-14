@@ -1388,7 +1388,7 @@ body[data-exp="out"] .exp-bots,body[data-exp="bots"] .exp-out{display:none!impor
 .ver-sel{display:block;width:100%;height:38px;margin-top:6px;padding:0 34px 0 12px;border:0;border-radius:12px;background:#F3F4F2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23555' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") right 10px center/20px no-repeat;-webkit-appearance:none;appearance:none;font:600 13px/16px var(--font);color:#111;cursor:pointer}
 .ver-sel:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .ver-note{margin-top:6px;font:400 12.5px/17px var(--font);color:#666}
-body[data-ver="10dec"] .v11,body[data-ver="11dec"] .v10{display:none!important}
+body[data-ver="10dec"] .v11,body[data-ver="11dec"] .v10,body[data-ver="14dec"] .v10,body:not([data-ver="14dec"]) .v14{display:none!important}
 /* ================= 11 Dec · guided flow: immersive, lighter, the call as the centrepiece ================= */
 .hcard.c11{background:radial-gradient(120% 140% at 100% 0%,#B6F24A 0%,rgba(182,242,74,0) 45%),linear-gradient(135deg,#04331A 0%,#0B7A35 55%,#00B140 100%);box-shadow:none;cursor:pointer}
 .c11-t{position:absolute;left:20px;top:24px;width:160px;font:800 24px/29px var(--font);letter-spacing:-.6px;color:#fff}
@@ -1601,6 +1601,98 @@ body[data-ver="10dec"] .v11,body[data-ver="11dec"] .v10{display:none!important}
 .gm.eq small{color:#0B6B2E}
 .gm p{margin-top:2px;font:400 15px/21px var(--font);color:#111}
 @media (prefers-reduced-motion:reduce){.gd.calling .gd-ring{animation:none}}
+/* ================= 14 Dec · after the review with Rahul ================= */
+/* Home: green only on the Equal button and on Call Mom */
+body[data-ver="14dec"] .dots i.on{background:#3A3A3A}
+body[data-ver="14dec"] .cv-time{color:#777}
+body[data-ver="14dec"] .cv-badge{background:#2B2B2B}
+body[data-ver="14dec"] .cv-ver{color:#2F6FEB}
+body[data-ver="14dec"] .conv>.orb.o36{background:#EEF0EC;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+body[data-ver="14dec"] .conv>.orb.o36::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 42'%3E%3Cg fill='%2300B140'%3E%3Ccircle cx='10' cy='10' r='9.6'/%3E%3Ccircle cx='32' cy='10' r='9.6'/%3E%3Ccircle cx='54' cy='10' r='9.6'/%3E%3Ccircle cx='10' cy='32' r='9.6'/%3E%3Ccircle cx='32' cy='32' r='9.6'/%3E%3Ccircle cx='54' cy='32' r='9.6'/%3E%3C/g%3E%3C/svg%3E");filter:none}
+body[data-ver="14dec"] .bn.on{background:#F0F1EF;color:#111}
+body[data-ver="14dec"] .bn.on i{color:#111}
+/* compact tab bar: one white surface wrapping Chats, the Equal button and You */
+body[data-ver="14dec"] .bnav{left:64px;width:232px;top:704px;height:66px;border-radius:33px;padding:0 6px;justify-content:space-between}
+body[data-ver="14dec"] .bn{flex:0 0 72px;height:54px;border-radius:27px}
+body[data-ver="14dec"] .bn-badge{left:44px}
+body[data-ver="14dec"] .fab{left:152px;top:710px;width:56px;height:56px;box-shadow:0 6px 14px -8px rgba(0,140,50,.55)}
+body[data-ver="14dec"] .fab .orb{--o:56px}
+body[data-ver="14dec"] .hc-mya-new:not(.hc-mom){background:radial-gradient(80% 90% at 100% 0%,#EEF0EC 0%,rgba(238,240,236,0) 60%),linear-gradient(135deg,#fff 0%,#F7F8F6 100%);box-shadow:inset 0 0 0 1px #E6E8E4}
+body[data-ver="14dec"] .hc-mya-new:not(.hc-mom) .hc-tag{background:#F0F1EF;color:#444}
+body[data-ver="14dec"] .hc-mya-new:not(.hc-mom) .hc-tag .tdot{background:#9A9A9A;box-shadow:none}
+body[data-ver="14dec"] .hc-mya-new:not(.hc-mom) .hc-btn{background:#1F1F1F}
+body[data-ver="14dec"] .mc-art.sm .r1{background:#EEF0EC;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+body[data-ver="14dec"] .mc-art.sm .r2{background:rgba(238,240,236,.55);box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+body[data-ver="14dec"] .mc-art.sm .r3{box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+body[data-ver="14dec"] .mc-art.sm .mc-ph{color:#333}
+/* the Mom card: light, her photo, the one green button */
+.hcard.c14{background:linear-gradient(135deg,#fff 0%,#F4F5F2 100%);box-shadow:inset 0 0 0 1px #E6E8E4}
+.c14-t{position:absolute;left:20px;top:22px;width:186px;font:800 21px/26px var(--font);letter-spacing:-.4px;color:#111}
+.c14-s{position:absolute;left:20px;top:80px;width:186px;font:400 13px/18px var(--font);color:#555}
+.c14-btn{position:absolute;left:20px;bottom:18px;height:38px;padding:0 16px 0 12px;border-radius:19px;background:var(--green);color:#fff;display:inline-flex;align-items:center;gap:6px;font:600 14px/1 var(--font)}
+.c14-btn i{width:16px;height:16px}
+.hcard.c14 .hc-x{background:rgba(0,0,0,.05);color:#777}
+.hcard.c14 .mom-art .mr.a,.hc-14 .mom-art .mr.a{box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.hcard.c14 .mom-art .mr.b,.hc-14 .mom-art .mr.b{background:rgba(0,0,0,.025);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.hc-14 .hc-s{width:190px}
+.ins14-ic{position:absolute;left:21px;top:21px;width:70px;height:70px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#111;box-shadow:0 0 0 3px #fff,0 10px 18px -10px rgba(0,0,0,.35)}
+.ins14-ic i{width:30px;height:30px}
+.m14-ph{object-fit:cover}
+.m14-ph.fb{background:#F4EEE6}
+/* guided flow */
+.m14-hero{margin-top:22px}
+.duo.big.m14 .duo-mom{width:96px;height:96px}
+.duo.big.m14 .orb{--o:60px}
+.gd.v11 .gd-card.m14-say{margin-top:22px}
+.m14-sayh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.m14-sayh b{font:600 14px/19px var(--font);color:#fff}
+.m14-sayh span{font:400 12.5px/16px var(--font);color:rgba(255,255,255,.65)}
+.m14-say .au{margin-top:10px}
+.m14-say .say-meta{margin-top:12px}
+.v11-stage.m14 .pr{background:none;box-shadow:0 0 0 1.5px rgba(182,242,74,.3)}
+.v11-stage.m14.ring .pr,.v11-stage.m14.live .pr{animation:v14Ring 3.2s cubic-bezier(.2,.6,.3,1) infinite}
+.v11-stage.m14 .pr.b{animation-delay:1.6s}
+.v11-stage.m14.talk .duo-mom{transform:none}
+@keyframes v14Ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.32);opacity:0}}
+.gd.v11 .gd-voice.m14{position:relative;z-index:2;margin-top:22px;background:#fff;box-shadow:0 20px 40px -22px rgba(0,0,0,.65)}
+.gd.v11 .gd-voice.m14 small{color:#A4521A}
+.gd.v11 .gd-voice.m14 p{color:#111}
+.gd-voice.m14 .au{background:#F6F7F5}
+.m14-call{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:42px;margin-top:12px;border-radius:21px;background:var(--green);color:#fff;font:600 14px/1 var(--font)}
+.m14-call i{width:16px;height:16px}
+.m14-sum{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:4px;margin:16px auto 0;font:600 14px/18px var(--font);color:#B6F24A}
+.m14-sum i{width:18px;height:18px}
+.m14-sumbox{position:relative;z-index:2;margin-top:10px;padding:14px;border-radius:18px;background:rgba(255,255,255,.08)}
+.m14-sumbox[hidden]{display:none}
+.m14-sumbox p{font:400 14px/20px var(--font);color:rgba(255,255,255,.85)}
+.m14-sumbox .au{margin-top:10px}
+.gd-opt small.why{display:flex;align-items:center;gap:4px;margin-top:6px;font:500 12px/16px var(--font);color:#B6F24A}
+.gd-opt small.why i{width:13px;height:13px}
+.m14-add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin-top:8px;border-radius:14px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);color:#fff;font:600 14px/1 var(--font)}
+.m14-add i{width:18px;height:18px}
+.m14-custom{display:flex;gap:8px;margin-top:8px}
+.m14-custom[hidden]{display:none}
+.m14-custom input{flex:1;min-width:0;height:46px;border:0;border-radius:23px;padding:0 16px;background:rgba(255,255,255,.12);color:#fff;font:400 14px/20px var(--font);outline:none}
+.m14-custom input::placeholder{color:rgba(255,255,255,.55)}
+.m14-custom input:focus{box-shadow:inset 0 0 0 1.5px #B6F24A}
+.m14-custom button{height:46px;padding:0 18px;border-radius:23px;background:#B6F24A;color:#04331A;font:600 14px/1 var(--font)}
+.m14-sec{margin-top:22px;font:600 12px/16px var(--font);letter-spacing:.4px;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.m14-note{display:flex;align-items:center;gap:6px;margin-top:6px;font:500 12.5px/16px var(--font);color:#B6F24A}
+.m14-note i{width:14px;height:14px}
+.m14-lang{margin-top:10px}
+.m14-lang button{height:34px;padding:0 14px;font-size:13.5px}
+.fb-row{display:flex;justify-content:space-between;margin-top:28px}
+.fb-e{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:28px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;transition:transform .15s var(--m-out),background-color .15s ease}
+.fb-e:active{transform:scale(.94)}
+.fb-e.on{background:#B6F24A;transform:scale(1.08)}
+.fb-q{margin-top:26px;font:600 14px/19px var(--font);color:#fff}
+.fb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fb-chips button{height:34px;padding:0 14px;border-radius:17px;background:rgba(255,255,255,.12);color:#fff;font:500 13px/16px var(--font)}
+.fb-chips button.on{background:#B6F24A;color:#04331A}
+.fb-ok{margin-top:26px;text-align:center;font:500 15px/21px var(--font);color:#B6F24A}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:disabled:active{transform:none}
+@media (prefers-reduced-motion:reduce){.v11-stage.m14 .pr{animation:none!important}}
 
 /* ---------- diverse: dark page around the phone, matching the other prototype pages. Only the page, frame and notes column change; the screens are as designed. ---------- */
 body{background:#0a0a0b;color:#eceef2}
@@ -1742,7 +1834,7 @@ body{background:#0a0a0b;color:#eceef2}
   <aside class="panel" aria-label="Review notes">
     <a class="og-back" href="index.html">← All designs</a>
     <section class="pcard">
-      <div class="ctrl" style="margin-top:0"><span>Version</span><select class="ver-sel" id="verSel" aria-label="Prototype version"><option value="11dec">11 Dec · after the review with Raghav and Prathyusha (latest)</option><option value="10dec">10 Dec · after the PLG designs review</option></select></div>
+      <div class="ctrl" style="margin-top:0"><span>Version</span><select class="ver-sel" id="verSel" aria-label="Prototype version"><option value="14dec">14 Dec · after the review with Rahul (latest)</option><option value="11dec">11 Dec · after the review with Raghav and Prathyusha</option><option value="10dec">10 Dec · after the PLG designs review</option></select></div>
       <p class="ver-note" id="verNote"></p>
       <div class="ctrl"><span>Experiment</span><div class="seg exp-seg" data-seg="exp"><button type="button" data-v="out" aria-pressed="true">Outbound · Say hi to Mom</button><button type="button" data-v="bots">Homepage · use-case chats</button></div></div>
       <p class="p-title exp-out" style="margin-top:16px">Introduce Equal to Mom · Android</p>
@@ -1750,6 +1842,27 @@ body{background:#0a0a0b;color:#eceef2}
       <p class="p-title exp-bots" style="margin-top:16px">Use-case chats on Home · Android</p>
       <p class="p-meta exp-bots">A homepage experiment for new users: Deliveries, Spam calls and Family as their own chats under Equal AI, each holding the instruction I follow, a demo call and the real calls I handled. Built from the same Home rows, chat parts and assistant sheet.</p>
       <div class="legend"><span><i></i>Reused as is</span><span><i class="n"></i>New for this experiment</span><span><i class="p"></i>Proposal, needs a call</span></div>
+    </section>
+
+    <section class="pcard v14">
+      <h2>From the 14 Dec review with Rahul · what changed</h2>
+      <ul class="notes">
+        <li><b>Less green on Home.</b> Green stays on the Equal button and on Call Mom. Equal’s avatar is now a green mark on grey; the dots, times, unread counts and the Chats tab are neutral, and the verified tick is blue. The Equal button sits in the middle of the tab bar, between Chats and You.</li>
+        <li><b>A more visual opening.</b> Mom’s real photo with Equal beside her, and one line on why: introduce Equal to Mom, so you never miss her calls. The button says Call Mom with Equal. No photo? The same illustration as the You tab (Mom’s contact photo, under Try a scenario).</li>
+        <li><b>A calmer call.</b> The big waveform is gone; the small live bar in the progress strip stays. The pulse round Mom is softer. Contextual notes stay.</li>
+        <li><b>A celebration about what you set up.</b> “You’ll never miss a call from Mom again”, with her message as the main card (voice first, then her words) and Call Mom under it, since she asked for a call. The summary is a secondary link. No timer, and Back instead of Close.</li>
+        <li><b>Then her instructions, then feedback.</b> Suggestions from the call itself, your own instruction, and her language (she spoke Hindi). Then five emojis, with a follow-up for 3 or lower. Then Mom’s chat.</li>
+        <li><b>Follow-through on Home.</b> Finished: Set up more calls, which leads to Instructions in Profile. Left before her instructions: Finish setting up. Didn’t watch live: the Mom card opens the celebration.</li>
+        <li><b>A new ending: the line drops.</b> Mom heard who I am; I try again in 5 minutes, or Try again now.</li>
+      </ul>
+      <h3>Still open with Equal</h3>
+      <ul class="notes q">
+        <li>More than one call at once, and placing this call while the user is already on one.</li>
+        <li>Voice ID: can Equal tell when someone other than Mom picks up?</li>
+        <li>Picking the contact: Android’s built-in picker or our own screen.</li>
+        <li>Mom in another time zone, sensitive details on calls (OTPs, card numbers), and what changes on iOS.</li>
+        <li>Exact retry rules for a dropped call or no answer.</li>
+      </ul>
     </section>
 
     <section class="pcard v11">
@@ -1823,6 +1936,11 @@ body{background:#0a0a0b;color:#eceef2}
         <button type="button" class="p" data-jump="g-noanswer"><i class="dot"></i>Ending · no answer</button>
         <button type="button" class="p" data-jump="g-hungup"><i class="dot"></i>Ending · hung up early</button>
         <button type="button" class="p" data-jump="g-noai"><i class="dot"></i>Ending · “call me yourself”</button>
+        <button type="button" class="p v14" data-jump="g-dropped"><i class="dot"></i>Ending · the line drops</button>
+        <button type="button" class="n v14" data-jump="g-feedback"><i class="dot"></i>5 · Feedback</button>
+        <button type="button" class="n v14" data-jump="g-done-home"><i class="dot"></i>Home after the flow · set up more calls</button>
+        <button type="button" class="p v14" data-jump="g-unfinished"><i class="dot"></i>Left before her instructions · Home</button>
+        <button type="button" class="p v14" data-jump="g-returned"><i class="dot"></i>Came back after the call · Home</button>
       </div></div>
       <div class="jg"><span>3 · The call</span><div class="jumps">
         <button type="button" class="n" data-jump="live"><i class="dot"></i>Mom’s chat · live, send notes</button>
@@ -1846,7 +1964,8 @@ body{background:#0a0a0b;color:#eceef2}
       <h2>Try a scenario</h2>
       <div class="ctrl"><span>Angle on the card</span><div class="seg" data-seg="angle"><button type="button" data-v="love" aria-pressed="true">Thinking of you · lead</button><button type="button" data-v="intro">Introduce me · B</button></div></div>
       <div class="ctrl"><span>Flow pattern</span><div class="seg" data-seg="flow"><button type="button" data-v="chat" aria-pressed="true">Chat-native · Rahul</button><button type="button" data-v="guided">Guided, step by step · Gautam</button></div></div>
-      <div class="ctrl"><span>Mom’s answer · guided flow</span><div class="seg" data-seg="gout"><button type="button" data-v="picked" aria-pressed="true">Picks up</button><button type="button" data-v="noanswer">No answer</button><button type="button" data-v="hungup">Hangs up</button><button type="button" data-v="noai">“Call me yourself”</button></div></div>
+      <div class="ctrl"><span>Mom’s answer · guided flow</span><div class="seg" data-seg="gout"><button type="button" data-v="picked" aria-pressed="true">Picks up</button><button type="button" data-v="noanswer">No answer</button><button type="button" data-v="hungup">Hangs up</button><button type="button" data-v="noai">“Call me yourself”</button><button type="button" class="v14" data-v="dropped">Line drops</button></div></div>
+      <div class="ctrl v14"><span>Mom’s contact photo</span><div class="seg" data-seg="photo"><button type="button" data-v="has" aria-pressed="true">Has a photo</button><button type="button" data-v="none">No photo</button></div></div>
       <div class="ctrl"><span>Card position on Home</span><div class="seg" data-seg="pos"><button type="button" data-v="first" aria-pressed="true">First</button><button type="button" data-v="second">After Say Hi to Equal</button></div></div>
       <div class="prow-btns"><button class="reset" type="button" id="btnReset"><i data-i="replay" class="s18"></i>Start over</button></div>
     </section>
@@ -2046,7 +2165,7 @@ body{background:#0a0a0b;color:#eceef2}
   }
 
   const BOTS0 = () => ({ del: { rule: null }, spam: { rule: null }, fam: { rule: null } });
-  let S = { ver: '11dec', mom11: ['greet', 'msg', 'lang'], angle: 'love', flow: 'chat', momRule: 'ring', gout: 'picked', glisten: true, pos: 'first', state: 'card', listen: false, exp: 'out', bots: BOTS0(), bstate: 'd0', order: ['del', 'spam', 'fam'], fam: { mom: null, dad: null, sib: null, partner: null, grand: null }, famKnown: true };
+  let S = { ver: '14dec', photo: 'has', mom14: ['twice', 'msg', 'greet'], m14lang: 'hi', m14custom: [], fb: 0, mom11: ['greet', 'msg', 'lang'], angle: 'love', flow: 'chat', momRule: 'ring', gout: 'picked', glisten: true, pos: 'first', state: 'card', listen: false, exp: 'out', bots: BOTS0(), bstate: 'd0', order: ['del', 'spam', 'fam'], fam: { mom: null, dad: null, sib: null, partner: null, grand: null }, famKnown: true };
   let callTimers = []; let clock = null; let t0 = 0;
   const later = (fn, ms) => { const t = setTimeout(fn, ms); callTimers.push(t); return t; };
   function stopCall() { callTimers.forEach(clearTimeout); callTimers = []; clearInterval(clock); speech.stop(); }
@@ -2215,12 +2334,13 @@ body{background:#0a0a0b;color:#eceef2}
   const noteSum = c => c.notes.map(n => n.sum).join(' ');
   function momCard() {
     const st = S.state; const love = S.angle === 'love';
-    if (S.ver === '11dec' && S.flow === 'guided' && ['card', 'ntf-d0', 'preview'].includes(st)) return { k: 'mom', c11: true };
+    if (G11() && S.flow === 'guided' && ['card', 'ntf-d0', 'preview'].includes(st)) return { k: 'mom', c11: true };
+    const m14 = G14() && S.flow === 'guided' && momCard14(st); if (m14) return m14;
     // the guided call was left running: the card shows it's live, and turns into the result when it ends
     if (st === 'g-home-live' && gdCall) {
       const ended = gdCall.status === 'ended';
       const gart = `<span class="mom-art${ended ? '' : ' live'}" aria-hidden="true"><span class="mr a"></span><span class="mr b"></span><img src="${IMGS.mom}" alt=""><span class="orb"></span><span class="mb g">${ic(ended ? 'check' : 'call-fill')}</span></span>`;
-      return { k: 'mom', cls: 'hc-mya-new hc-mom' + (ended ? '' : ' is-live'), tag: ended ? 'Call ended' : 'Calling Mom', t: ended ? 'See how it went' : 'On a call with Mom', s: ended ? 'Your call with Mom just ended.' : 'The call is still going. Tap to go back to it.', btn: [ended ? 'play_arrow-fill' : 'graphic_eq', ended ? 'See how it went' : 'Back to the call', 'back-live'], art: gart };
+      return { k: 'mom', cls: 'hc-mya-new hc-mom' + (ended ? '' : ' is-live'), tag: ended ? (gdCall.late ? 'Mom picked up' : 'Call ended') : 'Calling Mom', t: ended ? (gdCall.late ? 'Mom says hi back 💚' : 'See how it went') : 'On a call with Mom', s: ended ? (gdCall.late ? 'Your call ended at 11:40 AM. See what she said.' : 'Your call with Mom just ended.') : 'The call is still going. Tap to go back to it.', btn: [ended ? 'play_arrow-fill' : 'graphic_eq', ended ? 'See how it went' : 'Back to the call', 'back-live'], art: gart };
     }
     const art = (badge, cls = '') => `<span class="mom-art ${cls}" aria-hidden="true"><span class="mr a"></span><span class="mr b"></span><img src="${IMGS.mom}" alt=""><span class="orb"></span>${badge || ''}</span>`;
     const c = st === 'done' || st === 'chat-done' || st === 'ntf-done' ? doneCall() : null;
@@ -2250,7 +2370,7 @@ body{background:#0a0a0b;color:#eceef2}
   }
   function renderCarousel() {
     const car = $('#hCar');
-    car.innerHTML = cards().map(c => c.c11 ? c11HTML() : `<div class="hcard ${c.cls}" data-k="${c.k}">
+    car.innerHTML = cards().map(c => c.c11 ? (G14() ? c14HTML() : c11HTML()) : `<div class="hcard ${c.cls}" data-k="${c.k}">
       <span class="hc-deco" aria-hidden="true"></span>
       ${c.tag ? `<span class="hc-tag"><i class="tdot"></i>${c.tag}</span>` : ''}
       <p class="hc-t">${c.t}</p><p class="hc-s">${c.s}</p>
@@ -2363,7 +2483,7 @@ body{background:#0a0a0b;color:#eceef2}
       const sum = `Introduced myself to Mom and explained I pick up when you’re busy. She liked that she’ll always reach one of us.${c.notes.length ? ' ' + esc(noteSum(c)) : ''}${c.took ? ' You took over the call at the end.' : ''}`;
       h += c.log.map(tline).join('') + day(`Call ended 7:44 PM · ${fmt(recLines('call').reduce((a, l) => a + est(l.t) + .5, 0))}`)
         + `<div class="msg"><span class="orb o20"></span><div class="sum">${audio('call', Math.round(recLines('call').reduce((a, l) => a + est(l.t) + .5, 0)))}<p class="ovl sumlbl">Call Summary</p><p class="pcc-txt">${sum}</p><time>7:44 PM</time></div></div>`
-        + `<div class="msg"><span class="orb o20"></span><div class="reply"><small><img src="${IMGS.mom}" alt="">Mom’s message for you</small><p>“Tell him to call me tonight. And to eat properly.”</p><time>7:44 PM</time><button type="button" class="mcta" data-go="toast:Opens the Phone app to call Mom">${ic('call-fill')}Call Mom</button></div></div>`
+        + `<div class="msg"><span class="orb o20"></span><div class="reply"><small><img src="${IMGS.mom}" alt="">Mom’s message for you</small>${G14() ? audio('g-mom', recSecs('g-mom')) : ''}<p>“Tell him to call me tonight. And to eat properly.”</p><time>7:44 PM</time><button type="button" class="mcta" data-go="toast:Opens the Phone app to call Mom">${ic('call-fill')}Call Mom</button></div></div>`
         + bubbleIn('Now that Mom knows me, I’ve set up her calls. Change it any time.', '7:44 PM')
         + `${momRuleHTML()}`;
       nudge = 'Play the recording, or tell me what to do next for Mom.';
@@ -2379,6 +2499,11 @@ body{background:#0a0a0b;color:#eceef2}
         + bubbleIn('Mom would rather hear from you, so I won’t call her again unless you ask. She’d love a call tonight.', '7:43 PM');
       nudge = 'She’s waiting to hear your voice.';
       acts = `<button type="button" class="act" data-go="toast:Opens the Phone app to call Mom">${emo('📞')}Call Mom</button><button type="button" class="act" data-go="toast:Opens today’s reminder flow">${emo('🔔')}Remind me at 8 PM</button>`;
+    } else if (kind === 'dropped') {
+      h += tline({ w: 'eq', t: OPEN[S.angle][0][1], at: 2 }) + tline({ w: 'mom', t: OPEN[S.angle][1][1], at: 9 }) + day('The line dropped · 00:24')
+        + bubbleIn('The line dropped before we could finish. Mom heard who I am, so the next call will be easier. I’ll try once more in 5 minutes.', '7:43 PM');
+      nudge = 'I’ll call Mom again in 5 minutes.';
+      acts = `<button type="button" class="act" data-go="toast:Calling Mom again">${emo('🔁')}Try again now</button><button type="button" class="act" data-go="toast:Opens the Phone app to call Mom">${emo('📞')}I’ll call her myself</button>`;
     } else if (kind === 'hungup') {
       h += tline({ w: 'eq', t: 'Namaste Aunty! I’m Equal, Ashish’s new assistant…', at: 2 }) + tline({ w: 'mom', t: 'Hello? Who is this?', at: 5 }) + day('Mom hung up · 00:06')
         + bubbleIn('Mom hung up before I could explain. She may have thought it was a spam call. A quick message from you first usually helps. I drafted one:', '7:43 PM')
@@ -2835,7 +2960,8 @@ body{background:#0a0a0b;color:#eceef2}
     msg: { emo: '📝', label: 'Take a message', do: 'Answer, greet her by name and take a message for you.' }
   };
   function momRuleHTML() {
-    if (S.ver === '11dec' && S.flow === 'guided') {
+    if (G14() && S.flow === 'guided') return momRule14HTML();
+    if (G11() && S.flow === 'guided') {
       const on = MOM11.filter(x => S.mom11.includes(x.k));
       return `<div class="ins-card ok" id="momRule"><div class="ins-in"><span class="ins-ic">${ic('check')}</span><div><b>Mom’s calls <span style="color:#007F36">· On</span></b><p class="ins-l">When</p><p>Mom calls you</p><p class="ins-l">Do</p>${on.length ? on.map(x => `<p>${x.do}</p>`).join('') : '<p>Nothing special. I handle her calls like any other.</p>'}</div></div><button type="button" class="mcta" data-go="toast:Opens Set Instruction with these picks">${ic('edit')}Change</button></div>`;
     }
@@ -2860,16 +2986,17 @@ body{background:#0a0a0b;color:#eceef2}
   function gPlan(out) {
     const first = OPEN[S.angle][0][1];
     if (out === 'noanswer') return [];
+    if (out === 'dropped') return OPEN[S.angle].concat(MIDDLE.slice(0, 2));
     if (out === 'hungup') return [['eq', first], ['mom', 'Hello? Who is this? … Hello?']];
     if (out === 'noai') return [['eq', first], ['mom', REC['g-noai'][0][1]], ['eq', 'Of course, Aunty. I’ll tell him right away. Have a lovely evening!']];
     return OPEN[S.angle].concat(MIDDLE, CLOSE);
   }
-  const gSteps = () => ((gdCall && gdCall.out) || gOut()) !== 'picked' ? ['preview', 'calling', 'result'] : G11() ? ['preview', 'calling', 'yay', 'result', 'rule'] : ['preview', 'calling', 'result', 'rule'];
+  const gSteps = () => ((gdCall && gdCall.out) || gOut()) !== 'picked' ? ['preview', 'calling', 'result'] : G14() ? ['preview', 'calling', 'yay', 'rule', 'feedback'] : G11() ? ['preview', 'calling', 'yay', 'result', 'rule'] : ['preview', 'calling', 'result', 'rule'];
   const gAfter = () => gSteps().includes('yay') ? 'yay' : 'result';
   let gdCur = null;
   // back: tap the left edge or swipe right. Forward: the buttons, or swipe left. Never forward into a call that hasn't started, or past one that's still live
-  const gPrev = s => ({ calling: 'preview', yay: 'calling', result: gSteps().includes('yay') ? 'yay' : 'calling', rule: 'result' })[s] || null;
-  const gNext = s => s === 'preview' ? (gdCall && gdCall.status !== 'idle' ? 'calling' : null) : s === 'calling' ? (gdCall && gdCall.status === 'ended' ? gAfter() : null) : s === 'yay' ? 'result' : s === 'result' && gSteps().includes('rule') ? 'rule' : null;
+  const gPrev = s => { const st = gSteps(); const i = st.indexOf(s); return i > 0 ? st[i - 1] : null; };
+  const gNext = s => { if (s === 'preview') return gdCall && gdCall.status !== 'idle' ? 'calling' : null; if (s === 'calling') return gdCall && gdCall.status === 'ended' ? gAfter() : null; const st = gSteps(); const i = st.indexOf(s); return i >= 0 && i < st.length - 1 ? st[i + 1] : null; };
   function gdSyncTaps() { $('#gdPrev').hidden = !gPrev(gdCur); $('#gdNext').hidden = true; }
   let gdT = []; let gdClock = null; let gdTalkUntil = 0;
   const gdLater = (fn, ms) => { gdT.push(setTimeout(fn, ms)); };
@@ -2890,18 +3017,19 @@ body{background:#0a0a0b;color:#eceef2}
     $('#gdProg').setAttribute('aria-label', `Step ${Math.max(1, i + 1)} of ${st.length}`);
   }
   const listenBtn = () => `${emo(S.glisten ? '🔊' : '🔇')}<span>${S.glisten ? 'Listening in · Mom can’t hear you' : 'Muted · tap to listen in'}</span>`;
-  const voiceCard = (rec, quote) => `<div class="gd-voice" id="gdVoice"><small>${G11() ? '<span class="vc-em">👩🏽</span>' : `<img src="${IMGS.mom}" alt="">`}Mom’s message for you</small>${audio(rec, recSecs(rec))}<p>“${quote}”</p></div>`;
+  const voiceCard = (rec, quote) => `<div class="gd-voice" id="gdVoice"><small>${G14() ? momAv() : G11() ? '<span class="vc-em">👩🏽</span>' : `<img src="${IMGS.mom}" alt="">`}Mom’s message for you</small>${audio(rec, recSecs(rec))}<p>“${quote}”</p></div>`;
   function openGuide(step, opts = {}) {
     gdClear(); stopPlayer();
     const g = $('#gd'); g.hidden = false;
     gdCur = step; gdSyncTaps();
     if (step === 'calling' && (!gdCall || gdCall.status === 'idle')) gdStartCall();
-    if (['yay', 'result', 'rule'].includes(step) && (!gdCall || gdCall.status === 'idle')) gdFakeEnded();
+    if (['yay', 'result', 'rule', 'feedback'].includes(step) && (!gdCall || gdCall.status === 'idle')) gdFakeEnded();
     gdProg();
-    const hero = G11() ? `<div class="v11-stage"><span class="duo-mom">👩🏽</span><span class="orb st-orb"></span></div>` : `<div class="gd-hero"><span class="gd-ring"></span><span class="gd-ring b"></span><img class="gd-av" src="${IMGS.mom}" alt=""><span class="orb"></span></div>`;
+    const hero = G14() ? `<div class="v11-stage m14"><span class="pr"></span><span class="pr b"></span>${momAv('duo-mom')}<span class="orb st-orb"></span></div>` : G11() ? `<div class="v11-stage"><span class="duo-mom">👩🏽</span><span class="orb st-orb"></span></div>` : `<div class="gd-hero"><span class="gd-ring"></span><span class="gd-ring b"></span><img class="gd-av" src="${IMGS.mom}" alt=""><span class="orb"></span></div>`;
     const love = S.angle === 'love'; const first = OPEN[S.angle][0][1]; const out = gdCall ? gdCall.out : gOut();
     let h = ''; let f = '';
-    if (G11() && V11[step]) { const r = V11[step](); h = r.h; f = r.f; }
+    const VV = G14() ? Object.assign({}, V11, V14) : V11;
+    if (G11() && VV[step]) { const r = VV[step](); h = r.h; f = r.f; }
     else if (step === 'preview') {
       const inCall = gdCall && gdCall.status !== 'idle';
       h = `<p class="gd-kick" style="margin-top:10px">Until your first call comes in</p><h2 class="gd-h">${love ? 'Tell Mom you’re thinking of her' : 'Let me say hi to Mom'}</h2>`
@@ -2926,6 +3054,9 @@ body{background:#0a0a0b;color:#eceef2}
       } else if (out === 'noanswer') {
         h = hero + `<p class="gd-kick">Rang for 30 seconds</p><h2 class="gd-h">Mom didn’t pick up</h2><p class="gd-p">She might be busy. I can try again at 7 PM, or you can send her a quick message first so she knows to expect my call.</p>`;
         f = `<button type="button" class="btn btn-ink" data-gd="retry7">${ic('alarm')}Try again at 7 PM</button><button type="button" class="btn btn-ghost" data-gd="land">Send her a message first</button>`;
+      } else if (out === 'dropped') {
+        h = hero + `<p class="gd-kick">${gdStatus()}</p><h2 class="gd-h">The line dropped</h2><p class="gd-p">Mom heard who I am before the call cut out, so the next one will be easier. I’ll try once more in 5 minutes.</p>`;
+        f = `<button type="button" class="btn btn-ink" data-gd="retrynow">${ic('replay')}Try again now</button><button type="button" class="btn btn-ghost" data-gd="land">Go to Mom’s chat</button>`;
       } else if (out === 'hungup') {
         h = hero + `<p class="gd-kick">Call ended after 6 seconds</p><h2 class="gd-h">Mom hung up</h2><p class="gd-p">She may not have known it was me. A quick message from you first usually helps, and then I’ll try again.</p>`;
         f = `<button type="button" class="btn btn-ink" data-gd="land">${ic('send')}Send her a heads-up</button><button type="button" class="btn btn-ghost" data-gd="retry10">Try again in 10 minutes</button>`;
@@ -2941,6 +3072,9 @@ body{background:#0a0a0b;color:#eceef2}
       f = `<button type="button" class="btn btn-ink" data-gd="finish">Set instruction</button>`;
     }
     g.classList.toggle('v11', G11()); $('#sb').classList.toggle('on-dark', G11());
+    // 14 Dec: after the call, the top button goes back a step instead of closing
+    const gx = $('.gd-x', g); const bk = G14() && ['yay', 'rule', 'feedback'].includes(step);
+    gx.dataset.gd = bk ? 'back' : 'close'; gx.setAttribute('aria-label', bk ? 'Back' : 'Close'); gx.innerHTML = ic(bk ? 'arrow_back' : 'close');
     $('#gdBody').innerHTML = h; $('#gdFoot').innerHTML = f; hydrate(g); $('#gdBody').scrollTop = 0;
     if (!reduce) $('#gdBody').animate([{ opacity: 0, transform: `translateX(${opts.back ? -16 : 16}px)` }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(0.23,1,0.32,1)' });
     g.classList.toggle('calling', step === 'calling' && gdCall.status !== 'ended');
@@ -2948,7 +3082,7 @@ body{background:#0a0a0b;color:#eceef2}
     gdMiniSync();
     setNow(step === 'result' && out !== 'picked' ? 'g-' + out : 'g-' + step);
     // her voice comes first: Mom's words play as the payoff screen arrives
-    if (step === 'result' && opts.voice && S.glisten && !gdCall.took && (out === 'picked' || out === 'noai')) gdLater(() => { const a = $('#gdVoice .au'); if (a && !P) togglePlay(a); }, 500);
+    if ((step === 'result' || (step === 'yay' && G14())) && opts.voice && S.glisten && !gdCall.took && (out === 'picked' || out === 'noai')) gdLater(() => { const a = $('#gdVoice .au'); if (a && !P) togglePlay(a); }, 500);
   }
   // the call runs on its own: going back to the preview, or leaving for Home, doesn't stop it
   let gdCall = null; let gdCallT = [];
@@ -2964,7 +3098,7 @@ body{background:#0a0a0b;color:#eceef2}
   const gdElapsed = () => gdCall && gdCall.t1 ? fmt(((gdCall.tEnd || performance.now()) - gdCall.t1) / 1000) : '00:00';
   function gdStatus() {
     const c = gdCall; if (!c) return '';
-    if (c.status === 'ended') return c.out === 'noanswer' ? 'No answer' : c.took ? `You picked up · ${gdElapsed()}` : `Call ended · ${gdElapsed()}`;
+    if (c.status === 'ended') return c.out === 'noanswer' ? 'No answer' : c.out === 'dropped' ? `The line dropped · ${gdElapsed()}` : c.took ? `You picked up · ${gdElapsed()}` : `Call ended · ${gdElapsed()}`;
     return c.status === 'calling' ? 'Calling from your number…' : c.status === 'ringing' ? 'Ringing…' : `Mom picked up · ${gdElapsed()}`;
   }
   const gmHTML = l => l.w === 'note' ? `<div class="gm note"><small>Your note to Equal · Mom can’t hear this</small><p>${esc(l.t)}</p></div>` : `<div class="gm ${l.w}"><small>${l.w === 'eq' ? 'Equal AI' : 'Mom'} · ${fmt(l.at)}</small><p>${esc(l.t)}</p></div>`;
@@ -2979,7 +3113,7 @@ body{background:#0a0a0b;color:#eceef2}
   function gdMiniSync() { const on = gdCur === 'calling' && $('#gdBody').scrollTop > 140; $('#gdMini').classList.toggle('on', on); $('#gd').classList.toggle('scrolled', on); if (on) gdMiniPaint(); }
   $('#gdBody').addEventListener('scroll', gdMiniSync, { passive: true });
   function gdStartCall() {
-    const me = gdCall = freshCall(); me.status = 'calling'; me.plan = gPlan(me.out);
+    S.fb = 0; const me = gdCall = freshCall(); me.status = 'calling'; me.plan = gPlan(me.out);
     gdCallLater(() => { me.status = 'ringing'; gdPaintStatus(); if (!$('#gd').hidden) gdProg(); }, 900);
     if (me.out === 'noanswer') { gdCallLater(() => gdCallEnd(false), 6500); return; }
     gdCallLater(() => {
@@ -3027,13 +3161,13 @@ body{background:#0a0a0b;color:#eceef2}
     S.state = 'g-home-live'; show('v-home'); $('#hScroll').scrollTop = 0; renderCarousel(); renderRows();
     snack('The call carries on. Tap Mom’s card to go back.'); setNow('g-home-live');
   }
-  function gdResume() { const ended = gdCall.status === 'ended'; openGuide(ended ? 'result' : 'calling', { voice: ended }); }
+  function gdResume() { const ended = gdCall.status === 'ended'; openGuide(ended ? (G14() && gdCall.out === 'picked' ? 'yay' : 'result') : 'calling', { voice: ended }); }
   // the flow ends in Mom's chat, where the recording, summary and instruction live from now on
   function gdLand() {
     const c = gdCall; const out = c ? c.out : gOut(); const took = !!(c && c.took);
     closeGuide();
     if (out === 'picked') { C = finishedCall(G11() && c && c.notes[0] ? c.notes[0] : undefined); if (took) C.took = true; S.state = 'chat-done'; show('v-ct'); renderCt('done'); setNow('chat-done'); return; }
-    const kind = { noanswer: 'missed', hungup: 'hungup', noai: 'noai' }[out];
+    const kind = { noanswer: 'missed', hungup: 'hungup', noai: 'noai', dropped: 'dropped' }[out];
     S.state = 'chat-' + kind; show('v-ct'); renderCt(kind); setNow('chat-' + kind);
   }
   function gdAct(a) {
@@ -3042,9 +3176,17 @@ body{background:#0a0a0b;color:#eceef2}
       if (gdCall && gdCall.status === 'ended') { gdLand(); return; }
       gdCollapse(() => { closeGuide(); S.state = 'card'; renderCarousel(); renderRows(); setNow('card'); }); return;
     }
+    if (a === 'back') { const to = gPrev(gdCur); if (to) openGuide(to, { back: true }); return; }
+    if (a === 'sum') { const b = $('#m14Sum'); const l = $('.m14-sum'); if (b) { b.hidden = !b.hidden; if (!b.hidden && !reduce) b.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(0.23,1,0.32,1)' }); } if (l) $('span', l).textContent = b && !b.hidden ? 'Hide summary' : 'Listen to full summary'; return; }
+    if (a === 'later') { closeGuide(); S.state = 'g-unfinished'; show('v-home'); $('#hScroll').scrollTop = 0; renderCarousel(); renderRows(); snack('Saved. Finish setting up from Home any time.'); setNow('g-unfinished'); return; }
+    if (a === 'custom') { const r = $('#m14Custom'); if (r) { r.hidden = false; $('input', r).focus(); } return; }
+    if (a === 'addcustom') { const i = $('#m14Custom input'); const v = i && i.value.trim(); if (!v) return; S.m14custom.push(v); openGuide('rule'); snack('Added to Mom’s calls'); return; }
+    if (a === 'fbdone' || a === 'fbskip') { const n = S.fb; gdLand(); snack(a === 'fbskip' ? 'Mom’s calls are set up.' : n <= 3 ? 'Thanks. I’ll use this to do better.' : 'Thanks! Glad it went well.'); return; }
+    if (a === 'retrynow') { gdCallClear(); gdCall = null; S.gout = 'picked'; syncSeg('gout', 'picked'); openGuide('calling'); return; }
     if (a === 'hear') { openGuide('result', { voice: true }); return; }
     if (a === 'listen') { S.glisten = !S.glisten; if (!S.glisten) speech.stop(); const b = $('.gd-listen') || $('.v11-c[data-gd="listen"]'); if (b) { b.classList.toggle('on', S.glisten); b.innerHTML = b.classList.contains('v11-c') ? lb11() : listenBtn(); hydrate(b); } return; }
     if (a === 'pickup') { if (gdCall && gdCall.status !== 'ended') gdCallEnd(true); snack('You’re on the call with Mom. I’ll step out.'); openGuide(gAfter(), { voice: true }); return; }
+    if (a === 'finish' && G14()) { openGuide('feedback'); snack('Instruction set for Mom’s calls.'); return; }
     if (a === 'finish') { const lbl = MOMRULE[S.momRule].label.toLowerCase(); gdLand(); snack(G11() ? 'Instruction set for Mom’s calls.' : `Instruction set. When Mom calls: ${lbl}.`); return; }
     if (a === 'land') { gdLand(); return; }
     if (a === 'retry7') { gdLand(); snack('Scheduled. I’ll call Mom at 7 PM.'); return; }
@@ -3061,7 +3203,8 @@ body{background:#0a0a0b;color:#eceef2}
     const to = gNext(gdCur); if (to) openGuide(to); else if (gdCur === 'calling') snack('You can move on once the call ends');
   }, { passive: true });
   /* ---------- 11 Dec · guided flow ---------- */
-  const G11 = () => S.ver === '11dec';
+  const G11 = () => S.ver !== '10dec';
+  const G14 = () => S.ver === '14dec';
   // a playful, generic visual (Equal calling Mom) instead of a contact photo, so there's never a grey placeholder
   const duoHTML = big => `<span class="duo${big ? ' big' : ''}" aria-hidden="true"><span class="orb"></span><span class="duo-link"><i></i><i></i><i></i></span><span class="duo-mom">👩🏽</span></span>`;
   const c11HTML = () => `<div class="hcard c11" data-k="mom" role="button" tabindex="0" aria-label="Say hi to Mom"><p class="c11-t">Say hi to Mom 👋</p><button class="c11-btn" type="button">${ic('call-fill')}Call Mom</button>${duoHTML()}<button class="hc-x" type="button" aria-label="Hide this card" data-x="mom">${ic('close')}</button></div>`;
@@ -3123,6 +3266,102 @@ body{background:#0a0a0b;color:#eceef2}
       return { h: `<p class="gd-kick" style="margin-top:10px">Last step</p><h2 class="gd-h">When Mom calls next time</h2><p class="gd-p">I’ve turned these on for her calls. Tap to change.</p><div class="gd-opts">${MOM11.map(x => `<button type="button" class="gd-opt" data-gdm="${x.k}" aria-pressed="${S.mom11.includes(x.k)}">${emo(x.emo)}<span><b>${x.label}</b><span>${x.do}</span></span>${ic('check')}</button>`).join('')}</div>`, f: `<button type="button" class="btn btn-ink" data-gd="finish">Set instruction</button>` };
     }
   };
+  /* ---------- 14 Dec · after the review with Rahul ---------- */
+  const YOU_IMG = ($('.bn img') || {}).src || IMGS.mom;
+  // Mom's real contact photo when there is one; otherwise the illustration from the You tab, never a grey placeholder
+  const momAv = (cls = '') => S.photo === 'none' ? `<img class="${cls} m14-ph fb" src="${YOU_IMG}" alt="">` : `<img class="${cls} m14-ph" src="${IMGS.mom}" alt="">`;
+  const pair14 = () => `<span class="duo big m14" aria-hidden="true"><span class="orb"></span><span class="duo-link"><i></i><i></i><i></i></span>${momAv('duo-mom')}</span>`;
+  const art14 = () => `<span class="mom-art" aria-hidden="true"><span class="mr a"></span><span class="mr b"></span>${momAv()}<span class="orb"></span></span>`;
+  const c14HTML = () => `<div class="hcard c11 c14" data-k="mom" role="button" tabindex="0" aria-label="Introduce Equal to Mom"><p class="c14-t">Introduce Equal to Mom</p><p class="c14-s">So you never miss her calls.</p><button class="c14-btn" type="button">${ic('call-fill')}Call Mom</button>${art14()}<button class="hc-x" type="button" aria-label="Hide this card" data-x="mom">${ic('close')}</button></div>`;
+  // Home after the flow: what the first card in the rail says
+  function momCard14(st) {
+    const ins = `<span class="mom-art" aria-hidden="true"><span class="mr a"></span><span class="mr b"></span><span class="ins14-ic">${ic('wand_shine')}</span></span>`;
+    if (st === 'g-unfinished') return { k: 'mom', cls: 'hc-mya-new hc-14', tag: 'One step left', t: 'Finish setting up', s: 'Set instructions for when Mom calls, so you never miss her call.', btn: ['wand_shine', 'Finish setting up', 'g-rule'], art: art14() };
+    if (['done', 'ntf-done', 'chat-done'].includes(st)) return { k: 'mom', cls: 'hc-mya-new hc-14', tag: 'Mom’s calls are set', t: 'Set up more calls', s: 'You can set instructions for deliveries, your bank and more.', btn: ['wand_shine', 'Set instructions', 'toast:Opens Instructions in your Profile'], art: ins };
+    if (st === 'dropped') return { k: 'mom', cls: 'hc-mya-new hc-14', tag: 'The line dropped', t: 'Trying Mom again', s: 'She heard who I am. I’ll call her once more in 5 minutes.', btn: ['call-fill', 'Try again now', 'toast:Calling Mom again'], art: art14() };
+    return null;
+  }
+  // Mom's calls: suggestions taken from what she said on the call, plus your own, plus her language
+  const MOM14 = [
+    { k: 'twice', emo: '🔁', label: 'If she calls twice, ring me', do: 'If she calls again within 10 minutes, keep ringing you', why: 'She said she keeps calling when you don’t pick up' },
+    { k: 'msg', emo: '📝', label: 'Take her message', do: 'If you can’t pick up, take her message and send it to you', why: 'She left you a message on this call' },
+    { k: 'greet', emo: '👋', label: 'Greet her by name', do: 'Start with “Namaste Aunty”, so she knows it’s me' }
+  ];
+  const LANG14 = [['hi', 'Hindi'], ['pa', 'Punjabi'], ['en', 'English']];
+  function momRule14HTML() {
+    const on = MOM14.filter(x => S.mom14.includes(x.k)).map(x => x.do).concat(S.m14custom);
+    const lang = (LANG14.find(l => l[0] === S.m14lang) || LANG14[0])[1];
+    return `<div class="ins-card ok" id="momRule"><div class="ins-in"><span class="ins-ic">${ic('check')}</span><div><b>Mom’s calls <span style="color:#007F36">· On</span></b><p class="ins-l">When</p><p>Mom calls you</p><p class="ins-l">Do</p>${on.map(d => `<p>${esc(d)}</p>`).join('')}<p>Talk to her in ${lang}</p></div></div><button type="button" class="mcta" data-go="toast:Opens Instructions in your Profile">${ic('edit')}Change</button></div>`;
+  }
+  const fbMore = () => !S.fb ? '' : S.fb <= 3 ? `<p class="fb-q">What could be better?</p><div class="fb-chips">${['Mom was confused', 'Too long', 'Sounded robotic', 'Wrong language', 'Something else'].map(t => `<button type="button" data-fbr>${t}</button>`).join('')}</div>` : `<p class="fb-ok">Glad it went well 💚</p>`;
+  const V14 = {
+    preview() {
+      const love = S.angle === 'love'; const first = OPEN[S.angle][0][1]; const inCall = gdCall && gdCall.status !== 'idle';
+      return {
+        h: `<div class="m14-hero">${pair14()}</div><h2 class="gd-h v11-h">Introduce Equal to Mom</h2><p class="gd-p">So she knows who’s picking up, and you never miss her calls again.</p>`
+          + `<div class="gd-card m14-say"><div class="m14-sayh"><b>How I’ll greet her</b><span>From your number</span></div>${audio('preview', Math.round(est(first) + .5))}<div class="say-meta"><button type="button" class="${love ? 'on' : ''}" data-gdangle="love">${emo('💚')}Missing you</button><button type="button" class="${love ? '' : 'on'}" data-gdangle="intro">${emo('👋')}Say hi</button><span class="on">${ic('check')}Hindi</span></div></div>`,
+        f: inCall ? `<button type="button" class="btn btn-ink" data-gd="calling">${ic('graphic_eq')}${gdCall.status === 'ended' ? 'See the call' : 'Back to the call'}</button>` : `<button type="button" class="btn btn-ink" data-gd="calling">${ic('call-fill')}Call Mom with Equal</button>`
+      };
+    },
+    calling() {
+      const c = gdCall; const ended = c.status === 'ended';
+      const lines = c.lines.length ? c.lines.map(gmHTML).join('') + (c.took ? '<span class="day">You joined the call</span>' : '') : `<p class="gd-wait">${ended ? 'Mom didn’t pick up.' : 'You’ll hear the call, with captions here.'}</p>`;
+      return {
+        h: `<div class="v11-stage m14" id="gdStage"><span class="pr"></span><span class="pr b"></span>${momAv('duo-mom')}<span class="orb st-orb"></span></div>`
+          + `<p class="gd-kick" style="margin-top:8px">${ended ? 'Your call with Mom' : 'Calling Mom'}</p><p class="gd-st" id="gdSt">${gdStatus()}</p>`
+          + `<div class="gd-conv" id="gdCap" aria-live="polite">${lines}</div>`,
+        f: ended ? `<button type="button" class="btn btn-ink" data-gd="${gAfter()}">Next</button>`
+          : `<div class="v11-acts" id="gdActs">${gdActsHTML()}</div><div class="v11-ctrl"><button type="button" class="v11-c${S.glisten ? ' on' : ''}" data-gd="listen">${lb11()}</button><button type="button" class="v11-c join" data-gd="pickup">${ic('call-fill')}Join call</button></div>`
+      };
+    },
+    yay() {
+      const c = gdCall; C = finishedCall(c && c.notes[0] ? c.notes[0] : undefined); if (c && c.took) C.took = true;
+      const secs = Math.round(recLines('call').reduce((a, l) => a + est(l.t) + .5, 0));
+      const cols = ['#B6F24A', '#FFC59E', '#fff', '#00B140', '#FFD54F'];
+      const conf = Array.from({ length: 30 }, (_, k) => `<i style="left:${(k * 37) % 100}%;background:${cols[k % 5]};animation-delay:${(k % 7) * .12}s;animation-duration:${2.2 + (k % 5) * .3}s"></i>`).join('');
+      const kick = c && c.late ? 'Earlier today · 11:40 AM' : c && c.took ? 'You joined the call' : 'Mom picked up';
+      const extra = c && c.notes.length ? ' ' + esc(c.notes.map(k => NOTES[k].sum).join(' ')) : '';
+      return {
+        h: `<div class="yay" aria-hidden="true">${conf}</div><p class="gd-kick" style="margin-top:14px">${kick}</p><h2 class="gd-h">You’ll never miss a call from Mom again 🎉</h2><p class="gd-p">She knows me now. When she calls and you’re busy, I’ll pick up.</p>`
+          + `<div class="gd-voice m14" id="gdVoice"><small>${momAv()}Mom’s message for you</small>${audio('g-mom', recSecs('g-mom'))}<p>“${REC['g-mom'][0][1]}”</p><button type="button" class="m14-call" data-go="toast:Opens the Phone app to call Mom">${ic('call-fill')}Call Mom</button></div>`
+          + `<button type="button" class="m14-sum" data-gd="sum"><span>Listen to full summary</span>${ic('chevron_right')}</button><div class="m14-sumbox" id="m14Sum" hidden><p>${S.angle === 'love' ? 'Told Mom you’re thinking of her' : 'Introduced myself to Mom'} and explained I pick up when you’re busy. She liked that she’ll always reach one of us.${extra}</p>${audio('call', secs)}</div>`,
+        f: `<button type="button" class="btn btn-ink" data-gd="rule">Next</button>`
+      };
+    },
+    rule() {
+      return {
+        h: `<p class="gd-kick" style="margin-top:10px">Last step</p><h2 class="gd-h">When Mom calls next time</h2><p class="gd-p">Picked from your call with her. Tap to change.</p>`
+          + `<div class="gd-opts">${MOM14.map(x => `<button type="button" class="gd-opt" data-gdm14="${x.k}" aria-pressed="${S.mom14.includes(x.k)}">${emo(x.emo)}<span><b>${x.label}</b><span>${x.do}</span>${x.why ? `<small class="why">${ic('wand_shine')}${x.why}</small>` : ''}</span>${ic('check')}</button>`).join('')}`
+          + S.m14custom.map(t => `<div class="gd-opt" aria-pressed="true">${emo('✍️')}<span><b>Your instruction</b><span>${esc(t)}</span></span>${ic('check')}</div>`).join('') + `</div>`
+          + `<button type="button" class="m14-add" data-gd="custom">${ic('edit')}Add your own instruction</button><div class="m14-custom" id="m14Custom" hidden><input type="text" placeholder="e.g. Tell her I’ll call back by 8" aria-label="Your instruction for Mom’s calls"><button type="button" data-gd="addcustom">Add</button></div>`
+          + `<p class="m14-sec">Her language</p><p class="m14-note">${ic('wand_shine')}She spoke Hindi on the call</p><div class="say-meta m14-lang">${LANG14.map(([k, l]) => `<button type="button" class="${S.m14lang === k ? 'on' : ''}" data-gdlang="${k}">${l}</button>`).join('')}</div>`,
+        f: `<button type="button" class="btn btn-ink" data-gd="finish">Set instruction</button><button type="button" class="btn btn-ghost" data-gd="later">Later</button>`
+      };
+    },
+    feedback() {
+      return {
+        h: `<p class="gd-kick" style="margin-top:10px">One quick question</p><h2 class="gd-h">How did that go?</h2><p class="gd-p">It helps me get better at calls like this.</p><div class="fb-row">${['😞', '🙁', '😐', '🙂', '😍'].map((e, i) => `<button type="button" class="fb-e${S.fb === i + 1 ? ' on' : ''}" data-fb="${i + 1}" aria-label="${i + 1} out of 5">${e}</button>`).join('')}</div><div id="fbMore">${fbMore()}</div>`,
+        f: `<button type="button" class="btn btn-ink" data-gd="fbdone"${S.fb ? '' : ' disabled'}>Done</button><button type="button" class="btn btn-ghost" data-gd="fbskip">Skip</button>`
+      };
+    }
+  };
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest && e.target.closest('#m14Custom')) { e.preventDefault(); gdAct('addcustom'); } });
+  const NOW14 = {
+    'card': ['Home · the Mom card (14 Dec)', 'n', 'Less green on Home: green stays on the Equal button, now centred between Chats and You, and on Call Mom. Equal’s avatar is a green mark on grey; the dots, times and unread counts are neutral, and the verified tick is blue. The Mom card is light, with her real contact photo and Equal beside her. Tap it to open the pre-call screen. Try No photo under Try a scenario for the fallback illustration.'],
+    'g-preview': ['Guided · 1 · Pre-call (14 Dec)', 'n', 'More visual, less text: Mom’s photo and Equal together, then one line on why it matters: introduce Equal to Mom, so you never miss her calls. How I’ll greet her plays as a voice note, with greeting and language in one row. The button says Call Mom with Equal.'],
+    'g-calling': ['Guided · 2 · The call (14 Dec)', 'n', 'Calmer than 11 Dec: the big waveform is gone, and the small live bar in the progress strip shows when someone is talking. The pulse round Mom is softer and doesn’t grow when she speaks. Contextual notes and Join call stay.'],
+    'g-yay': ['Guided · 3 · Celebration with her message (14 Dec)', 'n', 'About what you set up, not what Equal did: you’ll never miss a call from Mom again. Her message is the main card, voice first then her words, and since she asked for a call, Call Mom sits under it. The full summary is a secondary link. No timer. Back (top left) instead of Close.'],
+    'g-rule': ['Guided · 4 · Her instructions (14 Dec)', 'n', 'Its own screen. Suggestions come from the call: she said she keeps calling when you don’t pick up, so “If she calls twice, ring me”; she left a message, so “Take her message”. Add your own instruction in your words. Her language comes from the call (Hindi), with Punjabi and English to switch. Later leaves without setting it, and Home brings you back.'],
+    'g-feedback': ['Guided · 5 · Feedback (14 Dec)', 'n', 'Five emojis. 3 or lower asks what could be better, with quick picks; 4 or 5 just says thanks. Done or Skip lands in Mom’s chat, where her voice note now also comes before her words.'],
+    'chat-done': ['Mom’s chat · after the call (14 Dec)', 'n', 'Where the guided flow lands. The transcript, the summary and recording, then her message (voice first, then words), then her instructions as set. Back goes to Home, where Set up more calls is waiting.'],
+    'done': ['Home · after the flow (14 Dec)', 'n', 'Back from Mom’s chat, the first card in the rail is Set up more calls. It leads to Instructions in Profile, the module already in the app. Mom’s row shows the call.'],
+    'g-unfinished': ['Home · left before her instructions (14 Dec)', 'p', 'The user tapped Later, or left after the celebration. The Mom card says Finish setting up: set instructions for when Mom calls, so you never miss her call. It goes straight back to the instruction step.'],
+    'g-returned': ['Home · came back after the call (14 Dec)', 'p', 'The user didn’t watch the call live. The Mom card says Mom picked up, with the time it ended. Tap it: the guided flow opens at the celebration, not the call, so her message comes first. The celebration says when it happened.'],
+    'g-dropped': ['Guided · ending · the line dropped (14 Dec)', 'p', 'A new ending for a call that cuts out. Mom heard who I am, so the next try is easier. Try again now redials; otherwise I try once more in 5 minutes. The exact retry rules are still to confirm with Equal.'],
+    'chat-dropped': ['Mom’s chat · the line dropped (14 Dec)', 'p', 'The part of the call that happened, then my plan to try again in 5 minutes, with Try again now and I’ll call her myself.'],
+    'dropped': ['Home · the line dropped (14 Dec)', 'p', 'The Mom card says the line dropped and I’ll try again in 5 minutes, with Try again now.']
+  };
+  NOW14['g-done-home'] = NOW14.done;
   // the card expands into the pre-call screen and shrinks back when closed (Circle by CRED)
   let gdFrom = null;
   function scrRect(el) { const s = $('#screen').getBoundingClientRect(); const k = s.width / 360; const r = el.getBoundingClientRect(); return { x: (r.left - s.left) / k, y: (r.top - s.top) / k, w: r.width / k, h: r.height / k }; }
@@ -3178,7 +3417,7 @@ body{background:#0a0a0b;color:#eceef2}
     curView = id;
   }
   function setNow(k) {
-    const n = (S.ver === '11dec' && S.flow === 'guided' && NOW11[k]) || NOW[k]; if (!n) return;
+    const n = (G14() && S.flow === 'guided' && NOW14[k]) || (G11() && S.flow === 'guided' && NOW11[k]) || NOW[k]; if (!n) return;
     $('#nowName').textContent = n[0];
     const t = $('#nowTag'); const map = { c: ['cur', 'Reused as is'], n: ['new', 'New for this experiment'], p: ['prop', 'Proposal, needs a call'] }[n[1]];
     t.className = 'tag ' + map[0]; t.textContent = map[1];
@@ -3192,9 +3431,13 @@ body{background:#0a0a0b;color:#eceef2}
     closeGuide();
     if (k === 'guide' || k.startsWith('g-')) {
       S.flow = 'guided'; syncSeg('flow', 'guided'); stopCall(); C = null; hideNtf(); closeSheet(); stopPlayer(); S.state = 'card'; show('v-home'); $('#hScroll').scrollTop = 0;
-      const OUTJ = { 'g-noanswer': 'noanswer', 'g-hungup': 'hungup', 'g-noai': 'noai' };
+      const OUTJ = { 'g-noanswer': 'noanswer', 'g-hungup': 'hungup', 'g-noai': 'noai', 'g-dropped': 'dropped' };
       if (OUTJ[k]) S.gout = OUTJ[k]; else if (['g-result', 'g-rule', 'g-home-live'].includes(k)) S.gout = 'picked';
       syncSeg('gout', S.gout || 'picked'); renderCarousel(); renderRows();
+      if (G14() && k === 'g-result') k = 'g-yay';
+      if (k === 'g-done-home') { S.gout = 'picked'; syncSeg('gout', 'picked'); C = finishedCall(); S.state = 'done'; renderCarousel(); renderRows(); setNow(k); return; }
+      if (k === 'g-unfinished') { S.state = 'g-unfinished'; renderCarousel(); renderRows(); setNow(k); return; }
+      if (k === 'g-returned') { S.gout = 'picked'; syncSeg('gout', 'picked'); gdFakeEnded(); gdCall.late = true; S.state = 'g-home-live'; renderCarousel(); renderRows(); setNow(k); return; }
       if (k === 'g-sheet') { S.state = 'dismissed'; renderCarousel(); renderRows(); openNsh(); setNow('g-sheet'); return; }
       if (k === 'g-home-live') { openGuide('calling'); gdMinimize(); return; }
       openGuide(k === 'guide' ? 'preview' : OUTJ[k] ? 'result' : k.slice(2), { voice: true });
@@ -3213,7 +3456,7 @@ body{background:#0a0a0b;color:#eceef2}
     if (k === 'who-done') S.fam = { mom: 'sunita', dad: 'rajesh', sib: null, partner: null, grand: null };
     if (['done', 'chat-done', 'ntf-done'].includes(k) && (!C || !C.ended)) { stopCall(); C = finishedCall(); }
     S.state = k;
-    const homeStates = ['card', 'card-nomom', 'card-nofam', 'who', 'who-pick', 'who-done', 'dismissed', 'done', 'missed', 'hungup', 'noai', 'ntf-d0', 'ntf-done', 'ntf-payoff', 'preview', 'pick'];
+    const homeStates = ['dropped', 'card', 'card-nomom', 'card-nofam', 'who', 'who-pick', 'who-done', 'dismissed', 'done', 'missed', 'hungup', 'noai', 'ntf-d0', 'ntf-done', 'ntf-payoff', 'preview', 'pick'];
     if (homeStates.includes(k)) {
       show('v-home'); $('#hScroll').scrollTop = 0; renderCarousel(); renderRows();
       if (k === 'preview' || k === 'pick') openSheet(k);
@@ -3239,6 +3482,10 @@ body{background:#0a0a0b;color:#eceef2}
     const ns = e.target.closest('[data-nsh]'); if (ns) { if (ns.dataset.nsh === 'go') gdExpandFrom($('#nshCard')); else { $('#nsh').hidden = true; setNow('dismissed'); } return; }
     const gdb = e.target.closest('[data-gd]'); if (gdb) { gdAct(gdb.dataset.gd); return; }
     const gn = e.target.closest('[data-gdnote]'); if (gn) { gdNote(gn.dataset.gdnote); return; }
+    const g14 = e.target.closest('[data-gdm14]'); if (g14) { const k = g14.dataset.gdm14; S.mom14 = S.mom14.includes(k) ? S.mom14.filter(x => x !== k) : S.mom14.concat(k); g14.setAttribute('aria-pressed', String(S.mom14.includes(k))); return; }
+    const gl = e.target.closest('[data-gdlang]'); if (gl) { S.m14lang = gl.dataset.gdlang; $$('[data-gdlang]').forEach(b => b.classList.toggle('on', b === gl)); return; }
+    const fbb = e.target.closest('[data-fb]'); if (fbb) { S.fb = +fbb.dataset.fb; $$('[data-fb]').forEach(b => b.classList.toggle('on', b === fbb)); $('#fbMore').innerHTML = fbMore(); const d = $('[data-gd="fbdone"]'); if (d) d.disabled = false; return; }
+    const fr = e.target.closest('[data-fbr]'); if (fr) { fr.classList.toggle('on'); return; }
     const gmo = e.target.closest('[data-gdm]'); if (gmo) { const k = gmo.dataset.gdm; S.mom11 = S.mom11.includes(k) ? S.mom11.filter(x => x !== k) : S.mom11.concat(k); gmo.setAttribute('aria-pressed', String(S.mom11.includes(k))); return; }
     const gda = e.target.closest('[data-gdangle]'); if (gda) { if (gdCall && gdCall.status !== 'idle') { snack('The call has already started'); return; } S.angle = gda.dataset.gdangle; syncSeg('angle', S.angle); renderCarousel(); openGuide('preview'); return; }
     const gdo = e.target.closest('[data-gdopt]'); if (gdo) { setMomRule(gdo.dataset.gdopt, false); return; }
@@ -3299,7 +3546,7 @@ body{background:#0a0a0b;color:#eceef2}
   $('#ctBack').addEventListener('click', () => {
     stopPlayer();
     if (C && !C.ended) { S.state = 'home-live'; show('v-home'); renderCarousel(); renderRows(); setNow('home-live'); return; }
-    go({ 'chat-hungup': 'hungup', 'chat-missed': 'missed', 'chat-noai': 'noai' }[S.state] || 'done');
+    go({ 'chat-hungup': 'hungup', 'chat-missed': 'missed', 'chat-noai': 'noai', 'chat-dropped': 'dropped' }[S.state] || 'done');
   });
   $('#botBack').addEventListener('click', () => {
     stopPlayer(); $('#pop').hidden = true; if (curBot) S.bots[curBot].justSet = false;
@@ -3313,30 +3560,32 @@ body{background:#0a0a0b;color:#eceef2}
     const n = b.parentElement.dataset.seg;
     if (n === 'exp') { S.exp = b.dataset.v; syncExp(); go(S.exp === 'bots' ? 'b-home' : 'card'); return; }
     S[n] = b.dataset.v; syncSeg(n, b.dataset.v);
+    if (n === 'photo') { if (!$('#gd').hidden && gdCur) openGuide(gdCur); else renderCarousel(); return; }
     if (n === 'flow') { S.exp = 'out'; syncExp(); go('card'); return; }
     if (n === 'gout') { S.exp = 'out'; syncExp(); go('g-preview'); return; }
     if (curView === 'v-home') { renderCarousel(); if ($('#mya').classList.contains('is-on') && S.state === 'preview') openSheet('preview'); }
   }));
-  $('#btnReset').addEventListener('click', () => { stopCall(); C = null; S = { ver: S.ver, mom11: ['greet', 'msg', 'lang'], angle: 'love', flow: S.ver === '11dec' ? 'guided' : 'chat', momRule: 'ring', gout: 'picked', glisten: true, pos: 'first', state: 'card', listen: false, exp: 'out', bots: BOTS0(), bstate: 'd0', order: ['del', 'spam', 'fam'], fam: { mom: null, dad: null, sib: null, partner: null, grand: null }, famKnown: true }; syncExp(); syncSeg('angle', 'love'); syncSeg('flow', S.flow); syncSeg('gout', 'picked'); syncSeg('pos', 'first'); go('card'); });
+  $('#btnReset').addEventListener('click', () => { stopCall(); C = null; S = { ver: S.ver, photo: 'has', mom14: ['twice', 'msg', 'greet'], m14lang: 'hi', m14custom: [], fb: 0, mom11: ['greet', 'msg', 'lang'], angle: 'love', flow: S.ver !== '10dec' ? 'guided' : 'chat', momRule: 'ring', gout: 'picked', glisten: true, pos: 'first', state: 'card', listen: false, exp: 'out', bots: BOTS0(), bstate: 'd0', order: ['del', 'spam', 'fam'], fam: { mom: null, dad: null, sib: null, partner: null, grand: null }, famKnown: true }; syncExp(); syncSeg('angle', 'love'); syncSeg('flow', S.flow); syncSeg('gout', 'picked'); syncSeg('pos', 'first'); syncSeg('photo', 'has'); go('card'); });
 
   function fit() {
     const dev = $('#device'); const stage = $('#stage');
-    const sc = Math.min(1, (window.innerHeight - 42) / 841, (stage.clientWidth || window.innerWidth) / 404);
-    dev.style.transform = `scale(${sc})`; stage.style.height = Math.ceil(841 * sc) + 'px';
+    const sc = Math.min(1, (window.innerHeight - 42) / 820, (stage.clientWidth || window.innerWidth) / 380);
+    dev.style.transform = `scale(${sc})`; stage.style.height = Math.ceil(820 * sc) + 'px';
   }
   /* ---------- Versions: each review round gets its own entry; the code checks S.ver where a version behaves differently ---------- */
   const VERS = {
+    '14dec': 'Changes from the 14 Dec review with Rahul: less green on Home and a centred Equal button; a more visual opening with Mom’s photo; a calmer call; a celebration that carries her message, then her instructions from the call, then feedback; and the follow-through on Home.',
     '10dec': 'Changes from the 10 Dec PLG designs review, plus the comments on 11 Dec morning: chat-native and guided flows, the guided walkthrough with listening in, endings and mid-call Home.',
     '11dec': 'Changes from the 11 Dec review with Raghav and Prathyusha, on the guided flow only (chat-native is as on 10 Dec): a lighter card that expands into the pre-call screen, the call as the centrepiece, a first-call celebration, contextual defaults for Mom’s calls, and a bolder look.'
   };
   function setVer(v) {
-    S.ver = VERS[v] ? v : '11dec'; document.body.dataset.ver = S.ver; $('#verSel').value = S.ver; $('#verNote').textContent = VERS[S.ver];
-    S.flow = S.ver === '11dec' ? 'guided' : 'chat'; syncSeg('flow', S.flow);
-    try { localStorage.setItem('eq-proto-ver', S.ver); } catch (e) { /* ignore */ }
+    S.ver = VERS[v] ? v : '14dec'; document.body.dataset.ver = S.ver; $('#verSel').value = S.ver; $('#verNote').textContent = VERS[S.ver];
+    S.flow = S.ver !== '10dec' ? 'guided' : 'chat'; syncSeg('flow', S.flow);
+    try { localStorage.setItem('eq-proto-ver-14', S.ver); } catch (e) { /* ignore */ }
   }
   $('#verSel').addEventListener('change', e => { setVer(e.target.value); stopCall(); C = null; go(S.exp === 'bots' ? 'b-home' : 'card'); });
-  let savedVer = null; try { savedVer = localStorage.getItem('eq-proto-ver'); } catch (e) { /* ignore */ }
-  setVer(savedVer || '11dec');
+  let savedVer = null; try { savedVer = localStorage.getItem('eq-proto-ver-14'); } catch (e) { /* ignore */ }
+  setVer(savedVer || '14dec');
   hydrate(); syncExp(); fit(); window.addEventListener('resize', fit);
   const start = (location.hash || '').slice(1);
   go(NOW[start] ? start : 'card');
