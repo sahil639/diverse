@@ -255,3 +255,43 @@
 .ap-sugg .hi { background: rgba(0,177,64,.16); }
 .ap-sugg span:not(.k):not(.hi) { background: rgba(0,0,0,.06); border-color: transparent; color: #111; }
 .ap-bub.out { background: #dff5d0; }
+
+/* ───── Live Activity card in the 04 · Glow style: graphite card, breathing glow from the bottom, Doto timer, keys ───── */
+.la.gl { --g: #9be22d; --t: #c9f955; width: 371px; min-height: 160px; padding: 14px; gap: 10px; border-radius: 26px; isolation: isolate;
+  background: linear-gradient(180deg, #25262a, #111214); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), 0 12px 32px rgba(0,0,0,.35); color: #ecedef; }
+.la.gl[data-tone="amber"] { --g: #ffb547; --t: #ffc97a; }
+.la.gl[data-tone="red"] { --g: #ff5a4c; --t: #ff7a6e; }
+.la.gl[data-tone="grey"] { --g: #6b6f78; --t: #8a8d93; }
+.gl-glow { position: absolute !important; z-index: -1 !important; left: 10%; right: -10%; bottom: -78px; height: 120px; border-radius: 50%;
+  background-color: var(--g); opacity: .5; filter: blur(38px); animation: breathe 3.2s ease-in-out infinite; pointer-events: none; }
+.gl-glow::before { content: ""; position: absolute; left: -60%; top: 10px; width: 50%; height: 80%; border-radius: 50%; background: inherit; opacity: .7; }
+.la.gl[data-tone="grey"] .gl-glow { opacity: .28; animation: none; }
+.gl-head { display: flex; align-items: center; gap: 9px; min-height: 22px; }
+.gl-dots { display: inline-grid; grid-template-columns: repeat(3, 5px); column-gap: 2px; row-gap: 3.3px; flex: none; }
+.gl-dots i { width: 5px; height: 5px; border-radius: 50%; background: #c9f955; }
+.gl-name { min-width: 0; font-size: 14px; color: #ecedef; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gl-chip { flex: none; height: 20px; padding: 0 8px; display: inline-flex; align-items: center; border-radius: 7px; font-size: 11px; font-weight: 500; color: #c9ccd3; background: rgba(255,255,255,.08); }
+.gl-chip.amber { color: #ffc97a; background: rgba(255,181,71,.14); } .gl-chip.red { color: #ff9a8f; background: rgba(255,106,92,.14); } .gl-chip.lime { color: #d6ff7a; background: rgba(201,249,85,.13); }
+.gl-right { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 8px; }
+.gl-time { font-family: "Doto", ui-monospace, monospace; font-weight: 900; font-size: 13px; letter-spacing: .02em; color: var(--t); font-variant-numeric: tabular-nums; }
+.gl-tag { font-size: 12px; font-weight: 500; color: var(--t); }
+.gl-tag.amber { color: #ffc97a; } .gl-tag.red { color: #ff7a6e; } .gl-tag.grey { color: #8a8d93; } .gl-tag.lime { color: #c9f955; }
+.gl-sum { margin: 0; font-size: 16px; line-height: 22px; font-weight: 500; color: #d9dbdf; letter-spacing: -.005em; }
+.gl-body { margin: -4px 0 0; font-size: 13px; line-height: 1.4; color: #8a8d93; }
+.gl-row { display: flex; gap: 8px; margin-top: auto; }
+.gl-key { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 40px; padding: 0 14px; min-width: 0;
+  border: 0; border-radius: 14px; cursor: pointer; white-space: nowrap; font: 500 13px/1.2 "DM Sans", var(--font); color: #ecedef;
+  background: linear-gradient(180deg, #2c2d31, #1c1d20); box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 2px 2px rgba(0,0,0,.5); }
+.gl-key > span { overflow: hidden; text-overflow: ellipsis; }
+.gl-key.grow { flex: 1; }
+.gl-key.p { font-weight: 600; color: #111214; background: linear-gradient(180deg, #d7ff72, #b4e53a); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 2px 6px rgba(155,226,45,.25); }
+.gl-key.r { color: #ff9a8f; }
+.gl-key.l { background: none; box-shadow: none; color: var(--t); padding: 0 6px; }
+.gl-key .gi { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.gl-key[data-to] { animation: glHint 2.4s ease-out infinite; }
+@keyframes glHint { 0% { outline: 0 solid rgba(201,249,85,.45); outline-offset: 0; } 70%, 100% { outline: 6px solid rgba(201,249,85,0); outline-offset: 2px; } }
+.gl-foot { border-top-color: rgba(255,255,255,.08); margin-top: 0; }
+@keyframes breathe { 50% { opacity: .38; transform: translateX(-12px); } }
+/* inside the expanded Dynamic Island: the Island stays black, the card's surface and glow step back */
+.fl-isl.expanded .la.gl { background: none; box-shadow: none; padding: 0; min-height: 0; }
+.fl-isl.expanded .gl-glow { display: none; }

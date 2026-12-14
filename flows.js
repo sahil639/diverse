@@ -36,23 +36,32 @@
   const tone = (t) => (/amber|orange|yellow/i.test(t || '') ? 'amber' : /red/i.test(t || '') ? 'red' : /grey|gray|muted|dim/i.test(t || '') ? 'grey' : /lime|green/i.test(t || '') ? 'lime' : /white/i.test(t || '') ? 'white' : '');
   const icon = (name) => (/refresh/i.test(name || '') ? '<img src="assets/flows/refresh.svg" alt="" />' : /phone|call|takeover|pick/i.test(name || '') ? `<img src="${IMG.call}" alt="" />` : '');
 
-  function btn(b, st) {
+  const SVG = {
+    phone: '<svg class="gi" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+    mic: '<svg class="gi" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>',
+    refresh: '<svg class="gi" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg>',
+  };
+  const gicon = (name) => (/refresh|retry/i.test(name || '') ? SVG.refresh : /voice|instruct|mic|speak/i.test(name || '') ? SVG.mic : /phone|call|takeover|pick/i.test(name || '') ? SVG.phone : '');
+  function btn(b, st, only) {
     const to = linkFor(st, b.label);
-    const style = /filled|solid/i.test(b.style || '') ? ' filled' : /dark|grey|secondary|ghost|outline-white/i.test(b.style || '') ? ' dark' : /red/i.test(b.style || '') ? ' red' : /link|text/i.test(b.style || '') ? ' link' : '';
-    return `<button type="button" class="la-btn${style}${b.wide ? ' wide' : ''}"${to ? ` data-to="${to}"` : ''}>${icon(b.icon || b.label)}${esc(b.label)}</button>`;
+    const s = b.style || '';
+    const kind = /link|text/i.test(s) ? ' l' : /red/i.test(s) ? ' r' : /dark|grey|secondary|ghost|outline-white/i.test(s) ? '' : ' p';
+    return `<button type="button" class="gl-key${kind}${only || kind === ' p' ? ' grow' : ''}"${to ? ` data-to="${to}"` : ''}>${gicon(b.icon || b.label)}<span>${esc(b.label)}</span></button>`;
   }
 
   function card(v, st) {
-    const t = tone(v.statusTone || v.tone);
-    const right = v.badge ? `<span class="la-badge ${tone(v.badgeTone || v.statusTone)}">${esc(v.badge)}</span>` : `<span class="la-logo"><img class="ic" src="${IMG.logoIc}" alt="" /><img class="wd" src="${IMG.logoWd}" alt="equal ai" /></span>`;
-    const timer = v.timer ? `<span class="la-timer"><span class="la-sig"><i></i><i></i><i></i></span>${esc(v.timer)}</span>` : '';
-    const chip = v.chip ? `<span class="la-chip ${tone(v.chipTone)}">${esc(v.chip)}</span>` : '';
-    return `<div class="la" data-tone="${tone(v.glow || v.statusTone)}">
-      <span class="la-glow t"><img src="${IMG.glow}" alt="" /></span><span class="la-glow b"><img src="${IMG.glow}" alt="" /></span>
-      <div class="la-head"><div class="la-who">${avatar(v.avatar)}<div class="la-id"><span class="la-name">${esc(v.name)}</span>${timer || chip ? `<span class="la-meta">${timer}${chip}</span>` : ''}</div></div>${right}</div>
-      ${v.status ? `<div class="la-status ${t}">${esc(v.status)}</div>` : ''}
-      ${v.body ? `<div class="la-body">${esc(v.body)}</div>` : ''}
-      ${(v.buttons || []).length ? `<div class="la-btns">${v.buttons.map((b) => btn(b, st)).join('')}</div>` : ''}
+    const g = tone(v.glow || v.statusTone || v.badgeTone);
+    const dots = '<span class="gl-dots"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+    const chip = v.chip ? `<span class="gl-chip ${tone(v.chipTone)}">${esc(v.chip)}</span>` : '';
+    const badge = v.badge ? `<span class="gl-tag ${tone(v.badgeTone || v.statusTone)}">${esc(v.badge)}</span>` : '';
+    const timer = v.timer ? `<span class="gl-time">${esc(v.timer)}</span>` : '';
+    const bs = v.buttons || [];
+    return `<div class="la gl" data-tone="${g}">
+      <span class="gl-glow"></span>
+      <div class="gl-head">${dots}<span class="gl-name">${esc(v.name || '')}</span>${chip}<span class="gl-right">${badge}${timer}</span></div>
+      ${v.status ? `<p class="gl-sum ${tone(v.statusTone)}">${esc(v.status)}</p>` : ''}
+      ${v.body ? `<p class="gl-body">${esc(v.body)}</p>` : ''}
+      ${bs.length ? `<div class="gl-row">${bs.map((b) => btn(b, st, bs.length === 1)).join('')}</div>` : ''}
       ${foot(v.footer || v.foot)}
     </div>`;
   }
@@ -62,7 +71,7 @@
     const text = typeof f === 'string' ? f : f.text;
     if (!text) return '';
     const on = /ongoing|lime/i.test(typeof f === 'string' ? f : `${f.color || ''} ${text}`);
-    return `<div class="la-foot${on ? ' on' : ''}"><span>${esc(text)}</span><img src="assets/flows/indicator-${on ? 'ongoing' : 'pending'}.svg" alt="" /></div>`;
+    return `<div class="la-foot gl-foot${on ? ' on' : ''}"><span>${esc(text)}</span><img src="assets/flows/indicator-${on ? 'ongoing' : 'pending'}.svg" alt="" /></div>`;
   }
   function island(v, st) {
     const t = tone(v.tone);
