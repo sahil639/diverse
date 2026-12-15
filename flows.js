@@ -41,6 +41,24 @@
     mic: '<svg class="gi" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>',
     refresh: '<svg class="gi" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg>',
   };
+  SVG.spark = '<svg class="gi" viewBox="0 0 24 24"><path d="M12 3.5l1.6 4.4 4.4 1.6-4.4 1.6L12 15.5l-1.6-4.4L6 9.5l4.4-1.6z"/></svg>';
+  SVG.check = '<svg class="gi" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  SVG.stop = '<svg class="gi" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5" fill="currentColor" stroke="none"/></svg>';
+  /* contextual actions: what Equal suggests you tell the caller right now, from the call so far. iOS shows the first; Android stacks them */
+  const NUDGES = {
+    'incoming:picks-up-unknown-memory': ['Ask them to text me instead'],
+    'incoming:picks-up-saved-declined': ['I’ll call back in 10 minutes', 'Ask what it’s about'],
+    'incoming:in-progress-reason-found': ['Not interested, thanks', 'Remove my number'],
+    'incoming:patch-rejected-failed': ['Ask them to email the details', 'Not interested, thanks'],
+    'incoming:muted': ['Not interested, thanks', 'Unmute this caller'],
+    'incoming:picks-up-urgent': ['Tell her I’ll call right back', 'Ask which appointment'],
+    'incoming:instruction-applied': ['Ask for a photo of the parcel', { text: 'Leave it with the watchman', done: true }],
+    'outgoing:needs-decision': ['Okay to pay the ₹300 fee', 'Ask them to waive the fee'],
+    'outgoing:in-progress-answered': ['Ask for an earlier slot'],
+    'outgoing:patch-rejected-or-failed': ['Keep looking for a slot'],
+  };
+  const nudgesFor = (st) => (NUDGES[`${flowKey}:${st && st.id}`] || []).map((n) => (typeof n === 'string' ? { text: n } : n));
+  let plat = 'ios';
   const gicon = (name) => (/refresh|retry/i.test(name || '') ? SVG.refresh : /voice|instruct|mic|speak/i.test(name || '') ? SVG.mic : /phone|call|takeover|pick/i.test(name || '') ? SVG.phone : '');
   function btn(b, st, only) {
     const to = linkFor(st, b.label);
@@ -56,14 +74,34 @@
     const badge = v.badge ? `<span class="gl-tag ${tone(v.badgeTone || v.statusTone)}">${esc(v.badge)}</span>` : '';
     const timer = v.timer ? `<span class="gl-time">${esc(v.timer)}</span>` : '';
     const bs = v.buttons || [];
-    return `<div class="la gl" data-tone="${g}">
+    const live = bs.some((b) => /takeover|pick ?up/i.test(b.label || '')), stale = bs.some((b) => /refresh/i.test(b.label || ''));
+    const acts = live || stale ? liveActs(st, stale) : (bs.length ? `<div class="gl-row">${bs.map((b) => btn(b, st, bs.length === 1)).join('')}</div>` : '');
+    return `<div class="la gl${plat === 'android' ? ' gl-a' : ''}" data-tone="${g}">
       <span class="gl-glow"></span>
       <div class="gl-head">${dots}<span class="gl-name">${esc(v.name || '')}</span>${chip}<span class="gl-right">${badge}${timer}</span></div>
       ${v.status ? `<p class="gl-sum ${tone(v.statusTone)}">${esc(v.status)}</p>` : ''}
       ${v.body ? `<p class="gl-body">${esc(v.body)}</p>` : ''}
-      ${bs.length ? `<div class="gl-row">${bs.map((b) => btn(b, st, bs.length === 1)).join('')}</div>` : ''}
+      ${acts}
       ${foot(v.footer || v.foot)}
     </div>`;
+  }
+
+  /* every live call card carries the same three things: Pick up (join the call), Instruct via voice (hold the mic and tell Equal),
+     and the contextual action Equal suggests. Stale cards add Refresh. Pick up is a dark key, the mic the green one */
+  function liveActs(st, stale) {
+    const to = linkFor(st, 'takeover') || linkFor(st, 'pick');
+    const nudges = nudgesFor(st);
+    const pick = (label) => `<button type="button" class="gl-key pk${label ? '' : ' ic'}" data-act="pickup"${to ? ` data-to="${to}"` : ''} aria-label="Pick up">${SVG.phone}${label ? '<span>Pick up</span>' : ''}</button>`;
+    const mic = (label) => `<button type="button" class="gl-key p mic${label ? ' grow' : ' ic'}" data-act="mic" aria-label="Instruct via voice">${SVG.mic}${label ? '<span>Instruct via voice</span>' : ''}</button>`;
+    const nudge = (n, i) => `<button type="button" class="gl-key nudge${n.done ? ' done' : ''}" data-act="nudge" data-i="${i}">${n.done ? SVG.check : SVG.spark}<span>${esc(n.text)}</span></button>`;
+    const refresh = `<button type="button" class="gl-key grow" data-act="refresh"${linkFor(st, 'refresh') ? ` data-to="${linkFor(st, 'refresh')}"` : ''}>${SVG.refresh}<span>Refresh</span></button>`;
+    if (plat === 'android') {
+      const stack = nudges.length ? `<div class="gl-stack">${nudges.map(nudge).join('')}</div>` : '';
+      return `${stack}<div class="gl-row">${stale ? refresh + pick() + mic() : pick(true) + mic(true)}</div>`;
+    }
+    const i = Math.max(0, nudges.findIndex((n) => !n.done));
+    const mid = stale ? refresh : nudges.length ? nudge(nudges[i], i).replace('gl-key nudge', 'gl-key nudge grow') : '';
+    return `<div class="gl-row">${mid ? pick() + mid + mic() : pick() + mic(true)}</div>`;
   }
 
   function foot(f) {
@@ -173,6 +211,44 @@
     return shell(`<div class="wall"></div>${isl.length ? '' : status()}${homeScreen(badge)}${isl.map((v) => island(v, st)).join('')}${top}${note}${kb ? KB : ''}`);
   }
 
+  /* ── Android (Pixel): the Live Activity becomes a Live Update. Lock screen: the card pinned on top of the notifications.
+     Unlocked: the compact island becomes a status-bar chip; the expanded island and banners drop in as heads-up cards. ── */
+  const DROID_APPS = [['Play Store', 'google-play-icon'], ['YouTube', 'youtube-icon'], ['Maps', 'google-maps'], ['Gmail', 'google-gmail'], ['Calendar', 'google-calendar']];
+  const DROID_DOCK = ['whatsapp-icon', 'chrome', 'google-photos', 'spotify-icon', 'equal'];
+  const dIcons = `<span class="fd-icons"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 13.5 15.2 4.3A11.6 11.6 0 0 0 8 1.8 11.6 11.6 0 0 0 .8 4.3z"/></svg><svg viewBox="0 0 16 16"><path fill="currentColor" d="M14.5 1.5v13h-13z"/></svg><svg viewBox="0 0 10 16" class="bat"><rect x="1" y="2" width="8" height="13" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.4" y="6" width="5.2" height="7.6" rx=".6" fill="currentColor"/></svg></span>`;
+  const dShell = (inner, cls = '') => `<div class="fd"><img class="fd-frame" src="assets/mock-pixel.webp" alt="" /><div class="fd-scr ${cls}"><div class="fd-wall"></div>${inner}<i class="fd-cam"></i><i class="fd-nav"></i></div></div>`;
+  const dStatus = (chip = '') => `<div class="fd-st"><span>9:41</span>${chip}${dIcons}</div>`;
+  function dChip(v) {
+    if (!v) return '';
+    const t = tone(v.tone);
+    if (v.mode === 'minimal') return `<span class="fd-chip" data-tone="${t}"><img src="${IMG.logoLime}" alt="" /></span>`;
+    const text = /logo|equal/i.test(v.trailing || '') ? '' : (v.trailing || '');
+    return `<span class="fd-chip" data-tone="${t}"><img src="${IMG.logoLime}" alt="" />${text ? `<b>${esc(text)}</b>` : ''}</span>`;
+  }
+  function droidLock(vs, st, empty) {
+    const parts = vs.map((v, i) => (i && v.kind === 'card' && vs[i - 1].kind === 'card' ? `<span class="fl-or">${v.seq ? 'then ↓' : 'or'}</span>` : '') + visualHTML(v, st));
+    const kb = vs.some((v) => v.kind === 'reply' && v.keyboard);
+    const body = parts.length ? `<div class="fd-stack">${parts.join('')}</div>` : (empty ? `<div class="fl-empty">${esc(empty)}</div>` : '');
+    return dShell(`${dStatus()}<div class="fd-lock"><div class="fd-date">Thu, 11 Dec</div><div class="fd-time">9:41</div></div>${body}${kb ? KB : '<div class="fd-lockb"><span></span><span></span></div>'}`, 'lock');
+  }
+  function droidOpen(vs, st, empty, badge) {
+    const scr = vs.find((v) => v.kind === 'screen');
+    if (scr) return dShell(screen(scr), 'app');
+    const isls = vs.filter((v) => v.kind === 'island');
+    const exp = isls.find((v) => v.mode === 'expanded');
+    const chipV = isls.find((v) => v.mode !== 'expanded') || exp;
+    const rest = vs.filter((v) => v.kind !== 'island' && v.kind !== 'badge');
+    const heads = (exp ? [{ ...exp, ...(exp.card || {}), kind: 'card' }] : []).concat(rest);
+    const kb = rest.some((v) => v.kind === 'reply' && v.keyboard);
+    const top = heads.length ? `<div class="fd-stack top">${heads.map((v) => visualHTML(v, st)).join('')}</div>` : '';
+    const note = !chipV && !heads.length && empty ? `<div class="fl-empty">${esc(empty)}</div>` : '';
+    const home = `<div class="fd-home"><div class="fd-glance"><b>Thursday, Dec 11</b><span>24°C</span></div>
+      <div class="fd-apps">${DROID_APPS.map(([n, f]) => `<span class="fd-app"><i><img src="assets/apps/${f}.svg" alt="" /></i><b>${n}</b></span>`).join('')}</div>
+      <div class="fd-dock">${DROID_DOCK.map((f) => `<span class="fd-app"><i${f === 'equal' ? ' class="eq"' : ''}><img src="${f === 'equal' ? IMG.app : `assets/apps/${f}.svg`}" alt="" />${f === 'equal' && badge ? `<em>${esc(badge)}</em>` : ''}</i></span>`).join('')}</div>
+      <div class="fd-search"><img src="assets/apps/google-icon.svg" alt="" /></div></div>`;
+    return dShell(`${dStatus(dChip(chipV))}${home}${top}${note}${kb ? KB : ''}`);
+  }
+
   /* where each visual goes: the Locked phone or the Unlocked one */
   function split(st) {
     const lock = [], open = [];
@@ -212,16 +288,21 @@
     $('#flowIntro').textContent = flow.intro || '';
     $('#flowNav').innerHTML = flow.groups.map((g) => `<section class="fl-grp"><h3>${esc(g.title)}</h3><ol>${g.states.map((s) => `<li><button type="button" class="fl-st" data-id="${s.id}"><i class="fl-tdot ${esc((s.tiers || [])[0] || '')}"></i>${esc(s.title)}</button></li>`).join('')}</ol></section>`).join('');
     const isMsg = flowKey === 'messages';
-    $('#capLock').textContent = isMsg ? 'Locked' : 'Locked · Lock Screen';
-    $('#capOpen').textContent = isMsg ? 'Unlocked' : 'Unlocked · Dynamic Island';
+    const droid = plat === 'android';
+    $('#capLock').textContent = isMsg ? 'Locked' : droid ? 'Locked · Live Update on the lock screen' : 'Locked · Lock Screen';
+    $('#capOpen').textContent = isMsg ? 'Unlocked' : droid ? 'Unlocked · status-bar chip and heads-up' : 'Unlocked · Dynamic Island';
+    document.querySelectorAll('.fl-plat button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.plat === plat)));
   }
 
   function show(i) {
     idx = Math.max(0, Math.min(order.length - 1, i));
     const st = order[idx];
     const { lock, open, lockNote, openNote, badge } = split(st);
-    $('#lockPhone').innerHTML = lockPhone(lock, st, lockNote);
-    $('#openPhone').innerHTML = openPhone(open, st, openNote, badge);
+    const droid = plat === 'android';
+    $('#lockPhone').innerHTML = droid ? droidLock(lock, st, lockNote) : lockPhone(lock, st, lockNote);
+    $('#openPhone').innerHTML = droid ? droidOpen(open, st, openNote, badge) : openPhone(open, st, openNote, badge);
+    const liveCard = (st.visuals || []).some((v) => (v.kind === 'card' || (v.kind === 'island' && v.mode === 'expanded')) && [...(v.buttons || []), ...((v.card || {}).buttons || [])].some((b) => /takeover|refresh/i.test(b.label || '')));
+    const ns = nudgesFor(st);
     document.querySelectorAll('.fl-st').forEach((b) => b.setAttribute('aria-current', b.dataset.id === st.id ? 'true' : 'false'));
     const cur = document.querySelector('.fl-st[aria-current="true"]'); if (cur) cur.scrollIntoView({ block: 'nearest' });
     const map = byId();
@@ -232,6 +313,11 @@
       <h2 class="fl-title">${esc(st.title)}</h2>
       ${(st.tiers || []).length ? `<div class="fl-tiers">${st.tiers.map((t) => `<span class="tier ${t}">${TIER[t] || t}</span>`).join('')}</div>` : ''}
       ${st.desc ? `<p class="fl-desc">${esc(st.desc)}</p>` : ''}
+      ${liveCard ? `<span class="fx-k">On the card</span><ul class="fl-acts">
+        <li><b>Pick up</b> joins you to the call; Equal steps out.</li>
+        <li><b>Instruct via voice</b>: tap the mic and tell Equal what to say. The card turns blue while it listens, then confirms it was sent.</li>
+        ${ns.length ? `<li><b>Equal suggests</b> ${ns.map((n) => `“${esc(n.text)}”${n.done ? ' (used)' : ''}`).join(', ')}. ${droid ? 'Android stacks every suggestion.' : 'iOS has room for one; the rest wait their turn.'}</li>` : '<li><b>No suggestion yet</b>: Equal adds one as soon as it knows what the call is about.</li>'}
+      </ul>` : ''}
       ${(st.captions || []).length ? `<ul class="fl-capts">${st.captions.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
       ${nexts.length ? `<span class="fx-k">What happens next</span><div class="fl-next">${nexts.map((t) => `<button type="button" class="fx-go" data-to="${t.to}"><small>${esc(t.label || 'Then')}</small><span>${esc(map[t.to].title)}</span></button>`).join('')}</div>` : ''}
       ${prevs.length ? `<span class="fx-k">Comes from</span><div class="fl-next">${prevs.map((t) => `<button type="button" class="fx-go" data-to="${t.from}"><small>${esc(t.label || '')}</small><span>${esc(map[t.from].title)}</span></button>`).join('')}</div>` : ''}
@@ -239,7 +325,7 @@
       ${flow.legendNote ? `<p class="fl-note">${esc(flow.legendNote)}</p>` : ''}`;
     $('#stateCount').textContent = `${idx + 1} / ${order.length}`;
     $('#prevBtn').disabled = idx === 0; $('#nextBtn').disabled = idx === order.length - 1;
-    try { history.replaceState(null, '', `#${flowKey}/${st.id}`); } catch (e) { /* ignore */ }
+    try { history.replaceState(null, '', `#${flowKey}/${st.id}${plat === 'android' ? '/android' : ''}`); } catch (e) { /* ignore */ }
     fit();
   }
   const goId = (id) => { const i = order.findIndex((s) => s.id === id); if (i >= 0) show(i); };
@@ -251,7 +337,30 @@
     });
   }
 
+  /* the card responds: a suggestion you tap is sent and stays ticked; the mic listens (blue), then confirms */
+  function onAct(k) {
+    const card = k.closest('.la.gl'); if (!card) return false;
+    const act = k.dataset.act;
+    if (act === 'nudge' && !k.classList.contains('done')) { k.classList.add('done'); k.querySelector('.gi').outerHTML = SVG.check; k.insertAdjacentHTML('beforeend', '<em>Sent</em>'); return true; }
+    if (act === 'mic') {
+      const sum = card.querySelector('.gl-sum');
+      if (!card.classList.contains('rec')) {
+        card.classList.add('rec'); card._tone = card.dataset.tone; card.dataset.tone = 'blue';
+        if (sum) { sum._t = sum.textContent; sum.innerHTML = '<span class="gl-you">You:</span> Tell them to leave it with the watchman<i class="gl-caret"></i>'; }
+        k.querySelector('.gi').outerHTML = SVG.stop; const l = k.querySelector('span'); if (l) l.textContent = 'Stop and send';
+      } else {
+        card.classList.remove('rec'); card.dataset.tone = card._tone || '';
+        if (sum) sum.innerHTML = `${SVG.check}<span>Sent to Equal. It’ll pass it on.</span>`;
+        k.querySelector('.gi').outerHTML = SVG.mic; const l = k.querySelector('span'); if (l) l.textContent = 'Instruct via voice';
+        setTimeout(() => { if (sum && sum._t && !card.classList.contains('rec')) sum.textContent = sum._t; }, 2600);
+      }
+      return true;
+    }
+    return false;
+  }
   document.addEventListener('click', (e) => {
+    const k = e.target.closest('[data-act]'); if (k && !k.dataset.to && onAct(k)) return;
+    const pl = e.target.closest('.fl-plat button'); if (pl) { plat = pl.dataset.plat; setFlow(flowKey); show(idx); return; }
     const t = e.target.closest('[data-to]'); if (t) { goId(t.dataset.to); return; }
     const s = e.target.closest('.fl-st'); if (s) goId(s.dataset.id);
   });
@@ -261,7 +370,8 @@
   addEventListener('keydown', (e) => { if (e.target.closest('select')) return; if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); show(idx + 1); } if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); show(idx - 1); } });
   const ro = new ResizeObserver(fit); document.querySelectorAll('.fl-fit').forEach((f) => ro.observe(f)); addEventListener('resize', fit);
 
-  const [hk, hs] = decodeURIComponent(location.hash.slice(1)).split('/');
+  const [hk, hs, hp] = decodeURIComponent(location.hash.slice(1)).split('/');
+  if (hp === 'android') plat = 'android';
   setFlow(hk || 'incoming');
   const start = order.findIndex((s) => s.id === hs);
   show(start >= 0 ? start : 0);
