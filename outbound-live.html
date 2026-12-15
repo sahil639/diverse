@@ -58,14 +58,17 @@
     /* ── transcript: the line being spoken blurs in word by word; the previous turn steps back ── */
     .tx { position: absolute; left: 24px; right: 22px; top: 150px; height: 340px; overflow: hidden;
       -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22px, #000 100%); mask-image: linear-gradient(180deg, transparent 0, #000 22px, #000 100%); }
-    .stack { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 26px; }
-    .turn { transition: opacity .9s ease, filter .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); transform-origin: 0 100%; }
-    .turn p { margin: 0; font-size: 26.5px; line-height: 1.33; font-weight: 500; letter-spacing: -.015em; color: #fff; transition: font-size .9s cubic-bezier(.2,.7,.2,1), color .9s ease, font-weight .9s; text-wrap: pretty; }
-    .turn .who { display: block; margin-top: 12px; font-size: 12.5px; color: rgba(10,80,25,.42); transition: opacity .6s; }
-    .turn.past p { font-size: 18.5px; font-weight: 400; color: rgba(14,72,26,.5); }
-    .turn.gone { opacity: 0; filter: blur(10px); transform: translateY(-30px); }
-    .w { display: inline-block; white-space: pre; opacity: 0; filter: blur(9px); transform: translateY(.28em); animation: win .75s cubic-bezier(.2,.7,.2,1) forwards; }
-    @keyframes win { to { opacity: 1; filter: blur(0); transform: none; } }
+    /* every turn is absolutely placed and only ever moved with transform, opacity and filter, so nothing reflows mid-motion */
+    .stack { position: absolute; inset: 0; }
+    .t-live, .t-past, .t-who { position: absolute; left: 0; top: 0; width: 100%; margin: 0; will-change: transform, opacity, filter;
+      transition: transform 1.1s cubic-bezier(.22,1,.36,1), opacity 1s cubic-bezier(.22,1,.36,1), filter 1s cubic-bezier(.22,1,.36,1), color 1s ease; }
+    .t-live { font-size: 26.5px; line-height: 1.33; font-weight: 500; letter-spacing: -.015em; color: #fff; transform-origin: 0 0; text-wrap: pretty; }
+    .t-past { font-size: 18.5px; line-height: 1.33; font-weight: 400; letter-spacing: -.01em; color: rgba(14,72,26,.5); opacity: 0; filter: blur(6px); text-wrap: pretty; }
+    .t-who { font-size: 12.5px; line-height: 16px; color: rgba(10,80,25,.42); opacity: 0; }
+    .t-out { opacity: 0 !important; filter: blur(8px) !important; }
+    .w { display: inline-block; white-space: pre; opacity: 0; filter: blur(10px); transform: translate3d(0, .3em, 0); will-change: transform, opacity, filter;
+      animation: win 1s cubic-bezier(.22,1,.36,1) forwards; }
+    @keyframes win { 60% { opacity: 1; } to { opacity: 1; filter: blur(0); transform: translate3d(0,0,0); } }
 
     /* ── glowing waveform ── */
     .wave { position: absolute; left: 0; right: 0; bottom: 136px; height: 128px; pointer-events: none; }
@@ -79,8 +82,8 @@
     .chips::-webkit-scrollbar { display: none; }
     .chip { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px 0 9px; border-radius: 14px; border: 0; background: rgba(255,255,255,.92); color: #1c2a20; font: 500 12px/1 var(--font); cursor: pointer;
       box-shadow: inset 0 -1px 2px rgba(0,60,20,.08), 0 1px 2px rgba(0,60,20,.06); transition: background .2s; }
-    .chip svg { width: 14px; height: 14px; color: #6d7a72; }
-    .chip.in { animation: win .7s cubic-bezier(.2,.7,.2,1) both; }
+    .chip svg { width: 15px; height: 15px; color: #2f9a4c; flex: none; }
+    .chip.in { animation: win .8s cubic-bezier(.22,1,.36,1) both; }
     .chip.sent { background: #dff7c4; }
     .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; padding: 12px 13px 0; }
     .btn { position: relative; height: 40px; border-radius: 13px; border: 0; display: flex; align-items: center; justify-content: center; gap: 8px; font: 500 14.5px/1 var(--font); cursor: pointer; overflow: hidden; }
@@ -99,7 +102,7 @@
     .btn:focus-visible, .chip:focus-visible { outline: 2px solid #0c7a2b; outline-offset: 2px; }
     .nav { position: absolute; bottom: 8px; left: 50%; width: 108px; height: 4px; margin-left: -54px; border-radius: 2px; background: rgba(20,40,25,.55); }
 
-    .paused * , .paused .w { animation-play-state: paused !important; }
+    .paused *, .paused .w { animation-play-state: paused !important; }
     @media (prefers-reduced-motion: reduce) {
       .blob, .btn.join { animation: none; }
       .w, .chip.in { animation-duration: .01s; }
@@ -155,42 +158,90 @@
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const SCRIPT = [
       { who: 'Equal AI', t: 'Namaste Aunty! I’m Equal, Ashish’s assistant. He’s in the middle of his day, and he asked me to call and tell you he’s thinking of you.' },
-      { who: 'Mom', t: 'Aww, my son! But who is this speaking, beta?', chips: ['I’ll visit Sunday', 'Ask about her BP tablet', 'What’s she cooking?'] },
+      { who: 'Mom', t: 'Aww, my son! But who is this speaking, beta?', chips: [['I’ll visit Sunday', 'cal'], ['Ask about her BP tablet', 'pill'], ['What’s she cooking?', 'pot']] },
       { who: 'Equal AI', t: 'I’m an AI assistant Ashish uses. He wanted you to know he’ll visit you this Sunday.' },
-      { who: 'Mom', t: 'Sunday! Tell him I’ll make rajma chawal. And he should call me himself, okay?', chips: ['Rajma sounds perfect', 'I’ll call tonight', 'Ask about her BP tablet'] },
+      { who: 'Mom', t: 'Sunday! Tell him I’ll make rajma chawal. And he should call me himself, okay?', chips: [['Rajma sounds perfect', 'bowl'], ['I’ll call her tonight', 'phone'], ['Ask about her BP tablet', 'pill']] },
       { who: 'Equal AI', t: 'I’ll tell him. Have you been taking your BP tablet on time?' },
-      { who: 'Mom', t: 'Yes yes, every morning after tea. Don’t you both worry so much.', chips: ['Love you, Ma', 'Remind her about Sunday', 'End the call warmly'] },
+      { who: 'Mom', t: 'Yes yes, every morning after tea. Don’t you both worry so much.', chips: [['Love you, Ma', 'heart'], ['Remind her about Sunday', 'bell'], ['End the call warmly', 'wave']] },
     ];
     const $ = (s) => document.querySelector(s);
     const stack = $('#stack'), chipsEl = $('#chips'), seg = $('#seg');
-    const HEADSET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>';
+const ICONS = {cal: '<path d="M7 3v3M17 3v3M4 9h16"/><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 13h2M12 13h2M8 16.5h2"/>',pill: '<path d="M10.5 20.5l10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="M8.5 8.5l7 7"/>',pot: '<path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2.5 11h19M9 7.5c0-1 1-1.5 1-2.5M13 7.5c0-1 1-1.5 1-2.5"/>',heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',phone: '<path d="M5 4h3.5l1.6 4-2.2 1.4a11 11 0 0 0 6.7 6.7l1.4-2.2 4 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/>',bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',wave: '<path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.7-2.3L2.8 15a1.5 1.5 0 0 1 2.3-1.9L8 15.5"/>',bowl: '<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c.5-1 1.5-1 2-2M13 7c.5-1 1.5-1 2-2"/>'};
     let paused = false, timers = [], speaking = 0, turnIdx = 0, seconds = 2;
 
     const later = (fn, ms) => { const id = setTimeout(fn, ms); timers.push(id); return id; };
     function setChips(list) {
-      chipsEl.innerHTML = list.map((c, i) => `<button type="button" class="chip in" style="animation-delay:${i * 90}ms">${HEADSET}<span>${c}</span></button>`).join('');
+      chipsEl.innerHTML = list.map(([c, ic], i) => `<button type="button" class="chip in" style="animation-delay:${i * 90}ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[ic]}</svg><span>${c}</span></button>`).join('');
     }
-    setChips(['I’ll visit Sunday', 'Ask about her BP tablet', 'What’s she cooking?']);
+    setChips([['I’ll visit Sunday', 'cal'], ['Ask about her BP tablet', 'pill'], ['What’s she cooking?', 'pot']]);
 
+    /* transcript: turns are absolutely placed and laid out bottom-up; every move is a transform, so it glides.
+       When a turn ends, its big text shrinks and fades into a small copy (rewrapped at full width) that fades in underneath. */
+    const tx = document.querySelector('.tx');
+    let turns = [], raf = 0;
+    const GAP = 28, LABEL_GAP = 10, LABEL_H = 16, PAST_SCALE = 18.5 / 26.5;
+    function layout() {
+      raf = 0;
+      let y = tx.clientHeight;
+      for (let i = turns.length - 1; i >= 0; i--) {
+        const t = turns[i]; if (t.gone) continue;
+        y -= LABEL_H; t.who.style.transform = `translate3d(0,${y}px,0)`;
+        y -= LABEL_GAP;
+        if (t.past) {
+          const h = t.small.offsetHeight; y -= h;
+          t.small.style.transform = `translate3d(0,${y}px,0)`;
+          t.big.style.transform = `translate3d(0,${y}px,0) scale(${PAST_SCALE})`;
+        } else {
+          const h = t.big.offsetHeight; y -= h;
+          t.big.style.transform = `translate3d(0,${y}px,0)`;
+        }
+        y -= GAP;
+      }
+    }
+    const relayout = () => { if (!raf) raf = requestAnimationFrame(layout); };
+    function retire(t) {
+      t.gone = true;
+      const lift = (el) => { el.style.transform = el.style.transform.replace(/translate3d\(0,(-?[\d.]+)px,0\)/, (m, v) => `translate3d(0,${+v - 40}px,0)`); el.classList.add('t-out'); };
+      [t.small, t.who, t.big].forEach(lift);
+      later(() => [t.big, t.small, t.who].forEach((el) => el.remove()), 1200);
+    }
+    function toPast(t) {
+      t.past = true;
+      t.small.textContent = t.text;
+      // start the small copy where the big text is now, so both travel together
+      const m = /translate3d\(0,(-?[\d.]+)px,0\)/.exec(t.big.style.transform);
+      t.small.style.transition = 'none'; t.small.style.transform = `translate3d(0,${m ? m[1] : 0}px,0)`;
+      void t.small.offsetHeight; t.small.style.transition = '';
+      t.small.style.opacity = '1'; t.small.style.filter = 'blur(0)';
+      t.big.classList.add('t-out');
+    }
     function speak(i) {
       if (paused) return;
       const turn = SCRIPT[i];
-      const old = [...stack.children];
-      old.forEach((el) => { if (el.classList.contains('past')) { el.classList.add('gone'); later(() => el.remove(), 950); } else el.classList.add('past'); });
-      const el = document.createElement('div'); el.className = 'turn';
-      const p = document.createElement('p'); const who = document.createElement('span'); who.className = 'who'; who.textContent = turn.who;
-      el.append(p, who); stack.append(el);
+      turns.filter((t) => !t.gone).forEach((t) => (t.past ? retire(t) : toPast(t)));
+      turns = turns.filter((t) => !t.gone);
+      const big = document.createElement('p'); big.className = 't-live';
+      const small = document.createElement('p'); small.className = 't-past'; small.setAttribute('aria-hidden', 'true');
+      const who = document.createElement('span'); who.className = 't-who'; who.textContent = turn.who;
+      const H = tx.clientHeight;
+      [big, small, who].forEach((el) => { el.style.transition = 'none'; el.style.transform = `translate3d(0,${H + 20}px,0)`; stack.append(el); });
+      const t = { big, small, who, text: turn.t, past: false, gone: false };
+      turns.push(t);
+      layout();
+      requestAnimationFrame(() => { [big, small, who].forEach((el) => (el.style.transition = '')); who.style.opacity = '1'; relayout(); });
       const words = turn.t.split(' ');
-      const pace = turn.who === 'Mom' ? 230 : 185;   // Mom speaks a little slower
+      const pace = turn.who === 'Mom' ? 230 : 190;   // Mom speaks a little slower
       speaking = 1;
+      let lines = 0;
       words.forEach((w, k) => later(() => {
-        const s = document.createElement('span'); s.className = 'w'; s.textContent = w + (k < words.length - 1 ? ' ' : ''); p.append(s);
+        const s = document.createElement('span'); s.className = 'w'; s.textContent = w + (k < words.length - 1 ? ' ' : ''); big.append(s);
+        const h = big.offsetHeight; if (h !== lines) { lines = h; relayout(); }   // only move things when a new line starts
       }, reduce ? 0 : k * pace));
-      const dur = reduce ? 3500 : words.length * pace + 1500;
+      const dur = reduce ? 3500 : words.length * pace + 1600;
       later(() => { speaking = 0; if (turn.chips) setChips(turn.chips); }, words.length * pace + 300);
       later(() => {
         turnIdx = (i + 1) % SCRIPT.length;
-        if (turnIdx === 0) { stack.innerHTML = ''; seconds = 2; }
+        if (turnIdx === 0) { turns.forEach(retire); turns = []; seconds = 2; }
         speak(turnIdx);
       }, dur + 700);
     }
@@ -240,9 +291,9 @@
       else { speaking = 0; later(() => speak((turnIdx + 1) % SCRIPT.length), 400); }
     });
     $('#replay').addEventListener('click', () => {
-      timers.forEach(clearTimeout); timers = []; stack.innerHTML = ''; seconds = 2; segT = 0; turnIdx = 0;
+      timers.forEach(clearTimeout); timers = []; stack.innerHTML = ''; turns = []; seconds = 2; segT = 0; turnIdx = 0;
       paused = false; document.body.classList.remove('paused'); $('#pause').textContent = 'Pause';
-      setChips(['I’ll visit Sunday', 'Ask about her BP tablet', 'What’s she cooking?']); speak(0);
+      setChips([['I’ll visit Sunday', 'cal'], ['Ask about her BP tablet', 'pill'], ['What’s she cooking?', 'pot']]); speak(0);
     });
     later(() => speak(0), 600);
   })();
