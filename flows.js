@@ -294,9 +294,16 @@
     document.querySelectorAll('.fl-plat button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.plat === plat)));
   }
 
+  /* a phone only ever shows one card: states with two versions (later in time, or two outcomes) show one, with a switch in the side panel */
+  let cv = 0, cvFor = null;
+  const cardLabel = (v, i) => v.badge || v.body || (v.timer ? `During the call · ${v.timer}` : `Version ${i + 1}`);
   function show(i) {
     idx = Math.max(0, Math.min(order.length - 1, i));
-    const st = order[idx];
+    const st0 = order[idx];
+    if (cvFor !== st0.id) { cv = 0; cvFor = st0.id; }
+    const cardsAll = (st0.visuals || []).filter((v) => v.kind === 'card');
+    const keep = cardsAll[Math.min(cv, cardsAll.length - 1)];
+    const st = cardsAll.length > 1 ? { ...st0, visuals: st0.visuals.filter((v) => v.kind !== 'card' || v === keep) } : st0;
     const { lock, open, lockNote, openNote, badge } = split(st);
     const droid = plat === 'android';
     $('#lockPhone').innerHTML = droid ? droidLock(lock, st, lockNote) : lockPhone(lock, st, lockNote);
@@ -313,6 +320,7 @@
       <h2 class="fl-title">${esc(st.title)}</h2>
       ${(st.tiers || []).length ? `<div class="fl-tiers">${st.tiers.map((t) => `<span class="tier ${t}">${TIER[t] || t}</span>`).join('')}</div>` : ''}
       ${st.desc ? `<p class="fl-desc">${esc(st.desc)}</p>` : ''}
+      ${cardsAll.length > 1 ? `<span class="fx-k">${cardsAll.some((v) => v.seq) ? 'The card, over time' : 'The card, two possible outcomes'}</span><div class="fl-cv">${cardsAll.map((v, n) => `<button type="button" data-cv="${n}" aria-pressed="${n === cardsAll.indexOf(keep)}">${esc(cardLabel(v, n))}</button>`).join('')}</div>` : ''}
       ${liveCard ? `<span class="fx-k">On the card</span><ul class="fl-acts">
         <li><b>Pick up</b> joins you to the call; Equal steps out.</li>
         <li><b>Instruct via voice</b>: tap the mic and tell Equal what to say. The card turns blue while it listens, then confirms it was sent.</li>
@@ -360,6 +368,7 @@
   }
   document.addEventListener('click', (e) => {
     const k = e.target.closest('[data-act]'); if (k && !k.dataset.to && onAct(k)) return;
+    const c = e.target.closest('[data-cv]'); if (c) { cv = +c.dataset.cv; show(idx); return; }
     const pl = e.target.closest('.fl-plat button'); if (pl) { plat = pl.dataset.plat; setFlow(flowKey); show(idx); return; }
     const t = e.target.closest('[data-to]'); if (t) { goId(t.dataset.to); return; }
     const s = e.target.closest('.fl-st'); if (s) goId(s.dataset.id);

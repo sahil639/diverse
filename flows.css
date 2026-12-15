@@ -373,3 +373,7 @@
 .fd-search img { width: 24px; height: 24px; }
 
 .gl-key.pk:not(.ic) { flex: none; padding: 0 16px; }
+.fl-cv { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.fl-cv button { text-align: left; padding: 9px 12px; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; background: #141416; color: #c9ccd3; font: 400 13px/1.35 var(--font); cursor: pointer; }
+.fl-cv button[aria-pressed="true"] { border-color: rgba(201,249,85,.5); background: #1a1d14; color: #eceef2; }
+.fl-cv button:focus-visible { outline: 2px solid #c9f955; outline-offset: 2px; }
