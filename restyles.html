@@ -2084,93 +2084,118 @@ html[data-style="glow"] #v-ct .compose input,html[data-style="glow"] #v-ct .comp
 html[data-style="glow"] #v-ct .compose button{background:var(--x-grad);box-shadow:var(--x-glow)}
 
 /* ═════ Style: liquid (only while html[data-style="liquid"]) ═════ */
-/* ───── Mom's chat (#v-ct) · Liquid Glass: calm lavender air, frosted layers, one primary action ───── */
+/* ───── Mom's chat (#v-ct) · Liquid Glass, after Apple's rules: glass only on the floating controls, solid content underneath ───── */
 html[data-style="liquid"] #v-ct{
   --lg-font:"SF Pro Text","SF Pro Display",-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;
-  --lg-blur:24px; --lg-blur-strong:32px; --lg-sat:180%;
-  --lg-tint:rgba(255,255,255,.55); --lg-tint-strong:rgba(255,255,255,.72); --lg-tint-eq:rgba(232,248,236,.6);
-  --lg-edge:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -1px 0 rgba(120,110,170,.08);
-  --lg-depth:0 1px 2px rgba(40,30,80,.04),0 12px 32px -12px rgba(60,50,120,.18);
-  --lg-primary:linear-gradient(135deg,rgba(64,206,108,.92),rgba(0,168,60,.9));
-  --lg-primary-glow:0 10px 28px -8px rgba(0,168,60,.5);
-  --lg-ink:#111216; --lg-ink-2:#3c3d44; --lg-meta:#8a8b94;
-  --r-s:12px; --r-m:20px; --r-l:28px; --r-pill:999px;
-  --s1:8px; --s2:16px; --s3:24px; --s4:32px;
-  --spring:cubic-bezier(.34,1.56,.64,1);
+  /* glass */
+  --glass-blur:14px; --glass-sat:190%;
+  --glass-fill:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.5));
+  --glass-rim:linear-gradient(135deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.25) 32%,rgba(255,255,255,.08) 55%,rgba(255,255,255,.65) 100%);
+  --glass-shade:inset 0 0 16px rgba(255,255,255,.6),inset 0 -6px 12px -6px rgba(30,70,40,.12),0 0 0 .5px rgba(20,60,30,.08),0 10px 28px -10px rgba(20,60,30,.3),0 1px 3px rgba(20,60,30,.08);
+  --glass-tint-green:linear-gradient(180deg,rgba(60,214,104,.88),rgba(36,178,78,.92));
+  /* system colours */
+  --label:#000; --label-2:rgba(60,60,67,.62); --label-3:rgba(60,60,67,.34);
+  --fill:rgba(120,120,128,.12); --green:#30c25a; --green-ink:#1f8a3e;
+  --bubble-eq:linear-gradient(180deg,#38c762,#2bb352); --bubble-mom:#e9e9eb; --card:#fff;
+  /* shape and space (8pt grid) */
+  --r-bubble:20px; --r-card:24px; --r-pill:999px; --s1:8px; --s2:16px; --s3:24px; --s4:32px;
+  --spring:cubic-bezier(.32,1.4,.6,1);
   font-family:var(--lg-font);
 }
 html[data-style="liquid"] #v-ct *{font-family:var(--lg-font)}
+/* soft green light behind everything */
 html[data-style="liquid"] #v-ct .chat-pat{opacity:1;background:
-  radial-gradient(50% 30% at 85% 12%,rgba(196,182,255,.55),transparent 70%),
-  radial-gradient(45% 28% at 10% 45%,rgba(214,206,255,.5),transparent 70%),
-  radial-gradient(40% 25% at 90% 75%,rgba(180,236,200,.35),transparent 70%),
-  linear-gradient(180deg,#ebe8fb 0%,#f4f2fd 45%,#fdfdff 100%)}
-/* header: one glass bar, one bold title, the number in grey */
-html[data-style="liquid"] #v-ct .ch-head{background:var(--lg-tint);-webkit-backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat));backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat));box-shadow:var(--lg-edge),0 8px 24px -16px rgba(60,50,120,.25);padding:0 var(--s1) var(--s2)}
-html[data-style="liquid"] #v-ct .ch-id{gap:12px}
-html[data-style="liquid"] #v-ct .ch-id b{font-weight:700;font-size:17px;letter-spacing:-.02em;color:var(--lg-ink)}
-html[data-style="liquid"] #v-ct .ch-id div>span{color:var(--lg-meta);font-size:13px}
-html[data-style="liquid"] #v-ct .ch-back,html[data-style="liquid"] #v-ct .ch-ic{color:var(--lg-ink-2)}
-html[data-style="liquid"] #v-ct #ctCall{display:none}
-/* the conversation: spacious, no repeated names or mini avatars */
-html[data-style="liquid"] #v-ct .ch-scroll{bottom:96px;padding:var(--s3) 0 var(--s4)}
-html[data-style="liquid"] #v-ct .day{margin:var(--s3) auto var(--s2);background:var(--lg-tint);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--lg-edge);color:var(--lg-meta);font:500 12px/16px var(--lg-font);padding:4px 12px;border-radius:var(--r-pill)}
-html[data-style="liquid"] #v-ct .tl,html[data-style="liquid"] #v-ct .msg{padding:0 var(--s2);margin-top:var(--s1);gap:0}
-html[data-style="liquid"] #v-ct .tl.mom+.tl.eq,html[data-style="liquid"] #v-ct .tl.eq+.tl.mom,html[data-style="liquid"] #v-ct .msg{margin-top:var(--s2)}
-html[data-style="liquid"] #v-ct .msg>.orb,html[data-style="liquid"] #v-ct .tl .cv-ava,html[data-style="liquid"] #v-ct .bub .who{display:none}
-html[data-style="liquid"] #v-ct .bub{max-width:280px;padding:10px 14px;border-radius:var(--r-m);background:#fff;box-shadow:0 1px 2px rgba(40,30,80,.05),0 6px 18px -12px rgba(60,50,120,.2)}
-html[data-style="liquid"] #v-ct .tl.mom .bub{border-bottom-left-radius:6px}
-html[data-style="liquid"] #v-ct .tl.eq .bub,html[data-style="liquid"] #v-ct .msg>.bub{background:var(--lg-tint-eq);-webkit-backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat));backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat));box-shadow:var(--lg-edge),var(--lg-depth)}
-html[data-style="liquid"] #v-ct .tl.eq .bub{border-bottom-right-radius:6px}
-html[data-style="liquid"] #v-ct .msg>.bub{border-bottom-left-radius:6px}
-html[data-style="liquid"] #v-ct .bub p{margin:0;font:400 15px/21px var(--lg-font);color:var(--lg-ink);letter-spacing:-.01em}
-html[data-style="liquid"] #v-ct .bub time,html[data-style="liquid"] #v-ct .sum time,html[data-style="liquid"] #v-ct .reply time,html[data-style="liquid"] #v-ct .ins-card time{font:500 11px/14px var(--lg-font);color:var(--lg-meta);margin-top:4px}
-/* cards: glass, generous padding, a title and a line of grey */
-html[data-style="liquid"] #v-ct .sum,html[data-style="liquid"] #v-ct .reply,html[data-style="liquid"] #v-ct .ins-card{max-width:296px;border-radius:var(--r-l);padding:var(--s2);background:var(--lg-tint-strong);-webkit-backdrop-filter:blur(var(--lg-blur-strong)) saturate(var(--lg-sat));backdrop-filter:blur(var(--lg-blur-strong)) saturate(var(--lg-sat));box-shadow:var(--lg-edge),var(--lg-depth)}
-html[data-style="liquid"] #v-ct .ins-card{margin:var(--s2) var(--s2) 0}
-html[data-style="liquid"] #v-ct .sumlbl{margin-top:var(--s2);font:600 15px/20px var(--lg-font);color:var(--lg-ink);letter-spacing:-.01em}
-html[data-style="liquid"] #v-ct .pcc-txt{margin-top:4px;font:400 14px/20px var(--lg-font);color:var(--lg-ink-2)}
-/* the recording: no waveform, just a quiet glass pill */
-html[data-style="liquid"] #v-ct .au{position:relative;display:inline-flex;align-items:center;gap:var(--s1);width:max-content;height:36px;margin:0;padding:0 14px 0 6px;border-radius:var(--r-pill);background:rgba(255,255,255,.6);box-shadow:var(--lg-edge);transition:transform .35s var(--spring)}
+  radial-gradient(55% 32% at 88% 6%,rgba(150,232,170,.55),transparent 70%),
+  radial-gradient(50% 30% at 6% 38%,rgba(196,240,170,.5),transparent 70%),
+  radial-gradient(45% 28% at 92% 72%,rgba(140,226,190,.38),transparent 70%),
+  linear-gradient(180deg,#eaf7ec 0%,#f4faf4 45%,#fbfdfb 100%)}
+/* the glass recipe: clear fill, a bright rim lit from the top left, a soft inner glow */
+html[data-style="liquid"] #v-ct .ch-back,html[data-style="liquid"] #v-ct #ctMore,html[data-style="liquid"] #v-ct .ch-id div,html[data-style="liquid"] #v-ct .compose input,html[data-style="liquid"] #v-ct .reply .mcta{
+  position:relative;isolation:isolate;border:0;
+  background:var(--glass-fill);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+  box-shadow:var(--glass-shade)}
+html[data-style="liquid"] #v-ct .ch-back::after,html[data-style="liquid"] #v-ct #ctMore::after,html[data-style="liquid"] #v-ct .ch-id div::after,html[data-style="liquid"] #v-ct .compose::after,html[data-style="liquid"] #v-ct .reply .mcta::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:var(--glass-rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* navigation: no bar. Floating glass back and more buttons, the contact centred, content scrolls under with a soft edge */
+html[data-style="liquid"] #v-ct .ch-head{position:absolute;left:0;right:0;top:0;z-index:5;height:112px;padding:30px var(--s2) 0;display:grid;grid-template-columns:44px 1fr 44px;align-items:start;background:none;box-shadow:none}
+html[data-style="liquid"] #v-ct .ch-head::before{content:"";position:absolute;inset:0 0 -28px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(234,247,236,.92) 0%,rgba(234,247,236,.6) 55%,rgba(234,247,236,0) 100%);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+html[data-style="liquid"] #v-ct .ch-back,html[data-style="liquid"] #v-ct #ctMore{width:44px;height:44px;margin-top:6px;border-radius:50%;display:grid;place-items:center;color:var(--label);transition:transform .45s var(--spring)}
+html[data-style="liquid"] #v-ct .ch-back:active,html[data-style="liquid"] #v-ct #ctMore:active{transform:scale(.9);transition-duration:.12s}
+html[data-style="liquid"] #v-ct #ctMore{grid-column:3}
+html[data-style="liquid"] #v-ct .takeover,html[data-style="liquid"] #v-ct #ctCall{display:none!important}
+html[data-style="liquid"] #v-ct .ch-id{grid-column:2;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+html[data-style="liquid"] #v-ct .ct-av{width:48px;height:48px;border-radius:50%;box-shadow:0 4px 12px -4px rgba(20,60,30,.3)}
+html[data-style="liquid"] #v-ct .ch-id div{display:flex;align-items:center;gap:2px;height:28px;padding:0 10px 0 14px;border-radius:var(--r-pill)}
+html[data-style="liquid"] #v-ct .ch-id div::after{border-radius:var(--r-pill)}
+html[data-style="liquid"] #v-ct .ch-id b{font:600 15px/20px var(--lg-font);letter-spacing:-.01em;color:var(--label)}
+html[data-style="liquid"] #v-ct .ch-id b::after{content:"›";margin-left:4px;font-weight:500;color:var(--label-3)}
+html[data-style="liquid"] #v-ct .ch-id div>span{display:none}
+/* content layer: solid, quiet, iMessage-like */
+html[data-style="liquid"] #v-ct .ch-scroll{top:0;bottom:0;padding:124px 0 104px}
+html[data-style="liquid"] #v-ct .day{display:block;margin:var(--s3) auto var(--s1);padding:0;background:none;box-shadow:none;border-radius:0;text-align:center;font:500 12px/16px var(--lg-font);color:var(--label-2)}
+html[data-style="liquid"] #v-ct .tl,html[data-style="liquid"] #v-ct .msg{padding:0 var(--s2);margin-top:2px;gap:0}
+html[data-style="liquid"] #v-ct .tl.mom+.tl.eq,html[data-style="liquid"] #v-ct .tl.eq+.tl.mom,html[data-style="liquid"] #v-ct .msg,html[data-style="liquid"] #v-ct .day+.tl{margin-top:var(--s1)}
+html[data-style="liquid"] #v-ct .msg>.orb,html[data-style="liquid"] #v-ct .tl .cv-ava,html[data-style="liquid"] #v-ct .bub .who,html[data-style="liquid"] #v-ct .tl .bub time,html[data-style="liquid"] #v-ct .msg>.bub time{display:none}
+html[data-style="liquid"] #v-ct .bub{max-width:272px;padding:8px 14px 9px;border-radius:var(--r-bubble);box-shadow:none}
+html[data-style="liquid"] #v-ct .bub p{margin:0;font:400 16px/21px var(--lg-font);letter-spacing:-.015em}
+html[data-style="liquid"] #v-ct .tl.eq .bub{background:var(--bubble-eq);border-bottom-right-radius:6px}
+html[data-style="liquid"] #v-ct .tl.eq .bub p{color:#fff}
+html[data-style="liquid"] #v-ct .tl.mom .bub,html[data-style="liquid"] #v-ct .msg>.bub{background:var(--bubble-mom);border-bottom-left-radius:6px}
+html[data-style="liquid"] #v-ct .tl.mom .bub p,html[data-style="liquid"] #v-ct .msg>.bub p{color:var(--label)}
+/* cards: plain white, grouped-list style */
+html[data-style="liquid"] #v-ct .sum,html[data-style="liquid"] #v-ct .reply,html[data-style="liquid"] #v-ct .ins-card{max-width:300px;border-radius:var(--r-card);padding:var(--s2);background:var(--card);box-shadow:0 1px 2px rgba(20,60,30,.05),0 8px 24px -16px rgba(20,60,30,.25)}
+html[data-style="liquid"] #v-ct .ins-card{margin:var(--s1) var(--s2) 0}
+html[data-style="liquid"] #v-ct .sum time,html[data-style="liquid"] #v-ct .reply time,html[data-style="liquid"] #v-ct .ins-card time{display:none}
+html[data-style="liquid"] #v-ct .sumlbl{margin-top:var(--s2);font:600 17px/22px var(--lg-font);letter-spacing:-.02em;color:var(--label)}
+html[data-style="liquid"] #v-ct .pcc-txt{margin-top:4px;font:400 15px/20px var(--lg-font);color:var(--label-2);letter-spacing:-.01em}
+/* the recording: a plain bordered capsule, no waveform */
+html[data-style="liquid"] #v-ct .au{position:relative;display:inline-flex;align-items:center;gap:var(--s1);width:max-content;height:36px;margin:0;padding:0 14px 0 6px;border-radius:var(--r-pill);background:var(--fill);box-shadow:none;transition:transform .45s var(--spring)}
 html[data-style="liquid"] #v-ct .au-mid,html[data-style="liquid"] #v-ct .au-sp{display:none}
-html[data-style="liquid"] #v-ct .au-pb{width:26px;height:26px;border-radius:50%;background:rgba(17,18,22,.06);color:var(--lg-ink)}
+html[data-style="liquid"] #v-ct .au-pb{width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;box-shadow:none}
 html[data-style="liquid"] #v-ct .au-pb i{width:16px;height:16px}
 html[data-style="liquid"] #v-ct .au-pb::after{content:"";position:absolute;inset:0;border-radius:inherit}
-html[data-style="liquid"] #v-ct .au::after{content:"Replay call · " attr(data-dur);font:500 13px/1 var(--lg-font);color:var(--lg-ink-2)}
-html[data-style="liquid"] #v-ct .au.is-playing::after{content:"Playing · " attr(data-dur);color:#00873a}
-html[data-style="liquid"] #v-ct .au.is-playing{background:rgba(232,248,236,.8)}
-html[data-style="liquid"] #v-ct .au:active{transform:scale(.96)}
-/* Mom's message: the one place to act */
-html[data-style="liquid"] #v-ct .reply small{gap:var(--s1);font:500 12px/16px var(--lg-font);color:var(--lg-meta)}
+html[data-style="liquid"] #v-ct .au::after{content:"Replay call · " attr(data-dur);font:600 14px/1 var(--lg-font);letter-spacing:-.01em;color:var(--green-ink)}
+html[data-style="liquid"] #v-ct .au.is-playing::after{content:"Playing · " attr(data-dur)}
+html[data-style="liquid"] #v-ct .au:active{transform:scale(.95);transition-duration:.12s}
+/* Mom's message: the one prominent action, a green-tinted glass capsule */
+html[data-style="liquid"] #v-ct .reply small{gap:var(--s1);font:600 13px/18px var(--lg-font);color:var(--label-2)}
 html[data-style="liquid"] #v-ct .reply small img{display:none}
-html[data-style="liquid"] #v-ct .reply p{margin-top:var(--s1);font:600 17px/24px var(--lg-font);color:var(--lg-ink);letter-spacing:-.02em}
-html[data-style="liquid"] #v-ct .reply .mcta{position:relative;margin:var(--s2) 0 0;width:100%;height:50px;border:0;border-radius:var(--r-pill);color:#fff;font:600 16px/1 var(--lg-font);letter-spacing:-.01em;
-  background:var(--lg-primary);-webkit-backdrop-filter:blur(12px) saturate(var(--lg-sat));backdrop-filter:blur(12px) saturate(var(--lg-sat));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 -8px 16px -8px rgba(0,80,30,.35),var(--lg-primary-glow);
-  transition:transform .4s var(--spring),box-shadow .3s ease}
-html[data-style="liquid"] #v-ct .reply .mcta::before{content:"";position:absolute;left:12%;right:12%;top:3px;height:45%;border-radius:var(--r-pill);background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0));pointer-events:none}
+html[data-style="liquid"] #v-ct .reply p{margin-top:var(--s1);font:600 20px/25px var(--lg-font);letter-spacing:-.025em;color:var(--label)}
+html[data-style="liquid"] #v-ct .reply .mcta{margin:var(--s2) 0 0;width:100%;height:50px;border-radius:var(--r-pill);color:#fff;font:600 17px/1 var(--lg-font);letter-spacing:-.02em;
+  background:var(--glass-tint-green);box-shadow:inset 0 0 14px rgba(255,255,255,.3),inset 0 -8px 14px -8px rgba(0,70,20,.3),0 10px 24px -10px rgba(36,178,78,.65);
+  transition:transform .45s var(--spring)}
+html[data-style="liquid"] #v-ct .reply .mcta::before{content:"";position:absolute;left:14%;right:14%;top:2px;height:42%;border-radius:var(--r-pill);background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0));pointer-events:none}
 html[data-style="liquid"] #v-ct .reply .mcta i{color:#fff}
 html[data-style="liquid"] #v-ct .reply .mcta:active{transform:scale(.96);transition-duration:.12s}
 /* the rule card stays quiet */
 html[data-style="liquid"] #v-ct .ins-in{padding:0;background:none;gap:12px}
-html[data-style="liquid"] #v-ct .ins-ic{width:28px;height:28px;background:rgba(0,168,60,.12)!important;color:#00873a!important;box-shadow:none!important}
-html[data-style="liquid"] #v-ct .ins-in b{font:600 15px/20px var(--lg-font);color:var(--lg-ink)}
-html[data-style="liquid"] #v-ct .ins-in p{font:400 14px/20px var(--lg-font);color:var(--lg-ink-2)}
-html[data-style="liquid"] #v-ct .ins-in p.ins-l{margin-top:var(--s1);font:500 12px/16px var(--lg-font);color:var(--lg-meta)}
-html[data-style="liquid"] #v-ct .ins-card .mcta{height:auto;margin:var(--s2) 0 0;width:auto;padding:0;border:0;justify-content:flex-start;font:500 14px/20px var(--lg-font);color:var(--lg-ink-2)}
+html[data-style="liquid"] #v-ct .ins-ic{width:28px;height:28px;background:rgba(48,194,90,.14)!important;color:var(--green-ink)!important;box-shadow:none!important}
+html[data-style="liquid"] #v-ct .ins-in b{font:600 17px/22px var(--lg-font);letter-spacing:-.02em;color:var(--label)}
+html[data-style="liquid"] #v-ct .ins-in p{font:400 15px/20px var(--lg-font);color:var(--label-2)}
+html[data-style="liquid"] #v-ct .ins-in p.ins-l{margin-top:var(--s1);font:400 13px/18px var(--lg-font);color:var(--label-3)}
+html[data-style="liquid"] #v-ct .ins-card .mcta{height:auto;margin:var(--s1) 0 0;width:auto;padding:0;border:0;background:none;box-shadow:none;justify-content:flex-start;font:400 17px/22px var(--lg-font);color:var(--green-ink)}
 html[data-style="liquid"] #v-ct .ins-card .mcta i{display:none}
-/* composer: a single glass bar, no chips, no assistant blurb */
-html[data-style="liquid"] #v-ct .ch-bot{height:auto;left:var(--s1);right:var(--s1);bottom:var(--s1);padding:var(--s1);border-radius:var(--r-pill);background:var(--lg-tint);-webkit-backdrop-filter:blur(var(--lg-blur-strong)) saturate(var(--lg-sat));backdrop-filter:blur(var(--lg-blur-strong)) saturate(var(--lg-sat));box-shadow:var(--lg-edge),var(--lg-depth)}
+/* composer: no bar, just a floating glass field with the send button inside */
+html[data-style="liquid"] #v-ct .ch-bot{left:0;right:0;bottom:0;height:auto;padding:var(--s3) var(--s2) var(--s2);border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-style="liquid"] #v-ct .ch-bot::before{content:"";position:absolute;inset:-12px 0 0;z-index:-1;pointer-events:none;
+  background:linear-gradient(0deg,rgba(251,253,251,.92) 0%,rgba(251,253,251,.55) 55%,rgba(251,253,251,0) 100%);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask:linear-gradient(0deg,#000 50%,transparent);mask:linear-gradient(0deg,#000 50%,transparent)}
 html[data-style="liquid"] #v-ct .nudge,html[data-style="liquid"] #v-ct .acts{display:none}
-html[data-style="liquid"] #v-ct .compose{padding:0;gap:var(--s1)}
-html[data-style="liquid"] #v-ct .compose input,html[data-style="liquid"] #v-ct .compose span{height:44px;border-radius:var(--r-pill);background:rgba(255,255,255,.65);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);font:400 15px/20px var(--lg-font);padding:0 var(--s2)}
-html[data-style="liquid"] #v-ct .compose button{width:44px;height:44px;background:rgba(17,18,22,.06);color:var(--lg-ink-2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);transition:transform .4s var(--spring)}
-html[data-style="liquid"] #v-ct .compose button:not(:disabled){background:rgba(17,18,22,.85);color:#fff}
-html[data-style="liquid"] #v-ct .compose button:active{transform:scale(.92);transition-duration:.12s}
-/* motion: bubbles settle in with a soft spring */
-html[data-style="liquid"] #v-ct .tl,html[data-style="liquid"] #v-ct .msg,html[data-style="liquid"] #v-ct .ins-card{animation:lgIn .6s var(--spring) both}
-@keyframes lgIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+html[data-style="liquid"] #v-ct .compose{position:relative;padding:0;border-radius:var(--r-pill)}
+html[data-style="liquid"] #v-ct .compose input{width:100%;height:44px;border-radius:var(--r-pill);padding:0 52px 0 var(--s2);font:400 16px/20px var(--lg-font);color:var(--label)}
+html[data-style="liquid"] #v-ct .compose input::placeholder{color:var(--label-3)}
+html[data-style="liquid"] #v-ct .compose button{position:absolute;right:6px;top:6px;width:32px;height:32px;border-radius:50%;background:var(--fill);color:var(--label-3);box-shadow:none;transition:transform .45s var(--spring),background .2s ease}
+html[data-style="liquid"] #v-ct .compose button i{width:18px;height:18px}
+html[data-style="liquid"] #v-ct .compose button:not(:disabled){background:var(--green);color:#fff}
+html[data-style="liquid"] #v-ct .compose button:active{transform:scale(.88);transition-duration:.12s}
+/* motion: messages settle in on a soft spring */
+html[data-style="liquid"] #v-ct .tl,html[data-style="liquid"] #v-ct .msg,html[data-style="liquid"] #v-ct .ins-card{animation:lgIn .55s var(--spring) both}
+@keyframes lgIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){html[data-style="liquid"] #v-ct .tl,html[data-style="liquid"] #v-ct .msg,html[data-style="liquid"] #v-ct .ins-card{animation:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html[data-style="liquid"] #v-ct .ch-back,html[data-style="liquid"] #v-ct #ctMore,html[data-style="liquid"] #v-ct .ch-id div,html[data-style="liquid"] #v-ct .compose input{background:rgba(255,255,255,.88)}}
 
 /* the Style picker in the notes column */
 .sty-pick{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;background:#121214;border:1px solid rgba(255,255,255,.08)}
