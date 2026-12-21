@@ -28,6 +28,9 @@ button{font:500 13px/16px var(--font);height:32px;padding:0 12px;border-radius:1
 button:hover{background:#E8EAE6}
 button[aria-pressed="true"]{background:#111;color:#fff}
 button.pri{background:var(--green);color:#fff}
+.seg{display:inline-flex;background:#F1F2EF;border-radius:18px;padding:3px;gap:2px;margin-bottom:8px}
+.seg button{height:28px;background:transparent}
+.seg button[aria-pressed="true"]{background:#111;color:#fff}
 .scrub{display:grid;grid-template-columns:1fr 64px;gap:8px;align-items:center;margin-top:10px}
 .scrub output{font:500 12px/16px ui-monospace,Menlo,monospace;text-align:right}
 .col{display:flex;align-items:center;gap:8px;margin-top:6px}
@@ -109,6 +112,7 @@ a{color:#007F36}
     <p class="sub">The six dots of the Equal mark hop out into the dark ring, run around Mom’s photo and drop back into place. From the 21 Dec storyboard.</p>
 
     <h2>Playback</h2>
+    <div class="seg" id="mode" role="group" aria-label="Animation"><button data-mode="loop" aria-pressed="true">Run around</button><button data-mode="badge" aria-pressed="false">Badge</button></div>
     <div class="btns">
       <button class="pri" id="play">Pause</button>
       <button id="replay">Replay</button>
@@ -125,6 +129,7 @@ a{color:#007F36}
     <div class="row"><label for="pop">Hop out</label><input type="range" id="pop" min="200" max="1200" step="10" value="560"><output></output></div>
     <div class="row"><label for="travel">Run around</label><input type="range" id="travel" min="1000" max="6000" step="50" value="2700"><output></output></div>
     <div class="row"><label for="ret">Drop back</label><input type="range" id="ret" min="200" max="1400" step="10" value="680"><output></output></div>
+    <div class="row"><label for="morph">Badge move</label><input type="range" id="morph" min="300" max="2000" step="10" value="950"><output></output></div>
     <div class="row"><label for="hold">Rest</label><input type="range" id="hold" min="0" max="3000" step="50" value="1100"><output></output></div>
 
     <h2>Feel</h2>
@@ -222,7 +227,7 @@ a{color:#007F36}
   const smooth = t => t*t*(3 - 2*t);
 
   // ---------- settings ----------
-  const S = { stagger:85, pop:560, travel:2700, ret:680, hold:1100, bounce:1.6, stretch:0.28, dsize:0.7, jelly:0.04, runc:'#17C45A' };
+  const S = { stagger:85, pop:560, travel:2700, ret:680, hold:1100, morph:950, bounce:1.6, stretch:0.28, dsize:0.7, jelly:0.04, runc:'#17C45A' };
   const LEAD = 120;                                  // a beat of stillness before the first hop
   const total = () => LEAD + (SLOTS.length-1)*S.stagger + S.pop + S.travel + S.ret + S.hold;
 
@@ -256,15 +261,17 @@ a{color:#007F36}
         </filter>
         <clipPath id="momclip${uid}"><circle cx="${MOM_IN.x}" cy="${MOM_IN.y}" r="${MOM_IN.r}"/></clipPath>
       </defs>
-      <path d="${blobPath()}" fill="#0E2A1C" filter="url(#shadow${uid})"/>
+      <g class="root">
+      <path class="blob" d="${blobPath()}" fill="#0E2A1C" filter="url(#shadow${uid})"/>
       <g clip-path="url(#momclip${uid})">
         <circle cx="${MOM_IN.x}" cy="${MOM_IN.y}" r="${MOM_IN.r}" fill="#F9DEDB"/>
         <image href="assets/precall/mom.png" x="${MOM_IN.x - MOM_IN.r - 5.65}" y="${MOM_IN.y - MOM_IN.r - 20.9}" width="127.3" height="169.7" preserveAspectRatio="xMidYMid slice"/>
       </g>
       <g class="eq" style="transform-origin:${EQ_IN.x}px ${EQ_IN.y}px">
-        <circle cx="${EQ_IN.x}" cy="${EQ_IN.y}" r="${EQ_IN.r}" fill="url(#eqg${uid})" filter="url(#inner${uid})"/>
+        <circle class="eqc" cx="${EQ_IN.x}" cy="${EQ_IN.y}" r="${EQ_IN.r}" fill="url(#eqg${uid})" filter="url(#inner${uid})"/>
       </g>
-      <g class="dots"></g>`;
+      <g class="dots"></g>
+      </g>`;
     host.appendChild(svg);
     const g = svg.querySelector('.dots');
     const dots = SLOTS.map(() => {
@@ -272,7 +279,7 @@ a{color:#007F36}
       c.setAttribute('rx', DOT_R); c.setAttribute('ry', DOT_R); c.setAttribute('fill', '#050F08');
       g.appendChild(c); return c;
     });
-    return {eq: svg.querySelector('.eq'), dots};
+    return {eq: svg.querySelector('.eq'), eqc: svg.querySelector('.eqc'), blob: svg.querySelector('.blob'), root: svg.querySelector('.root'), dots};
   }
 
   const arts = [buildArt($('slotZoom'), 'z'), buildArt($('slotScreen'), 's')];
@@ -327,9 +334,61 @@ a{color:#007F36}
     return s;
   }
 
+  // ---------- badge transition: Equal shrinks and swings under Mom to her bottom-right corner ----------
+  const RING = EQ_LOBE.r - EQ_IN.r;                                    // width of the dark ring (8)
+  const B0 = {ang: Math.PI, rad: MOM_LOBE.x - EQ_LOBE.x, r: EQ_LOBE.r}; // joined: Equal on the left
+  const B1 = {ang: Math.PI/4, rad: 63.6, r: 22};                       // badge: bottom-right of Mom
+  const easeMorph = bezier(0.65, 0, 0.3, 1);
+
+  // two circles joined by tangent bridge circles, at any angle (c1 = Mom, c2 = Equal)
+  function blobGen(c1, r1, c2, r2, RB) {
+    const dx = c2.x - c1.x, dy = c2.y - c1.y, d = Math.hypot(dx, dy), ux = dx/d, uy = dy/d, nx = -uy, ny = ux;
+    const a = (d*d + (r1+RB)**2 - (r2+RB)**2) / (2*d), h = Math.sqrt(Math.max(0, (r1+RB)**2 - a*a));
+    const Pt = {x: c1.x + ux*a + nx*h, y: c1.y + uy*a + ny*h}, Pb = {x: c1.x + ux*a - nx*h, y: c1.y + uy*a - ny*h};
+    const tp = (c, r, P) => ({x: c.x + (P.x-c.x)*r/(r+RB), y: c.y + (P.y-c.y)*r/(r+RB)});
+    const T1 = tp(c1,r1,Pt), T2 = tp(c2,r2,Pt), T3 = tp(c2,r2,Pb), T4 = tp(c1,r1,Pb);
+    const inner = (c, p, q) => { let x = Math.abs(Math.atan2(p.y-c.y, p.x-c.x) - Math.atan2(q.y-c.y, q.x-c.x)); return x > Math.PI ? 2*Math.PI - x : x; };
+    const L2 = inner(c2, T2, T3) < Math.PI ? 1 : 0, L1 = inner(c1, T4, T1) < Math.PI ? 1 : 0;
+    const f = p => p.x.toFixed(2) + ' ' + p.y.toFixed(2);
+    return `M ${f(T1)} A ${RB} ${RB} 0 0 1 ${f(T2)} A ${r2.toFixed(2)} ${r2.toFixed(2)} 0 ${L2} 0 ${f(T3)} A ${RB} ${RB} 0 0 1 ${f(T4)} A ${r1} ${r1} 0 ${L1} 0 ${f(T1)} Z`;
+  }
+  function morphPose(m) {
+    const ang = lerp(B0.ang, B1.ang, m);
+    const rad = B1.rad + (B0.rad - B1.rad) * (1-m)*(1-m);              // tucks in early so the swing stays close
+    const r = B1.r + (B0.r - B1.r) * (1-m)*(1-m);                      // shrinks early too
+    const lobe = {x: MOM_LOBE.x + Math.cos(ang)*rad, y: MOM_LOBE.y + Math.sin(ang)*rad};
+    const inner = {x: lobe.x + (EQ_IN.x - EQ_LOBE.x)*(1-m), y: lobe.y + (EQ_IN.y - EQ_LOBE.y)*(1-m), r: r - RING};
+    const rb = lerp(26, 4, smooth(m));                                // the join tightens as the badge settles
+    const dotBoost = lerp(1, 2.05, smooth(m));                       // the mark fills the badge, as in the design
+    return {inner, dotBoost, tx: (W/2 - MOM_IN.x) * m, path: blobGen(MOM_LOBE, MOM_LOBE.r, lobe, r, rb)};
+  }
+  const POSE0 = morphPose(0);
+
   const PH = ['Hop out', 'Run around Mom', 'Drop back', 'Rest'];
   let lastPhase = -1;
-  function render(t) {
+  function setPose(art, P) {
+    art.root.setAttribute('transform', `translate(${P.tx.toFixed(3)} 0)`);
+    art.blob.setAttribute('d', P.path);
+    art.eqc.setAttribute('cx', P.inner.x.toFixed(3)); art.eqc.setAttribute('cy', P.inner.y.toFixed(3)); art.eqc.setAttribute('r', P.inner.r.toFixed(3));
+    art.eq.style.transformOrigin = `${P.inner.x}px ${P.inner.y}px`;
+  }
+  let lastM = -1;
+  function render(t, m = 0) {
+    if (m > 0) {                                                       // badge transition pose
+      const P = morphPose(m), k = P.inner.r / EQ_IN.r * P.dotBoost;
+      for (const art of arts) {
+        setPose(art, P); art.eq.style.transform = 'none';
+        SLOTS.forEach(([sx, sy], i) => {
+          const x = P.inner.x + (sx - EQ_IN.x)*k, y = P.inner.y + (sy - EQ_IN.y)*k;
+          art.dots[i].setAttribute('transform', `translate(${x.toFixed(3)} ${y.toFixed(3)}) scale(${k.toFixed(4)})`);
+          art.dots[i].setAttribute('fill', '#050F08');
+        });
+      }
+      lastM = m;
+      if (lastPhase !== 9) { lastPhase = 9; [...$('ph').children].forEach(i => i.classList.add('on')); $('phlab').textContent = $('cap').textContent = 'Badge'; }
+      return;
+    }
+    if (lastM !== 0) { for (const art of arts) setPose(art, POSE0); lastM = 0; }
     const states = SLOTS.map((_, k) => dotState(k, t));
     const es = eqScale(t);
     for (const art of arts) {
@@ -355,14 +414,22 @@ a{color:#007F36}
   // ---------- clock ----------
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let playing = !reduce, loop = true, speed = 1, t = 0, last = performance.now();
+  let mode = 'loop', mt = 0;                                           // mt: time into the badge move
+  const atRest = tt => SLOTS.every((_, k) => { const p = dotState(k, tt).phase; return p === 0 || p === 4; });
   function frame(now) {
     const dt = Math.min(64, now - last); last = now;
-    if (playing) {
+    if (mode === 'badge') {
+      if (mt === 0 && !atRest(t)) {                                    // let the dots finish their lap quickly first
+        t += dt * speed * 3; if (t >= total()) t = 0;
+      } else if (playing) { t = 0; mt = Math.min(S.morph, mt + dt*speed); }
+    } else if (mt > 0) {                                               // back to the joined circles, then the loop resumes
+      if (playing) mt = Math.max(0, mt - dt*speed); t = 0;
+    } else if (playing) {
       t += dt * speed;
       const T = total();
       if (t >= T) { if (loop) t %= T; else { t = T; playing = false; syncPlay(); } }
     }
-    render(t);
+    render(t, mt > 0 ? easeMorph(mt / S.morph) : 0);
     $('scrub').value = Math.round(t / total() * 1000);
     $('tout').textContent = (t/1000).toFixed(2) + ' s';
     requestAnimationFrame(frame);
@@ -371,12 +438,16 @@ a{color:#007F36}
   // ---------- controls ----------
   function syncPlay() { $('play').textContent = playing ? 'Pause' : 'Play'; }
   $('play').onclick = () => { if (!playing && t >= total()) t = 0; playing = !playing; syncPlay(); };
-  $('replay').onclick = () => { t = 0; playing = true; syncPlay(); };
+  $('replay').onclick = () => { if (mode === 'badge') mt = 0; else t = 0; playing = true; syncPlay(); };
+  for (const b of $('mode').querySelectorAll('button')) b.onclick = () => {
+    mode = b.dataset.mode; playing = true; syncPlay();
+    for (const o of $('mode').querySelectorAll('button')) o.setAttribute('aria-pressed', o === b);
+  };
   $('loop').onclick = e => { loop = !loop; e.currentTarget.setAttribute('aria-pressed', loop); };
   $('view').onclick = e => { const on = $('stage').classList.toggle('screen'); e.currentTarget.setAttribute('aria-pressed', on); fitPhone(); };
   $('scrub').oninput = e => { t = e.target.value / 1000 * total(); playing = false; syncPlay(); };
   $('speed').oninput = e => { speed = +e.target.value; $('speedo').textContent = speed.toFixed(2).replace(/\.?0+$/, '') + '×'; };
-  const units = {stagger:' ms', pop:' ms', travel:' ms', ret:' ms', hold:' ms', bounce:'', stretch:'', dsize:'×', jelly:''};
+  const units = {stagger:' ms', pop:' ms', travel:' ms', ret:' ms', morph:' ms', hold:' ms', bounce:'', stretch:'', dsize:'×', jelly:''};
   for (const key of Object.keys(units)) {
     const el = $(key), out = el.nextElementSibling;
     const show = () => { out.textContent = (+el.value) + units[key]; };
