@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archived v2 · Pre-call · Equal connects to Mom · Equal AI</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--mute:#6B6F6A;--line:#E4E6E2;--green:#00B140;--font:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#E3E5E0;color:var(--ink);font:400 13px/18px var(--font);-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:21px;height:100%;padding:21px;max-width:1320px;margin:0 auto}
+.stagewrap{position:relative;border-radius:24px;overflow:hidden;min-height:460px;background:linear-gradient(180deg,#007A2C 0%,#0E2A1C 60%,#0E2A1C 100%)}
+.cap{position:absolute;left:18px;bottom:14px;color:rgba(255,255,255,.7);font:500 12px/16px var(--font);pointer-events:none;z-index:2}
+.panel{background:#fff;border-radius:16px;padding:16px 18px 18px;overflow:auto}
+h1{margin:0;font:600 15px/20px var(--font)}
+.sub{margin:4px 0 0;color:var(--mute)}
+h2{margin:18px 0 8px;font:600 11px/14px var(--font);letter-spacing:.06em;text-transform:uppercase;color:#8A8E88}
+.row{display:grid;grid-template-columns:104px 1fr 52px;align-items:center;gap:8px;margin-top:6px}
+.row label{color:#333}
+.row output{font:500 12px/16px ui-monospace,SFMono-Regular,Menlo,monospace;color:#555;text-align:right}
+input[type=range]{width:100%;accent-color:var(--green)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{font:500 13px/16px var(--font);height:32px;padding:0 12px;border-radius:16px;border:0;background:#F1F2EF;color:#111;cursor:pointer}
+button:hover{background:#E8EAE6}
+button[aria-pressed="true"]{background:#111;color:#fff}
+button.pri{background:var(--green);color:#fff}
+.scrub{display:grid;grid-template-columns:1fr 64px;gap:8px;align-items:center;margin-top:10px}
+.scrub output{font:500 12px/16px ui-monospace,Menlo,monospace;text-align:right}
+.col{display:flex;align-items:center;gap:8px;margin-top:6px}
+.col input{width:40px;height:28px;border:0;padding:0;background:none}
+.ph{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:8px;gap:1px}
+.ph i{display:block;height:100%;background:#D7DBD4}
+.ph i.on{background:var(--green)}
+.phlab{margin-top:6px;color:var(--mute);font-size:12px}
+.note{margin-top:14px;color:var(--mute);font-size:12px;line-height:17px}
+a{color:#007F36}
+
+/* stage: close-up */
+.zoom{position:absolute;inset:0;display:grid;place-items:center}
+.zoom .artbox{width:min(78%,640px);aspect-ratio:232/136}
+/* stage: full screen */
+.screenview{position:absolute;inset:0;display:none;place-items:center}
+.stagewrap.screen .zoom{display:none}
+.stagewrap.screen .screenview{display:grid}
+.stagewrap.screen{background:#E3E5E0}
+.stagewrap.screen .cap{color:#6B6F6A}
+.phone{width:393px;height:852px;border-radius:48px;overflow:hidden;position:absolute;left:50%;top:50%;color:#fff;transform-origin:center;transform:translate(-50%,-50%);
+  background:linear-gradient(180deg,#007A2C 0%,#0E2A1C 60%,#0E2A1C 100%);box-shadow:0 30px 60px rgba(0,0,0,.18)}
+.sb{height:54px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 7px 36px;font:600 17px/22px var(--font)}
+.sb svg{display:block}
+.topbar{height:44px;position:relative}
+.topbar .x{position:absolute;right:20px;top:10px;width:24px;height:24px}
+.hero{display:flex;justify-content:center;padding-top:22px;height:166px}
+.hero .artbox{width:232px;height:136px}
+.title{margin:24px 20px 0;text-align:center;font:600 26px/34px var(--font);letter-spacing:-.2px}
+.card{margin:24px 20px 0;background:#fff;color:#111;border-radius:16px;overflow:hidden}
+.card .in{padding:16px}
+.card .lab{font:600 13px/18px var(--font)}
+.quote{margin-top:10px;border:1px solid #E6E8E4;border-radius:12px;padding:12px 12px 8px;font:italic 400 15px/22px var(--font);color:#222}
+.quote .tools{display:flex;justify-content:flex-end;gap:12px;margin-top:6px;opacity:.7}
+.player{margin-top:10px;background:#F2F3F1;border-radius:12px;padding:12px 12px 10px;display:grid;grid-template-columns:22px 1fr 30px;gap:10px;align-items:center}
+.wave{display:flex;gap:3px;align-items:center;height:22px}
+.wave i{display:block;width:2px;border-radius:1px;background:#B9BDB7}
+.times{display:flex;justify-content:space-between;font:400 11px/14px var(--font);color:#777;margin-top:4px}
+.speed{width:28px;height:28px;border-radius:14px;background:#fff;display:grid;place-items:center;font:500 11px var(--font);color:#555}
+.lang{display:flex;justify-content:space-between;align-items:center;background:#F6F7F5;padding:12px 16px;font:500 13px/18px var(--font)}
+.footer{position:absolute;left:20px;right:20px;bottom:46px;height:56px;border-radius:28px;background:#BAFF29;color:#111;display:grid;place-items:center;font:600 17px/22px var(--font)}
+.homeind{position:absolute;left:50%;bottom:13px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#fff}
+@media (max-width:860px){.app{grid-template-columns:1fr;height:auto}.stagewrap{height:70vh}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stagewrap" id="stage">
+    <div class="zoom" id="zoomView"><div class="artbox" id="slotZoom"></div></div>
+    <div class="screenview" id="screenView">
+      <div class="phone" id="phone">
+        <div class="sb"><span>9:41</span>
+          <svg width="70" height="13" viewBox="0 0 70 13" fill="#fff"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M31 3.2c2.6 0 5 1 6.8 2.7l1.3-1.4A11.3 11.3 0 0 0 31 1.3c-3.1 0-6 1.2-8.1 3.2l1.3 1.4A9.4 9.4 0 0 1 31 3.2zm0 3.8c1.6 0 3 .6 4.1 1.6l1.3-1.4A8 8 0 0 0 31 5.1a8 8 0 0 0-5.4 2.1l1.3 1.4A6 6 0 0 1 31 7zm0 3.7c.6 0 1.1.2 1.5.6L31 12.9l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/><rect x="45" y="1" width="22" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".4"/><rect x="47" y="3" width="18" height="7" rx="2"/><rect x="68" y="4.5" width="1.5" height="4" rx=".75" fill-opacity=".4"/></svg>
+        </div>
+        <div class="topbar"><svg class="x" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+        <div class="hero"><div class="artbox" id="slotScreen"></div></div>
+        <div class="title">Introduce Equal to Mom, so she knows it’s me when I pick up</div>
+        <div class="card"><div class="in">
+          <div class="lab">How I’ll greet her</div>
+          <div class="quote">“Namaste Aunty! I’m Equal, Ashish’s assistant. He’s in the middle of his day, and he asked me to call and tell you he’s thinking of you.”
+            <div class="tools"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="#333"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="#333" stroke-width="2"/><path d="M12 18v3" stroke="#333" stroke-width="2"/></svg></div>
+          </div>
+          <div class="player">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#111"><path d="M7 4.5v15l12-7.5z"/></svg>
+            <div><div class="wave" id="wave"></div><div class="times"><span>00:00</span><span>00:10</span></div></div>
+            <div class="speed">1x</div>
+          </div>
+        </div>
+        <div class="lang"><span>Language</span><span>English, Hindi &nbsp;⌄</span></div></div>
+        <div class="footer">Call Mom</div>
+        <div class="homeind"></div>
+      </div>
+    </div>
+    <div class="cap" id="cap"></div>
+  </div>
+
+  <aside class="panel">
+    <h1>Pre-call · Equal connects to Mom (archived v2)</h1>
+    <p class="sub">The six dots of the Equal mark hop out into the dark ring, run around Mom’s photo and drop back into place. From the 21 Dec storyboard.</p>
+
+    <h2>Playback</h2>
+    <div class="btns">
+      <button class="pri" id="play">Pause</button>
+      <button id="replay">Replay</button>
+      <button id="loop" aria-pressed="true">Loop</button>
+      <button id="view" aria-pressed="false">Show in screen</button>
+    </div>
+    <div class="scrub"><input type="range" id="scrub" min="0" max="1000" value="0"><output id="tout">0.00 s</output></div>
+    <div class="row"><label for="speed">Speed</label><input type="range" id="speed" min="0.25" max="2" step="0.05" value="1"><output id="speedo">1×</output></div>
+    <div class="ph" id="ph"><i></i><i></i><i></i><i></i></div>
+    <div class="phlab" id="phlab">Hop out</div>
+
+    <h2>Timing</h2>
+    <div class="row"><label for="stagger">Gap between dots</label><input type="range" id="stagger" min="60" max="260" step="5" value="140"><output></output></div>
+    <div class="row"><label for="travel">Run around</label><input type="range" id="travel" min="1200" max="6000" step="50" value="3000"><output></output></div>
+    <div class="row"><label for="ret">Glide in (last dot)</label><input type="range" id="ret" min="250" max="1400" step="10" value="620"><output></output></div>
+    <div class="row"><label for="hold">Rest</label><input type="range" id="hold" min="0" max="3000" step="50" value="1100"><output></output></div>
+
+    <h2>Feel</h2>
+    <div class="row"><label for="swell">Speed swell</label><input type="range" id="swell" min="0" max="0.6" step="0.01" value="0.3"><output></output></div>
+    <div class="row"><label for="bounce">Logo snap bounce</label><input type="range" id="bounce" min="0" max="3" step="0.05" value="1.5"><output></output></div>
+    <div class="row"><label for="stretch">Stretch in motion</label><input type="range" id="stretch" min="0" max="0.6" step="0.01" value="0.28"><output></output></div>
+    <div class="row"><label for="dsize">Dot size on ring</label><input type="range" id="dsize" min="0.5" max="1" step="0.01" value="0.7"><output></output></div>
+    <div class="row"><label for="jelly">Logo wobble</label><input type="range" id="jelly" min="0" max="0.1" step="0.005" value="0.04"><output></output></div>
+    <div class="col"><input type="color" id="runc" value="#17C45A"><label for="runc">Dot colour on the ring</label></div>
+
+    <p class="note">Each dot hops out on its own and joins the ring already moving, at the ring’s speed, so they never pile up. At the end each one peels off on its own and glides into the circle; all six lock into the logo together. Transform-only, one clock, so it can be scrubbed. <a href="animations.html">Animations →</a></p>
+  </aside>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+
+  // ---------- geometry (from Figma, 232 × 136 art frame, mirrored so Equal is left) ----------
+  const W = 232, H = 136;
+  const MOM_LOBE = {x:164, y:68, r:66}, EQ_LOBE = {x:48, y:68, r:46}, RB = 26;
+  const MOM_IN = {x:166.5, y:66, r:58}, EQ_IN = {x:49.5, y:66, r:38};
+  const DOT_R = 4.4737;
+  const SLOTS = [[41.13,61.47],[50.1,61.47],[59.03,61.47],[41.13,70.4],[50.1,70.4],[59.03,70.4]];
+  const ORDER = [0,3,1,4,2,5];           // nearest to the exit leaves first
+  const RET = [3,0,4,1,5,2];             // coming back from the right, the far side fills first
+
+  // blob outline: two lobes joined by tangent bridge circles
+  function blobPath() {
+    const c1 = MOM_LOBE, c2 = EQ_LOBE, r1 = c1.r, r2 = c2.r, d = Math.abs(c1.x - c2.x);
+    const a = (d*d + (r1+RB)**2 - (r2+RB)**2) / (2*d), h = Math.sqrt((r1+RB)**2 - a*a);
+    const dir = Math.sign(c2.x - c1.x);
+    const Pt = {x:c1.x + dir*a, y:c1.y - h}, Pb = {x:c1.x + dir*a, y:c1.y + h};
+    const tp = (c,r,P) => ({x:c.x + (P.x-c.x)*r/(r+RB), y:c.y + (P.y-c.y)*r/(r+RB)});
+    const T1 = tp(c1,r1,Pt), T2 = tp(c2,r2,Pt), T3 = tp(c2,r2,Pb), T4 = tp(c1,r1,Pb);
+    const f = p => p.x.toFixed(2) + ' ' + p.y.toFixed(2);
+    // c1 is on the right, so the sweep flags are mirrored
+    return `M ${f(T1)} A ${RB} ${RB} 0 0 1 ${f(T2)} A ${r2} ${r2} 0 1 0 ${f(T3)} A ${RB} ${RB} 0 0 1 ${f(T4)} A ${r1} ${r1} 0 1 0 ${f(T1)} Z`;
+  }
+
+  // point in the middle of the dark band, at angle deg around an inner circle
+  function bandPoint(inn, lobe, deg) {
+    const t = deg * Math.PI / 180, ux = Math.cos(t), uy = Math.sin(t);
+    const wx = inn.x - lobe.x, wy = inn.y - lobe.y, b = wx*ux + wy*uy;
+    const s = -b + Math.sqrt(b*b - (wx*wx + wy*wy - lobe.r*lobe.r));
+    const m = (inn.r + s) / 2;
+    return {x: inn.x + ux*m, y: inn.y + uy*m};
+  }
+
+  // the track: Equal ring 205°→330° (over the top), down through the neck, then a lap of Mom
+  const track = (() => {
+    const pts = [];
+    for (let d = 205; d <= 330; d += 0.5) pts.push(bandPoint(EQ_IN, EQ_LOBE, d));
+    const p0 = pts[pts.length-1], pm = pts[pts.length-3];
+    const momPts = [];
+    // enter Mom's ring at her left (from the neck, heading down), run under her, up her right side and
+    // back across the top heading left, so each dot leaves from her top-left already aimed at the logo
+    for (let d = 172; d >= 172 - 327; d -= 0.5) momPts.push(bandPoint(MOM_IN, MOM_LOBE, d));
+    const q3 = momPts[0], q4 = momPts[2];
+    const norm = (x,y) => { const l = Math.hypot(x,y) || 1; return [x/l, y/l]; };
+    const [t0x,t0y] = norm(p0.x-pm.x, p0.y-pm.y), [t3x,t3y] = norm(q4.x-q3.x, q4.y-q3.y);
+    const k = 11;
+    const P1 = {x:p0.x+t0x*k, y:p0.y+t0y*k}, P2 = {x:q3.x-t3x*k, y:q3.y-t3y*k};
+    for (let i = 1; i < 60; i++) {
+      const t = i/60, u = 1-t;
+      pts.push({x:u*u*u*p0.x + 3*u*u*t*P1.x + 3*u*t*t*P2.x + t*t*t*q3.x, y:u*u*u*p0.y + 3*u*u*t*P1.y + 3*u*t*t*P2.y + t*t*t*q3.y});
+    }
+    pts.push(...momPts);
+    const cum = [0];
+    for (let i = 1; i < pts.length; i++) cum.push(cum[i-1] + Math.hypot(pts[i].x-pts[i-1].x, pts[i].y-pts[i-1].y));
+    const L = cum[cum.length-1];
+    function at(s) {
+      s = Math.max(0, Math.min(L, s));
+      let lo = 0, hi = cum.length - 1;
+      while (hi - lo > 1) { const mid = (lo+hi) >> 1; if (cum[mid] <= s) lo = mid; else hi = mid; }
+      const seg = cum[hi] - cum[lo] || 1, f = (s - cum[lo]) / seg;
+      const a = pts[lo], b = pts[hi];
+      return {x: a.x + (b.x-a.x)*f, y: a.y + (b.y-a.y)*f, ang: Math.atan2(b.y-a.y, b.x-a.x)};
+    }
+    return {L, at, start: pts[0], end: pts[pts.length-1]};
+  })();
+
+  // ---------- easing ----------
+  function bezier(x1, y1, x2, y2) {
+    const cx = 3*x1, bx = 3*(x2-x1) - cx, ax = 1 - cx - bx, cy = 3*y1, by = 3*(y2-y1) - cy, ay = 1 - cy - by;
+    const sx = t => ((ax*t + bx)*t + cx)*t, sy = t => ((ay*t + by)*t + cy)*t, dx = t => (3*ax*t + 2*bx)*t + cx;
+    return x => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x;
+      for (let i = 0; i < 8; i++) { const e = sx(t) - x, d = dx(t); if (Math.abs(e) < 1e-6 || Math.abs(d) < 1e-6) break; t -= e/d; }
+      let lo = 0, hi = 1; for (let i = 0; i < 20 && Math.abs(sx(t) - x) > 1e-6; i++) { if (sx(t) < x) lo = t; else hi = t; t = (lo+hi)/2; }
+      return sy(t); };
+  }
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const lerp = (a, b, t) => a + (b - a)*t;
+  const smooth = t => t*t*(3 - 2*t);
+
+  // ---------- settings ----------
+  const S = { stagger:140, travel:3000, ret:620, hold:1100, swell:0.3, bounce:1.5, stretch:0.28, dsize:0.7, jelly:0.04, runc:'#17C45A' };
+  const LEAD = 160;                                  // a beat of stillness before the first hop
+  const SNAP = 700;                                  // the shared snap into the logo
+
+  // run profile along the ring: speed swells mid-lap but never drops below (1 - swell) × average,
+  // so dots arrive and leave already moving and never stack up
+  const F = u => u - S.swell / (2*Math.PI) * Math.sin(2*Math.PI*u);
+  const vEdge = () => (1 - S.swell) * track.L / S.travel;          // units per ms where dots join and leave
+
+  const bez = (P0, P1, P2, P3, e) => { const u = 1 - e;
+    return {x: u*u*u*P0.x + 3*u*u*e*P1.x + 3*u*e*e*P2.x + e*e*e*P3.x, y: u*u*u*P0.y + 3*u*u*e*P1.y + 3*u*e*e*P2.y + e*e*e*P3.y}; };
+  const bezLen = (P0, P1, P2, P3) => { let l = 0, p = P0; for (let i = 1; i <= 24; i++) { const q = bez(P0, P1, P2, P3, i/24); l += Math.hypot(q.x-p.x, q.y-p.y); p = q; } return l; };
+
+  // per-dot schedule, rebuilt whenever a setting changes
+  let plan = null;
+  function buildPlan() {
+    const a0 = track.at(0).ang, T0 = track.start, tan0 = {x:Math.cos(a0), y:Math.sin(a0)};
+    const aE = track.at(track.L).ang, TE = track.end, tanE = {x:Math.cos(aE), y:Math.sin(aE)};
+    const v = vEdge();
+    const dots = SLOTS.map((_, k) => {
+      const [sx, sy] = SLOTS[ORDER[k]], Sp = {x:sx, y:sy};
+      const hop = [Sp, {x:sx - 5, y:sy - 13}, {x:T0.x - tan0.x*12, y:T0.y - tan0.y*12}, T0];
+      const hopLen = bezLen(...hop);
+      const Th = Math.max(160, Math.min(900, 1.5 * hopLen / v));     // ends exactly at ring speed
+      const [rx, ry] = SLOTS[RET[k]], Rp = {x:rx, y:ry};
+      const glide = [TE, {x:TE.x + tanE.x*16, y:TE.y + tanE.y*16}, {x:rx + 9, y:ry - 11}, Rp];
+      return {Sp, Rp, hop, Th, glide, glideLen: bezLen(...glide)};
+    });
+    const base = LEAD + Math.max(...dots.map((d, k) => d.Th - k*S.stagger));
+    dots.forEach((d, k) => { d.enter = base + k*S.stagger; d.hopStart = d.enter - d.Th; d.exit = d.enter + S.travel; });
+    const lock = dots[dots.length-1].exit + S.ret;
+    plan = {dots, lock, total: lock + SNAP + S.hold};
+  }
+  const total = () => plan.total;
+
+  function hexMix(a, b, t) {
+    const pa = [1,3,5].map(i => parseInt(a.slice(i, i+2), 16)), pb = [1,3,5].map(i => parseInt(b.slice(i, i+2), 16));
+    return 'rgb(' + pa.map((v, i) => Math.round(lerp(v, pb[i], t))).join(',') + ')';
+  }
+
+  // ---------- build one art instance ----------
+  function buildArt(host, uid) {
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('width', '100%'); svg.setAttribute('height', '100%');
+    svg.style.overflow = 'visible';
+    svg.innerHTML = `
+      <defs>
+        <radialGradient id="eqg${uid}" cx="0.64" cy="0.28" r="0.8" fx="0.64" fy="0.28">
+          <stop offset="0" stop-color="#DEFF9A"/><stop offset="0.665" stop-color="#BAFF29"/><stop offset="1" stop-color="#86C00C"/>
+        </radialGradient>
+        <filter id="inner${uid}" x="-20%" y="-20%" width="140%" height="140%">
+          <feOffset dy="-4" in="SourceAlpha" result="o1"/><feGaussianBlur in="o1" stdDeviation="3.5" result="b1"/>
+          <feComposite in="b1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="s1"/>
+          <feFlood flood-color="#33A854"/><feComposite in2="s1" operator="in" result="c1"/>
+          <feOffset dy="1" in="SourceAlpha" result="o2"/><feGaussianBlur in="o2" stdDeviation="1.5" result="b2"/>
+          <feComposite in="b2" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="s2"/>
+          <feFlood flood-color="#fff" flood-opacity=".55"/><feComposite in2="s2" operator="in" result="c2"/>
+          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="c1"/><feMergeNode in="c2"/></feMerge>
+        </filter>
+        <filter id="shadow${uid}" x="-30%" y="-30%" width="160%" height="180%">
+          <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity=".25"/>
+        </filter>
+        <clipPath id="momclip${uid}"><circle cx="${MOM_IN.x}" cy="${MOM_IN.y}" r="${MOM_IN.r}"/></clipPath>
+      </defs>
+      <path d="${blobPath()}" fill="#0E2A1C" filter="url(#shadow${uid})"/>
+      <g clip-path="url(#momclip${uid})">
+        <circle cx="${MOM_IN.x}" cy="${MOM_IN.y}" r="${MOM_IN.r}" fill="#F9DEDB"/>
+        <image href="assets/precall/mom.png" x="${MOM_IN.x - MOM_IN.r - 5.65}" y="${MOM_IN.y - MOM_IN.r - 20.9}" width="127.3" height="169.7" preserveAspectRatio="xMidYMid slice"/>
+      </g>
+      <g class="eq" style="transform-origin:${EQ_IN.x}px ${EQ_IN.y}px">
+        <circle cx="${EQ_IN.x}" cy="${EQ_IN.y}" r="${EQ_IN.r}" fill="url(#eqg${uid})" filter="url(#inner${uid})"/>
+      </g>
+      <g class="dots"></g>`;
+    host.appendChild(svg);
+    const g = svg.querySelector('.dots');
+    const dots = SLOTS.map(() => {
+      const c = document.createElementNS(NS, 'ellipse');
+      c.setAttribute('rx', DOT_R); c.setAttribute('ry', DOT_R); c.setAttribute('fill', '#050F08');
+      g.appendChild(c); return c;
+    });
+    return {eq: svg.querySelector('.eq'), dots};
+  }
+
+  const arts = [buildArt($('slotZoom'), 'z'), buildArt($('slotScreen'), 's')];
+  buildPlan();
+
+  // ---------- pure render: state at time t (ms) ----------
+  const DARK = '#050F08';
+  function dotState(k, t) {
+    const d = plan.dots[k], ds = S.dsize, run = S.runc;
+    if (t <= d.hopStart) return {x:d.Sp.x, y:d.Sp.y, s:1, col:DARK, phase:0, home:true};
+    if (t < d.enter) {                              // hop out on its own and merge into the ring at ring speed
+      const u = (t - d.hopStart) / d.Th, e = Math.pow(u, 1.5);
+      const p = bez(...d.hop, e);
+      const squash = u < 0.16 ? 1 - 0.16*Math.sin(u/0.16*Math.PI) : 1;       // tiny anticipation
+      return {x:p.x, y:p.y, s: lerp(1, ds, smooth(u)) * squash, col: hexMix(DARK, run, smooth(clamp01(u*1.5))), phase:1};
+    }
+    if (t < d.exit) {                               // run the ring, never slower than the merge speed
+      const p = track.at(F((t - d.enter) / S.travel) * track.L);
+      return {x:p.x, y:p.y, s:ds, col:run, phase:2};
+    }
+    if (t < d.exit + S.ret) {                       // peel off on its own and glide into its place, one by one
+      const u = (t - d.exit) / S.ret;
+      const m0 = Math.min(3, vEdge() * S.ret / d.glideLen);                   // leaves at ring speed, eases to a stop
+      const e = (u*u*u - 2*u*u + u)*m0 + (-2*u*u*u + 3*u*u);
+      const p = bez(...d.glide, e);
+      return {x:p.x, y:p.y, s: lerp(ds, 1, smooth(clamp01((u - 0.25)/0.75))), col: hexMix(run, DARK, smooth(clamp01((u - 0.35)/0.55))), phase:3};
+    }
+    if (t < plan.lock) {                            // already home: a small catch, then wait for the rest
+      const tau = (t - d.exit - S.ret) / 1000;
+      return {x:d.Rp.x, y:d.Rp.y, s: 1 + 0.035*S.bounce*Math.sin(tau*26)*Math.exp(-tau*10), col:DARK, phase:3, home:true};
+    }
+    // all six lock into the logo together with one shared bounce
+    const tau = (t - plan.lock) / 1000;
+    const pop = 0.09 * S.bounce * Math.sin(tau*24) * Math.exp(-tau*8);
+    return {x:d.Rp.x, y:d.Rp.y, s: 1 + pop, col:DARK, phase: t < plan.lock + SNAP ? 3 : 4, home:true};
+  }
+
+  // the logo circle gives as each dot hops off, and snaps when all six lock back in
+  function eqScale(t) {
+    let s = 1;
+    const ring = (at, amp, f, d) => { const tau = (t - at) / 1000; if (tau > 0) s += S.jelly * amp * Math.sin(tau*f) * Math.exp(-tau*d); };
+    for (const d of plan.dots) ring(d.hopStart + d.Th*0.15, -0.5, 22, 8);
+    ring(plan.lock, 1.6 * S.bounce / 1.5, 20, 6.5);
+    return s;
+  }
+
+  const PH = ['Hop out', 'Run around Mom', 'Glide back', 'Rest'];
+  let lastPhase = -1;
+  const prev = SLOTS.map(() => ({x:0, y:0, rot:0}));
+  function render(t) {
+    const states = SLOTS.map((_, k) => dotState(k, t));
+    const es = eqScale(t);
+    states.forEach((st, k) => {
+      // dots resting in the logo move with the circle's wobble
+      if (st.home) { st.x = EQ_IN.x + (st.x - EQ_IN.x)*es; st.y = EQ_IN.y + (st.y - EQ_IN.y)*es; }
+      // stretch along the direction of travel, from the real velocity
+      const a = dotState(k, t - 8), vx = st.x - a.x, vy = st.y - a.y, v = Math.hypot(vx, vy) / 8;
+      if (v > 0.002) prev[k].rot = Math.atan2(vy, vx);
+      st.rot = prev[k].rot;
+      const k2 = Math.min(S.stretch, S.stretch * v / 0.12);
+      st.sx = st.s * (1 + k2); st.sy = st.s / (1 + k2);
+    });
+    for (const art of arts) {
+      art.eq.style.transform = `scale(${es.toFixed(4)})`;
+      states.forEach((st, k) => {
+        const el = art.dots[ORDER[k]];
+        el.setAttribute('transform', `translate(${st.x.toFixed(3)} ${st.y.toFixed(3)}) rotate(${(st.rot*180/Math.PI).toFixed(2)}) scale(${st.sx.toFixed(4)} ${st.sy.toFixed(4)})`);
+        el.setAttribute('fill', st.col);
+      });
+    }
+    // phase readout
+    const ph = states.some(s => s.phase === 1) ? 0 : states.some(s => s.phase === 2) ? 1 : states.some(s => s.phase === 3) ? 2 : 3;
+    if (ph !== lastPhase) {
+      lastPhase = ph;
+      [...$('ph').children].forEach((i, n) => i.classList.toggle('on', n <= ph));
+      $('phlab').textContent = PH[ph];
+      $('cap').textContent = PH[ph];
+    }
+  }
+  // dots sit at the origin of their transform
+  for (const art of arts) art.dots.forEach(d => { d.setAttribute('cx', 0); d.setAttribute('cy', 0); });
+
+  // ---------- clock ----------
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let playing = !reduce, loop = true, speed = 1, t = 0, last = performance.now();
+  function frame(now) {
+    const dt = Math.min(64, now - last); last = now;
+    if (playing) {
+      t += dt * speed;
+      const T = total();
+      if (t >= T) { if (loop) t %= T; else { t = T; playing = false; syncPlay(); } }
+    }
+    render(t);
+    $('scrub').value = Math.round(t / total() * 1000);
+    $('tout').textContent = (t/1000).toFixed(2) + ' s';
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- controls ----------
+  function syncPlay() { $('play').textContent = playing ? 'Pause' : 'Play'; }
+  $('play').onclick = () => { if (!playing && t >= total()) t = 0; playing = !playing; syncPlay(); };
+  $('replay').onclick = () => { t = 0; playing = true; syncPlay(); };
+  $('loop').onclick = e => { loop = !loop; e.currentTarget.setAttribute('aria-pressed', loop); };
+  $('view').onclick = e => { const on = $('stage').classList.toggle('screen'); e.currentTarget.setAttribute('aria-pressed', on); fitPhone(); };
+  $('scrub').oninput = e => { t = e.target.value / 1000 * total(); playing = false; syncPlay(); };
+  $('speed').oninput = e => { speed = +e.target.value; $('speedo').textContent = speed.toFixed(2).replace(/\.?0+$/, '') + '×'; };
+  const units = {stagger:' ms', travel:' ms', ret:' ms', hold:' ms', swell:'', bounce:'', stretch:'', dsize:'×', jelly:''};
+  for (const key of Object.keys(units)) {
+    const el = $(key), out = el.nextElementSibling;
+    const show = () => { out.textContent = (+el.value) + units[key]; };
+    el.oninput = () => { const f = t / total(); S[key] = +el.value; buildPlan(); t = f * total(); show(); }; show();
+  }
+  $('runc').oninput = e => { S.runc = e.target.value; };
+
+  // waveform in the script card
+  const heights = [8,12,16,10,18,14,9,15,20,12,8,14,17,11,19,13,9,16,12,18,10,14,20,12,9,15,11,17,13,8,16,12];
+  $('wave').innerHTML = heights.map(h => `<i style="height:${h}px"></i>`).join('');
+
+  function fitPhone() {
+    const r = $('stage').getBoundingClientRect();
+    const s = Math.min(1, (r.height - 40) / 852, (r.width - 40) / 393);
+    $('phone').style.transform = `translate(-50%,-50%) scale(${s})`;
+  }
+  addEventListener('resize', fitPhone); fitPhone();
+  syncPlay();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
