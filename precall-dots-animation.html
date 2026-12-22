@@ -47,7 +47,7 @@
     // Run around (loop)
     stagger: 85,        // ms between one dot and the next
     pop: 560,           // ms for a dot to hop out of the logo into the ring
-    travel: 2700,       // ms for the run around the ring
+    travel: 3900,       // ms for the run around the ring
     ret: 680,           // ms for a dot to drop back into the logo
     hold: 1100,         // ms of rest before the loop starts again
     bounce: 1.6,        // landing overshoot when a dot drops back
@@ -84,7 +84,7 @@
       let lo = 0, hi = 1; for (let i = 0; i < 20 && Math.abs(sx(t) - x) > 1e-6; i++) { if (sx(t) < x) lo = t; else hi = t; t = (lo+hi)/2; }
       return sy(t); };
   }
-  const easeRun = bezier(0.55, 0, 0.3, 1);
+  const easeRun = bezier(0.4, 0.25, 0.65, 0.8);   // gentle start and finish, never slow enough for the dots to bunch up
   const easeHop = bezier(0.2, 0.7, 0.25, 1);
   const easeMorph = bezier(0.65, 0, 0.3, 1);
   const backOut = (t, s) => { const u = t - 1; return 1 + (s + 1)*u*u*u + s*u*u; };
@@ -115,20 +115,25 @@
     return {x: inn.x + ux*m, y: inn.y + uy*m};
   }
 
-  // the run: over the top of Equal, through the neck, a full lap of Mom
+  // the run: over Equal, through the neck, around Mom, back, and a full lap of Equal
   const track = (() => {
     const pts = [];
     for (let d = 205; d <= 330; d += 0.5) pts.push(bandPoint(EQ_IN, EQ_LOBE, d));
-    const p0 = pts[pts.length-1], pm = pts[pts.length-3];
-    const momPts = [];
-    for (let d = 205; d <= 565; d += 0.5) momPts.push(bandPoint(MOM_IN, MOM_LOBE, d));
-    const q3 = momPts[0], q4 = momPts[2];
     const norm = (x,y) => { const l = Math.hypot(x,y) || 1; return [x/l, y/l]; };
-    const [t0x,t0y] = norm(p0.x-pm.x, p0.y-pm.y), [t3x,t3y] = norm(q4.x-q3.x, q4.y-q3.y);
-    const k = 11, P1 = {x:p0.x+t0x*k, y:p0.y+t0y*k}, P2 = {x:q3.x-t3x*k, y:q3.y-t3y*k};
-    for (let i = 1; i < 60; i++) { const t = i/60, u = 1-t;
-      pts.push({x:u*u*u*p0.x + 3*u*u*t*P1.x + 3*u*t*t*P2.x + t*t*t*q3.x, y:u*u*u*p0.y + 3*u*u*t*P1.y + 3*u*t*t*P2.y + t*t*t*q3.y}); }
-    pts.push(...momPts);
+    // carry on into the next arc through the neck, keeping the direction of travel at both ends
+    const join = next => {
+      const p0 = pts[pts.length-1], pm = pts[pts.length-3], q3 = next[0], q4 = next[2], k = 11;
+      const [ax,ay] = norm(p0.x-pm.x, p0.y-pm.y), [bx,by] = norm(q4.x-q3.x, q4.y-q3.y);
+      const P1 = {x:p0.x+ax*k, y:p0.y+ay*k}, P2 = {x:q3.x-bx*k, y:q3.y-by*k};
+      for (let i = 1; i < 60; i++) {
+        const t = i/60, u = 1-t;
+        pts.push({x:u*u*u*p0.x + 3*u*u*t*P1.x + 3*u*t*t*P2.x + t*t*t*q3.x, y:u*u*u*p0.y + 3*u*u*t*P1.y + 3*u*t*t*P2.y + t*t*t*q3.y});
+      }
+      pts.push(...next);
+    };
+    const ring = (inn, lobe, a, b) => { const o = []; for (let d = a; d <= b; d += 0.5) o.push(bandPoint(inn, lobe, d)); return o; };
+    join(ring(MOM_IN, MOM_LOBE, 205, 515));      // around Mom, neck to neck
+    join(ring(EQ_IN, EQ_LOBE, 30, 390));         // back through the neck, then a full lap of Equal
     const cum = [0];
     for (let i = 1; i < pts.length; i++) cum.push(cum[i-1] + Math.hypot(pts[i].x-pts[i-1].x, pts[i].y-pts[i-1].y));
     const L = cum[cum.length-1];
@@ -139,7 +144,7 @@
       const seg = cum[hi] - cum[lo] || 1, f = (s - cum[lo]) / seg, a = pts[lo], b = pts[hi];
       return {x: a.x + (b.x-a.x)*f, y: a.y + (b.y-a.y)*f, ang: Math.atan2(b.y-a.y, b.x-a.x)};
     }
-    return {L, at, start: pts[0], end: pts[pts.length-1]};
+    return {L, at, start: pts[0], end: pts[pts.length-1], endDir: norm(pts[pts.length-1].x-pts[pts.length-3].x, pts[pts.length-1].y-pts[pts.length-3].y)};
   })();
 
   // ---------- the drawing ----------
@@ -202,7 +207,7 @@
       return {x:p.x, y:p.y, sx: ds*(1 + st), sy: ds/(1 + st), rot: p.ang, col: C.ringDot};
     }
     const u = clamp01((t - t2) / C.ret), e = backOut(easeHop(u), C.bounce * 0.55), A = track.end, B = {x:sx, y:sy};
-    const Q = {x:(A.x + B.x)/2, y:Math.min(A.y, B.y) - 26};
+    const Q = {x:A.x + track.endDir[0]*12, y:A.y + track.endDir[1]*12};    // keeps turning, so it spirals in
     const x = (1-e)*(1-e)*A.x + 2*(1-e)*e*Q.x + e*e*B.x, y = (1-e)*(1-e)*A.y + 2*(1-e)*e*Q.y + e*e*B.y;
     const tx = 2*(1-e)*(Q.x - A.x) + 2*e*(B.x - Q.x), ty = 2*(1-e)*(Q.y - A.y) + 2*e*(B.y - Q.y);
     const v = Math.sin(Math.PI*Math.min(1, u*1.15)), s = lerp(ds, 1, smooth(clamp01(u*1.4)));

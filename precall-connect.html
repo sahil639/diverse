@@ -109,7 +109,7 @@ a{color:#007F36}
 
   <aside class="panel">
     <h1>Pre-call · Equal connects to Mom</h1>
-    <p class="sub">The six dots of the Equal mark hop out into the dark ring, run around Mom’s photo and drop back into place. From the 21 Dec storyboard.</p>
+    <p class="sub">The six dots of the Equal mark hop out into the dark ring, run around Mom’s photo, come back, run around Equal, and drop back into the lime base. From the 21 Dec storyboard.</p>
 
     <h2>Playback</h2>
     <div class="seg" id="mode" role="group" aria-label="Animation"><button data-mode="loop" aria-pressed="true">Run around</button><button data-mode="badge" aria-pressed="false">Badge</button></div>
@@ -127,7 +127,7 @@ a{color:#007F36}
     <h2>Timing</h2>
     <div class="row"><label for="stagger">Gap between dots</label><input type="range" id="stagger" min="0" max="200" step="5" value="85"><output></output></div>
     <div class="row"><label for="pop">Hop out</label><input type="range" id="pop" min="200" max="1200" step="10" value="560"><output></output></div>
-    <div class="row"><label for="travel">Run around</label><input type="range" id="travel" min="1000" max="6000" step="50" value="2700"><output></output></div>
+    <div class="row"><label for="travel">Run around</label><input type="range" id="travel" min="1000" max="6000" step="50" value="3900"><output></output></div>
     <div class="row"><label for="ret">Drop back</label><input type="range" id="ret" min="200" max="1400" step="10" value="680"><output></output></div>
     <div class="row"><label for="morph">Badge move</label><input type="range" id="morph" min="300" max="2000" step="10" value="950"><output></output></div>
     <div class="row"><label for="hold">Rest</label><input type="range" id="hold" min="0" max="3000" step="50" value="1100"><output></output></div>
@@ -179,23 +179,25 @@ a{color:#007F36}
     return {x: inn.x + ux*m, y: inn.y + uy*m};
   }
 
-  // the track: Equal ring 205°→330° (over the top), through the neck, then a full lap of Mom
+  // the track: over Equal, through the neck, around Mom, back through the neck, a full lap of Equal
   const track = (() => {
     const pts = [];
     for (let d = 205; d <= 330; d += 0.5) pts.push(bandPoint(EQ_IN, EQ_LOBE, d));
-    const p0 = pts[pts.length-1], pm = pts[pts.length-3];
-    const momPts = [];
-    for (let d = 205; d <= 565; d += 0.5) momPts.push(bandPoint(MOM_IN, MOM_LOBE, d));
-    const q3 = momPts[0], q4 = momPts[2];
     const norm = (x,y) => { const l = Math.hypot(x,y) || 1; return [x/l, y/l]; };
-    const [t0x,t0y] = norm(p0.x-pm.x, p0.y-pm.y), [t3x,t3y] = norm(q4.x-q3.x, q4.y-q3.y);
-    const k = 11;
-    const P1 = {x:p0.x+t0x*k, y:p0.y+t0y*k}, P2 = {x:q3.x-t3x*k, y:q3.y-t3y*k};
-    for (let i = 1; i < 60; i++) {
-      const t = i/60, u = 1-t;
-      pts.push({x:u*u*u*p0.x + 3*u*u*t*P1.x + 3*u*t*t*P2.x + t*t*t*q3.x, y:u*u*u*p0.y + 3*u*u*t*P1.y + 3*u*t*t*P2.y + t*t*t*q3.y});
-    }
-    pts.push(...momPts);
+    // carry on into the next arc through the neck, keeping the direction of travel at both ends
+    const join = next => {
+      const p0 = pts[pts.length-1], pm = pts[pts.length-3], q3 = next[0], q4 = next[2], k = 11;
+      const [ax,ay] = norm(p0.x-pm.x, p0.y-pm.y), [bx,by] = norm(q4.x-q3.x, q4.y-q3.y);
+      const P1 = {x:p0.x+ax*k, y:p0.y+ay*k}, P2 = {x:q3.x-bx*k, y:q3.y-by*k};
+      for (let i = 1; i < 60; i++) {
+        const t = i/60, u = 1-t;
+        pts.push({x:u*u*u*p0.x + 3*u*u*t*P1.x + 3*u*t*t*P2.x + t*t*t*q3.x, y:u*u*u*p0.y + 3*u*u*t*P1.y + 3*u*t*t*P2.y + t*t*t*q3.y});
+      }
+      pts.push(...next);
+    };
+    const ring = (inn, lobe, a, b) => { const o = []; for (let d = a; d <= b; d += 0.5) o.push(bandPoint(inn, lobe, d)); return o; };
+    join(ring(MOM_IN, MOM_LOBE, 205, 515));      // around Mom, neck to neck
+    join(ring(EQ_IN, EQ_LOBE, 30, 390));         // back through the neck, then a full lap of Equal
     const cum = [0];
     for (let i = 1; i < pts.length; i++) cum.push(cum[i-1] + Math.hypot(pts[i].x-pts[i-1].x, pts[i].y-pts[i-1].y));
     const L = cum[cum.length-1];
@@ -207,7 +209,7 @@ a{color:#007F36}
       const a = pts[lo], b = pts[hi];
       return {x: a.x + (b.x-a.x)*f, y: a.y + (b.y-a.y)*f, ang: Math.atan2(b.y-a.y, b.x-a.x)};
     }
-    return {L, at, start: pts[0], end: pts[pts.length-1]};
+    return {L, at, start: pts[0], end: pts[pts.length-1], endDir: norm(pts[pts.length-1].x-pts[pts.length-3].x, pts[pts.length-1].y-pts[pts.length-3].y)};
   })();
 
   // ---------- easing ----------
@@ -219,7 +221,7 @@ a{color:#007F36}
       let lo = 0, hi = 1; for (let i = 0; i < 20 && Math.abs(sx(t) - x) > 1e-6; i++) { if (sx(t) < x) lo = t; else hi = t; t = (lo+hi)/2; }
       return sy(t); };
   }
-  const easeRun = bezier(0.55, 0, 0.3, 1);       // slow lift-off, long glide, soft arrival
+  const easeRun = bezier(0.4, 0.25, 0.65, 0.8);   // gentle start and finish, never slow enough for the dots to bunch up
   const easeHop = bezier(0.2, 0.7, 0.25, 1);      // quick spring off the logo
   const backOut = (t, s) => { const u = t - 1; return 1 + (s + 1)*u*u*u + s*u*u; };
   const clamp01 = v => Math.max(0, Math.min(1, v));
@@ -227,7 +229,7 @@ a{color:#007F36}
   const smooth = t => t*t*(3 - 2*t);
 
   // ---------- settings ----------
-  const S = { stagger:85, pop:560, travel:2700, ret:680, hold:1100, morph:950, bounce:1.6, stretch:0.28, dsize:0.7, jelly:0.04, runc:'#17C45A' };
+  const S = { stagger:85, pop:560, travel:3900, ret:680, hold:1100, morph:950, bounce:1.6, stretch:0.28, dsize:0.7, jelly:0.04, runc:'#17C45A' };
   const LEAD = 120;                                  // a beat of stillness before the first hop
   const total = () => LEAD + (SLOTS.length-1)*S.stagger + S.pop + S.travel + S.ret + S.hold;
 
@@ -308,11 +310,11 @@ a{color:#007F36}
       const st = Math.min(S.stretch, S.stretch * vel / 2.2);
       return {x:p.x, y:p.y, sx: ds*(1 + st), sy: ds/(1 + st), rot: p.ang, col: run, phase:2};
     }
-    // drop back: arc over the neck into the slot with a springy landing
+    // drop back: spiral off the ring into the slot with a springy landing
     const u = clamp01((t - t2) / S.ret);
     const e = backOut(easeHop(u), S.bounce * 0.55);
     const A = track.end, B = {x:sx, y:sy};
-    const C = {x:(A.x + B.x)/2, y:Math.min(A.y, B.y) - 26};
+    const C = {x:A.x + track.endDir[0]*12, y:A.y + track.endDir[1]*12};    // keeps turning, so it spirals in
     const x = (1-e)*(1-e)*A.x + 2*(1-e)*e*C.x + e*e*B.x, y = (1-e)*(1-e)*A.y + 2*(1-e)*e*C.y + e*e*B.y;
     const tx = 2*(1-e)*(C.x - A.x) + 2*e*(B.x - C.x), ty = 2*(1-e)*(C.y - A.y) + 2*e*(B.y - C.y);
     const v = Math.sin(Math.PI*Math.min(1, u*1.15));
@@ -364,7 +366,7 @@ a{color:#007F36}
   }
   const POSE0 = morphPose(0);
 
-  const PH = ['Hop out', 'Run around Mom', 'Drop back', 'Rest'];
+  const PH = ['Hop out', 'Run around Mom, then Equal', 'Drop back', 'Rest'];
   let lastPhase = -1;
   function setPose(art, P) {
     art.root.setAttribute('transform', `translate(${P.tx.toFixed(3)} 0)`);
