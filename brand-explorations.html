@@ -42,7 +42,7 @@ h1,h2.t{margin:20px 0 14px;font:600 30px/38px var(--font);letter-spacing:-.6px}
 .stage{position:relative}.stage iframe{position:absolute;border:0;transform:scale(var(--k));transform-origin:0 0}
 .stage .in-screen{left:calc(-10px*var(--k));top:calc(-10px*var(--k));width:413px;height:872px}
 .stage .alone{left:0;top:0;width:393px;height:852px;border-radius:48px;background:#0E2A1C;box-shadow:0 0 0 10px #101311,0 30px 70px rgba(11,46,27,.22)}
-.page:not(.all) .slot.on .in{animation:enter .42s cubic-bezier(.2,.8,.2,1)}
+.page:not(.all):not(.ap) .slot.on .in{animation:enter .42s cubic-bezier(.2,.8,.2,1)}
 @keyframes enter{from{opacity:0;transform:translateY(14px)}}
 
 /* clean mode, for the presentation */
@@ -88,6 +88,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 @media (max-width:860px){html,body{overflow-x:clip}.page{display:flex;flex-direction:column;gap:36px;padding:60px 16px 40px}.side{width:100%;max-width:503px}.ths{gap:8px}h1,h2.t{font-size:25px;line-height:32px}}
 @media (prefers-reduced-motion:reduce){.th,.bob,.cl,.conf,.w,.page .slot.on .in{animation:none!important}}
 </style>
+<link rel="stylesheet" href="brand-apps.css">
+<script src="brand-apps.js"></script>
 </head>
 <body>
 <main class="page" id="page">
@@ -176,7 +178,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   function msg(x, y, w, bg, c, who, t, time, r, wt) { return `<div class="a cd" style="${at(x, y, w)}border-radius:${r}px;background:${bg};padding:12px 16px 11px"><b style="display:block;color:${c};${ty(13, 18, wt)}">${who}</b><p style="margin:4px 0;${ty(15, 21)}">${t}</p><span class="m" style="display:block;${ty(12, 16)}">${time}</span></div>`; }
 
   // brand options: add the next one here and it gets its own button
-  const STYLES = { 1: { name: 'Soft serif', S: S1 } };
+  const STYLES = { 1: { name: 'Soft serif', S: S1 }, ...BRAND_APPS({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H, reduce }) };
   // animations: phone = in the screen, solo = on its own, crop = where the screen sits inside the page (x, y, width)
   const MOTION = [
     { id: 'connect', name: 'Equal connects to Mom', phone: 'precall-connect.html?clean=phone', solo: 'precall-connect.html?clean=art', crop: [10, 10, 393] },
@@ -197,7 +199,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   const pill = (attr, list, on) => list.map(([v, l]) => `<button type="button" ${attr}="${v}" aria-pressed="${v === on}">${l}</button>`).join('');
 
   function phones() { // the five screens of the chosen option, at full size
-    stop(); $('#page').className = `page s${st.style}${st.all ? ' all' : ''}`;
+    stop(); $('#page').className = `page s${st.style}${st.style > 1 ? ' ap' : ''}${st.all ? ' all' : ''}`;
     $('#phones').innerHTML = KEYS.map((k, i) => `<section class="slot" data-scr="${k}" aria-label="${NAMES[i]}"><div class="cap"><b>${i + 1} · ${NAMES[i]}</b></div><div class="fit"><div class="phone"><div class="in">${STYLES[st.style].S[k]()}</div></div></div></section>`).join('');
     paint();
   }
@@ -231,12 +233,14 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
     set('--t', (w <= 860 ? Math.min(76, (Math.min(503, w - 32) - 32) / 5) : Math.max(58, Math.min(84, h * .094))) / 393);
   }
   function show(k, first) {
+    const prev = first || st.scr === k ? null : st.scr;
     stop(); st.scr = k; st.sec = 'brand'; if (k === 'home' && !first) { st.extras.clear(); st.rate = 0; paint(); }
     $('#stage').hidden = true; $('#stage').innerHTML = ''; $('#phones').hidden = false;
     $$('.slot').forEach(s => s.classList.toggle('on', s.dataset.scr === k));
     history.replaceState(null, '', `#${st.style}-${st.all ? 'all' : k}`);
     if (st.all) { callAt(1); return; }
     marks(); if (k === 'call') runCall();
+    if (STYLES[st.style].enter) STYLES[st.style].enter(k, prev, slot(k));
   }
   function paint() { // extras and rating show the same on every screen
     $$('[data-extra]').forEach(b => { const on = st.extras.has(b.dataset.extra); b.setAttribute('aria-pressed', on); const s = $('svg', b); if (s) s.innerHTML = IC[on ? 'check' : 'plus']; });
@@ -247,6 +251,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   /* ---------- the live call ---------- */
   const words = t => t.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
   function callAt(i, live) {
+    if (STYLES[st.style].say) return STYLES[st.style].say(slot('call'), i, live, later);
     const s = slot('call'), [w, t] = LINES[i], tx = $('[data-tx]', s);
     // Mom's words can't be known ahead, so they arrive as she says them
     const body = live && w === 'mom' ? '' : live ? words(t) : t;
@@ -263,7 +268,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
   /* ---------- players: they show progress, there is no sound ---------- */
   let playing = null;
-  function stopPlay() { if (!playing) return; clearInterval(playing.id); const p = playing.el; playing = null; $('.pb svg', p).innerHTML = IC.play; $('.pb', p).setAttribute('aria-label', `Play, ${p.dataset.secs}`); $('.pt', p).textContent = p.dataset.secs; $$('.wave i', p).forEach((b, i) => b.classList.toggle('on', i < +p.dataset.pre)); }
+  function stopPlay() { if (!playing) return; clearInterval(playing.id); const p = playing.el; playing = null; $('.pb svg', p).innerHTML = IC.play; $('.pb', p).setAttribute('aria-label', `Play, ${p.dataset.secs}`); $('.pt', p).textContent = p.dataset.rest || p.dataset.secs; $$('.wave i', p).forEach((b, i) => b.classList.toggle('on', i < +p.dataset.pre)); }
   function play(p) {
     const same = playing && playing.el === p; stopPlay(); if (same) return;
     const [m, s] = p.dataset.secs.split(':'), total = +m * 60 + +s, t0 = performance.now(), bars = $$('.wave i', p); $('.pb svg', p).innerHTML = IC.pause; $('.pb', p).setAttribute('aria-label', 'Pause');
@@ -293,13 +298,14 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
     else if ('play' in d) play(b.closest('.pl'));
     else if (d.extra) { st.extras.has(d.extra) ? st.extras.delete(d.extra) : st.extras.add(d.extra); paint(); }
     else if (d.rate) { st.rate = +d.rate; paint(); }
-    else if ('spk' in d) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.style.opacity = on ? 1 : .5; }
+    else if ('spk' in d) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.style.opacity = on ? 1 : .5; const t = $('[data-spkt]', b); if (t) t.textContent = on ? 'Speaker on' : 'Speaker off'; }
     else if ('join' in d) { if (st.all) { show('yay'); return; } stop(); $('[data-status]', slot('call')).textContent = 'You joined the call'; b.disabled = true; later(() => { phones(); show('yay'); }, 1400); }
   });
   addEventListener('resize', fit);
 
   const hash = location.hash.slice(1), m = hash.match(/^\d-(\w+)$/), mo = MOTION.findIndex(x => x.id === hash.replace('-isolated', ''));
   fit();
+  if (m && STYLES[hash[0]]) st.style = +hash[0];
   if (CLEAN) { st.all = true; phones(); show('home', true); }
   else {
     if (m && KEYS.includes(m[1])) st.scr = m[1];
