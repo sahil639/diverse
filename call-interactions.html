@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="clean.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Call interactions · Equal AI</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -192,7 +193,7 @@ h1{margin:18px 0 6px;font:600 30px/38px var(--font);letter-spacing:-.6px}
     el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dt=e.timeStamp-pt;if(dt>0){v=lerp(v,(e.clientX-px)/dt*1000/scale,.5);px=e.clientX;pt=e.timeStamp}move((e.clientX-x0)/scale)});
     const up=c=>e=>{if(e.pointerId!==id)return;id=null;end(c?0:v)};el.addEventListener('pointerup',up(false));el.addEventListener('pointercancel',up(true))};
   const phone=$('.phone'),fit=$('.fit');
-  const size=()=>{const small=innerWidth<=860;scale=small?Math.min(document.documentElement.clientWidth/393,innerHeight/852*1.02):Math.min(1,(innerHeight-64)/852);phone.style.transform=`scale(${scale})`;fit.style.width=393*scale+'px';fit.style.height=852*scale+'px'};addEventListener('resize',size);size();
+  const size=()=>{const small=innerWidth<=860;scale=document.documentElement.classList.contains('clean')?Math.min(innerWidth/413,innerHeight/872):small?Math.min(document.documentElement.clientWidth/393,innerHeight/852*1.02):Math.min(1,(innerHeight-64)/852);phone.style.transform=`scale(${scale})`;fit.style.width=393*scale+'px';fit.style.height=852*scale+'px'};addEventListener('resize',size);size();
   let toastT;const toast=s=>{const t=$('.toast');t.textContent=s;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)};
 
   // Mom, Equal and the speaker pill are one set of objects that travel through every green screen.

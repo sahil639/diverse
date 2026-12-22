@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="clean.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Animations · Outbound · Guided · Equal AI</title>
 <meta name="claude:search" content="An interactive Android phone prototype in which an AI call assistant offers to call the user's mother, friends or loved ones and introduce itself. Home day 0 tries many card styles, including a dark panel of teal-glowing cards, with dot-grid pictograms and a play button that demos the call; each style has small widgets after the first call and states for coming back mid-way. The guided call flow is fully clickable.">
@@ -6798,7 +6799,7 @@ window.DUET_CEL = {"gather": "\n<div class=\"cd-a cdg-pop\" style=\"position: ab
   // keep the step from settling until the dots have formed the mark
   new MutationObserver(() => { const b = $('#gdBody'); if (holdSettle && b && b.classList.contains('settled')) { b.classList.remove('settled'); b.dataset.moSettle = '1'; const f = $('#gdFoot'); if (f) f.classList.add('fb-wait'); } }).observe(document.getElementById('gdBody') || document.body, { attributes: true, attributeFilter: ['class'] });
   new MutationObserver(ms => {
-    for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && n.classList.contains('yay')) {
+    for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && n.classList.contains('yay') && n.parentNode) {
       holdSettle = false;
       if (on && cel === 'dots' && !reduce && dotsCelebrate(n)) continue;
       if (on && !reduce && ['gather', 'ripple', 'halftone'].includes(cel) && duetCelebrate(n, cel)) continue;

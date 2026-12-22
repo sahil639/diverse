@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="clean.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brand explorations · Equal AI</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:"DM Sans";font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/brand/fonts/DMSans.woff2) format("woff2")}
-@font-face{font-family:"Lilita One";font-style:normal;font-weight:400;font-display:swap;src:url(assets/brand/fonts/LilitaOne.woff2) format("woff2")}
 @font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(assets/brand/fonts/SourceSerif4-Italic.woff2) format("woff2")}
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400;font-display:swap;src:url(assets/brand/fonts/SourceSerif4.woff2) format("woff2")}
-:root{--font:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:"Source Serif 4",Georgia,serif;--loud:"Lilita One","Arial Black",sans-serif}
+:root{--font:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:"Source Serif 4",Georgia,serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#E8ECE6;color:#1A1A1A;font:400 15px/22px var(--font);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;text-align:inherit}
@@ -21,9 +21,6 @@ h1,h2,h3,p{margin:0}a{color:#007F36}[hidden]{display:none!important}
 .page{max-width:1080px;margin:0 auto;min-height:100dvh;padding:32px;display:grid;grid-template-columns:minmax(300px,430px) auto;gap:32px 88px;justify-content:center;align-items:center}
 .page.all{display:block;max-width:none}
 h1{margin:18px 0 18px;font:600 30px/38px var(--font);letter-spacing:-.6px}
-.seg{display:inline-flex;gap:4px;padding:4px;border-radius:16px;background:rgba(14,42,28,.07)}
-.seg button{padding:9px 16px;border-radius:12px;font-weight:600}
-.seg [aria-pressed=true]{background:#fff}
 .about{margin:16px 0 20px;color:#5A635D;max-width:62ch}
 .list{display:grid;gap:2px;margin:0 -14px}
 .list button{padding:11px 14px;border-radius:16px}.list button:hover{background:rgba(14,42,28,.05)}.list [aria-current]{background:#fff}
@@ -38,6 +35,9 @@ h1{margin:18px 0 18px;font:600 30px/38px var(--font);letter-spacing:-.6px}
 .phone{position:relative;width:393px;height:852px;transform:scale(var(--k));transform-origin:0 0;border-radius:48px;overflow:hidden;box-shadow:0 0 0 10px #101311,0 30px 70px rgba(11,46,27,.22);user-select:none;-webkit-user-select:none}
 .page:not(.all) .slot.on .in{animation:enter .42s cubic-bezier(.2,.8,.2,1)}
 @keyframes enter{from{opacity:0;transform:translateY(14px)}}
+
+/* clean mode, for the presentation */
+.clean .page{padding:0;min-height:0}.clean .phones{margin:0;flex-wrap:nowrap;justify-content:center;gap:34px}.clean .phones .slot .cap{display:block!important;margin-bottom:18px;text-align:center}.clean .cap p{display:none}.clean .cap b{font-weight:500;color:#5C675F}.clean .phone{box-shadow:0 0 0 10px #101311}
 
 /* shared parts */
 .a{position:absolute;display:block}.f{display:flex;align-items:center}.c{justify-content:center;text-align:center}
@@ -74,43 +74,16 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .s1 .faces.set .face{opacity:.45}.s1 .faces.set .face[aria-pressed=true]{opacity:1;transform:scale(1.2)}
 .conf{position:absolute;border-radius:50%;animation:bob 3.4s ease-in-out infinite}
 
-/* 2 · Food-app energy */
-.s2 .phone{background:#F3F5F1;color:#16201A}
-.s2{--mute:#5D675F;--card:0 4px 16px rgba(11,46,27,.08)}
-.s2 .m{color:var(--mute)}.s2 .g{color:#007F33}
-.s2 .x{font-weight:800}.s2 b{font-weight:700}
-.s2 .cd{background:#fff;box-shadow:var(--card)}
-.rays{position:absolute;inset:0;overflow:hidden}.rays::before{content:"";position:absolute;width:1900px;height:1900px;left:calc(196px - 950px);top:calc(var(--y) - 950px);background:repeating-conic-gradient(rgba(186,255,41,.17) 0 10deg,transparent 10deg 20deg);animation:spin 150s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.loud{white-space:nowrap;font-family:var(--loud);color:#BAFF29;-webkit-text-stroke:15px #053A1C;paint-order:stroke fill;text-align:center}
-.s2 .pl{border-radius:14px;background:#EDF3EC;color:var(--mute)}.s2 .pb{background:#007F33;color:#fff}.s2 .wave .on{background:#007F33}
-.s2 .go{height:54px;border-radius:16px;background:#007F33;color:#fff;font:700 17px/54px var(--font);text-align:center}
-.s2 .dash{height:0;border-top:1.5px dashed #D5DCD3}
-.s2 .off{height:96px;border-radius:18px;background:#BAFF29;color:#053A1C;padding:11px 12px;font:800 15px/18px var(--font);display:flex;flex-direction:column;justify-content:space-between;text-align:left}.s2 .off span{font-size:28px;line-height:32px}
-.s2 .add{display:block;width:150px;height:36px;border-radius:10px;border:1px solid #9CCFAD;background:#F1FBF4;color:#007F33;font:800 15px/34px var(--font);text-align:center;position:relative}.s2 .add::after{content:"";position:absolute;inset:-5px}
-.s2 .add[aria-pressed=true]{background:#007F33;border-color:#007F33;color:#fff}
-.s2 .chip{height:44px;padding:0 14px 0 12px;gap:6px;border-radius:14px;border:1px solid #9CCFAD;background:#fff;font:700 14px/20px var(--font);white-space:nowrap}
-.s2 .chip svg{width:16px;height:16px;color:#007F33;stroke-width:2.6}.s2 .chip[aria-pressed=true]{background:#007F33;border-color:#007F33;color:#fff}.s2 .chip[aria-pressed=true] svg{color:#fff}
-.slide{height:62px;border-radius:31px;background:#007F33;color:#fff;overflow:hidden;touch-action:pan-y;font:800 18px/62px var(--font);text-align:center;padding-left:52px}
-.slide .kn{position:absolute;left:5px;top:5px;width:52px;height:52px;border-radius:50%;background:#fff;color:#007F33;display:grid;place-items:center;transform:translateX(var(--dx,0));transition:transform .4s cubic-bezier(.2,.9,.3,1.2)}
-.slide .tx{display:block;opacity:calc(1 - var(--p,0)*1.6)}.slide.drag .kn{transition:none}
-.pin{display:flex;flex-direction:column;align-items:center;gap:4px}.pin>span:first-child{padding:4px;border-radius:50%;background:#fff;box-shadow:var(--card)}.pin em{font:700 12px/16px var(--font);padding:3px 9px;border-radius:10px;background:#053A1C;color:#fff}
-.st{width:84px;text-align:center;font:500 13px/18px var(--font);color:var(--mute)}.st i{display:grid;place-items:center;width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:#D5DCD3;color:#fff;transition:background .4s}.st i::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
-.st.done{color:#16201A}.st.done i,.st.cur i{background:#007F33}.st.cur{color:#007F33;font-weight:800}.st.cur i::before{width:10px;height:10px;background:#BAFF29}
-.st i svg{display:none;width:16px;height:16px;stroke-width:3}.st.done i svg{display:block}.st.done i::before{display:none}
-.star{width:46px;height:46px;color:#DDE3DC;transition:transform .25s cubic-bezier(.2,.9,.3,1.6)}.star svg{width:100%;height:100%;fill:currentColor}.star.on{color:#FFB81C;}.star:active{transform:scale(.85)}
-.note{height:142px;border-radius:20px;background:#BAFF29;color:#053A1C;border:1.5px dashed #5C8F00}.s2 .note .pl{background:#E4FFAE}
 .hold.held{transform:scale(1.04)}
 @media (max-width:860px){.page{display:block;padding:20px 16px 40px}.phones{justify-content:center;margin:10px 0 24px}.page:not(.all) .side{display:contents}.page:not(.all){display:flex;flex-direction:column;align-items:center}.page:not(.all){gap:14px}.page:not(.all) h1{margin:0}.page:not(.all) .phones{order:1}.page:not(.all) .about{order:2;margin:0}.page:not(.all) .list,.page:not(.all) .view{order:3;margin-left:0;margin-right:0}.all .phones{justify-content:flex-start}h1{margin-bottom:12px}}
-@media (prefers-reduced-motion:reduce){.bob,.cl,.conf,.rays::before,.w,.page .slot.on .in{animation:none!important}.slide .kn{transition:none}}
+@media (prefers-reduced-motion:reduce){.bob,.cl,.conf,.w,.page .slot.on .in{animation:none!important}}
 </style>
 </head>
 <body>
 <main class="page" id="page">
   <div class="side">
     <a href="index.html">← All prototypes</a>
-    <h1>Brand explorations</h1>
-    <div class="seg" id="seg" role="group" aria-label="Style"></div>
+    <h1>Brand exploration · Soft serif</h1>
     <p class="about" id="about"></p>
     <div class="list" id="list"></div>
     <button class="view" id="view" type="button"></button>
@@ -185,54 +158,11 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   };
   function msg(x, y, w, bg, c, who, t, time, r, wt) { return `<div class="a cd" style="${at(x, y, w)}border-radius:${r}px;background:${bg};padding:12px 16px 11px"><b style="display:block;color:${c};${ty(13, 18, wt)}">${who}</b><p style="margin:4px 0;${ty(15, 21)}">${t}</p><span class="m" style="display:block;${ty(12, 16)}">${time}</span></div>`; }
 
-  /* ---------- 2 · Food-app energy ---------- */
-  const head = (inner) => `<div class="a" style="${at(0, 0, 393, 118)}background:#fff"></div>${inner}`;
-  const ROUTE = 'M65 311C80 235 150 262 196 244C245 226 300 232 328 179';
-  const S2 = {
-    home: () => `<div class="a" style="${at(0, 0, 393, 462)}border-radius:0 0 28px 28px;overflow:hidden;background:linear-gradient(#006B2B,#00A63E)"><div class="rays" style="--y:316px"></div></div>
-      <div class="a f" style="${at(16, 60, 361, 42)}gap:10px;color:#fff"><span class="f c" style="width:40px;height:40px;border-radius:50%;background:#BAFF29;color:#053A1C">${mark(19)}</span><span style="flex:1"><span class="f x" style="gap:4px;${ty(18, 24)}">Hi Ashish${ic('down', 18)}</span><span style="display:block;color:#E3F8E6;${ty(13, 18, 500)}">Equal is answering your calls</span></span><span style="padding:8px 12px;border-radius:18px;background:rgba(255,255,255,.18);${ty(13, 18, 700)}">7 days left</span></div>
-      <div class="a f m" style="${at(16, 118, 361, 50)}border-radius:14px;background:#fff;padding:0 14px;gap:10px;${ty(16, 22)}"><span class="g">${ic('search')}</span><span style="flex:1">Search for “Mom”</span><span class="g">${ic('mic')}</span></div>
-      <h2 class="a loud" style="${at(16, 200, 216)}${ty(48, 47)}font-weight:400">SAY HI<br>TO MOM</h2>${bot(227, 184, 160)}
-      <span class="a" style="${at(22, 301, 211, 32)}border-radius:8px;background:#FFD43A;color:#053A1C;transform:rotate(-2deg);text-align:center;${ty(14, 32, 700)}">I’ll introduce myself to her</span>
-      <div class="a f" style="${at(16, 350, 361)}gap:11px"><button class="off press" type="button" data-to="pre" style="flex:1">Just say hi<span>👋</span></button>${EXTRAS.map(e => `<button class="off press" type="button" data-pick="${e[0]}" style="flex:1">${e[3]}<span>${e[1]}</span></button>`).join('')}</div>
-      <h3 class="a x" style="${at(16, 484)}${ty(20, 26)}">Who’s on your mind?</h3>
-      <div class="a f" style="${at(16, 522, 361)}justify-content:space-between;align-items:flex-start;${ty(14, 18, 500)}text-align:center">${[['mom', 'Mom', '#F9DEDB'], ['friend', 'Friends', '#F5E0E5'], ['loved', 'Loved ones', '#FFF2BC'], ['', 'Add', '']].map(([k, n, bg], i) => `<${i ? 'span' : 'button type="button" data-to="pre"'} style="width:84px"${i ? '' : ' class="press"'}><span class="f c" style="width:77px;height:77px;margin:0 auto 8px;border-radius:50%;border:2.5px solid ${i ? 'transparent' : '#00A63E'}">${k ? pic(66, k, bg) : `<span class="f c" style="width:66px;height:66px;border-radius:50%;background:#E2E8E0">${ic('plus', 26)}</span>`}</span>${i ? n : `<b class="g" style="display:block;text-align:center">${n}</b><i style="display:block;width:32px;height:3px;border-radius:2px;margin:8px auto 0;background:#00A63E"></i>`}</${i ? 'span' : 'button'}>`).join('')}</div>
-      <div class="a cd f" style="${at(16, 656, 361, 74)}border-radius:18px;padding:14px;gap:12px"><span class="f c g" style="width:46px;height:46px;border-radius:50%;background:#DDF5E4">${mark(21)}</span><span style="flex:1"><b style="${ty(16, 22)}">Equal AI</b><span class="m" style="display:block;${ty(14, 20)}">Hear how I handle your top 3 picks.</span></span><b style="width:24px;height:24px;border-radius:50%;background:#007F33;color:#fff;text-align:center;${ty(13, 24)}">3</b></div>
-      <div class="a f" style="${at(0, 748, 393, 104)}background:#fff;box-shadow:0 -4px 16px rgba(11,46,27,.08);padding:12px 32px;align-items:flex-start;${ty(12, 16, 500)}text-align:center"><b class="g" style="flex:1"><span class="f c" style="height:29px">${ic('chat', 26)}</span>Chats</b><span class="m" style="flex:1"><span class="f c" style="height:29px;color:#00A63E">${mark(28)}</span>Equal</span><span class="m" style="flex:1"><span class="f c" style="height:29px">${pic(26)}</span>You</span></div>${sb('#fff')}`,
-    pre: () => `${head(`<button class="a press" type="button" data-to="home" aria-label="Back" style="${at(3, 59, 44, 44)}padding:9px">${ic('back', 26)}</button><h2 class="a x" style="${at(46, 60)}${ty(20, 26)}">Call Mom</h2><span class="a m" style="${at(46, 86)}${ty(13, 18, 500)}">Introducing Equal · about 1 min</span>`)}
-      <p class="a" style="${at(0, 118, 393)}background:#D3F5DD;color:#006B2B;text-align:center;${ty(14, 42, 700)}">Next time I pick up, she’ll know it’s me</p>
-      <div class="a cd" style="${at(16, 176, 361, 309)}border-radius:20px;padding:16px"><div class="f" style="gap:12px">${pic(52)}<span style="flex:1"><b class="x" style="display:block;${ty(18, 24, 800)}">Mom</b><span class="m" style="${ty(14, 20)}">+91 98201 44562</span></span><span class="g" style="padding:0 15px;border:1px solid #9CCFAD;border-radius:10px;background:#F1FBF4;${ty(14, 34, 700)}">Change</span></div><div class="dash" style="margin:14px 0 12px"></div><b style="${ty(15, 20)}">How I’ll greet her</b><p style="margin:6px 0 14px;color:#3B463E;${ty(15, 21)}">${GREET}</p>${player('0:10', '', 31, 9)}<div class="f" style="justify-content:space-between;height:40px;margin-top:10px">Language<b class="g f">English, Hindi${ic('down', 18)}</b></div></div>
-      <h3 class="a x" style="${at(16, 528)}${ty(18, 24)}">Add something for Mom</h3>
-      <div class="a f" style="${at(16, 562)}gap:13px">${EXTRAS.map(e => `<div class="cd" style="width:174px;height:134px;border-radius:18px;padding:12px"><span style="display:block;${ty(28, 34)}">${e[1]}</span><b style="display:block;margin:10px 0;${ty(15, 20)}">${e[3]}</b><button class="add press" type="button" data-extra="${e[0]}" data-add aria-label="Add: ${e[3]}">ADD</button></div>`).join('')}</div>
-      <div class="a" style="${at(0, 724, 393, 128)}background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -4px 16px rgba(11,46,27,.08)"><button class="a slide" type="button" data-slide style="${at(16, 20, 361)}"><span class="kn">${ic('next', 26)}</span><span class="tx">Slide to call Mom</span></button></div>${sb('#111')}`,
-    call: () => `<div class="a" style="${at(0, 100, 393, 300)}background:#D5EFD9"></div><svg class="a" style="left:0;top:0" width="393" height="400" aria-hidden="true"><g fill="#C3E8CA"><rect x="75" y="185" width="110" height="52"/><rect x="215" y="185" width="105" height="52"/><rect x="75" y="262" width="110" height="55"/><rect x="215" y="262" width="102" height="55"/></g><g stroke="#fff" stroke-width="13"><path d="M0 170H393M0 250H393M0 337H393M60 100V400M200 100V400M330 100V400"/></g><g fill="none" stroke="#007F33" stroke-linecap="round"><path d="${ROUTE}" stroke-width="5" stroke-dasharray="0 11"/><path d="${ROUTE}" data-route stroke-width="6" pathLength="1" stroke-dasharray="0 2"/></g></svg>
-      <div class="a pin" style="${at(40, 286)}"><span><span class="f c" style="width:42px;height:42px;border-radius:50%;background:#BAFF29;color:#053A1C">${mark(19)}</span></span><em style="font-style:normal">You</em></div><div class="a pin" style="${at(299, 150)}"><span>${pic(50)}</span><em style="font-style:normal">Mom</em></div>
-      <img class="a" data-rider style="${at(0, 0, 92)}transition:none" src="assets/brand/mascot.webp" alt="Equal on the way to Mom">
-      <div class="a" style="${at(0, 0, 393, 134)}background:linear-gradient(#006B2B,#00913A);border-radius:0 0 24px 24px;color:#fff"><button class="a press" type="button" data-to="pre" aria-label="Back" style="${at(3, 63, 44, 44)}padding:9px">${ic('back', 26)}</button><h2 class="a x" style="${at(46, 62)}${ty(22, 28)}" data-status>Mom is on the line</h2><span class="a" style="${at(46, 90)}color:#E3F8E6;${ty(14, 20, 500)}">She’s just met Equal</span><span class="a x" data-time style="${at(310, 70, 67, 36)}border-radius:18px;background:#BAFF29;color:#053A1C;text-align:center;font-variant-numeric:tabular-nums;${ty(16, 36)}">00:19</span></div>
-      <div class="a" style="${at(0, 372, 393, 480)}background:#F3F5F1;border-radius:24px 24px 0 0;box-shadow:0 -6px 16px rgba(11,46,27,.08)">
-        <i class="a" style="${at(58, 33, 277, 4)}background:#D5DCD3"></i><i class="a" data-bar style="${at(58, 33, 277, 4)}background:#007F33;transform-origin:0 0;transition:transform .6s cubic-bezier(.2,.8,.2,1)"></i><div class="a f" style="${at(16, 22, 361)}justify-content:space-between">${['Calling', 'Hello', 'Talking', 'Wrap up'].map(s => `<span class="st"><i>${ic('check')}</i>${s}</span>`).join('')}</div>
-        <div class="a cd" style="${at(16, 92, 361)}min-height:130px;border-radius:20px;padding:14px 16px"><div class="f" style="gap:10px;margin-bottom:10px;${ty(14, 20)}"><span data-face>${pic(36)}</span><b class="g" data-who style="flex:1">Mom, right now</b></div><div data-tx role="log" aria-label="Transcript"></div></div>
-        <div class="a f" style="${at(16, 246)}gap:8px">${EXTRAS.map(e => `<button class="chip press f" type="button" data-extra="${e[0]}">${ic('plus')}${e[3]}</button>`).join('')}</div>
-        <div class="a cd f" style="${at(16, 304, 361, 68)}border-radius:20px;padding:0 10px 0 12px;gap:10px"><span class="f c" style="width:46px;height:46px;border-radius:50%;background:#DDF5E4"><img src="assets/brand/mascot.webp" alt="" width="40"></span><span style="flex:1"><b style="display:block;${ty(16, 22)}">Equal is listening</b><span class="m" data-holdtx style="${ty(13, 18)}">Hold to tell me something</span></span><button class="hold press f c" type="button" data-hold aria-label="Hold to tell Equal something" style="width:48px;height:48px;border-radius:50%;background:#BAFF29;color:#053A1C">${ic('mic', 22)}</button></div>
-        <button class="a go press" type="button" data-join style="${at(16, 388, 361)}">Join call</button></div>${sb('#fff')}`,
-    yay: () => `<div class="a" style="${at(0, 0, 393, 852)}background:linear-gradient(#006B2B,#00A63E 60%)"><div class="rays" style="--y:206px"></div></div>
-      <button class="a press f c" type="button" data-to="home" aria-label="Close" style="${at(335, 58, 44, 44)}border-radius:50%;background:rgba(255,255,255,.2);color:#fff">${ic('x')}</button>${bot(104, 84, 186)}
-      <h2 class="a loud" style="${at(16, 256, 361)}${ty(48, 54)}font-weight:400;white-space:nowrap">HI, DELIVERED!</h2><p class="a" style="${at(36, 322, 321)}color:#fff;text-align:center;${ty(17, 24, 700)}">You introduced me to Mom. Next time she calls, she’ll know it’s me.</p>
-      <div class="a" style="${at(16, 394, 361, 330)}border-radius:24px;background:radial-gradient(circle at 0 190px,transparent 12px,#fff 12.500px) 0 0/50.500% 100% no-repeat,radial-gradient(circle at 100% 190px,transparent 12px,#fff 12.500px) 100% 0/50.500% 100% no-repeat;padding:20px"><div class="f" style="gap:12px;height:68px">${pic(52)}<span><b class="g" style="${ty(14, 20)}">From Mom, with love</b><span class="x" style="display:block;${ty(18, 24)}">She’s proud of you and wants you to eat properly.</span></span></div>${player('1:10', 'margin-top:28px', 31, 9)}<div class="a dash" style="${at(28, 190, 305)}border-color:#C3CDC2"></div><b style="display:block;margin-top:48px;text-align:center;${ty(16, 22)}">How did the call with Mom go?</b><div class="f c" style="gap:12px;margin-top:16px">${[1, 2, 3, 4, 5].map(i => `<button class="star" type="button" data-rate="${i}" aria-label="${i} out of 5">${ic('star')}</button>`).join('')}</div></div>
-      <button class="a press" type="button" data-to="chat" style="${at(16, 756, 361)}border-radius:16px;background:#BAFF29;color:#053A1C;text-align:center;${ty(18, 56, 800)}">Next</button>${sb('#fff')}`,
-    chat: () => `${head(`<button class="a press" type="button" data-to="home" aria-label="Back to Home" style="${at(3, 59, 44, 44)}padding:9px">${ic('back', 26)}</button><div class="a f" style="${at(46, 60)}gap:10px">${pic(42)}<span><b class="x" style="display:block;${ty(18, 24, 800)}">Mom</b><span class="m" style="display:block;${ty(13, 18)}">+91 98201 44562</span></span></div><button class="a press f c" type="button" data-to="pre" aria-label="Call Mom" style="${at(333, 60, 44, 44)}border-radius:50%;background:#007F33;color:#fff">${ic('phone')}</button>`)}
-      <div class="a" style="${at(16, 134, 361, 184)}filter:drop-shadow(0 4px 8px rgba(11,46,27,.08))"><div style="height:182px;padding:16px;background:#fff;clip-path:polygon(0 0,100% 0,${Array.from({ length: 41 }, (_, i) => `${100 - i * 2.5}% ${i % 2 ? '100%' : '172px'}`).join(',')})"><div class="f" style="justify-content:space-between"><b class="x" style="${ty(18, 24, 800)}">Call with Mom</b><b class="f" style="gap:4px;padding:4px 10px 4px 8px;border-radius:8px;background:#007F33;color:#fff;${ty(13, 18)}">${ic('check', 14)}Completed</b></div><div class="dash" style="margin:9px 0 8px"></div>${[['Talk time', '1:10'], ['Ended at', '7:44 PM']].map(([k, v]) => `<div class="f m" style="justify-content:space-between;margin-bottom:9px;${ty(15, 20)}">${k}<b style="color:#16201A">${v}</b></div>`).join('')}${player('1:10', 'height:44px', 31, 9)}</div></div>
-      ${msg(87, 332, 290, '#D3F5DD', '#006B2B', 'Equal AI', HELLO, '7:43 PM', 18, 700)}${msg(16, 474, 290, '#fff', '#8A4B00', 'Mom', 'Aww, my son! Tell him I’m proud of him. And to eat properly.', '7:44 PM', 18, 700)}
-      <div class="a note" style="${at(16, 600, 361)}padding:14px 16px"><b style="display:block;${ty(14, 20)}">Mom’s message for you</b><p class="x" style="margin:6px 0 9px;${ty(21, 27)}">“Tell him I’m proud of him.”</p>${player('0:06', '', 31, 9)}</div>
-      <div class="a f" style="${at(0, 760, 393, 92)}background:#fff;box-shadow:0 -4px 16px rgba(11,46,27,.08);padding:12px 16px;gap:10px;align-items:flex-start"><span class="m" style="flex:1;border-radius:14px;background:#F3F5F1;padding-left:16px;${ty(16, 46)}">Type a message…</span><span class="f c" style="width:46px;height:46px;border-radius:14px;background:#007F33;color:#fff">${ic('mic', 22)}</span></div>${sb('#111')}`
-  };
-
   const STYLES = {
     1: { name: 'Soft serif', S: S1, about: 'Style borrowed from the Popcorn app: serif headlines, near-white screens, soft skies, quiet cards. The brand stays Equal: greens, mascot, six-dot logo, DM Sans.',
-      caps: ['The Mom card becomes one calm picture with a serif headline.', 'Mom fades out of the sky, so the screen is about her, not the tool.', 'What is being said right now is the headline.', 'The mascot floats in, then Mom’s message takes over.', 'Her words are kept like a letter, in the serif.'] },
-    2: { name: 'Food-app energy', S: S2, about: 'Style borrowed from Swiggy and Zomato: loud promos, checkout, order tracking, tickets and receipts. The brand stays Equal: greens, lime, mascot, six-dot logo, DM Sans.',
-      caps: ['A festive promo at the top, then “Who’s on your mind?”, like picking a dish.', 'Laid out like a checkout: who, what I’ll say, extras, then slide to call.', 'The call is tracked like an order: you can see where it is at a glance.', '“Delivered” energy: big lettering, a ticket with Mom’s words, and stars.', 'A receipt of the call on top, the conversation underneath.'] }
+      caps: ['The Mom card becomes one calm picture with a serif headline.', 'Mom fades out of the sky, so the screen is about her, not the tool.', 'What is being said right now is the headline.', 'The mascot floats in, then Mom’s message takes over.', 'Her words are kept like a letter, in the serif.'] }
   };
+  const CLEAN = document.documentElement.classList.contains('clean');
   const KEYS = ['home', 'pre', 'call', 'yay', 'chat'], NAMES = ['Home', 'Pre-call', 'Live call', 'Celebration', 'Mom’s chat'];
 
   /* ---------- state ---------- */
@@ -244,54 +174,38 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
   function build() { // draw the five phones of the chosen style
     stop(); const V = STYLES[st.style]; const pg = $('#page'); pg.className = `page s${st.style}${st.all ? ' all' : ''}`;
-    $('#seg').innerHTML = Object.entries(STYLES).map(([k, v]) => `<button type="button" data-style="${k}" aria-pressed="${+k === st.style}">${k} · ${v.name}</button>`).join('');
     $('#about').textContent = V.about; $('#view').textContent = st.all ? 'Back to one phone' : 'See all five side by side';
     $('#list').innerHTML = KEYS.map((k, i) => `<button type="button" data-to="${k}"><b>${i + 1} · ${NAMES[i]}</b><span>${V.caps[i]}</span></button>`).join('');
     $('#phones').innerHTML = KEYS.map((k, i) => `<section class="slot" data-scr="${k}" aria-label="${NAMES[i]}"><div class="cap"><b>${i + 1} · ${NAMES[i]}</b><p>${V.caps[i]}</p></div><div class="fit"><div class="phone"><div class="in">${V.S[k]()}</div></div></div></section>`).join('');
     fit(); paint(); show(st.scr, true);
   }
-  function fit() { const w = innerWidth, h = innerHeight; const k = st.all ? Math.min(.8, (w - 52) / 393) : w <= 860 ? Math.min(1, (w - 52) / 393) : Math.min(1, (h - 84) / 852); st.k = Math.max(.55, k); document.documentElement.style.setProperty('--k', st.k.toFixed(4)); }
+  function fit() { const w = innerWidth, h = innerHeight; if (CLEAN) { st.k = Math.min((w - 4 * 34 - 96) / 1965, (h - 58) / 862); document.documentElement.style.setProperty('--k', st.k.toFixed(4)); return; } const k = st.all ? Math.min(.8, (w - 52) / 393) : w <= 860 ? Math.min(1, (w - 52) / 393) : Math.min(1, (h - 84) / 852); st.k = Math.max(.55, k); document.documentElement.style.setProperty('--k', st.k.toFixed(4)); }
   function show(k, first) {
     stop(); st.scr = k; if (k === 'home' && !first) { st.extras.clear(); st.rate = 0; paint(); }
     $$('.slot').forEach(s => s.classList.toggle('on', s.dataset.scr === k));
     $$('#list button').forEach(b => b.toggleAttribute('aria-current', b.dataset.to === k));
-    $$('.slide').forEach(b => slideTo(b, 0));
     history.replaceState(null, '', `#${st.style}-${st.all ? 'all' : k}`);
     if (st.all) { callAt(1); if (!first) slot(k).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'center' }); } else if (k === 'call') runCall();
   }
   function paint() { // extras and rating show the same on every screen
-    $$('[data-extra]').forEach(b => { const on = st.extras.has(b.dataset.extra); b.setAttribute('aria-pressed', on); if (b.hasAttribute('data-add')) b.textContent = on ? 'ADDED' : 'ADD'; const s = $('svg', b); if (s) s.innerHTML = IC[on ? 'check' : 'plus']; });
-    $$('[data-rate]').forEach(b => { const n = +b.dataset.rate; b.setAttribute('aria-pressed', n === st.rate); if (b.classList.contains('star')) b.classList.toggle('on', n <= st.rate); });
+    $$('[data-extra]').forEach(b => { const on = st.extras.has(b.dataset.extra); b.setAttribute('aria-pressed', on); const s = $('svg', b); if (s) s.innerHTML = IC[on ? 'check' : 'plus']; });
+    $$('[data-rate]').forEach(b => { const n = +b.dataset.rate; b.setAttribute('aria-pressed', n === st.rate); });
     $$('.faces').forEach(f => f.classList.toggle('set', st.rate > 0));
   }
 
   /* ---------- the live call ---------- */
   const words = t => t.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
   function callAt(i, live) {
-    const s = slot('call'), [w, t] = LINES[i], tx = $('[data-tx]', s); const q = st.style === 2;
+    const s = slot('call'), [w, t] = LINES[i], tx = $('[data-tx]', s);
     // Mom's words can't be known ahead, so they arrive as she says them
-    const body = live && w === 'mom' ? '' : live ? words(q ? `“${t}”` : t) : q ? `“${t}”` : t;
-    if (q) {
-      tx.innerHTML = `<p class="x" data-now style="${w === 'mom' ? ty(21, 28) : ty(16, 22, 700)}">${body}</p>`;
-      $('[data-who]', s).textContent = w === 'mom' ? 'Mom, right now' : 'Equal, right now';
-      $('[data-face]', s).innerHTML = w === 'mom' ? pic(36) : `<span class="f c" style="width:36px;height:36px;border-radius:50%;background:#BAFF29;color:#053A1C">${mark(17)}</span>`;
-      const cur = [1, 2, 2, 3][i]; $$('.st', s).forEach((e, n) => { e.classList.toggle('done', n < cur); e.classList.toggle('cur', n === cur); }); $('[data-bar]', s).style.transform = `scaleX(${cur / 3})`;
-      ride([.18, .5, .68, .84][i], live);
-    } else {
-      const p = LINES[i - 1], lab = l => l[0] === 'mom' ? 'Mom' : 'Equal AI';
-      tx.innerHTML = (p ? `<div class="m" style="margin-bottom:22px"><p style="${ty(13, 18, 500)}margin-bottom:4px">${lab(p)}</p><p style="${ty(16, 23)}">${p[1]}</p></div>` : '') + `<p style="${ty(13, 18, 500)}margin-bottom:6px;color:#007A2C">${lab(LINES[i])}</p><p class="se" data-now style="${ty(i === 2 ? 25 : 28, i === 2 ? 31 : 35)}">${body}</p>`;
-    }
-    if (live && w === 'mom') { const el = $('[data-now]', s); let at = 250; (q ? `“${t}”` : t).split(' ').forEach(x => { later(() => el.insertAdjacentHTML('beforeend', `<span class="w">${x}</span> `), at); at += 130 + x.length * 45; }); return at; }
+    const body = live && w === 'mom' ? '' : live ? words(t) : t;
+    const p = LINES[i - 1], lab = l => l[0] === 'mom' ? 'Mom' : 'Equal AI';
+    tx.innerHTML = (p ? `<div class="m" style="margin-bottom:22px"><p style="${ty(13, 18, 500)}margin-bottom:4px">${lab(p)}</p><p style="${ty(16, 23)}">${p[1]}</p></div>` : '') + `<p style="${ty(13, 18, 500)}margin-bottom:6px;color:#007A2C">${lab(LINES[i])}</p><p class="se" data-now style="${ty(i === 2 ? 25 : 28, i === 2 ? 31 : 35)}">${body}</p>`;
+    if (live && w === 'mom') { const el = $('[data-now]', s); let at = 250; t.split(' ').forEach(x => { later(() => el.insertAdjacentHTML('beforeend', `<span class="w">${x}</span> `), at); at += 130 + x.length * 45; }); return at; }
     return t.length * 52;
   }
-  let pos = 0, rideRaf = 0;
-  function ride(to, live) { // the mascot travels along the route
-    const s = slot('call'), path = $('[data-route]', s), bot = $('[data-rider]', s); if (!path) return; const L = path.getTotalLength(), from = live ? pos : to, t0 = performance.now(); cancelAnimationFrame(rideRaf);
-    const put = p => { pos = p; const a = path.getPointAtLength(L * p); bot.style.transform = `translate(${a.x - 46}px,${a.y - 52}px)`; path.setAttribute('stroke-dasharray', `${p} 2`); };
-    const step = n => { const q = reduce || from === to ? 1 : Math.min(1, (n - t0) / 1600), e = q < .5 ? 2 * q * q : 1 - (2 - 2 * q) ** 2 / 2; put(from + (to - from) * e); if (q < 1 && bot.isConnected) rideRaf = requestAnimationFrame(step); }; step(t0);
-  }
   function runCall() {
-    const s = slot('call'), t0 = performance.now(), T = $('[data-time]', s); pos = 0;
+    const s = slot('call'), t0 = performance.now(), T = $('[data-time]', s);
     const tick = () => { const n = Math.floor((performance.now() - t0) / 1000); T.textContent = `00:${String(n % 60).padStart(2, '0')}`; }; tick(); clock = setInterval(tick, 250);
     const go = i => { if (i >= LINES.length) { show('yay'); return; } later(() => go(i + 1), callAt(i, true) + 1300); }; go(0);
   }
@@ -306,20 +220,11 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
     playing = { el: p, id: setInterval(tick, 100) }; tick();
   }
 
-  /* ---------- slide to call ---------- */
-  const MAX = 299; let drag = null, eat = false;
-  function slideTo(b, x) { b.style.setProperty('--dx', x + 'px'); b.style.setProperty('--p', x / MAX); }
-  function slideDone(b) { slideTo(b, MAX); later(() => show('call'), reduce ? 0 : 320); }
-  document.addEventListener('pointerdown', e => {
-    const b = e.target.closest('[data-slide]'); if (b) { eat = false; drag = { b, x: e.clientX, d: 0 }; b.setPointerCapture(e.pointerId); b.classList.add('drag'); }
-    const h = e.target.closest('[data-hold]'); if (h) hold(h, true);
-  });
-  document.addEventListener('pointermove', e => { if (!drag) return; drag.d = Math.max(0, Math.min(MAX, (e.clientX - drag.x) / st.k)); slideTo(drag.b, drag.d); });
-  const up = () => { if (held) hold(held, false); if (!drag) return; const { b, d } = drag; drag = null; b.classList.remove('drag'); if (d < 6) return; eat = true; if (d > MAX * .7) slideDone(b); else slideTo(b, 0); };
-  document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
-
   /* ---------- hold to tell Equal something ---------- */
   let held = null;
+  document.addEventListener('pointerdown', e => { const h = e.target.closest('[data-hold]'); if (h) hold(h, true); });
+  const up = () => { if (held) hold(held, false); };
+  document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
   function hold(b, on) {
     const s = b.closest('.slot'), tx = $('[data-holdtx]', s) || $('span', b); if (!tx.dataset.t) tx.dataset.t = tx.textContent;
     held = on ? b : null; b.classList.toggle('held', on); tx.textContent = on ? 'Listening…' : 'Got it, I’ll tell her'; if (!on) setTimeout(() => { if (!held) tx.textContent = tx.dataset.t; }, 1800);
@@ -329,20 +234,17 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-    if (d.style) { st.style = +d.style; build(); $(`[data-style="${d.style}"]`).focus({ preventScroll: true }); }
-    else if (b.id === 'view') { st.all = !st.all; build(); }
+    if (b.id === 'view') { st.all = !st.all; build(); }
     else if (d.to) show(d.to);
-    else if (d.pick) { st.extras.add(d.pick); paint(); show('pre'); }
     else if ('play' in d) play(b.closest('.pl'));
     else if (d.extra) { st.extras.has(d.extra) ? st.extras.delete(d.extra) : st.extras.add(d.extra); paint(); }
     else if (d.rate) { st.rate = +d.rate; paint(); }
     else if ('spk' in d) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.style.opacity = on ? 1 : .5; }
-    else if ('slide' in d) { if (eat) { eat = false; return; } if (st.all) show('call'); else slideDone(b); }
     else if ('join' in d) { if (st.all) { show('yay'); return; } stop(); $('[data-status]', slot('call')).textContent = 'You joined the call'; b.disabled = true; later(() => { show('yay'); build(); }, 1400); }
   });
   addEventListener('resize', fit);
 
-  const m = location.hash.match(/^#([12])-(\w+)$/); if (m) { st.style = +m[1]; if (m[2] === 'all') st.all = true; else if (KEYS.includes(m[2])) st.scr = m[2]; }
+  const m = location.hash.match(/^#([12])-(\w+)$/); if (m) { if (m[2] === 'all') st.all = true; else if (KEYS.includes(m[2])) st.scr = m[2]; }
   build();
 })();
 </script>
