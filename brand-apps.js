@@ -8,8 +8,9 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
 
   /* ---------- the real screens ---------- */
   const audio = (time, x = '', title = '') => `<div class="pl au" data-secs="${time}" data-rest="0:00" data-pre="0" style="${x}"><button class="pb press" type="button" data-play aria-label="Play, ${time}">${ic('play')}</button><span class="tr">${title ? `<b>${title}</b>` : ''}<span class="wave" aria-hidden="true">${H.map(h => `<i style="height:${h}px"></i>`).join('')}</span><span class="ts"><span class="pt">0:00</span><span>${time}</span></span></span></div>`;
-  // "Equal connects to Mom" (connect.js), in every option; each theme only sets its colours
+  // "Equal connects to Mom" (connect.js) runs on the pre-call screen only. Elsewhere Mom is her photo, still
   const cx = (x, y, w, mode = 'loop', o = '') => `<eq-connect class="a" mode="${mode}" ${o} style="${at(x, y, w, +(w * 136 / 232).toFixed(1))}"></eq-connect>`;
+  const cut = (x, y, w, c = '') => `<img class="a cut ${c}" style="${at(x, y, w)}" src="assets/brand/mom.webp" alt="Mom">`;
   const photo = (x, y, w, h, c = '') => `<span class="a photo ${c}" style="${at(x, y, w, h)}"><img src="assets/brand/mom.webp" alt="Mom"></span>`;
   const RATE = ['😞', '🙁', '😐', '🙂', '😍'];
   const CONTENT = {
@@ -26,7 +27,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
         <button class="a lang f" type="button" data-lang aria-haspopup="dialog" style="${at(0, 255, 353, 44)}justify-content:space-between;padding:0 16px;${ty(12, 16)}">Language<span class="f" style="gap:10px"><span data-langt>English, Hindi</span>${ic('down', 16)}</span></button></div>
       <button class="a cta press" type="button" data-to="call" style="${at(20, 754, 353, 56)}">Call Mom</button>`,
     call: t => `<button class="a tb press" type="button" data-to="pre" aria-label="Back" style="${at(10, 54, 44, 44)}">${ic('back', 24)}</button><button class="a tb press" type="button" data-to="home" aria-label="Close" style="${at(339, 54, 44, 44)}">${ic('x', 24)}</button>
-      <div class="a who" style="${at(142, 126, 98, 98)}">${t.halo || ''}</div>${cx(93, 119, 196, t.live || 'badge', t.cx)}
+      <div class="a who" style="${at(142, 126, 98, 98)}">${t.halo || ''}</div>${cx(93, 119, 196, 'badge', (t.cx || '') + ' still')}
       <p class="a mu" data-status style="${at(0, 242, 393)}${ty(17, 22)}text-align:center">On call with Mom · <span data-time>00:19</span></p>
       <button class="a spk press f c" type="button" data-spk aria-pressed="true" style="${at(139, 278, 115, 34)}gap:7px;${ty(13, 18, 600)}">${ic('spk', 16)}<span data-spkt>Speaker on</span></button>
       ${t.blocks || ''}<div class="a tx" data-tx role="log" aria-label="Transcript" tabindex="-1"></div><button class="a link" type="button" data-full>View full transcript</button>
@@ -40,7 +41,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
       <div class="a art" style="${at(20, 417, 353, 204)}">${t.art}</div>
       <p class="a mu" data-ratet style="${at(20, 635, 353)}${ty(16, 21)}text-align:center">How did the call with Mom go?</p><div class="faces">${RATE.map((e, i) => `<button class="a face press" type="button" data-rate="${i + 1}" data-em="${e}" aria-label="${i + 1} out of 5" style="${at(33 + 68 * i, 672, 56, 56)}"><span>${e}</span></button>`).join('')}</div>
       <button class="a cta press" type="button" data-to="chat" style="${at(20, 754, 353, 56)}">Next</button>`,
-    chat: t => `<button class="a fb press" type="button" data-to="home" aria-label="Back to Home" style="${at(16, 62, 44, 44)}">${ic('back', 24)}</button><div class="a fb tp" style="${at(116, 58, 161, 52)}">${cx(-9, 8, 64, 'badge', 'flat')}<b class="a" style="${at(47, 7)}${ty(15, 20, 600)}">Mom</b><span class="a mu" style="${at(47, 27)}${ty(13, 18)}white-space:nowrap">+91 98201 44562</span></div><button class="a fb press" type="button" data-to="pre" aria-label="Call Mom" style="${at(333, 62, 44, 44)}">${ic('phone', 22)}</button>
+    chat: t => `<button class="a fb press" type="button" data-to="home" aria-label="Back to Home" style="${at(16, 62, 44, 44)}">${ic('back', 24)}</button><div class="a fb tp" style="${at(116, 58, 161, 52)}">${cx(-9, 8, 64, 'badge', 'flat still')}<b class="a" style="${at(47, 7)}${ty(15, 20, 600)}">Mom</b><span class="a mu" style="${at(47, 27)}${ty(13, 18)}white-space:nowrap">+91 98201 44562</span></div><button class="a fb press" type="button" data-to="pre" aria-label="Call Mom" style="${at(333, 62, 44, 44)}">${ic('phone', 22)}</button>
       <span class="a day" style="${at(164, 122, 65, 30)}">Today</span>
       <div class="a bub me" style="${at(99, 164, 278, 113)}"><b>Equal AI</b><p>${HELLO}</p><small>7:43 PM</small></div>
       <span class="a" style="${at(16, 289)}">${pic(24)}</span><div class="a bub mom" style="${at(52, 289, 278, 93)}"><b>Mom</b><p>Aww, my son! Tell him I’m proud of him. And to eat properly.</p><small>7:44 PM</small></div>
@@ -65,8 +66,8 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   const bars = n => `<span class="lv f" aria-hidden="true">${H.slice(0, n).map((h, i) => `<i style="height:${h + 6}px;animation-delay:${-i * .13}s"></i>`).join('')}</span>`;
   const arc = {
     name: 'Arc', title: 'Introduce Equal to Mom, so she <em>knows</em> it’s me when I pick up',
-    ban: `<span class="air3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${text(165, 20, 23, 800)}${cx(186, 52, 164)}`,
-    art: `<i class="halo2"></i>${cx(46, 26, 260)}`,
+    ban: `<span class="air3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${text(165, 20, 23, 800)}${cut(196, -4, 162)}`,
+    art: `<i class="halo2"></i>${face}`,
     rise: `<div class="a rise" aria-hidden="true"><i></i><i></i><i></i><div>${face}<b>I’m listening</b>${bars(17)}</div></div>`,
     bg: k => `<div class="air2 a-${k}" style="background:${AIR[k][0]}">${AIR[k][1].map(([x, y, z, c]) => `<i style="${at(x, y, z, z)}background:${c}"></i>`).join('')}<b class="glow"></b></div>`,
     enter(k, prev, s) {
@@ -75,7 +76,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
       $$('.air2>i', s).forEach((el, i) => { const [x, y, z, c] = from[1][i], [X, Y, Z, C] = AIR[k][1][i]; move(el, [{ transform: `translate(${x - X + (z - Z) / 2}px,${y - Y + (z - Z) / 2}px) scale(${z / Z})`, background: c }, { transform: 'none', background: C }], { duration: 1100, easing: 'cubic-bezier(.3,.1,.1,1)' }); });
       $$('.ttl,.card,.fullc,.ban', s).forEach((el, i) => move(el, [{ opacity: 0, filter: 'blur(12px)', transform: 'translateY(18px)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }], { duration: 620, delay: 120 + i * 70 }));
     },
-    diff: ['Cool gradients only: green, lime and teal. They never stop moving.', 'The banner is one moving gradient, with heavy type.', 'Colours flow from one screen into the next, and follow who is speaking.', 'Drag a finger and light follows it. Hold the voice note to raise the colour. Flick the Equal button to spin it.']
+    diff: ['Cool gradients only: green, lime and teal. They never stop moving.', 'The banner is one moving gradient behind Mom, with heavy type.', 'Colours flow from one screen into the next, and follow who is speaking.', 'Drag a finger and light follows it. Hold the voice note to raise the colour. Flick the Equal button to spin it.']
   };
 
   /* ---------- 3 · Airbnb: photos, white cards, soft depth ---------- */
@@ -83,8 +84,8 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   const bub3d = `<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><defs><linearGradient id="b3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BE8A2"/><stop offset=".55" stop-color="#1DB457"/><stop offset="1" stop-color="#007A34"/></linearGradient><linearGradient id="b3b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M16 4C8.800 4 3 8.700 3 14.800c0 3.300 1.700 6.200 4.400 8.200L6 28l5.800-2.800c1.300.3 2.700.5 4.200.5 7.200 0 13-4.800 13-10.900S23.200 4 16 4z" fill="url(#b3a)"/><path d="M16 5.200c-5.600 0-10.400 3-11.300 7.400C8 10.300 24 10.300 27.300 12.600 26.400 8.200 21.600 5.200 16 5.200z" fill="url(#b3b)"/><g fill="#fff"><circle cx="10.500" cy="15.500" r="1.900"/><circle cx="16" cy="15.500" r="1.900"/><circle cx="21.500" cy="15.500" r="1.900"/></g></svg>`;
   const air = {
     name: 'Airbnb', bg: () => '', chatIcon: bub3d,
-    ban: `${text(172, 18, 23, 600)}${photo(204, 14, 143, 172)}<span class="a link3" style="${at(176, 134, 104, 60)}">${cx(10, 5.5, 84, 'loop', 'flat')}</span>`,
-    art: `<button class="fan3" type="button" data-fan aria-label="Spread the photos"><span class="p1">${photo(0, 0, 116, 150)}</span><span class="p3"><img src="assets/flows/phone-avatar.webp" alt=""></span><span class="p2">${cx(6, 40, 116)}</span></button>`,
+    ban: `${text(172, 18, 23, 600)}${photo(204, 14, 143, 172)}`,
+    art: `<button class="fan3" type="button" data-fan aria-label="Spread the photos"><span class="p1 f c">${mark(50)}</span><span class="p3"><img src="assets/flows/phone-avatar.webp" alt=""></span><span class="p2">${photo(0, 0, 116, 148)}</span></button>`,
     heart: `<button class="a hrt press" type="button" data-heart aria-pressed="false" aria-label="Save Mom’s message">${heart}</button>`,
     enter(k, prev, s) {
       const scr = $('.scr', s);
@@ -96,30 +97,29 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
       if (prev) $$('.card,.fullc,.bub,.chip,.ban', s).forEach((el, i) => move(el, [{ transform: 'translateY(34px) scale(.95)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 640, delay: 50 + i * 55, easing: SPRING }));
       $$('.tab .f', s).forEach((el, i) => move(el, [{ transform: 'translateY(14px) scale(.3) rotate(-14deg)' }, { transform: 'none' }], { duration: 760, delay: 220 + i * 110, easing: SPRING }));
     },
-    diff: ['White cards with layered soft shadows, pressed-in buttons, glossy 3D icons and photos.', 'The banner is a photo card of Mom, with the connect animation in a small tag.', 'Mom’s photo flies out of the banner and becomes her circle on the next screen.', 'Change the language and the card flips. Tap the photos to spread them. Tap the heart to save Mom’s message.']
+    diff: ['White cards with layered soft shadows, pressed-in buttons, glossy 3D icons and photos.', 'The banner is a white card with a large photo of Mom, with soft depth around it.', 'Mom’s photo flies out of the banner and becomes her circle on the next screen.', 'Change the language and the card flips. Tap the photos to spread them. Tap the heart to save Mom’s message.']
   };
 
   /* ---------- 4 · How We Feel: dark, with colours that breathe ---------- */
   const MOOD = [['#8F9BFF', 'That was a hard one'], ['#6FA8FF', 'It could be better'], ['#62D0E6', 'It was okay'], ['#5FE0A8', 'It went well'], ['#D6FF5C', 'You loved it']];
-  const BL = [[8, 26, 92, 0], [70, -4, 62, 1], [246, -8, 70, 2], [22, 118, 74, 3], [262, 104, 88, 1], [102, 150, 58, 4], [190, 154, 54, 0], [-6, 96, 38, 4], [310, 60, 44, 3], [160, -4, 44, 4], [128, 4, 32, 3], [244, 172, 34, 2], [70, 178, 30, 2]];
   const feel = {
     name: 'How We Feel', cx: 'flat', bg: () => '<div class="mood" aria-hidden="true"></div>', halo: '<i class="blob b1"></i><i class="blob b2"></i>',
-    ban: `<i class="blob" style="${at(196, -50, 230, 230)}background:#62D0E6"></i><i class="blob rev" style="${at(150, 96, 150, 150)}background:#5FE0A8"></i><i class="blob" style="${at(286, 110, 120, 120)}background:#D6FF5C"></i>${text(150, 18, 23, 500)}${cx(182, 52, 168, 'loop', 'flat')}`,
-    back: `<i class="blob" style="${at(175, 118, 146, 146)}background:#62D0E6"></i><i class="blob rev" style="${at(76, 138, 108, 108)}background:#5FE0A8"></i>`,
-    art: BL.map(([x, y, z, c], i) => `<i class="blob bloom" data-poke="${c}" style="${at(x, y, z, z)}background:${MOOD[c][0]};--i:${i}"></i>`).join('') + cx(62, 36, 228, 'loop', 'flat'),
+    ban: `<i class="blob" style="${at(196, -50, 230, 230)}background:#62D0E6"></i><i class="blob rev" style="${at(150, 96, 150, 150)}background:#5FE0A8"></i><i class="blob" style="${at(286, 110, 120, 120)}background:#D6FF5C"></i>${text(150, 18, 23, 500)}<span class="a blob face4" style="${at(200, 28, 144, 144)}"><img src="assets/brand/mom.webp" alt="Mom"></span>`,
+    back: `<i class="blob soft" style="${at(175, 118, 146, 146)}background:#62D0E6"></i><i class="blob rev soft" style="${at(76, 138, 108, 108)}background:#5FE0A8"></i>`,
+    art: '',
     enter(k, prev, s) { if (prev) $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 60 + i * 70 })); },
-    diff: ['Black, with soft shapes that breathe. Five cool colours stand for five feelings.', 'The banner is three living shapes behind Mom and Equal.', 'The shape behind Mom changes colour and size with who is speaking.', 'Rate the call and that colour fills the screen, with new words. Poke the shapes on Celebration to change them.']
+    diff: ['Black, with soft shapes that breathe. Five cool colours stand for five feelings.', 'Mom’s photo sits in a living shape, over three more.', 'The shape behind Mom changes colour and size with who is speaking.', 'Rate the call and that colour fills the screen, with new words.']
   };
 
   /* ---------- 5 · Honk: big blocks of colour, loud and live ---------- */
   const honk = {
-    name: 'Honk', cx: 'flat', live: 'voice', bg: () => '',
-    ban: `${text(240, 27, 27, 800, 18, 146).replace(/<p class="a".*?<\/p>/, '')}<span class="a tilt" style="${at(162, 84, 190, 111)}">${cx(0, 0, 190, 'loop', 'flat')}</span>`,
-    halo: '<button class="a honkb" type="button" data-honk aria-label="Nudge Mom"></button>',
+    name: 'Honk', cx: 'flat', bg: () => '',
+    ban: `${text(240, 27, 27, 800, 18, 146).replace(/<p class="a".*?<\/p>/, '')}${cut(206, 14, 146, 'stick')}`,
+    halo: '<i class="pulse"></i><i class="pulse"></i><i class="pulse"></i><button class="a honkb" type="button" data-honk aria-label="Nudge Mom"></button>',
     blocks: `<div class="a blocks" aria-hidden="true"><div class="hb mom"><b>Mom</b><p></p></div><div class="hb eq"><b>Equal AI</b><p></p></div></div>`,
-    art: `${cx(56, 26, 240, 'loop', 'flat')}<button class="stk" type="button" data-pop aria-label="Celebrate">${[['📞', 4, 92, -14], ['💚', 268, 6, 12]].map(([e, x, y, r], i) => `<span style="${at(x, y)}--r:${r}deg;--d:${i * .09}s">${e}</span>`).join('')}</button>`,
+    art: `${cut(104, 4, 146, 'stick')}<button class="stk" type="button" data-pop aria-label="Celebrate">${[['📞', 4, 92, -14], ['💚', 268, 6, 12]].map(([e, x, y, r], i) => `<span style="${at(x, y)}--r:${r}deg;--d:${i * .09}s">${e}</span>`).join('')}</button>`,
     enter(k, prev, s) { if (prev) $$('.ttl,.card,.fullc,.ban,.bub,.cta', s).forEach((el, i) => move(el, [{ transform: 'scale(.86)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, delay: i * 45, easing: SPRING })); },
-    diff: ['Flat, loud blocks: green for Equal, blue for Mom, and black.', 'The banner is one lime block with very big type.', 'On the call the circles stay joined, and sound runs through the link. The speaker’s block grows.', 'Tap Mom on the call to honk: the whole phone shakes. Ratings and notes throw emoji.']
+    diff: ['Flat, loud blocks: green for Equal, blue for Mom, and black.', 'The banner is one lime block with very big type, and Mom as a sticker.', 'On the call, rings pulse around Mom and the speaker’s block grows.', 'Tap Mom on the call to honk: the whole phone shakes. Ratings and notes throw emoji.']
   };
   const burst = (scr, x, y, e, n = 9) => { if (reduce) return; for (let i = 0; i < n; i++) { const s = document.createElement('span'); s.className = 'a pop'; s.textContent = e; s.style.cssText = `left:${x - 18}px;top:${y - 22}px`; scr.append(s); const a = (i / n - .5) * 2.300, d = 90 + Math.random() * 170, r = (Math.random() - .5) * 90;
     s.animate([{ transform: 'scale(.3)', opacity: 1 }, { transform: `translate(${Math.sin(a) * d}px,${-Math.cos(a) * d}px) rotate(${r}deg) scale(${.8 + Math.random() * .7})`, opacity: 1, offset: .45, easing: 'cubic-bezier(.4,0,.9,.6)' }, { transform: `translate(${Math.sin(a) * d * 1.300}px,${120 + Math.random() * 120}px) rotate(${r * 2}deg) scale(.8)`, opacity: 0 }], { duration: 1100 + Math.random() * 400, easing: 'cubic-bezier(.1,.8,.3,1)' }).onfinish = () => s.remove(); } };
@@ -184,13 +184,12 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     else if ('pop' in d) ['📞', '💙', '💚'].forEach((x, i) => burst(scr, 90 + i * 107, 510, x, 5));
   });
 
-  // Arc: light follows the finger. Airbnb: the shine on a button follows it. How We Feel: poke a shape to change its colour
+  // Arc: light follows the finger. Airbnb: the shine on a button follows it.
   document.addEventListener('pointermove', e => {
     if (reduce || !e.target.closest) return; const scr = e.target.closest('.s2 .slot .scr'), cta = e.target.closest('.s3 .slot .cta');
     if (scr) { const r = scr.getBoundingClientRect(), g = $('.glow', scr), k = 393 / r.width; g.style.transform = `translate(${(e.clientX - r.left) * k - 120}px,${(e.clientY - r.top) * k - 120}px)`; g.style.opacity = 1; }
     if (cta) { const r = cta.getBoundingClientRect(); cta.style.setProperty('--mx', `${(e.clientX - r.left) / r.width * 100}%`); }
   });
-  document.addEventListener('pointerdown', e => { const b = e.target.closest('.slot [data-poke]'); if (!b) return; const n = (+b.dataset.poke + 1) % 5; b.dataset.poke = n; b.style.background = MOOD[n][0]; move(b, [{ scale: 1 }, { scale: '1.35 .6' }, { scale: '.8 1.25' }, { scale: 1 }], { duration: 620, fill: 'none' }); });
 
   const DARK = { 2: ['pre', 'call', 'yay'], 3: [], 4: ['home', 'pre', 'call', 'yay', 'chat'], 5: [] };
   const build = (n, t) => ({ name: t.name, diff: t.diff, say, enter: t.enter, S: Object.fromEntries(Object.entries(CONTENT).map(([k, f]) => [k, () => `<div class="scr k-${k}${DARK[n].includes(k) ? ' dkk' : ''}">${t.bg(k)}${f(t)}${sb('currentColor')}</div>`])) });

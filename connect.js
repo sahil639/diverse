@@ -2,7 +2,7 @@
    mode="loop"   the six dots run around Mom, then around Equal, and drop back
    mode="badge"  joined for a moment, then Equal shrinks and swings under Mom to become her badge (the call has started)
    mode="voice"  sound travels through the link; who="eq" or who="mom" says who is speaking
-   Colours come from CSS: --cx-ring, --cx-dot, --cx-run, --cx-a / --cx-b / --cx-c (Equal's circle), --cx-mom. Add "flat" for no shading. */
+   Colours come from CSS: --cx-ring, --cx-dot, --cx-run, --cx-a / --cx-b / --cx-c (Equal's circle), --cx-mom. Add "flat" for no shading, "still" for no motion. */
 (() => {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg', W = 232, H = 136, RB = 26, DOT = 4.4737;
@@ -79,7 +79,7 @@
       const root = this.querySelector('svg>g'); this.p = { root, blob: root.children[0], eq: root.children[2], dots: [...root.children[3].children], drops: root.children[4] };
       if (!this.hasAttribute('role')) { this.setAttribute('role', 'img'); this.setAttribute('aria-label', 'Equal connecting to Mom'); }
       this.t0 = 0; this.t = 0; this.boost = 0; this.mix = 0; this.onpointerdown = () => { if (reduce) return; this.boost = 1; this.p.root.animate([{ scale: 1 }, { scale: .93 }, { scale: 1.05 }, { scale: 1 }], { duration: 520, easing: 'ease-out' }); this.p.root.style.transformOrigin = '116px 68px'; }; const mode = this.getAttribute('mode') || 'loop';
-      if (this.closest('.mini') || reduce) { if (mode === 'badge') this.badge(1); else if (mode === 'voice') this.voice(700); else this.loop(reduce ? 0 : 2300); }
+      if (this.closest('.mini') || reduce || this.hasAttribute('still')) { if (mode === 'badge') this.badge(1); else if (mode === 'voice') this.voice(700); else this.loop(reduce ? 0 : 2300); }
       else { if (mode !== 'voice') this.loop(0); live.add(this); start(); }
     }
     disconnectedCallback() { live.delete(this); }

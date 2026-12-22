@@ -35,6 +35,7 @@ h1,h2.t{margin:20px 0 14px;font:600 30px/38px var(--font);letter-spacing:-.6px}
 .pill{display:inline-flex;padding:3px;border-radius:26px;background:#fff}
 .pill button{min-width:116px;height:44px;padding:0 20px;border-radius:22px;text-align:center;color:#5A635D}
 .pill button:hover{color:#1A1A1A}.pill [aria-pressed=true]{background:#8FDDA9;color:#0B1F14}
+.vars{display:flex;width:max-content;max-width:100%;margin-top:12px}.vars button{min-width:0;padding:0 16px}
 .cap{display:none}
 .page:not(.all) .slot:not(.on){display:none}
 .fit,.stage{width:calc(393px*var(--k));height:calc(852px*var(--k))}
@@ -112,6 +113,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
       <div class="ths" id="mth"></div>
       <h2 class="t" id="mt"></h2>
       <div class="pill" id="mp" role="group" aria-label="How to show the animations"></div>
+      <div class="pill vars" id="mv" role="group" aria-label="Celebration variations" hidden></div>
     </section>
   </div>
 </main>
@@ -134,7 +136,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   const pic = (z, who = 'mom', bg = '') => `<span class="pic" style="width:${z}px;height:${z}px;${bg ? `background:${bg}` : ''}"><img src="assets/brand/${who}.webp" alt=""></span>`;
   const mark = (w, c = '') => `<span class="mark" style="width:${w}px;${c ? `color:${c}` : ''}" aria-hidden="true">${'<i></i>'.repeat(6)}</span>`;
   const bot = (x, y, w, cls = 'bob') => `<img class="a ${cls}" style="${at(x, y, w)}" src="assets/brand/mascot.webp" alt="Equal’s mascot, smiling with a phone">`;
-  const cx = (x, y, w, mode = 'loop') => `<eq-connect class="a" mode="${mode}" style="${at(x, y, w, Math.round(w * 136 / 232))}"></eq-connect>`;
+  const cx = (x, y, w, mode = 'loop', o = '') => `<eq-connect class="a" mode="${mode}" ${o} style="${at(x, y, w, Math.round(w * 136 / 232))}"></eq-connect>`;
   const sb = c => `<div class="a sb" style="color:${c}" aria-hidden="true"><span>9:41</span><svg width="68" height="14" viewBox="0 0 68 14" fill="currentColor"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="4.500" y="6.500" width="3" height="6.500" rx="1"/><rect x="9" y="4" width="3" height="9" rx="1"/><rect x="13.500" y="1.500" width="3" height="11.500" rx="1"/><path d="M31 13l2.600-3a4 4 0 0 0-5.200 0zM26.700 8l1.500 1.700a4.400 4.400 0 0 1 5.600 0L35.300 8a6.600 6.600 0 0 0-8.600 0zM24 4.900l1.500 1.700a8.300 8.300 0 0 1 11 0L38 4.900a10.600 10.600 0 0 0-14 0z"/><rect x="45" y="2" width="20" height="11" rx="3.500"/><rect x="66" y="5.500" width="1.600" height="4" rx=".8"/></svg></div><i class="a hi"></i>`;
   const H = [6, 10, 14, 9, 18, 12, 7, 15, 20, 11, 8, 16, 13, 19, 9, 12, 17, 8, 14, 10, 18, 11, 7, 15, 12, 16, 9, 13, 8, 11, 14, 9, 17, 12, 8];
   const player = (time, x, n = 34, pre = 0) => `<div class="pl" data-secs="${time}" data-pre="${pre}" style="${x}"><button class="pb press" type="button" data-play aria-label="Play, ${time}">${ic('play')}</button><span class="wave" aria-hidden="true">${H.slice(0, n).map((h, i) => `<i style="height:${h}px"${i < pre ? ' class="on"' : ''}></i>`).join('')}</span><span class="pt">${time}</span></div>`;
@@ -152,7 +154,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
     home: () => `<div class="a" style="${at(24, 70)}color:#00B140">${mark(28)}</div>
       <span class="a cd" style="${at(217, 60, 100, 44)}border-radius:22px;text-align:center;${ty(14, 44, 500)}">7 days left</span><span class="a rb" style="${at(325, 60)}">${ic('search')}</span>
       <h2 class="a se" style="${at(24, 120)}${ty(32, 40)}">Chats</h2>
-      <div class="a cd" style="${at(24, 176, 345, 374)}border-radius:28px;overflow:hidden">${sky(214, cloud(18, 52, 104) + cloud(236, 32, 77), cx(56, 34, 232), cloud(196, 152, 108) + cloud(30, 155, 95), '#fff', 64)}
+      <div class="a cd" style="${at(24, 176, 345, 374)}border-radius:28px;overflow:hidden">${sky(214, cloud(18, 52, 104) + cloud(236, 32, 77), bot(97, 42, 152), cloud(196, 145, 108) + cloud(30, 155, 95), '#fff', 64)}
         <h3 class="a se" style="${at(24, 188, 297)}${ty(25, 31)}text-align:center">Never miss a call<br>from your mom</h3><p class="a m" style="${at(24, 256, 297)}${ty(15, 21)}text-align:center">Introduce Equal assistant to her.</p>
         <button class="a go press" type="button" data-to="pre" style="${at(24, 298, 297)}">Call Mom</button></div>
       <span class="a m" style="${at(24, 574)}${ty(14, 20, 500)}">Today</span>
@@ -165,19 +167,19 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
       <button class="a go press" type="button" data-to="call" style="${at(24, 756, 345)}">Call Mom</button>${sb('#111')}`,
     call: () => `${sky(300, cloud(10, 101, 108) + cloud(280, 79, 99) + cloud(250, 188, 117, .8), '', '', '#FBFCFA', 110)}
       <button class="a rb press" type="button" data-to="pre" aria-label="Back" style="${at(24, 60)}">${ic('back')}</button><button class="a rb press" type="button" data-spk aria-pressed="true" aria-label="Speaker" style="${at(325, 60)}">${ic('spk')}</button>
-      <div class="a" style="${at(0, 86, 393)}text-align:center"><span style="display:block;height:98px;position:relative">${cx(107, -7, 180, 'badge')}</span><h2 class="se" style="${ty(28, 36)}margin:-3px 0 4px">Mom</h2><p class="m f c" style="gap:8px;${ty(14, 20, 500)}"><i style="width:8px;height:8px;border-radius:50%;background:#00B140"></i><span data-status>On the call · <span data-time>00:19</span></span></p></div>
+      <div class="a" style="${at(0, 86, 393)}text-align:center"><span style="display:block;height:98px;position:relative">${cx(107, -7, 180, 'badge', 'still')}</span><h2 class="se" style="${ty(28, 36)}margin:-3px 0 4px">Mom</h2><p class="m f c" style="gap:8px;${ty(14, 20, 500)}"><i style="width:8px;height:8px;border-radius:50%;background:#00B140"></i><span data-status>On the call · <span data-time>00:19</span></span></p></div>
       <div class="a" data-tx role="log" aria-label="Transcript" style="${at(24, 304, 345, 314)}overflow:hidden"></div>
       <div class="a f" style="${at(24, 626)}gap:8px">${EXTRAS.map(e => `<button class="chip cd press" type="button" data-extra="${e[0]}">${e[2]}</button>`).join('')}</div>
       <div class="a f" style="${at(24, 686, 345, 56)}gap:10px"><span class="cd f c" style="width:56px;height:56px;border-radius:50%">${ic('key', 22)}</span><button class="hold press f c" type="button" data-hold style="flex:1;height:56px;border-radius:28px;background:#DDF5E4;color:#00602A;gap:8px;${ty(16, 22, 600)}">${ic('mic')}<span>Voice note to Equal</span></button></div>
       <button class="a go press" type="button" data-join style="${at(24, 756, 345)}">Join call</button>${sb('#111')}`,
-    yay: () => `${sky(330, cloud(16, 110, 113) + cloud(276, 80, 104), cx(66, 92, 262) + [[70, 190, 9, '#BAFF29'], [344, 176, 8, '#00B140'], [88, 84, 6, '#00B140'], [300, 92, 11, '#BAFF29'], [334, 244, 7, '#5FD3C6'], [40, 140, 6, '#5FD3C6']].map(([x, y, z, c], i) => `<i class="conf" style="${at(x, y, z, z)}background:${c};animation-delay:${-i * .7}s"></i>`).join(''), cloud(222, 227, 135) + cloud(34, 234, 131), '#FBFCFA', 90)}
+    yay: () => `${sky(330, cloud(16, 110, 113) + cloud(276, 80, 104), bot(99, 78, 196) + [[70, 190, 9, '#BAFF29'], [318, 176, 8, '#00B140'], [88, 84, 6, '#00B140'], [300, 92, 11, '#BAFF29'], [334, 232, 7, '#5FD3C6'], [46, 140, 6, '#5FD3C6']].map(([x, y, z, c], i) => `<i class="conf" style="${at(x, y, z, z)}background:${c};animation-delay:${-i * .7}s"></i>`).join(''), cloud(222, 227, 135) + cloud(34, 234, 131), '#FBFCFA', 90)}
       <button class="a rb press" type="button" data-to="home" aria-label="Close" style="${at(325, 60)}">${ic('x')}</button>
       <h2 class="a se" style="${at(24, 300, 345)}${ty(30, 37)}text-align:center">You introduced<br>me to Mom</h2><p class="a m" style="${at(24, 382, 345)}${ty(16, 22)}text-align:center">Next time she calls, she’ll know it’s me.</p>
       <div class="a cd" style="${at(24, 434, 345, 146)}border-radius:24px;padding:18px"><div class="f" style="gap:12px;margin:0 0 16px;${ty(16, 22)}">${pic(44)}<p>Mom said she’s proud of you and wants you to eat properly.</p></div>${player('1:10', '')}</div>
       <p class="a m" style="${at(24, 630, 345)}${ty(15, 20, 500)}text-align:center">How did the call with Mom go?</p><div class="a f faces" style="${at(45, 664)}gap:16px">${['😞', '🙁', '😐', '🙂', '😍'].map((e, i) => `<button class="face cd" type="button" data-rate="${i + 1}" aria-label="${i + 1} out of 5">${e}</button>`).join('')}</div>
       <button class="a go press" type="button" data-to="chat" style="${at(24, 756, 345)}">Next</button>${sb('#111')}`,
     chat: () => `<button class="a rb press" type="button" data-to="home" aria-label="Back to Home" style="${at(24, 60)}">${ic('back')}</button><button class="a rb press" type="button" data-to="pre" aria-label="Call Mom" style="${at(325, 60)}">${ic('phone', 19)}</button>
-      <div class="a" style="${at(87, 56, 220)}text-align:center"><span style="display:block;height:48px;position:relative">${cx(62, -3, 96, 'badge')}</span><h2 class="se" style="${ty(24, 30)}margin:4px 0">Mom</h2><span class="m" style="${ty(13, 18)}">+91 98201 44562</span></div>
+      <div class="a" style="${at(87, 56, 220)}text-align:center"><span style="display:block;height:48px;position:relative">${cx(62, -3, 96, 'badge', 'still')}</span><h2 class="se" style="${ty(24, 30)}margin:4px 0">Mom</h2><span class="m" style="${ty(13, 18)}">+91 98201 44562</span></div>
       ${msg(87, 180, 282, '#E8F7EC', '#00702B', 'Equal AI', HELLO, '7:43 PM', 22, 500)}${msg(24, 332, 282, '#fff', '#0B6B75', 'Mom', 'Aww, my son! Tell him I’m proud of him. And to eat properly.', '7:44 PM', 22, 500)}
       <p class="a m" style="${at(24, 460, 345)}${ty(13, 18)}text-align:center">Call ended 7:44 PM · 1:10</p>
       <div class="a cd" style="${at(24, 494, 345, 202)}border-radius:28px;overflow:hidden">${sky(150, cloud(236, 32, 90) + cloud(-10, 53, 81), '', '', '#fff', 90)}<div class="a" style="${at(20, 22, 305)}"><p style="color:#3F5547;${ty(14, 20, 500)}">Mom’s message for you</p><p class="se" style="font-style:italic;margin:14px 0;${ty(25, 32)}">“Tell him I’m proud of him. And to eat properly.”</p>${player('0:06', '')}</div></div>
@@ -186,20 +188,23 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   function msg(x, y, w, bg, c, who, t, time, r, wt) { return `<div class="a cd" style="${at(x, y, w)}border-radius:${r}px;background:${bg};padding:12px 16px 11px"><b style="display:block;color:${c};${ty(13, 18, wt)}">${who}</b><p style="margin:4px 0;${ty(15, 21)}">${t}</p><span class="m" style="display:block;${ty(12, 16)}">${time}</span></div>`; }
 
   // brand options: add the next one here and it gets its own button
-  const STYLES = { 1: { name: 'Soft serif', S: S1, diff: ['Serif headlines, soft skies and clouds, in green and mint.', 'The banner is a small sky, with Mom and Equal floating in it.', 'Slow and quiet. Clouds drift, and words fade in as they are said.', 'Tap Mom and Equal: the dots race. Hold the voice note to tell Equal something.'] }, ...BRAND_APPS({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H, reduce }) };
+  const STYLES = { 1: { name: 'Soft serif', S: S1, diff: ['Serif headlines, soft skies and clouds, in green and mint.', 'The banner is a small sky, with Equal’s mascot floating in it.', 'Slow and quiet. Clouds drift, and words fade in as they are said.', 'Tap Mom and Equal on Pre-call: the dots race. Hold the voice note to tell Equal something.'] }, ...BRAND_APPS({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H, reduce }) };
   // animations: phone = in the screen, solo = on its own, crop = where the screen sits inside the page (x, y, width)
   const MOTION = [
     { id: 'connect', name: 'Equal connects to Mom', phone: 'precall-connect.html?clean=phone', solo: 'precall-connect.html?clean=art', crop: [10, 10, 393] },
     { id: 'gradient', name: 'Moving gradient', phone: 'animations.html?clean=phone#f-ring', solo: 'animations.html?clean=bg#f-ring', crop: [15.1, 10.6, 383] },
     { id: 'transcript', name: 'Live transcript', phone: 'animations.html?clean=phone#f-lyrics', solo: 'animations.html?clean=tx#f-lyrics', crop: [15.1, 10.6, 383] },
-    { id: 'celebration', name: 'Celebration', phone: 'animations.html?clean=phone#g-yay', solo: 'celebration-dots.html?clean=art', crop: [15.1, 10.6, 383] },
+    { id: 'celebration', name: 'Celebration', phone: 'animations.html?clean=phone#g-yay', solo: 'celebration-dots.html?clean=art', crop: [15.1, 10.6, 383],
+      vars: [['dots', 'Dots'], ['gather', 'Gather'], ['ripple', 'Ripple'], ['halftone', 'Halftone'], ['burst', 'Confetti']] },
     { id: 'voice', name: 'Voice link', phone: 'voice-link.html?clean=phone', solo: 'voice-link.html?clean=art', crop: [10, 10, 393] }
   ];
   const CLEAN = document.documentElement.classList.contains('clean');
   const KEYS = ['home', 'pre', 'call', 'yay', 'chat'], NAMES = ['Home', 'Pre-call', 'Live call', 'Celebration', 'Mom’s chat'];
 
   /* ---------- state ---------- */
-  const st = { style: 1, scr: 'home', all: false, extras: new Set(), rate: 0, sec: 'brand', mo: 0, solo: false };
+  const st = { style: 1, scr: 'home', all: false, extras: new Set(), rate: 0, sec: 'brand', mo: 0, solo: false, cel: 'dots' };
+  // where an animation plays; Celebration has variations, picked with st.cel
+  const src = m => m.vars && st.cel !== 'dots' ? `animations.html?clean=${st.solo ? 'cel' : 'phone'}&cel=${st.cel}#g-yay` : st.solo ? m.solo : m.phone;
   let timers = [], clock = 0;
   const later = (f, ms) => timers.push(setTimeout(f, ms));
   const stop = () => { timers.forEach(clearTimeout); timers = []; clearInterval(clock); stopPlay(); };
@@ -221,19 +226,20 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   }
   function motion() { // animation block: every animation running in its small screen
     $('#mth').innerHTML = MOTION.map((m, i) => { const [x, y, w] = st.solo ? [0, 0, 393] : m.crop, [W, H] = st.solo ? [393, 852] : [413, 872];
-      return thumb(`data-mo="${i}"`, m.name, `<iframe src="${st.solo ? m.solo : m.phone}" title="${m.name}" tabindex="-1" style="width:${W}px;height:${H}px;transform:scale(calc(var(--t)*${(393 / w).toFixed(4)})) translate(${-x}px,${-y}px)"></iframe>`, true); }).join('');
+      return thumb(`data-mo="${i}"`, m.name, `<iframe src="${src(m)}" title="${m.name}" tabindex="-1" style="width:${W}px;height:${H}px;transform:scale(calc(var(--t)*${(393 / w).toFixed(4)})) translate(${-x}px,${-y}px)"></iframe>`, true); }).join('');
     $('#mp').innerHTML = pill('data-solo', [[0, 'Together'], [1, 'Isolated']], +st.solo);
   }
   function stage() { // the large phone shows one animation
     stop(); st.sec = 'motion'; const m = MOTION[st.mo];
     $('#phones').hidden = true; $('#stage').hidden = false;
-    $('#stage').innerHTML = `<iframe class="${st.solo ? 'alone' : 'in-screen'}" src="${st.solo ? m.solo : m.phone}" title="${m.name}"></iframe>`;
-    history.replaceState(null, '', `#${m.id}${st.solo ? '-isolated' : ''}`); marks();
+    $('#stage').innerHTML = `<iframe class="${st.solo ? 'alone' : 'in-screen'}" src="${src(m)}" title="${m.name}"></iframe>`;
+    history.replaceState(null, '', `#${m.id}${m.vars && st.cel !== 'dots' ? '-' + st.cel : ''}${st.solo ? '-isolated' : ''}`); marks();
   }
   function marks() {
     $$('[data-th]').forEach(b => b.toggleAttribute('aria-current', st.sec === 'brand' && b.dataset.th === st.scr));
     $$('[data-mo]').forEach(b => b.toggleAttribute('aria-current', st.sec === 'motion' && +b.dataset.mo === st.mo));
-    $('#mt').textContent = `Animation · ${MOTION[st.mo].name}`;
+    const m = MOTION[st.mo], v = m.vars && st.sec === 'motion'; $('#mt').textContent = `Animation · ${m.name}`;
+    $('#mv').hidden = !v; if (v) $('#mv').innerHTML = pill('data-var', m.vars, st.cel);
   }
   const toPhone = () => { if (innerWidth <= 860) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); };
   function fit() {
@@ -303,6 +309,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
     if (d.th) { show(d.th); toPhone(); }
     else if (d.style) { st.style = +d.style; brand(); show('home', true); $(`[data-style="${d.style}"]`).focus({ preventScroll: true }); }
     else if (d.mo) { st.mo = +d.mo; stage(); toPhone(); }
+    else if (d.var) { st.cel = d.var; motion(); stage(); $(`[data-var="${d.var}"]`).focus({ preventScroll: true }); }
     else if (d.solo) { st.solo = d.solo === '1'; motion(); stage(); $(`[data-solo="${d.solo}"]`).focus({ preventScroll: true }); }
     else if (d.to) show(d.to);
     else if ('play' in d) play(b.closest('.pl'));
@@ -313,13 +320,13 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   });
   addEventListener('resize', fit);
 
-  const hash = location.hash.slice(1), m = hash.match(/^\d-(\w+)$/), mo = MOTION.findIndex(x => x.id === hash.replace('-isolated', ''));
+  const hash = location.hash.slice(1), m = hash.match(/^\d-(\w+)$/), mo = MOTION.findIndex(x => x.id === hash.split('-')[0]), cv = hash.split('-')[1];
   fit();
   if (m && STYLES[hash[0]]) st.style = +hash[0];
   if (CLEAN) { st.all = true; phones(); show('home', true); }
   else {
     if (m && KEYS.includes(m[1])) st.scr = m[1];
-    if (mo >= 0) { st.mo = mo; st.solo = hash.endsWith('-isolated'); }
+    if (mo >= 0) { st.mo = mo; st.solo = hash.endsWith('-isolated'); if ((MOTION[mo].vars || []).some(v => v[0] === cv)) st.cel = cv; }
     brand(); motion(); if (mo >= 0) stage(); else show(st.scr, true);
   }
 })();
