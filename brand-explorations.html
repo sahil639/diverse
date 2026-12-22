@@ -17,27 +17,36 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 h1,h2,h3,p{margin:0}a{color:#007F36}[hidden]{display:none!important}
 :focus-visible{outline:3px solid #007F36;outline-offset:3px}
 
-/* the page around the phone */
-.page{max-width:1080px;margin:0 auto;min-height:100dvh;padding:32px;display:grid;grid-template-columns:minmax(300px,430px) auto;gap:32px 88px;justify-content:center;align-items:center}
-.page.all{display:block;max-width:none}
-h1{margin:18px 0 18px;font:600 30px/38px var(--font);letter-spacing:-.6px}
-.about{margin:16px 0 20px;color:#5A635D;max-width:62ch}
-.list{display:grid;gap:2px;margin:0 -14px}
-.list button{padding:11px 14px;border-radius:16px}.list button:hover{background:rgba(14,42,28,.05)}.list [aria-current]{background:#fff}
-.list b{display:block;font:600 17px/24px var(--font)}.list span{color:#5A635D}
-.view{margin-top:18px;font-weight:600;color:#007F36;padding:6px 0}
-.all .list{display:none}
-.phones{display:flex;gap:36px 32px}
-.all .phones{flex-wrap:wrap;margin-top:28px}
-.cap{display:none}.all .cap{display:block;margin-bottom:12px;width:calc(393px*var(--k))}.cap b{font-weight:600}.cap p{color:#5A635D;font-size:14px;line-height:20px;min-height:40px}
+/* the page: one large phone, and the two sections beside it */
+.page{min-height:100dvh;padding:32px;display:grid;grid-template-columns:auto minmax(0,503px);gap:88px;justify-content:center;align-items:center}
+.back.side{position:absolute;left:20px;top:20px;width:auto}
+.phones,.stage{grid-area:1/1}.side{grid-column:2;min-width:0}
+.sec+.sec{margin-top:36px;padding-top:36px;border-top:1.5px dotted #7C857E}
+.ths{display:flex;gap:12px}
+.th{position:relative;flex:none;width:calc(393px*var(--t));height:calc(852px*var(--t));border-radius:12px;background:#fff;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.th:hover{transform:translateY(-3px)}
+.th .mini{position:absolute;inset:0;overflow:hidden;border-radius:12px}
+.th .phone{transform:scale(var(--t));box-shadow:none;border-radius:0}
+.th iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+.th.dk{background:#0E2A1C}
+.th>button{position:absolute;inset:0;border-radius:12px}
+.th>[aria-current]{box-shadow:0 0 0 3px #E8ECE6,0 0 0 5px #00A63E}
+h1,h2.t{margin:20px 0 14px;font:600 30px/38px var(--font);letter-spacing:-.6px}
+.pill{display:inline-flex;padding:3px;border-radius:26px;background:#fff}
+.pill button{min-width:116px;height:44px;padding:0 20px;border-radius:22px;text-align:center;color:#5A635D}
+.pill button:hover{color:#1A1A1A}.pill [aria-pressed=true]{background:#8FDDA9;color:#0B1F14}
+.cap{display:none}
 .page:not(.all) .slot:not(.on){display:none}
-.fit{width:calc(393px*var(--k));height:calc(852px*var(--k))}
+.fit,.stage{width:calc(393px*var(--k));height:calc(852px*var(--k))}
 .phone{position:relative;width:393px;height:852px;transform:scale(var(--k));transform-origin:0 0;border-radius:48px;overflow:hidden;box-shadow:0 0 0 10px #101311,0 30px 70px rgba(11,46,27,.22);user-select:none;-webkit-user-select:none}
+.stage{position:relative}.stage iframe{position:absolute;border:0;transform:scale(var(--k));transform-origin:0 0}
+.stage .in-screen{left:calc(-10px*var(--k));top:calc(-10px*var(--k));width:413px;height:872px}
+.stage .alone{left:0;top:0;width:393px;height:852px;border-radius:48px;background:#0E2A1C;box-shadow:0 0 0 10px #101311,0 30px 70px rgba(11,46,27,.22)}
 .page:not(.all) .slot.on .in{animation:enter .42s cubic-bezier(.2,.8,.2,1)}
 @keyframes enter{from{opacity:0;transform:translateY(14px)}}
 
 /* clean mode, for the presentation */
-.clean .page{padding:0;min-height:0}.clean .phones{margin:0;flex-wrap:nowrap;justify-content:center;gap:34px}.clean .phones .slot .cap{display:block!important;margin-bottom:18px;text-align:center}.clean .cap p{display:none}.clean .cap b{font-weight:500;color:#5C675F}.clean .phone{box-shadow:0 0 0 10px #101311}
+.clean .page{display:block;padding:0;min-height:0}.clean .cap{width:calc(393px*var(--k))}.clean .phones{display:flex;justify-content:center;gap:34px}.clean .phones .slot .cap{display:block!important;margin-bottom:18px;text-align:center}.clean .cap b{font-weight:500;color:#5C675F}.clean .phone{box-shadow:0 0 0 10px #101311}
 
 /* shared parts */
 .a{position:absolute;display:block}.f{display:flex;align-items:center}.c{justify-content:center;text-align:center}
@@ -75,20 +84,28 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .conf{position:absolute;border-radius:50%;animation:bob 3.4s ease-in-out infinite}
 
 .hold.held{transform:scale(1.04)}
-@media (max-width:860px){.page{display:block;padding:20px 16px 40px}.phones{justify-content:center;margin:10px 0 24px}.page:not(.all) .side{display:contents}.page:not(.all){display:flex;flex-direction:column;align-items:center}.page:not(.all){gap:14px}.page:not(.all) h1{margin:0}.page:not(.all) .phones{order:1}.page:not(.all) .about{order:2;margin:0}.page:not(.all) .list,.page:not(.all) .view{order:3;margin-left:0;margin-right:0}.all .phones{justify-content:flex-start}h1{margin-bottom:12px}}
-@media (prefers-reduced-motion:reduce){.bob,.cl,.conf,.w,.page .slot.on .in{animation:none!important}}
+@media (max-width:1180px){.page{padding-top:64px;gap:56px}}
+@media (max-width:860px){html,body{overflow-x:clip}.page{display:flex;flex-direction:column;gap:36px;padding:60px 16px 40px}.side{width:100%;max-width:503px}.ths{gap:8px}h1,h2.t{font-size:25px;line-height:32px}}
+@media (prefers-reduced-motion:reduce){.th,.bob,.cl,.conf,.w,.page .slot.on .in{animation:none!important}}
 </style>
 </head>
 <body>
 <main class="page" id="page">
-  <div class="side">
-    <a href="index.html">← All prototypes</a>
-    <h1>Brand exploration · Soft serif</h1>
-    <p class="about" id="about"></p>
-    <div class="list" id="list"></div>
-    <button class="view" id="view" type="button"></button>
-  </div>
+  <a class="back side" href="index.html">← All prototypes</a>
   <div class="phones" id="phones"></div>
+  <div class="stage" id="stage" hidden></div>
+  <div class="side">
+    <section class="sec" aria-labelledby="bt">
+      <div class="ths" id="bth"></div>
+      <h1 id="bt"></h1>
+      <div class="pill" id="bp" role="group" aria-label="Brand exploration options"></div>
+    </section>
+    <section class="sec" aria-labelledby="mt">
+      <div class="ths" id="mth"></div>
+      <h2 class="t" id="mt"></h2>
+      <div class="pill" id="mp" role="group" aria-label="How to show the animations"></div>
+    </section>
+  </div>
 </main>
 <script>
 (() => {
@@ -158,34 +175,68 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   };
   function msg(x, y, w, bg, c, who, t, time, r, wt) { return `<div class="a cd" style="${at(x, y, w)}border-radius:${r}px;background:${bg};padding:12px 16px 11px"><b style="display:block;color:${c};${ty(13, 18, wt)}">${who}</b><p style="margin:4px 0;${ty(15, 21)}">${t}</p><span class="m" style="display:block;${ty(12, 16)}">${time}</span></div>`; }
 
-  const STYLES = {
-    1: { name: 'Soft serif', S: S1, about: 'Style borrowed from the Popcorn app: serif headlines, near-white screens, soft skies, quiet cards. The brand stays Equal: greens, mascot, six-dot logo, DM Sans.',
-      caps: ['The Mom card becomes one calm picture with a serif headline.', 'Mom fades out of the sky, so the screen is about her, not the tool.', 'What is being said right now is the headline.', 'The mascot floats in, then Mom’s message takes over.', 'Her words are kept like a letter, in the serif.'] }
-  };
+  // brand options: add the next one here and it gets its own button
+  const STYLES = { 1: { name: 'Soft serif', S: S1 } };
+  // animations: phone = in the screen, solo = on its own, crop = where the screen sits inside the page (x, y, width)
+  const MOTION = [
+    { id: 'connect', name: 'Equal connects to Mom', phone: 'precall-connect.html?clean=phone', solo: 'precall-connect.html?clean=art', crop: [10, 10, 393] },
+    { id: 'gradient', name: 'Moving gradient', phone: 'animations.html?clean=phone#f-ring', solo: 'animations.html?clean=bg#f-ring', crop: [15.1, 10.6, 383] },
+    { id: 'transcript', name: 'Live transcript', phone: 'animations.html?clean=phone#f-lyrics', solo: 'animations.html?clean=tx#f-lyrics', crop: [15.1, 10.6, 383] },
+    { id: 'celebration', name: 'Celebration', phone: 'animations.html?clean=phone#g-yay', solo: 'celebration-dots.html?clean=art', crop: [15.1, 10.6, 383] }
+  ];
   const CLEAN = document.documentElement.classList.contains('clean');
   const KEYS = ['home', 'pre', 'call', 'yay', 'chat'], NAMES = ['Home', 'Pre-call', 'Live call', 'Celebration', 'Mom’s chat'];
 
   /* ---------- state ---------- */
-  const st = { style: 1, scr: 'home', all: false, extras: new Set(), rate: 0 };
+  const st = { style: 1, scr: 'home', all: false, extras: new Set(), rate: 0, sec: 'brand', mo: 0, solo: false };
   let timers = [], clock = 0;
   const later = (f, ms) => timers.push(setTimeout(f, ms));
   const stop = () => { timers.forEach(clearTimeout); timers = []; clearInterval(clock); stopPlay(); };
   const slot = k => $(`[data-scr="${k}"]`);
+  const thumb = (attr, name, inner, dark) => `<div class="th${dark ? ' dk' : ''}"><div class="mini" inert aria-hidden="true">${inner}</div><button type="button" ${attr} aria-label="${name}" title="${name}"></button></div>`;
+  const pill = (attr, list, on) => list.map(([v, l]) => `<button type="button" ${attr}="${v}" aria-pressed="${v === on}">${l}</button>`).join('');
 
-  function build() { // draw the five phones of the chosen style
-    stop(); const V = STYLES[st.style]; const pg = $('#page'); pg.className = `page s${st.style}${st.all ? ' all' : ''}`;
-    $('#about').textContent = V.about; $('#view').textContent = st.all ? 'Back to one phone' : 'See all five side by side';
-    $('#list').innerHTML = KEYS.map((k, i) => `<button type="button" data-to="${k}"><b>${i + 1} · ${NAMES[i]}</b><span>${V.caps[i]}</span></button>`).join('');
-    $('#phones').innerHTML = KEYS.map((k, i) => `<section class="slot" data-scr="${k}" aria-label="${NAMES[i]}"><div class="cap"><b>${i + 1} · ${NAMES[i]}</b><p>${V.caps[i]}</p></div><div class="fit"><div class="phone"><div class="in">${V.S[k]()}</div></div></div></section>`).join('');
-    fit(); paint(); show(st.scr, true);
+  function phones() { // the five screens of the chosen option, at full size
+    stop(); $('#page').className = `page s${st.style}${st.all ? ' all' : ''}`;
+    $('#phones').innerHTML = KEYS.map((k, i) => `<section class="slot" data-scr="${k}" aria-label="${NAMES[i]}"><div class="cap"><b>${i + 1} · ${NAMES[i]}</b></div><div class="fit"><div class="phone"><div class="in">${STYLES[st.style].S[k]()}</div></div></div></section>`).join('');
+    paint();
   }
-  function fit() { const w = innerWidth, h = innerHeight; if (CLEAN) { st.k = Math.min((w - 4 * 34 - 96) / 1965, (h - 58) / 862); document.documentElement.style.setProperty('--k', st.k.toFixed(4)); return; } const k = st.all ? Math.min(.8, (w - 52) / 393) : w <= 860 ? Math.min(1, (w - 52) / 393) : Math.min(1, (h - 84) / 852); st.k = Math.max(.55, k); document.documentElement.style.setProperty('--k', st.k.toFixed(4)); }
+  function brand() { // option block: its screens side by side, its name, the option buttons
+    phones(); callAt(1);
+    $('#bth').innerHTML = KEYS.map((k, i) => thumb(`data-th="${k}"`, NAMES[i], `<div class="phone"><div class="in">${$('.in', slot(k)).innerHTML}</div></div>`)).join('');
+    $('#bt').textContent = `Brand exploration · ${STYLES[st.style].name}`;
+    $('#bp').innerHTML = pill('data-style', Object.keys(STYLES).map(k => [+k, `Option ${k}`]), st.style);
+  }
+  function motion() { // animation block: every animation running in its small screen
+    $('#mth').innerHTML = MOTION.map((m, i) => { const [x, y, w] = st.solo ? [0, 0, 393] : m.crop, [W, H] = st.solo ? [393, 852] : [413, 872];
+      return thumb(`data-mo="${i}"`, m.name, `<iframe src="${st.solo ? m.solo : m.phone}" title="${m.name}" tabindex="-1" style="width:${W}px;height:${H}px;transform:scale(calc(var(--t)*${(393 / w).toFixed(4)})) translate(${-x}px,${-y}px)"></iframe>`, true); }).join('');
+    $('#mp').innerHTML = pill('data-solo', [[0, 'Together'], [1, 'Isolated']], +st.solo);
+  }
+  function stage() { // the large phone shows one animation
+    stop(); st.sec = 'motion'; const m = MOTION[st.mo];
+    $('#phones').hidden = true; $('#stage').hidden = false;
+    $('#stage').innerHTML = `<iframe class="${st.solo ? 'alone' : 'in-screen'}" src="${st.solo ? m.solo : m.phone}" title="${m.name}"></iframe>`;
+    history.replaceState(null, '', `#${m.id}${st.solo ? '-isolated' : ''}`); marks();
+  }
+  function marks() {
+    $$('[data-th]').forEach(b => b.toggleAttribute('aria-current', st.sec === 'brand' && b.dataset.th === st.scr));
+    $$('[data-mo]').forEach(b => b.toggleAttribute('aria-current', st.sec === 'motion' && +b.dataset.mo === st.mo));
+    $('#mt').textContent = `Animation · ${MOTION[st.mo].name}`;
+  }
+  const toPhone = () => { if (innerWidth <= 860) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); };
+  function fit() {
+    const w = document.documentElement.clientWidth, h = innerHeight, set = (n, v) => document.documentElement.style.setProperty(n, v.toFixed(4));
+    if (CLEAN) { st.k = Math.min((w - 4 * 34 - 96) / 1965, (h - 58) / 862); set('--k', st.k); return; }
+    st.k = Math.max(.55, w <= 860 ? Math.min(1, (w - 52) / 393) : Math.min(1, (h - (w <= 1180 ? 128 : 84)) / 852)); set('--k', st.k);
+    set('--t', (w <= 860 ? Math.min(76, (Math.min(503, w - 32) - 32) / 5) : Math.max(58, Math.min(84, h * .094))) / 393);
+  }
   function show(k, first) {
-    stop(); st.scr = k; if (k === 'home' && !first) { st.extras.clear(); st.rate = 0; paint(); }
+    stop(); st.scr = k; st.sec = 'brand'; if (k === 'home' && !first) { st.extras.clear(); st.rate = 0; paint(); }
+    $('#stage').hidden = true; $('#stage').innerHTML = ''; $('#phones').hidden = false;
     $$('.slot').forEach(s => s.classList.toggle('on', s.dataset.scr === k));
-    $$('#list button').forEach(b => b.toggleAttribute('aria-current', b.dataset.to === k));
     history.replaceState(null, '', `#${st.style}-${st.all ? 'all' : k}`);
-    if (st.all) { callAt(1); if (!first) slot(k).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'center' }); } else if (k === 'call') runCall();
+    if (st.all) { callAt(1); return; }
+    marks(); if (k === 'call') runCall();
   }
   function paint() { // extras and rating show the same on every screen
     $$('[data-extra]').forEach(b => { const on = st.extras.has(b.dataset.extra); b.setAttribute('aria-pressed', on); const s = $('svg', b); if (s) s.innerHTML = IC[on ? 'check' : 'plus']; });
@@ -234,18 +285,27 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-    if (b.id === 'view') { st.all = !st.all; build(); }
+    if (d.th) { show(d.th); toPhone(); }
+    else if (d.style) { st.style = +d.style; brand(); show('home', true); $(`[data-style="${d.style}"]`).focus({ preventScroll: true }); }
+    else if (d.mo) { st.mo = +d.mo; stage(); toPhone(); }
+    else if (d.solo) { st.solo = d.solo === '1'; motion(); stage(); $(`[data-solo="${d.solo}"]`).focus({ preventScroll: true }); }
     else if (d.to) show(d.to);
     else if ('play' in d) play(b.closest('.pl'));
     else if (d.extra) { st.extras.has(d.extra) ? st.extras.delete(d.extra) : st.extras.add(d.extra); paint(); }
     else if (d.rate) { st.rate = +d.rate; paint(); }
     else if ('spk' in d) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.style.opacity = on ? 1 : .5; }
-    else if ('join' in d) { if (st.all) { show('yay'); return; } stop(); $('[data-status]', slot('call')).textContent = 'You joined the call'; b.disabled = true; later(() => { show('yay'); build(); }, 1400); }
+    else if ('join' in d) { if (st.all) { show('yay'); return; } stop(); $('[data-status]', slot('call')).textContent = 'You joined the call'; b.disabled = true; later(() => { phones(); show('yay'); }, 1400); }
   });
   addEventListener('resize', fit);
 
-  const m = location.hash.match(/^#([12])-(\w+)$/); if (m) { if (m[2] === 'all') st.all = true; else if (KEYS.includes(m[2])) st.scr = m[2]; }
-  build();
+  const hash = location.hash.slice(1), m = hash.match(/^\d-(\w+)$/), mo = MOTION.findIndex(x => x.id === hash.replace('-isolated', ''));
+  fit();
+  if (CLEAN) { st.all = true; phones(); show('home', true); }
+  else {
+    if (m && KEYS.includes(m[1])) st.scr = m[1];
+    if (mo >= 0) { st.mo = mo; st.solo = hash.endsWith('-isolated'); }
+    brand(); motion(); if (mo >= 0) stage(); else show(st.scr, true);
+  }
 })();
 </script>
 </body>
