@@ -6,76 +6,123 @@
   <title>diverse · Equal AI design prototypes</title>
   <meta name="description" content="Every Equal AI design prototype in one place: animations, the outbound call, and incoming calls with Live Activities." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="hub.css?v=3" />
+  <link rel="stylesheet" href="hub.css?v=4" />
 </head>
 <body>
   <div class="wrap">
     <header class="head">
-      <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div>
-        <h1>Equal AI prototypes</h1>
-        <p class="intro">Pick one to open it. Newest first in each group.</p>
-      </div>
-      <div class="seg" role="group" aria-label="Show prototypes for">
-        <button type="button" data-p="" aria-pressed="true">All</button><button type="button" data-p="iPhone" aria-pressed="false">iPhone</button><button type="button" data-p="Android" aria-pressed="false">Android</button>
-      </div>
+      <div class="logo" aria-label="Equal AI"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="intro">Design prototypes for Equal AI, an assistant that answers and makes calls for you. Each one is a single page: open it, click through the states, and read the notes beside the phone.</p>
     </header>
-    <main id="list"></main>
-    <p class="credit">Designed with <a href="https://sahil639.github.io/Moxx-lab/index.html">Tibba</a></p>
+
+    <div class="cols">
+      <aside>
+        <p class="label">/ Filters</p>
+        <details class="group" open>
+          <summary><svg class="chev" viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" /></svg><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Type</summary>
+          <ul class="filters" data-key="set"></ul>
+        </details>
+        <details class="group" open>
+          <summary><svg class="chev" viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" /></svg><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5" /><path d="M11 18h2" /></svg>Platform</summary>
+          <ul class="filters" data-key="platform"></ul>
+        </details>
+        <button id="clear" type="button" hidden>Clear filters</button>
+      </aside>
+
+      <main>
+        <div id="list"></div>
+        <p id="none" hidden>Nothing matches these filters.</p>
+      </main>
+    </div>
+
+    <p class="credit">diverse · prototypes for Equal AI · Designed with <a href="https://sahil639.github.io/Moxx-lab/index.html">Tibba</a></p>
   </div>
 
   <script>
   (() => {
     // name: 2 to 4 words. desc: one sentence saying what you will see.
-    const GROUPS = [
-      { title: 'Animations', items: [
-        { name: 'Equal connects to Mom', href: 'precall-connect.html', date: '21 Dec', on: ['iPhone', 'Android'],
-          desc: 'The logo’s six dots run around Mom’s photo while the call connects, then the logo becomes a badge.' },
-        { name: 'Celebration dots', href: 'celebration-dots.html', date: '21 Dec', on: ['iPhone', 'Android'],
-          desc: 'One dot splits, bursts and settles into the Equal logo. Has controls for timing and colour.' },
-        { name: 'Outbound in motion', href: 'animations.html', date: '21 Dec', on: ['Android'],
-          desc: 'The outbound call before and after better motion, with five celebrations to choose from.' },
-      ] },
-      { title: 'Outbound call', items: [
-        { name: 'Full journey', href: 'outbound-experience.html', date: '15 Dec', on: ['Android'],
-          desc: 'Introducing Equal to Mom from start to finish: home card, live call, call rule, recap and chat.' },
-        { name: 'Live transcript', href: 'outbound-live.html', date: '15 Dec', on: ['Android'],
-          desc: 'The call screen, with words appearing as they are spoken over a moving green background.' },
-        { name: 'Four visual styles', href: 'restyles.html', date: '14 Dec', on: ['Android'],
-          desc: 'The guided call in Mint, Pastel and Soft glow, plus a Liquid Glass chat. Switch from a dropdown.' },
-        { name: 'Guided call', href: 'outbound-guided.html', date: '14 Dec', on: ['Android'],
-          desc: 'The original prototype: home card, call with Mom, private notes during the call and example chats.' },
-      ] },
-      { title: 'Incoming calls and Live Activity', items: [
-        { name: 'All call states', href: 'flows.html', date: '14 Dec', on: ['iPhone'],
-          desc: 'Incoming calls, outgoing calls and messages, before, during and after, on the Lock Screen and Dynamic Island.' },
-        { name: 'Call Card', href: 'call-card.html', date: '11 Dec', on: ['iPhone', 'Android'],
-          desc: 'One glowing card whose colour shows how the call is going. Three calls play step by step.' },
-        { name: 'Android call flow', href: 'android-flow.html', date: '10 Dec', on: ['Android'],
-          desc: 'A clickable run through the notification, the ringing screen, the call and what happens after.' },
-        { name: 'Seven Live Activity ideas', href: 'live-activity.html', date: '9 Dec', on: ['iPhone', 'Android'],
-          desc: 'Seven ways to show a call Equal is handling, on phone, iPad, Apple Watch and CarPlay.' },
-      ] },
+    const DESIGNS = [
+      { href: 'call-interactions.html', date: '2026.12.22', set: 'Animations', platform: ['iPhone', 'Android'],
+        name: 'Call interactions',
+        desc: 'Five moments you can touch: slide to call, Mom picking up, hold to instruct, listening in and the card stack.' },
+      { href: 'connecting-dots.html', date: '2026.12.22', set: 'Animations', platform: ['iPhone', 'Android'],
+        name: 'Connecting dots',
+        desc: 'Loose dots drift while Equal calls, then rush together and snap into the Equal logo. Has controls.' },
+      { href: 'precall-connect.html', date: '2026.12.21', set: 'Animations', platform: ['iPhone', 'Android'],
+        name: 'Equal connects to Mom',
+        desc: 'The logo’s six dots run around Mom’s photo while the call connects, then the logo becomes a badge.' },
+      { href: 'celebration-dots.html', date: '2026.12.21', set: 'Animations', platform: ['iPhone', 'Android'],
+        name: 'Celebration dots',
+        desc: 'One dot splits, bursts and settles into the Equal logo. Has controls for timing and colour.' },
+      { href: 'animations.html', date: '2026.12.21', set: 'Animations', platform: ['Android'],
+        name: 'Outbound in motion',
+        desc: 'The outbound call before and after better motion, with five celebrations to choose from.' },
+      { href: 'outbound-experience.html', date: '2026.12.15', set: 'Outbound call', platform: ['Android'],
+        name: 'Full journey',
+        desc: 'Introducing Equal to Mom from start to finish: home card, live call, call rule, recap and chat.' },
+      { href: 'outbound-live.html', date: '2026.12.15', set: 'Outbound call', platform: ['Android'],
+        name: 'Live transcript',
+        desc: 'The call screen, with words appearing as they are spoken over a moving green background.' },
+      { href: 'restyles.html', date: '2026.12.14', set: 'Outbound call', platform: ['Android'],
+        name: 'Four visual styles',
+        desc: 'The guided call in Mint, Pastel and Soft glow, plus a Liquid Glass chat. Switch from a dropdown.' },
+      { href: 'outbound-guided.html', date: '2026.12.14', set: 'Outbound call', platform: ['Android'],
+        name: 'Guided call',
+        desc: 'The original prototype: home card, call with Mom, private notes during the call and example chats.' },
+      { href: 'flows.html', date: '2026.12.14', set: 'Incoming calls and Live Activity', platform: ['iPhone'],
+        name: 'All call states',
+        desc: 'Incoming calls, outgoing calls and messages, before, during and after, on the Lock Screen and Dynamic Island.' },
+      { href: 'call-card.html', date: '2026.12.11', set: 'Incoming calls and Live Activity', platform: ['iPhone', 'Android'],
+        name: 'Call Card',
+        desc: 'One glowing card whose colour shows how the call is going. Three calls play step by step.' },
+      { href: 'android-flow.html', date: '2026.12.10', set: 'Incoming calls and Live Activity', platform: ['Android'],
+        name: 'Android call flow',
+        desc: 'A clickable run through the notification, the ringing screen, the call and what happens after.' },
+      { href: 'live-activity.html', date: '2026.12.09', set: 'Incoming calls and Live Activity', platform: ['iPhone', 'Android'],
+        name: 'Seven Live Activity ideas',
+        desc: 'Seven ways to show a call Equal is handling, on phone, iPad, Apple Watch and CarPlay.' },
     ];
     const list = document.getElementById('list');
-    list.innerHTML = GROUPS.map((g, n) => `
-      <section aria-labelledby="g${n}">
-        <h2 id="g${n}">${g.title}</h2>
-        <ul>${g.items.map((d) => `
-          <li data-on="${d.on.join(' ')}"><a href="${d.href}">
-            <span class="name">${d.name}</span>
-            <span class="desc">${d.desc}</span>
-            <span class="meta">${d.on.join(', ')}<span class="dot"> · </span><br>${d.date}</span>
-          </a></li>`).join('')}
+    const types = [...new Set(DESIGNS.map((d) => d.set))];
+    list.innerHTML = types.map((type, n) => `
+      <section aria-labelledby="t${n}">
+        <h2 class="type" id="t${n}">${type}</h2>
+        <ul class="list">${DESIGNS.map((d, i) => d.set !== type ? '' : `
+          <li data-set="${d.set}" data-platform="${d.platform.join('|')}">
+            <div class="entry"><span class="sq" aria-hidden="true"></span><span class="no">${d.date}</span><a class="name" href="${d.href}">${d.name}</a><button class="more" type="button" aria-expanded="true" aria-controls="d${i}" aria-label="Description of ${d.name}"><span aria-hidden="true">−</span></button></div>
+            <p class="desc" id="d${i}">${d.desc}</p>
+          </li>`).join('')}
         </ul>
       </section>`).join('');
 
-    const btns = [...document.querySelectorAll('.seg button')];
-    btns.forEach((b) => b.addEventListener('click', () => {
-      btns.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-      list.querySelectorAll('li').forEach((li) => { li.hidden = !!b.dataset.p && !li.dataset.on.split(' ').includes(b.dataset.p); });
+    const count = (key, v) => DESIGNS.filter((d) => [].concat(d[key]).includes(v)).length;
+    document.querySelectorAll('.filters').forEach((ul) => {
+      const key = ul.dataset.key;
+      const vals = [...new Set(DESIGNS.flatMap((d) => [].concat(d[key])))];
+      ul.innerHTML = vals.map((v) => `<li><label><input type="checkbox" value="${v}"><span>${v} (${count(key, v)})</span></label></li>`).join('');
+    });
+
+    const clear = document.getElementById('clear');
+    function apply() {
+      const on = (key) => [...document.querySelectorAll(`.filters[data-key="${key}"] input:checked`)].map((i) => i.value);
+      const sets = on('set'), plats = on('platform');
+      let shown = 0;
+      list.querySelectorAll('li').forEach((li) => {
+        const ok = (!sets.length || sets.includes(li.dataset.set)) && (!plats.length || plats.some((p) => li.dataset.platform.split('|').includes(p)));
+        li.hidden = !ok; if (ok) shown++;
+      });
       list.querySelectorAll('section').forEach((s) => { s.hidden = !s.querySelector('li:not([hidden])'); });
-    }));
+      document.getElementById('none').hidden = shown > 0;
+      clear.hidden = !sets.length && !plats.length;
+    }
+    document.addEventListener('change', (e) => { if (e.target.closest('.filters')) apply(); });
+    clear.addEventListener('click', () => { document.querySelectorAll('.filters input').forEach((i) => (i.checked = false)); apply(); });
+    list.addEventListener('click', (e) => {
+      const b = e.target.closest('.more'); if (!b) return;
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open)); b.firstElementChild.textContent = open ? '−' : '+';
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+    });
   })();
   </script>
 </body>

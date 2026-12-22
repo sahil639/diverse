@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connecting dots · Equal AI</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{--mute:#626660;--green:#00B140;--font:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#E3E5E0;color:#111;font:400 13px/18px var(--font);-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:21px;height:100%;padding:21px;max-width:1320px;margin:0 auto}
+.stage{border-radius:24px;overflow:hidden;min-height:440px;background:#0E2A1C;position:relative}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:20px;bottom:16px;color:rgba(255,255,255,.72);font-weight:500}
+.panel{background:#fff;border-radius:16px;padding:18px;overflow:auto}
+h1{margin:0;font:600 16px/22px var(--font)}
+.sub{margin:4px 0 0;color:var(--mute)}
+h2{margin:20px 0 8px;font:600 13px/18px var(--font)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{font:500 13px/16px var(--font);height:36px;padding:0 14px;border-radius:18px;border:0;background:#F1F2EF;color:#111;cursor:pointer}
+button:hover{background:#E6E8E3}
+button[aria-pressed="true"]{background:#111;color:#fff}
+button.pri{background:#007F36;color:#fff}
+:focus-visible{outline:2px solid #007F36;outline-offset:2px}
+.row{display:grid;grid-template-columns:92px 1fr 56px;align-items:center;gap:8px;margin-top:8px}
+.row output{text-align:right;color:#555;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--green)}
+.col{display:flex;gap:16px;margin-top:10px}.col label{display:flex;align-items:center;gap:8px}
+.col input{width:36px;height:28px;border:0;padding:0;background:none}
+.note{margin-top:18px;color:var(--mute)}a{color:#007F36}
+@media (max-width:860px){.app{grid-template-columns:1fr;height:auto}.stage{height:62vh}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage"><svg id="svg" viewBox="-400 -300 800 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Loose dots drift, pull together and become the Equal logo">
+    <defs><filter id="goo" x="-400" y="-300" width="800" height="600" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur id="gooBlur" stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter></defs>
+    <circle id="ring" fill="none"/><g id="big"><circle id="core"/></g><g id="small"></g><g id="mark"></g>
+  </svg><div class="cap" id="cap"></div></div>
+  <aside class="panel">
+    <h1>Connecting dots</h1>
+    <p class="sub">Loose dots drift while Equal is calling. When the call connects they rush together, snap into the Equal logo and send out a ripple.</p>
+    <h2>Playback</h2>
+    <div class="btns"><button class="pri" id="play">Pause</button><button id="replay">Replay</button><button id="wait" aria-pressed="false">Wait for connect</button></div>
+    <div class="row"><label for="scrub">Position</label><input type="range" id="scrub" min="0" max="1000" value="0"><output id="tout"></output></div>
+    <div class="row"><label for="speed">Speed</label><input type="range" id="speed" min="0.25" max="2" step="0.05" value="1"><output></output></div>
+    <h2>Timing</h2>
+    <div class="row"><label for="float">Drift</label><input type="range" id="float" min="800" max="5000" step="20" value="1760"><output></output></div>
+    <div class="row"><label for="pull">Rush in</label><input type="range" id="pull" min="300" max="1200" step="20" value="620"><output></output></div>
+    <div class="row"><label for="hold">Logo stays</label><input type="range" id="hold" min="400" max="4000" step="20" value="1840"><output></output></div>
+    <h2>Look</h2>
+    <div class="row"><label for="stretch">Stretch</label><input type="range" id="stretch" min="0" max="2" step="0.05" value="1"><output></output></div>
+    <div class="row"><label for="gooR">Stickiness</label><input type="range" id="gooR" min="0" max="16" step="1" value="9"><output></output></div>
+    <div class="row"><label for="size">Logo size</label><input type="range" id="size" min="34" max="90" step="1" value="58"><output></output></div>
+    <div class="col"><label><input type="color" id="cDot" value="#FFFFFF">Dots</label><label><input type="color" id="cLogo" value="#BAFF29">Logo</label><label><input type="color" id="cBg" value="#0E2A1C">Background</label></div>
+    <p class="note">Rebuilt from your second reference GIF, measured frame by frame. New for Equal: the colours, and the green circle becoming the six-dot logo. <a href="index.html">All designs</a></p>
+  </aside>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+  // measured from the GIF: radius, resting distance, resting angle (deg), drift (deg/s), launch delay (ms)
+  const DOTS = [
+    [22,206,233,23,0],[21,158,196,9,460],[12,262,31,18,40],[11.5,234,-66,14,330],[11.5,166,152,15,130],
+    [7.5,206,80,17,60],[7,117,-1,20,170],[6,152,-122,26,600],[3.2,163,-42,22,780],[3,144,105,16,620]];
+  const S = { float:1760, pull:620, hold:1840, stretch:1, gooR:9, size:58, cDot:'#FFFFFF', cLogo:'#BAFF29', cBg:'#0E2A1C' };
+  const OUT = 170, GAP = 220;
+  const clamp = (v,a=0,b=1) => Math.min(b,Math.max(a,v)), lerp = (a,b,t) => a+(b-a)*t;
+  const back = (t,s=1.7) => { t=clamp(t)-1; return 1+(s+1)*t*t*t+s*t*t; };
+  const land = () => S.float + S.pull, total = () => land() + S.hold + OUT + GAP;
+  const mk = (n,p) => { const e=document.createElementNS(NS,n); p.appendChild(e); return e; };
+  const lines = DOTS.map(d => { const l=mk('line', d[0] < 8 ? $('small') : $('big')); l.setAttribute('stroke-linecap','round'); return l; });
+  const mark = [0,1,2,3,4,5].map(() => mk('circle',$('mark')));
+
+  function pos(i,t) {
+    const [,R,a,w,L] = DOTS[i]; const u = t - L*Math.min(1,S.float/1760);
+    if (u <= 0) return null;
+    const out = 1 - Math.exp(-u/135);                                  // shoots out, then settles into the drift
+    const q = clamp((t - S.float - (i%4)*22)/(S.pull - 66));             // rushes in, accelerating
+    if (q >= 1) return null;
+    const inn = 1 - Math.pow(q,2.7), th = (a + w*(t-1760-160)/1000 + 26*(1-out) + 22*q*q)*Math.PI/180;
+    return [Math.cos(th)*R*out*inn, Math.sin(th)*R*out*inn];
+  }
+  const mix = (a,b,t) => { const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); const A=h(a),B=h(b); return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t)))})`; };
+  let phase = '';
+  function render(t) {
+    const Ld = land(), end = Ld + S.hold; let mass = 0, area = 0;
+    DOTS.forEach((d,i) => {
+      const p = pos(i,t), l = lines[i], arrived = t >= S.float && !p; area += d[0]*d[0]; if (arrived) mass += d[0]*d[0];
+      if (!p) { l.style.display='none'; return; }
+      const o = pos(i,t-8) || [0,0], vx=p[0]-o[0], vy=p[1]-o[1], v=Math.hypot(vx,vy)/8*1000;
+      const len = Math.min(v*0.034*S.stretch, d[0]*3.4+14), w = 2*d[0]/Math.sqrt(1+len/(2.6*d[0])), k = v ? len/2/(v*8/1000) : 0;
+      l.style.display=''; l.setAttribute('x1',p[0]-vx*k); l.setAttribute('y1',p[1]-vy*k); l.setAttribute('x2',p[0]+vx*k+.01); l.setAttribute('y2',p[1]+vy*k); l.setAttribute('stroke-width',w);
+    });
+    // the core grows as dots arrive, lands with a small overshoot, leaves with a squeeze
+    const s = t - Ld; let r = 0;
+    if (t < Ld) r = Math.sqrt(mass/area)*S.size*.8;
+    else if (t < end) r = S.size*(1 + .13*Math.sin(clamp(s/250)*Math.PI)*(1) - (.2 - .2*clamp(s/70)));
+    else r = S.size*(1 - Math.pow(clamp((t-end)/OUT),2)*1);
+    $('core').setAttribute('r',Math.max(0,r)); $('core').setAttribute('fill',mix(S.cDot,S.cLogo,clamp((s+40)/110)));
+    const gooOn = S.gooR > 0 && t > S.float && t < Ld + 120;
+    $('gooBlur').setAttribute('stdDeviation',S.gooR); gooOn ? $('big').setAttribute('filter','url(#goo)') : $('big').removeAttribute('filter');
+    const rp = clamp(s/520), ring=$('ring'); ring.style.display = s>0 && rp<1 ? '' : 'none';
+    ring.setAttribute('r',S.size*lerp(1,2.1,1-Math.pow(1-rp,3))); ring.setAttribute('stroke',S.cLogo); ring.setAttribute('stroke-width',lerp(16,1,rp)); ring.setAttribute('opacity',.45*(1-rp));
+    mark.forEach((c,i) => {
+      const col=i%3-1, row=(i/3|0)-.5, k=back((s-90-i*38)/300)*(t>end?1-clamp((t-end)/110):1), u=S.size/58;
+      c.setAttribute('cx',col*13.7*u); c.setAttribute('cy',row*18*u); c.setAttribute('r',s>90+i*38?Math.max(0,7*k*u):0); c.setAttribute('fill','#0A1A10');
+    });
+    const n = t < S.float ? 'Calling…' : t < Ld ? 'Connecting' : t < end ? 'Connected' : '';
+    if (n !== phase) $('cap').textContent = phase = n;
+  }
+  lines.forEach(l => l.setAttribute('stroke',S.cDot));
+  let t=0, last=performance.now(), playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, speed=1, waiting=false, extra=0;
+  if (!playing) t = land()+800;
+  const label = () => { $('play').textContent = playing ? 'Pause' : 'Play'; };
+  function frame(now) {
+    const dt=Math.min(50,now-last)*speed; last=now;
+    if (playing) { t += dt; if (waiting && t > S.float-60) { S.float += dt; } if (t >= total()) { t %= total(); S.float = +$('float').value; } }
+    render(t); $('scrub').value=t/total()*1000; $('tout').textContent=(t/1000).toFixed(2)+' s'; requestAnimationFrame(frame);
+  }
+  $('play').onclick=()=>{playing=!playing;label();}; $('replay').onclick=()=>{t=0;playing=true;S.float=+$('float').value;label();};
+  $('wait').onclick=()=>{ waiting=!waiting; $('wait').setAttribute('aria-pressed',waiting); $('wait').textContent=waiting?'Connect now':'Wait for connect'; if(waiting){t=Math.min(t,S.float);playing=true;label();} };
+  $('scrub').oninput=e=>{playing=false;label();t=e.target.value/1000*total();};
+  const unit={float:' ms',pull:' ms',hold:' ms',stretch:'×',gooR:'',size:'',speed:'×'};
+  for (const k in unit) { const e=$(k), o=e.nextElementSibling, f=()=>{ k==='speed'?speed=+e.value:S[k]=+e.value; o.textContent=+e.value+unit[k]; }; e.addEventListener('input',f); f(); }
+  $('cDot').oninput=e=>{S.cDot=e.target.value;lines.forEach(l=>l.setAttribute('stroke',S.cDot));}; $('cLogo').oninput=e=>S.cLogo=e.target.value; $('cBg').oninput=e=>document.querySelector('.stage').style.background=e.target.value;
+  label(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
