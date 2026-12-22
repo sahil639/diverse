@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="clean.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice link · Equal AI</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="connect.js"></script>
+<style>
+@font-face{font-family:"DM Sans";font-weight:400 800;font-display:swap;src:url(assets/brand/fonts/DMSans.woff2) format("woff2")}
+*{box-sizing:border-box}html,body{height:100%;margin:0}button{font:inherit}
+body{background:#E8ECE6;color:#1A1A1A;font:400 15px/22px "DM Sans",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.app{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px}
+.stagewrap{position:relative;border-radius:24px;overflow:hidden;min-height:460px}
+.zoom{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:linear-gradient(#007A2C,#0E2A1C 60%)}
+.artbox{width:min(74%,560px);aspect-ratio:232/136}.artbox eq-connect{display:block}
+.phone{position:absolute;left:50%;top:50%;width:393px;height:852px;transform:translate(-50%,-50%) scale(var(--z,.8));border-radius:48px;overflow:hidden;color:#fff;background:linear-gradient(#007A2C,#0E2A1C 60%);box-shadow:0 0 0 10px #101311}
+.phone>*{position:absolute}.sb{left:36px;right:28px;top:24px;display:flex;justify-content:space-between;font-weight:600;font-size:17px}
+.st{left:0;right:0;top:276px;text-align:center;font-size:17px;color:#D5E6DB}
+.now{left:24px;right:24px;top:356px;font-weight:500;font-size:26px;line-height:34px;letter-spacing:-.4px}.now small{display:block;margin-bottom:8px;font-size:14px;line-height:20px;font-weight:500;letter-spacing:0;color:#BAFF29}
+.w{animation:w .4s cubic-bezier(.23,1,.32,1) both}@keyframes w{from{opacity:0;filter:blur(5px)}}
+.cta{left:20px;right:20px;bottom:42px;height:56px;border-radius:28px;background:#BAFF29;color:#0B1F14;text-align:center;font-weight:600;font-size:17px;line-height:56px}
+.hi{left:130px;bottom:13px;width:134px;height:5px;border-radius:3px;background:#fff}
+.back{position:fixed;left:36px;top:32px;z-index:3;color:#fff}.clean .back{display:none}
+.clean-phone .app>.solo,.clean-art .app>.screen{display:none}
+@media (max-width:860px){.app{grid-template-columns:1fr;height:auto}.stagewrap{height:76vh}}
+@media (prefers-reduced-motion:reduce){.w{animation:none}}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← All prototypes</a>
+<div class="app">
+  <div class="stagewrap solo"><div class="zoom"><div class="artbox"><eq-connect mode="voice"></eq-connect></div></div></div>
+  <div class="stagewrap screen"><div class="phone">
+    <div class="sb" aria-hidden="true"><span>9:41</span><svg width="68" height="14" viewBox="0 0 68 14" fill="#fff" style="margin-top:4px"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="4.500" y="6.500" width="3" height="6.500" rx="1"/><rect x="9" y="4" width="3" height="9" rx="1"/><rect x="13.500" y="1.500" width="3" height="11.500" rx="1"/><path d="M31 13l2.600-3a4 4 0 0 0-5.200 0zM26.700 8l1.500 1.700a4.400 4.400 0 0 1 5.600 0L35.300 8a6.600 6.600 0 0 0-8.600 0zM24 4.900l1.500 1.700a8.300 8.300 0 0 1 11 0L38 4.900a10.600 10.600 0 0 0-14 0z"/><rect x="45" y="2" width="20" height="11" rx="3.500"/></svg></div>
+    <eq-connect mode="voice" style="left:81px;top:112px;width:232px;height:136px"></eq-connect>
+    <p class="st">On call with Mom · <span id="time">00:00</span></p>
+    <div class="now" id="now"></div>
+    <div class="cta">Join call</div><i class="hi"></i>
+  </div></div>
+</div>
+<script>
+(() => {
+  // the same words as the live call: [who, what they say]
+  const LINES = [['eq', 'Namaste Aunty! I’m Equal, Ashish’s assistant. He asked me to call and tell you he’s thinking of you.'], ['mom', 'Aww, my son! But who is this speaking, beta?'], ['eq', 'I’m an AI assistant on his phone, Aunty. When he’s busy, I pick up and pass your message to him.'], ['mom', 'Tell him I’m proud of him. And to eat properly.']];
+  const $ = s => document.querySelector(s), all = document.querySelectorAll('eq-connect'), t0 = performance.now(), wait = ms => new Promise(r => setTimeout(r, ms));
+  const who = w => all.forEach(c => w ? c.setAttribute('who', w) : c.removeAttribute('who'));
+  const fit = () => { const r = $('.screen').getBoundingClientRect(); if (r.height) document.documentElement.style.setProperty('--z', Math.min(1, (r.height - 24) / 872, (r.width - 24) / 413)); };
+  addEventListener('resize', fit); fit();
+  setInterval(() => { const s = Math.floor((performance.now() - t0) / 1000); $('#time').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }, 250);
+  (async () => { for (let i = 0; ; i = (i + 1) % LINES.length) {
+    const [w, t] = LINES[i]; who(w); $('#now').innerHTML = `<small>${w === 'mom' ? 'Mom' : 'Equal AI'}</small>`;
+    for (const x of t.split(' ')) { $('#now').insertAdjacentHTML('beforeend', `<span class="w">${x}</span> `); await wait(110 + x.length * 34); }
+    await wait(500); who(''); await wait(900);
+  } })();
+})();
+</script>
+</body>
+</html>
