@@ -213,6 +213,6 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   const DARK = { 2: ['pre', 'call', 'yay'], 3: [], 4: ['home', 'pre', 'call', 'yay', 'chat'], 5: [], 6: [], 7: ['home', 'pre', 'call', 'yay', 'chat'], 8: [], 9: [], 10: ['pre'] };
   const REFS = BRAND_REFS({ $, $$, at, ty, ic, mark, pic, photo, audio, move, SPRING, GREET, HELLO, EXTRAS, RATE });
   const build = (n, t) => ({ name: t.name, diff: t.diff, say, enter: t.enter, S: Object.fromEntries(Object.entries({ ...CONTENT, ...t.own }).map(([k, f]) => [k, () => `<div class="scr k-${k}${DARK[n].includes(k) ? ' dkk' : ''}">${t.bg(k)}${f(t)}${sb('currentColor')}</div>`])) });
-  // archived 23 Dec: option 5, Bold blocks. To bring it back, add  5: build(5, honk),  below. The other options keep their numbers
-  return { 2: build(2, arc), 3: build(3, air), 4: build(4, feel), 6: build(6, morning), 7: build(7, night), ...Object.fromEntries(Object.entries(REFS).map(([n, t]) => [n, build(n, t)])) };
+  // archived 23 Dec: option 3, Soft cards. To bring it back, add  3: build(3, air),  below. The other options keep their numbers
+  return { 2: build(2, arc), 4: build(4, feel), 5: build(5, honk), 6: build(6, morning), 7: build(7, night), ...Object.fromEntries(Object.entries(REFS).map(([n, t]) => [n, build(n, t)])) };
 };
