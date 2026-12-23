@@ -24,7 +24,7 @@
     },
     4(run, dots, z, box, b, R) {
       dots.forEach((d, i) => { const [x, y] = REST[i]; go(run, d, i, z, [[0, x, y], [.18, x * .5, y * .5, .7], [.5, x * 1.35, y * 1.5, 1.05], [1, x, y]], 1200); });
-      const C = ['#D6FF5C', '#7BE38B', '#5FE0C8', '#62D0E6', '#8F9BFF'];
+      const C = ['#5E9A00', '#00A03C', '#00907A', '#0F86A8', '#4A6FE0'];
       for (let j = 0; j < 4; j++) for (let n = 0, N = 16 + j * 4; n < N; n++) { const a = (n + (j % 2) * .5) / N * 2 * Math.PI, far = R + 9 + j * 11, at = (r, w) => `translate(${Math.cos(a + w) * r}px,${Math.sin(a + w) * r}px)`; spark(box, `left:-2px;top:-2px;width:${4 - j * .5}px;height:${4 - j * .5}px;background:${C[(j + Math.floor(n / N * 5)) % 5]}`, [{ transform: at(R - 8, 0), opacity: 0 }, { transform: at(far, .35), opacity: 1 - j * .16, offset: .38 }, { transform: at(far + 5, .6), opacity: .8 - j * .16, offset: .62 }, { transform: at(R - 10, 1.1), opacity: 0 }], { duration: 1500, delay: j * 70, easing: SOFT }); }
     },
     8(run, dots, z, box, b, R) {

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="clean.js?v=1223i"></script>
+<script src="clean.js?v=1223k"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brand explorations · Equal AI</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -80,6 +80,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .s1 .tx{overflow-y:auto;overflow-anchor:none;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;display:flex;flex-direction:column;-webkit-mask:linear-gradient(transparent,#000 30px);mask:linear-gradient(transparent,#000 30px)}.s1 .tx::before{content:"";flex:0 0 26px}
 .s1 .l1{flex:none;margin-bottom:20px}.s1 .l1 b{display:block;font:500 13px/18px var(--font);color:var(--mute)}.s1 .l1 p{margin-top:3px;font:400 16px/23px var(--font);color:#55605A}.s1 .l1:last-child{margin-bottom:0}.s1 .l1:last-child b{color:#007A2C}.s1 .l1:last-child p{margin-top:5px;font:400 28px/35px var(--serif);letter-spacing:-.014em;color:inherit}
 .s1 .dock{padding:12px;border-radius:40px;background:#E9F1EB;box-shadow:inset 0 0 0 1px #D5E3D9}.s1 .days{background:linear-gradient(#FFF6B0,#FFD43B);color:#3D3000}.s1 .hold.held{background:#A3DFB5!important}.s1 .dock .go{display:block;width:100%;margin-top:10px;box-shadow:inset 0 1px 1px rgba(255,255,255,.28)}
+.s1 eq-rate{--rt-sh:var(--card)}
 .s1 .late{top:564px;background:#1B5C39}
 .s1 .gr{border-radius:50%;background:linear-gradient(#1CC659,#009A38);color:#fff;display:grid;place-items:center;box-shadow:var(--card)}
 .sky{position:absolute;left:0;right:0;top:0;overflow:hidden;background:#fff}
@@ -99,16 +100,17 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&amp;display=swap">
-<link rel="stylesheet" href="brand-apps.css?v=1223i">
-<link rel="stylesheet" href="brand-refs.css?v=1223i">
-<script src="connect.js?v=1223i"></script>
-<script src="orbits.js?v=1223i"></script>
-<script src="particles.js?v=1223i"></script>
-<script src="smile.js?v=1223i"></script>
-<script src="dots.js?v=1223i"></script>
-<script src="brand-refs.js?v=1223i"></script>
-<script src="brand-apps.js?v=1223i"></script>
-<script src="tap.js?v=1223i"></script>
+<link rel="stylesheet" href="brand-apps.css?v=1223k">
+<link rel="stylesheet" href="brand-refs.css?v=1223k">
+<script src="connect.js?v=1223k"></script>
+<script src="orbits.js?v=1223k"></script>
+<script src="particles.js?v=1223k"></script>
+<script src="smile.js?v=1223k"></script>
+<script src="dots.js?v=1223k"></script>
+<script src="brand-refs.js?v=1223k"></script>
+<script src="brand-apps.js?v=1223k"></script>
+<script src="tap.js?v=1223k"></script>
+<script src="rate.js?v=1223k"></script>
 </head>
 <body>
 <main class="page" id="page">
@@ -187,7 +189,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
       <button class="a rb press" type="button" data-to="home" aria-label="Close" style="${at(325, 60)}">${ic('x')}</button>
       <h2 class="a se" style="${at(24, 296, 345)}${ty(34, 40)}text-align:center">You introduced<br>me to Mom</h2><p class="a m" style="${at(24, 384, 345)}${ty(16, 22)}text-align:center">Next time she calls, she’ll know it’s me.</p>
       <div class="a cd" style="${at(24, 434, 345, 146)}border-radius:24px;padding:18px"><div class="f" style="gap:12px;margin:0 0 16px;${ty(16, 22)}">${pic(44)}<p>Mom said she’s proud of you and wants you to eat properly.</p></div>${player('1:10', '')}</div>
-      <p class="a m" style="${at(24, 630, 345)}${ty(15, 20, 500)}text-align:center">How did the call with Mom go?</p><div class="a f faces" style="${at(45, 664)}gap:16px">${['😞', '🙁', '😐', '🙂', '😍'].map((e, i) => `<button class="face cd" type="button" data-rate="${i + 1}" aria-label="${i + 1} out of 5">${e}</button>`).join('')}</div>
+      <p class="a m" style="${at(24, 618, 345)}${ty(15, 20, 500)}text-align:center">How did the call with Mom go?</p><eq-rate style="${at(24, 670, 345, 58)}"></eq-rate>
       <button class="a go press" type="button" data-to="chat" style="${at(24, 756, 345)}">Next</button>${sb('#111')}`,
     chat: () => `<button class="a rb press" type="button" data-to="home" aria-label="Back to Home" style="${at(24, 60)}">${ic('back')}</button><button class="a rb press" type="button" data-to="pre" aria-label="Call Mom" style="${at(325, 60)}">${ic('phone', 19)}</button>
       <div class="a" style="${at(87, 56, 220)}text-align:center"><span style="display:block;height:48px;position:relative">${cx(62, -3, 96, 'badge', 'still out="7"')}</span><h2 class="se" style="${ty(25, 32)}margin:3px 0 2px">Mom</h2><span class="m" style="${ty(13, 18)}">+91 98201 44562</span></div>
@@ -198,8 +200,10 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   };
   function msg(x, y, w, bg, c, who, t, time, r, wt) { return `<div class="a cd" style="${at(x, y, w)}border-radius:${r}px;background:${bg};padding:12px 16px 11px"><b style="display:block;color:${c};${ty(13, 18, wt)}">${who}</b><p style="margin:4px 0;${ty(15, 22)}">${t}</p><span class="m" style="display:block;${ty(12, 16)}">${time}</span></div>`; }
 
+  // Mom's message from option 1's chat, for other options to use
+  const momCard = (x, y, w) => `<div class="a mcard" style="${at(x, y, w, 181)}">${sky(140, cloud(252, 30, 90) + cloud(-10, 50, 81), '', '', '#fff', 84)}<div class="a" style="${at(16, 16, w - 32)}"><p style="color:#3F5547;${ty(14, 20, 500)}">Mom’s message for you</p><p class="mq" style="margin:7px 0 11px;${ty(25, 31)}">“Tell him I’m proud of him. And to eat properly.”</p>${player('0:06', '')}</div></div>`;
   // brand options: add the next one here and it gets its own button
-  const STYLES = { 1: { name: 'Morning sky', S: S1 }, ...BRAND_APPS({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H, reduce }) };
+  const STYLES = { 1: { name: 'Morning sky', S: S1 }, ...BRAND_APPS({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H, reduce, momCard }) };
   // animations: phone = in the screen, solo = on its own, crop = where the screen sits inside the page (x, y, width)
   const MOTION = [
     { id: 'connect', name: 'Equal connects to Mom', phone: 'precall-connect.html?clean=phone', solo: 'precall-connect.html?clean=art', crop: [10, 10, 393] },
@@ -211,7 +215,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
     { id: 'confetti', name: 'Confetti', phone: 'confetti.html?clean=phone', solo: 'confetti.html?clean=art', crop: [10, 10, 393] }
   ];
   // versions of the dots circling Mom, on option 1's Pre-call
-  const ORBITS = [['rings', 'Particles'], ['now', 'Joined circles'], ['even', 'Even orbit'], ['eight', 'Eight'], ['halo', 'Halo']];
+  const ORBITS = [['rings', 'Particles'], ['now', 'Joined circles'], ['even', 'Even orbit']];
   const CLEAN = document.documentElement.classList.contains('clean');
   const KEYS = ['home', 'pre', 'call', 'yay', 'chat'], NAMES = ['Home', 'Pre-call', 'Live call', 'Celebration', 'Mom’s chat'];
 
