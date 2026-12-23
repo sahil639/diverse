@@ -1,4 +1,4 @@
-/* Brand options 2–5: one layout (the real app's), four styles. See brand-apps.js */
+/* Brand options 2–7: one layout (the real app's), six styles. See brand-apps.js */
 .ap .scr{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:var(--bg);color:var(--tx);
   --bg:#F7F7F7;--tx:#121212;--mu:#5F6761;--card:#fff;--ctx:#121212;--cmu:#5F6761;--in:#F2F2F2;--line:rgba(0,0,0,.08);--cta:#008738;--ctat:#fff;--g:#008738;--r:28px;--rc:16px;--sh:none;--wave:#A9B5AD;--won:#00A63E}
 .ap .hi{background:currentColor}.ap .mu{color:var(--mu)}
@@ -122,6 +122,21 @@
 .stk{position:absolute;inset:0}.stk span{position:absolute;font-size:64px;line-height:84px;transform:rotate(var(--r));animation:stk .7s linear(0,.2 7%,.62 18%,.93 29%,1.08 39%,1.05 48%,1.01 62%,.996 76%,1) var(--d) backwards,jig 2.400s ease-in-out calc(1s + var(--d)) infinite}@keyframes stk{from{transform:scale(0) rotate(-60deg)}}@keyframes jig{50%{translate:0 -9px}}
 .pop{z-index:15;font-size:34px;line-height:44px;pointer-events:none}
 
-@media (max-width:860px){#bp button{min-width:0;flex:1;padding:0 4px;font-size:14px}#bp{display:flex}}
-#bp button{min-width:0;padding:0 17px}@media (max-width:860px){#bp button{padding:0 2px}}
+/* 6 · Morning dots */
+.s6 .scr{--bg:#FBFDFB;--tx:#123D28;--mu:#51665A;--card:#fff;--ctx:#123D28;--cmu:#51665A;--in:#F0F6F2;--line:#E1EBE4;--g:#007A2E;--ban:#fff;--bant:#123D28;--bc:#123D28;--bct:#fff;--cta:#123D28;--ctat:#fff;--r:28px;--rc:24px;--sh:0 1px 2px rgba(18,61,40,.05),0 8px 24px rgba(18,61,40,.07);--shb:0 1px 2px rgba(18,61,40,.06);--wave:#BCCFC2;--won:#00A63E;--sp:#fff;--spt:#123D28;--fa:#fff;--rbu:20px;--me:#E3F6E9;--mc:#123D28;--eqb:#fff;--eqt:#00A63E;--ho:#D9F2E1;--hot:#123D28;--chon:#D9F2E1;--chont:#123D28;--a2:#E3F6E9;--a2t:#00A63E;--cx-ring:#fff;--cx-a:#fff;--cx-b:#fff;--cx-c:#fff;--cx-dot:#00A63E;--cx-run:#00A63E}
+.sky6{position:absolute;inset:0;background:radial-gradient(110% 380px at 0 0,#B9E9CE,transparent),radial-gradient(100% 420px at 100% 0,#B5E3F0,transparent),#FBFDFB}
+.s6 .ttl{letter-spacing:-.8px}.s6 .ban{border-radius:28px;box-shadow:var(--sh)}.s6 .ban h2{letter-spacing:-.5px}.s6 .logo .mark,.s6 .av{color:#00A63E}.s6 .tab .sel{background:#E3F6E9}
+.s6 .eqb,.s6 .orb,.s6 .spk,.s6 .face,.s6 .trial{box-shadow:var(--sh)}.s6 .ln.eq:last-child p{color:#007A2E}:is(.s6,.s7,.s8,.s9) .ln:not(:last-child) p{color:var(--mu);opacity:1}
+.s6 .wave i{width:5px;border-radius:2.500px}
+/* 7 · Night signal */
+.s7 .scr{--bg:#070908;--tx:#fff;--mu:#9CA59F;--card:#121513;--ctx:#fff;--cmu:#9CA59F;--in:#1B1F1C;--line:rgba(255,255,255,.12);--g:#5BE07A;--ban:#0D100E;--bant:#fff;--bc:#fff;--bct:#070908;--rb:8px;--cta:#fff;--ctat:#070908;--r:12px;--rc:14px;--ro:10px;--rch:10px;--wave:#4A534D;--won:#5BE07A;--sp:#121513;--spt:#fff;--fa:#121513;--rbu:14px;--me:#11251A;--mc:#fff;--eqb:#5BE07A;--eqt:#070908;--ho:#5BE07A;--hot:#070908;--chon:#5BE07A;--chont:#070908;--a2:#5BE07A;--a2t:#070908;--cx-ring:#121513;--cx-a:#5BE07A;--cx-b:#5BE07A;--cx-c:#5BE07A;--cx-dot:#070908;--cx-run:#5BE07A}
+.s7 :is(.ban,.card,.fullc,.srch,.tab,.trial,.chip:not([aria-pressed=true]),.kb,.spk,.face,.fb,.day,.bub:not(.me)){box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.s7 .ban{border-radius:16px}.s7 .ttl{font-weight:500!important;letter-spacing:-.8px}.s7 .ban h2{letter-spacing:-.4px}.s7 .trial,.s7 .spk{border-radius:8px}.s7 .srch{border-radius:12px}.s7 .srch.rd{border-radius:10px}.s7 .tab{border-radius:16px}.s7 .tab .sel{border-radius:12px}.s7 .face{border-radius:12px}
+.s7 :is(.ts,.day,small,[data-status],.cnt){font-family:ui-monospace,"SF Mono",Menlo,monospace!important}.s7 [data-status]{font-size:13px!important}.s7 .day{font-size:11px;font-weight:500;border-radius:8px}
+.s7 .ln.eq:last-child p{color:#5BE07A}.s7 .pb{border-radius:10px}
+.s7 .wave i{width:5px;border-radius:0;background:radial-gradient(circle,var(--wave) 1.700px,transparent 2.100px) center/5px 5px round}.s7 .wave .on{background:radial-gradient(circle,var(--won) 2.200px,transparent 2.500px) center/5px 5px round}
+:is(.s6,.s7) .fullc .wave{height:35px;touch-action:none;cursor:pointer}:is(.s6,.s7) .fullc .tr b{margin-bottom:2px}:is(.s6,.s7) .fullc .ts{margin-top:2px}
+.splash{position:absolute;inset:0;z-index:4;pointer-events:none}.splash>i{position:absolute;inset:0;background:var(--bg)}
+
+#bp{display:flex}#bp button{min-width:0;flex:1;padding:0;font-size:16px}#bp span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (prefers-reduced-motion:reduce){.ap *,.ap *::before,.ap *::after{animation:none!important;transition:none!important}}

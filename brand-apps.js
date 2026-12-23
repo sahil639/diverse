@@ -1,4 +1,4 @@
-/* Brand options 2–5. All four use one template with the positions of the real app screens (Figma, 21 Dec page),
+/* Brand options 2–10. 8–10 live in brand-refs.js. All use one template with the positions of the real app screens (Figma, 21 Dec page),
    so the layout is always the app's own. An option only changes style and motion.
    References: github.com/21ar/open-ui — Arc Search, Airbnb, How We Feel, Honk. */
 window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H, reduce }) => {
@@ -127,6 +127,27 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     enter(k, prev, s) { if (prev) $$('.ttl,.card,.fullc,.ban,.bub,.cta', s).forEach((el, i) => move(el, [{ transform: 'scale(.86)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, delay: i * 45, easing: SPRING })); },
     diff: ['Flat, loud blocks: green for Equal, blue for Mom, and black.', 'The banner is one lime block with very big type, and Mom as a sticker.', 'On the call, rings pulse around Mom and the speaker’s block grows.', 'Tap Mom on the call to honk: the whole phone shakes. Ratings and notes throw emoji.']
   };
+
+  /* ---------- 6 and 7: the same dots (dots.js), drawn in two ways ---------- */
+  const dots = (mode, skin, x, y, w, h) => `<eq-dots mode="${mode}" skin="${skin}" style="${at(x, y, w, h)}"></eq-dots>`;
+  const orbit6 = skin => ({ pre: dots('ring', skin, 0, 0, 393, 290), call: dots('wave', skin, 0, 0, 393, 240) });
+  // the full call: n columns, each a multiple of one dot. Tap or drag to move through it
+  const full6 = (n, u, max) => `<div class="pl au fullc" data-secs="1:10" data-rest="0:00" data-pre="0" data-keep style="${at(20, 300, 353, 101)}position:absolute"><button class="pb press" type="button" data-play aria-label="Play, 1:10">${ic('play')}</button><span class="tr"><b>The full call</b><span class="wave" data-seek role="slider" tabindex="0" aria-label="Position in the call" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0">${Array.from({ length: n }, (_, i) => { const s = i / n * 60, e = Math.abs(Math.sin(s * .21 + .5) * .75 + Math.sin(s * .083 + 1.900) * .45) * (.55 + .45 * Math.abs(Math.sin(i * 2.390))); return `<i style="height:${u * (1 + 2 * Math.round(Math.min(1, e) * (max - 1) / 2))}px"></i>`; }).join('')}</span><span class="ts"><span class="pt">0:00</span><span>1:10</span></span></span></div>`;
+  const morning = {
+    name: 'Morning dots', bg: k => `<div class="sky6"></div>${k === 'chat' ? dots('tex', 'solid', 0, 0, 393, 852) : ''}`,
+    ban: `${dots('home', 'solid', 0, 0, 361, 200)}${text(160, 20, 25, 700)}`,
+    orbit: orbit6('solid'), full: full6(30, 5, 7), art: dots('smile', 'solid', 0, 0, 353, 204),
+    enter(k, prev, s) { if (!prev) { if (k === 'home') EQ_SPLASH($('.scr', s), 'solid'); return; } $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: i * 55 })); },
+    diff: ['Light and calm: a still sky, white cards and flat buttons. The solid green dots are the only strong colour.', 'Mom’s photo in a circle, with six dots resting evenly around it.', 'The logo’s dots circle Mom in time with the ringing, lengthen into her voice on the call, then become a face.', 'Rate the call and the face answers. Drag through the full call. Tap the Equal button to scatter and gather the dots.']
+  };
+  const night = {
+    name: 'Night signal', cx: 'flat', bg: k => k === 'chat' ? dots('tex', 'grid', 0, 0, 393, 852) : '',
+    ban: `${dots('home', 'grid', 0, 0, 361, 200)}${text(150, 20, 25, 500)}`,
+    orbit: orbit6('grid'), full: full6(52, 5, 7), art: dots('smile', 'grid', 0, 0, 353, 204),
+    enter(k, prev, s) { if (!prev) { if (k === 'home') EQ_SPLASH($('.scr', s), 'grid'); return; } $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: i * 60, easing: 'linear' })); },
+    diff: ['Near-black, one green and white text, with no gradients. Everything sits on one strict grid of dots.', 'Mom’s photo with three clean circles of dots. Light walks around them.', 'No dot ever moves. They grow and shrink in place to show the ringing, the voice and the face: green for Equal, white for Mom.', 'Rate the call and the grid changes its face. Drag through the full call. Tap the Equal button to see the logo gather on the grid.']
+  };
+
   const burst = (scr, x, y, e, n = 9) => { if (reduce) return; for (let i = 0; i < n; i++) { const s = document.createElement('span'); s.className = 'a pop'; s.textContent = e; s.style.cssText = `left:${x - 18}px;top:${y - 22}px`; scr.append(s); const a = (i / n - .5) * 2.300, d = 90 + Math.random() * 170, r = (Math.random() - .5) * 90;
     s.animate([{ transform: 'scale(.3)', opacity: 1 }, { transform: `translate(${Math.sin(a) * d}px,${-Math.cos(a) * d}px) rotate(${r}deg) scale(${.8 + Math.random() * .7})`, opacity: 1, offset: .45, easing: 'cubic-bezier(.4,0,.9,.6)' }, { transform: `translate(${Math.sin(a) * d * 1.300}px,${120 + Math.random() * 120}px) rotate(${r * 2}deg) scale(.8)`, opacity: 0 }], { duration: 1100 + Math.random() * 400, easing: 'cubic-bezier(.1,.8,.3,1)' }).onfinish = () => s.remove(); } };
 
@@ -137,7 +158,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     if (!live || i === 0) { tx.innerHTML = ''; for (let n = 0; n < i; n++) add(n, LINES[n][1]); }
     // Mom's words can't be known ahead, so they arrive as she says them
     const slow = live && w === 'mom', outs = [add(i, slow ? '' : live ? words(t) : t)];
-    slot.dataset.who = w; tx.scrollTop = 1e5; $('eq-connect, eq-orbit', slot).setAttribute('who', w);
+    slot.dataset.who = w; tx.scrollTop = 1e5; $$('eq-connect, eq-orbit, eq-dots, eq-bubbles, eq-glow', slot).forEach(el => el.setAttribute('who', w));
     const bl = $('.blocks', slot);
     if (bl) { if (!live || i === 0) $$('.hb p', bl).forEach(p => p.textContent = ''); if (!live && i) $(`.hb.${LINES[i - 1][0]} p`, bl).textContent = LINES[i - 1][1]; $$('.hb', bl).forEach(b => b.classList.toggle('now', b.classList.contains(w))); const p = $(`.hb.${w} p`, bl); p.innerHTML = slow ? '' : live ? words(t) : t; outs.push(p); }
     if (!slow) return t.length * 52;
@@ -145,7 +166,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   }
 
   /* ---------- touch ---------- */
-  const styleOf = el => (el.closest('.page').className.match(/s(\d)/) || [])[1];
+  const styleOf = el => (el.closest('.page').className.match(/\bs(\d+)/) || [])[1];
   const where = (el, scr) => { const a = el.getBoundingClientRect(), b = scr.getBoundingClientRect(), k = b.width / 393; return [(a.left + a.width / 2 - b.left) / k, (a.top + a.height / 2 - b.top) / k]; };
   // the Equal button: flick it and the logo spins, then settles upright
   let spin = null;
@@ -169,7 +190,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   document.addEventListener('click', e => {
     if (tray && e.target === tray.el) { closeTray(); return; }
     const b = e.target.closest('.slot button'); if (!b || !b.closest('.ap')) return; const d = b.dataset, scr = b.closest('.scr'), n = styleOf(b);
-    if ('equal' in d) { if (n === '2' && !d.flick && !reduce) { const m = logo(b); m.v = 1400; settle(m); } if (n === '5') burst(scr, ...where(b, scr), '💚'); }
+    if ('equal' in d) { if (n === '2' && !d.flick && !reduce) { const m = logo(b); m.v = 1400; settle(m); } if (n === '5') burst(scr, ...where(b, scr), '💚'); if (n === '6' || n === '7') EQ_SPLASH(scr, n === '6' ? 'solid' : 'grid'); }
     else if ('lang' in d) openTray(b);
     else if ('trayx' in d) closeTray();
     else if (d.setlang) {
@@ -189,7 +210,8 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     else if ('pop' in d) ['📞', '💙', '💚'].forEach((x, i) => burst(scr, 90 + i * 107, 510, x, 5));
   });
 
-  const DARK = { 2: ['pre', 'call', 'yay'], 3: [], 4: ['home', 'pre', 'call', 'yay', 'chat'], 5: [] };
-  const build = (n, t) => ({ name: t.name, diff: t.diff, say, enter: t.enter, S: Object.fromEntries(Object.entries(CONTENT).map(([k, f]) => [k, () => `<div class="scr k-${k}${DARK[n].includes(k) ? ' dkk' : ''}">${t.bg(k)}${f(t)}${sb('currentColor')}</div>`])) });
-  return { 2: build(2, arc), 3: build(3, air), 4: build(4, feel), 5: build(5, honk) };
+  const DARK = { 2: ['pre', 'call', 'yay'], 3: [], 4: ['home', 'pre', 'call', 'yay', 'chat'], 5: [], 6: [], 7: ['home', 'pre', 'call', 'yay', 'chat'], 8: [], 9: [], 10: ['pre'] };
+  const REFS = BRAND_REFS({ $, $$, at, ty, ic, mark, pic, photo, audio, move, SPRING, GREET, HELLO, EXTRAS, RATE });
+  const build = (n, t) => ({ name: t.name, diff: t.diff, say, enter: t.enter, S: Object.fromEntries(Object.entries({ ...CONTENT, ...t.own }).map(([k, f]) => [k, () => `<div class="scr k-${k}${DARK[n].includes(k) ? ' dkk' : ''}">${t.bg(k)}${f(t)}${sb('currentColor')}</div>`])) });
+  return { 2: build(2, arc), 3: build(3, air), 4: build(4, feel), 5: build(5, honk), 6: build(6, morning), 7: build(7, night), ...Object.fromEntries(Object.entries(REFS).map(([n, t]) => [n, build(n, t)])) };
 };
