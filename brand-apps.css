@@ -61,12 +61,15 @@
 /* language: near-black on lime for the row; dark text and clear outlines in its list */
 .s2 .lang{background:#D3FF7A;color:#0B1F14;font-size:15px!important;line-height:20px!important;font-weight:600}.s2 .lang:focus-visible{outline-color:#0B1F14}
 .s2 .opt{background:#fff;color:#0B1F14;font-weight:600;box-shadow:inset 0 0 0 1.500px #5F8672}.s2 .opt[aria-pressed=true]{background:#00523A;color:#fff;box-shadow:none}.s2 .opt[aria-pressed=true] svg{color:#D3FF7A}
-.cph{padding:3px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 10px 26px rgba(0,25,18,.3)}
+.cph{padding:4px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 10px 26px rgba(0,25,18,.3)}
+/* the call's controls in one block, the suggestions on their own above it */
+.dock2{left:8px;top:670px;width:377px;height:148px;border-radius:26px;background:rgba(255,255,255,.15);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.s2 .k-call .exs{top:612px!important}.s2 .k-call .kb{left:20px!important}.s2 .k-call .hold{left:82px!important;width:291px!important}.s2 .k-call .cta{top:750px!important}.s2 .full .tx{height:246px}.s2 .full .link{top:570px}
 .rec{display:block;padding:0;border-radius:28px;color:#fff;background:linear-gradient(rgba(255,255,255,.17),rgba(255,255,255,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.08),0 18px 40px rgba(0,18,14,.26)}.rec>*{position:absolute}
 .rec>b{left:20px;top:18px;font:700 18px/24px var(--font)}.rec .who2{right:20px;top:20px;display:flex;align-items:center;gap:6px;font:500 13px/20px var(--font);color:rgba(255,255,255,.86)}.rec .who2 i{width:8px;height:8px;border-radius:50%;background:#fff}.rec .who2 .eq{background:#D3FF7A}.rec .who2 .mom{margin-left:8px}
-.ap .rec .wave{left:20px;right:20px;top:62px;height:128px;gap:0;justify-content:space-between;overflow:visible;cursor:pointer;touch-action:none}.ap .rec .wave i{width:4px;border-radius:2px;background:#fff;opacity:.3;transition:opacity .2s}.ap .rec .wave .eq{background:#D3FF7A}.ap .rec .wave .on{opacity:1}
-.rec .pt{left:20px}.rec .end{right:20px}.rec :is(.pt,.end){top:252px;font:500 15px/20px var(--font);color:rgba(255,255,255,.86)}
-.ap .rec .pb{left:138.5px;top:222px;width:76px;height:76px;background:#fff;color:#00602A;box-shadow:0 10px 24px rgba(0,20,15,.3)}.rec .pb svg{width:28px;height:28px}
+.ap .rec .wave{left:20px;right:20px;top:58px;height:100px;gap:0;justify-content:space-between;overflow:visible;cursor:pointer;touch-action:none}.ap .rec .wave i{width:4px;border-radius:2px;background:#fff;opacity:.3;transition:opacity .2s}.ap .rec .wave .eq{background:#D3FF7A}.ap .rec .wave .on{opacity:1}
+.rec .pt{left:20px}.rec .end{right:20px}.rec :is(.pt,.end){top:220px;font:500 15px/20px var(--font);color:rgba(255,255,255,.86)}
+.ap .rec .pb{left:138.5px;top:190px;width:76px;height:76px;background:#fff;color:#00602A;box-shadow:0 10px 24px rgba(0,20,15,.3)}.rec .pb svg{width:28px;height:28px}
 .s2 .ttl{font-weight:800!important;letter-spacing:-1px}.s2 .ttl em{font-style:italic}.s2 .ban h2{font-weight:800!important;letter-spacing:-.4px}
 .s2 .k-pre{--tx:#fff;--cta:#fff;--ctat:#00602A;--sh:0 16px 40px rgba(0,20,16,.28)}
 .s2 .k-call,.s2 .k-yay{--tx:#fff;--mu:rgba(255,255,255,.82);--g:#D3FF7A;--sp:rgba(255,255,255,.16);--spt:#fff;--cta:#fff;--ctat:#00602A;--ring:rgba(255,255,255,.22);--fa:rgba(255,255,255,.2);--ch:rgba(255,255,255,.17);--cht:#fff;--ho:rgba(255,255,255,.92);--hot:#00602A;--sh:none}
