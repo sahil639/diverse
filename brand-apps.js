@@ -192,7 +192,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     // Mom's words can't be known ahead, so they arrive as she says them
     const slow = live && w === 'mom', lyr = tx.classList.contains('lyr'), outs = [add(i, slow ? '' : live ? (lyr ? sing : words)(t) : t)];
     if (lyr) { if (live && !slow) tx.lastChild.classList.add('sing'); void tx.offsetHeight; depth(tx); }
-    slot.dataset.who = w; if (!live) tx.scrollTop = 1e5; follow(tx); $$('eq-connect, eq-orbit, eq-dots, eq-bubbles, eq-dial', slot).forEach(el => el.setAttribute('who', w));
+    slot.dataset.who = w; if (!live) tx.scrollTop = 1e5; follow(tx); $$('eq-connect, eq-orbit, eq-dots, eq-bubbles, eq-dial, eq-glow', slot).forEach(el => el.setAttribute('who', w));
     const talk = $('.talk', slot); if (talk) outs.push(turn(talk, i, live, slow ? '' : live ? words(t) : t));
     if (!slow) return t.length * 52;
     let ms = 250; t.split(' ').forEach(x => { later(() => { outs.forEach(o => o.insertAdjacentHTML('beforeend', `<span class="w">${x}</span> `)); }, ms); ms += 130 + x.length * 45; }); return ms;
@@ -244,7 +244,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
 
   const DARK = { 2: ['pre', 'call', 'yay'], 3: [], 4: [], 40: ['home', 'pre', 'call', 'yay', 'chat'], 5: [], 6: [], 7: ['home', 'pre', 'call', 'yay', 'chat'], 8: [], 9: [], 10: ['pre'], 11: [], 12: ['home', 'pre', 'call', 'yay', 'chat'], 13: [], 14: ['home', 'pre', 'call', 'yay', 'chat'] };
   const REFS = BRAND_REFS({ $, $$, at, ty, ic, mark, pic, photo, audio, move, SPRING, GREET, HELLO, EXTRAS, RATE, momCard });
-  const build = (n, t) => ({ name: t.name, say, enter: t.enter, S: Object.fromEntries(Object.entries({ ...CONTENT, ...t.own }).map(([k, f]) => [k, () => `<div class="scr k-${k}${DARK[n].includes(k) ? ' dkk' : ''}">${t.bg(k)}${f(t)}${sb('currentColor')}</div>`])) });
+  const build = (n, t) => ({ name: t.name, say, enter: t.enter, S: Object.fromEntries(Object.entries({ ...CONTENT, ...t.own }).map(([k, f]) => [k, () => `<div class="scr k-${k}${DARK[n].includes(k) ? ' dkk' : ''}">${t.bg(k)}${k === 'yay' ? `<div class="yy">${f(t)}</div>` : f(t)}${sb('currentColor')}</div>`])) });
   // archived 23 Dec: option 3, Soft cards, and option 5, Bold blocks. To bring one back, add  3: build(3, air),  or  5: build(5, honk),  below. Also option 4 in the dark, Night glow: add  40: build(40, feel).  The other options keep their numbers
   return { 2: build(2, arc), 4: build(4, day), 6: build(6, morning), 7: build(7, night), ...Object.fromEntries(Object.entries(REFS).map(([n, t]) => [n, build(n, t)])) };
 };

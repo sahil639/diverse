@@ -1,5 +1,5 @@
 /* <eq-join>: the "Join" celebration (connecting-dots.html) for use inside a screen. Loose dots drift, rush together,
-   and land as the Equal logo. It plays once and stays on the logo; tap it to play again.
+   and land as the Equal logo. It plays once and stays on the logo; tap it to play again. It sends a "landed" event when the logo is there. "still" shows only the logo.
    Colours: --dot, --disc, --logo. */
 (() => {
   'use strict';
@@ -19,9 +19,9 @@
       const id = `join-goo${++n}`; this.innerHTML = `<svg viewBox="-285 -285 570 570" role="img" aria-label="Loose dots come together and become the Equal logo"><defs><filter id="${id}" x="-285" y="-285" width="570" height="570" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter></defs><circle class="r" fill="none" stroke="var(--disc)"/><g class="b"><circle class="c"/></g><g class="s"></g><g class="m" fill="var(--logo)"></g></svg>`;
       const $ = s => this.querySelector(s); this.goo = `url(#${id})`; this.ring = $('.r'); this.big = $('.b'); this.core = $('.c'); const mk = (t, p) => p.appendChild(document.createElementNS(NS, t));
       this.lines = DOTS.map(d => { const l = mk('line', d[0] < 8 ? $('.s') : this.big); l.setAttribute('stroke-linecap', 'round'); l.style.stroke = 'var(--dot)'; return l; }); this.logo = [0, 1, 2, 3, 4, 5].map(() => mk('circle', $('.m')));
-      this.quiet = !!this.closest('.mini') || reduce; this.t = 0; if (this.quiet) { this.draw(9999); return; }
+      this.quiet = !!this.closest('.mini') || reduce || this.hasAttribute('still'); this.t = 0; if (this.quiet) { this.draw(9999); return; }
       this.onclick = () => { this.t = 0; }; this.draw(0); this.run = (this.run || 0) + 1; const mine = this.run; let last = performance.now();
-      const go = now => { if (!this.isConnected || this.run !== mine) return; const dt = Math.min(50, now - last); last = now; if (!this.clientWidth) this.t = 0; else if (this.t < LAND + 900) { this.t += dt; this.draw(this.t); } requestAnimationFrame(go); }; requestAnimationFrame(go);
+      const go = now => { if (!this.isConnected || this.run !== mine) return; const dt = Math.min(50, now - last); last = now; if (!this.clientWidth) this.t = 0; else if (this.t < LAND + 900) { const was = this.t; this.t += dt; this.draw(this.t); if (was < LAND + 750 && this.t >= LAND + 750) this.dispatchEvent(new Event('landed')); } requestAnimationFrame(go); }; requestAnimationFrame(go);
     }
     draw(t) {
       let mass = 0;

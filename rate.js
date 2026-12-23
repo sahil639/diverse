@@ -73,7 +73,7 @@
       this.stops[0].style.stopColor = rgb(m.top); this.stops[1].style.stopColor = rgb(m.ball); this.big.g.style.color = rgb(m.ink); this.big.g.setAttribute('transform', `translate(${n(rush * 7)} -1) rotate(${n(rush * 14)}) scale(${n(U)})`); draw(this.big, m, shut, this.look.dots);
     }
     tick(now) {
-      if (!this.checkVisibility()) { this.t0 = this.t = 0; return; }
+      if (!this.checkVisibility() || this.closest('.joining')) { this.t0 = this.t = 0; return; }
       let dt = this.t0 ? Math.min(.05, (now - this.t0) / 1000) : 0; this.t0 = now; this.t += dt;
       if (this.demo) { const u = this.t - .7; if (u > 0 && u < 2.9) { if (!this.on) { this.on = true; this.p = 0; this.v = 0; } this.goal = Math.min(4, Math.floor(u / .5)); } else if (u >= 2.9) { this.demo = false; this.on = false; } }
       const K = this.drag && this.drag.far ? 900 : 210, D = this.drag && this.drag.far ? 52 : 21; // follows the finger closely, then settles with a small roll

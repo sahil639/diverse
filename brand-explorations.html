@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="clean.js?v=1223p"></script>
+<script src="clean.js?v=1223r"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brand explorations · Equal AI</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -56,6 +56,7 @@ h1,h2.t{margin:0 0 10px;font:600 20px/26px var(--font);letter-spacing:-.3px}
 .in{position:absolute;inset:0}
 .pic{position:relative;display:block;flex:none;border-radius:50%;overflow:hidden;background:#CDEFE0}.pic img{position:absolute;width:110%;left:-5%;top:-4%}
 .mark{display:grid;grid-template-columns:repeat(3,1fr);flex:none}.mark i{aspect-ratio:1;border-radius:50%;background:currentColor}
+.yy{display:contents}.joining :is(.yy,.yy *,.bob,.conf){visibility:hidden!important}.joinin{position:absolute;inset:0;z-index:6;cursor:pointer;--dot:var(--jd,#00A63E);--disc:var(--jd,#00A63E);--logo:var(--jl,#fff)}:is(.s2,.s7) .joinin{--jd:#D3FF7A;--jl:#0B1F14}.s4 .joinin{--jd:#00733B}.s6 .joinin{--jd:#43A047}.s9 .joinin{--jd:#2A7650}.s10 .joinin{--jd:#00743A}.s11 .joinin{--jd:#4C7A38}.s12 .joinin{--jd:#DFFF66;--jl:#03140B}.s13 .joinin{--jd:#3F9463}.s14 .joinin{--jd:#D8FFB0;--jl:#0C2417}
 .sb{z-index:5;left:36px;right:28px;top:24px;display:flex;justify-content:space-between;align-items:center;font:600 17px/22px var(--font);pointer-events:none}
 .hi{z-index:5;left:130px;top:834px;width:134px;height:5px;border-radius:3px;background:#1A1A1A;pointer-events:none}
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
@@ -100,19 +101,20 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,900&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Libre+Baskerville:ital@0;1&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&amp;display=swap">
-<link rel="stylesheet" href="brand-apps.css?v=1223p">
-<link rel="stylesheet" href="brand-refs.css?v=1223p">
-<script src="cards.js?v=1223p"></script>
-<script src="join.js?v=1223p"></script>
-<script src="connect.js?v=1223p"></script>
-<script src="orbits.js?v=1223p"></script>
-<script src="particles.js?v=1223p"></script>
-<script src="smile.js?v=1223p"></script>
-<script src="dots.js?v=1223p"></script>
-<script src="brand-refs.js?v=1223p"></script>
-<script src="brand-apps.js?v=1223p"></script>
-<script src="tap.js?v=1223p"></script>
-<script src="rate.js?v=1223p"></script>
+<link rel="stylesheet" href="brand-apps.css?v=1223r">
+<link rel="stylesheet" href="brand-refs.css?v=1223r">
+<script src="cards.js?v=1223r"></script>
+<script src="join.js?v=1223r"></script>
+<script src="connect.js?v=1223r"></script>
+<script src="orbits.js?v=1223r"></script>
+<script src="particles.js?v=1223r"></script>
+<script src="glow.js?v=1223r"></script>
+<script src="smile.js?v=1223r"></script>
+<script src="dots.js?v=1223r"></script>
+<script src="brand-refs.js?v=1223r"></script>
+<script src="brand-apps.js?v=1223r"></script>
+<script src="tap.js?v=1223r"></script>
+<script src="rate.js?v=1223r"></script>
 </head>
 <body>
 <main class="page" id="page">
@@ -188,11 +190,11 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
       <div class="a dock" role="group" aria-label="Call controls" style="${at(12, 676, 369, 146)}"><div class="f" style="gap:10px"><span class="f c" style="width:56px;height:56px;border-radius:50%;background:#fff">${ic('key', 22)}</span><button class="hold press f c" type="button" data-hold style="flex:1;height:56px;border-radius:28px;background:#BDEBCB;color:#004D24;gap:8px;${ty(16, 22, 600)}">${ic('mic')}<span>Voice note to Equal</span></button></div>
         <button class="go press" type="button" data-join>Join call</button></div>${sb('#111')}`,
     yay: () => `${sky(330, cloud(16, 110, 113) + cloud(276, 80, 104), bot(99, 78, 196) + [[70, 190, 9, '#BAFF29'], [318, 176, 8, '#00B140'], [88, 84, 6, '#00B140'], [300, 92, 11, '#BAFF29'], [334, 232, 7, '#5FD3C6'], [46, 140, 6, '#5FD3C6']].map(([x, y, z, c], i) => `<i class="conf" style="${at(x, y, z, z)}background:${c};animation-delay:${-i * .7}s"></i>`).join(''), cloud(222, 227, 135) + cloud(34, 234, 131), '#FBFCFA', 90)}
-      <button class="a rb press" type="button" data-to="home" aria-label="Close" style="${at(325, 60)}">${ic('x')}</button>
+      <div class="yy"><button class="a rb press" type="button" data-to="home" aria-label="Close" style="${at(325, 60)}">${ic('x')}</button>
       <h2 class="a se" style="${at(24, 296, 345)}${ty(34, 40)}text-align:center">You introduced<br>me to Mom</h2><p class="a m" style="${at(24, 384, 345)}${ty(16, 22)}text-align:center">Next time she calls, she’ll know it’s me.</p>
       <div class="a cd" style="${at(24, 434, 345, 146)}border-radius:24px;padding:18px"><div class="f" style="gap:12px;margin:0 0 16px;${ty(16, 22)}">${pic(44)}<p>Mom said she’s proud of you and wants you to eat properly.</p></div>${player('1:10', '')}</div>
       <p class="a m" style="${at(24, 626, 345)}${ty(15, 20, 500)}text-align:center">How did the call with Mom go?</p><eq-rate look="soft" style="${at(66.500, 660, 260, 44)}"></eq-rate>
-      <button class="a go press" type="button" data-to="chat" style="${at(24, 756, 345)}">Next</button>${sb('#111')}`,
+      <button class="a go press" type="button" data-to="chat" style="${at(24, 756, 345)}">Next</button></div>${sb('#111')}`,
     chat: () => `<button class="a rb press" type="button" data-to="home" aria-label="Back to Home" style="${at(24, 60)}">${ic('back')}</button><button class="a rb press" type="button" data-to="pre" aria-label="Call Mom" style="${at(325, 60)}">${ic('phone', 19)}</button>
       <div class="a" style="${at(87, 56, 220)}text-align:center"><span style="display:block;height:48px;position:relative">${cx(62, -3, 96, 'badge', 'still out="7"')}</span><h2 class="se" style="${ty(25, 32)}margin:3px 0 2px">Mom</h2><span class="m" style="${ty(13, 18)}">+91 98201 44562</span></div>
       ${msg(87, 180, 282, '#E8F7EC', '#00702B', 'Equal AI', HELLO, '7:43 PM', 22, 500)}${msg(24, 332, 282, '#fff', '#0B6B75', 'Mom', 'Aww, my son! Tell him I’m proud of him. And to eat properly.', '7:44 PM', 22, 500)}
@@ -271,13 +273,23 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   }
   function show(k, first) {
     const prev = first || st.scr === k ? null : st.scr;
-    stop(); st.scr = k; st.sec = 'brand'; if (k === 'home' && !first) { st.extras.clear(); st.rate = 0; paint(); }
+    stop(); $$('.joinin').forEach(o => { o.parentNode.classList.remove('joining'); o.remove(); }); st.scr = k; st.sec = 'brand'; if (k === 'home' && !first) { st.extras.clear(); st.rate = 0; paint(); }
     $('#stage').hidden = true; $('#stage').innerHTML = ''; $('#phones').hidden = false;
     $$('.slot').forEach(s => s.classList.toggle('on', s.dataset.scr === k));
     history.replaceState(null, '', `#${st.style}-${st.all ? 'all' : k}${st.style === 1 && k === 'pre' && !st.all && st.orb !== 'rings' ? '-' + st.orb : ''}`);
     if (st.all) { callAt(1); return; }
     marks(); if (k === 'call') runCall();
-    if (STYLES[st.style].enter) STYLES[st.style].enter(k, prev, slot(k));
+    const go = () => { if (STYLES[st.style].enter) STYLES[st.style].enter(k, prev, slot(k)); };
+    if (k === 'yay' && !reduce) joinFirst(slot(k), go); else go();
+  }
+  // Celebration starts with Join: the loose dots become the Equal logo, then the screen opens. A tap skips it
+  function joinFirst(s, then) {
+    const box = $('.phone>.in', s), o = document.createElement('div'); o.className = 'joinin'; o.innerHTML = `<eq-join style="${at(46.500, 276, 300, 300)}"></eq-join>`; box.append(o); box.classList.add('joining');
+    const to = $('.yy eq-join', box), open = () => { box.classList.remove('joining'); then(); }; let done = false;
+    const end = () => { if (done || !o.isConnected) return; done = true; o.style.pointerEvents = 'none'; const j = o.firstChild;
+      if (to) { const dy = to.offsetTop + to.offsetHeight / 2 - 426, a = j.animate([{ transform: 'none' }, { transform: `translateY(${dy}px) scale(${to.offsetWidth / 300})` }], { duration: 560, easing: 'cubic-bezier(.5,0,.15,1)', fill: 'forwards' }); later(open, 380); a.onfinish = () => o.remove(); }
+      else { j.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-60px) scale(.7)', opacity: 0 }], { duration: 340, easing: 'ease-in', fill: 'forwards' }).onfinish = () => o.remove(); later(open, 220); } };
+    o.onclick = e => { e.stopPropagation(); end(); }; o.firstChild.addEventListener('landed', end); later(end, 9000); // the timer is only a safety net
   }
   function paint() { // extras and rating show the same on every screen
     $$('[data-extra]').forEach(b => { const on = st.extras.has(b.dataset.extra); b.setAttribute('aria-pressed', on); const s = $('svg', b); if (s) s.innerHTML = IC[on ? 'check' : 'plus']; });

@@ -1,6 +1,6 @@
 /* Brand options 8–10, each built from one reference: bubbles (Wabi), big flat cards edge to edge (Doco),
    deep green with soft light. Option 11 is white and grey with soft gradients.
-   Option 12 is a warm glow turned dark green, with a dial of fine lines (<eq-dial>) and numbers in Doto.
+   Option 12 is a warm glow turned dark green, with a dial of green dots (<eq-dial>) and numbers in Doto.
    Option 13 is a soft grainy meadow with a serif, option 14 dark glass over blurred leaves; both backgrounds were made in Gemini. The contents are always the app's own; only layout, style and motion change.
    <eq-bubbles> moves here: things in circles you can push. */
 (() => {
@@ -56,8 +56,8 @@
   document.addEventListener('pointerup', end); document.addEventListener('pointercancel', () => { if (sl) { knob(0); sl = null; } });
   document.addEventListener('click', e => { if (block && e.target.closest('.slide')) { e.stopPropagation(); e.preventDefault(); block = false; } }, true);
 
-  /* <eq-dial>: 72 fine lines around the contact. mode ring: two short rings, then a pause, like a phone.
-     call: the lines follow the voice, white for Equal and pale lime for Mom. still: at rest, with a slow light going round */
+  /* <eq-dial>: short columns of green dots around the contact. mode ring: two short rings, then a pause, like a phone.
+     call: the dots follow the voice, green for Equal and lime for Mom. still: at rest, with a slow light going round */
   class Dial extends HTMLElement {
     connectedCallback() {
       if (this.c) return; this.c = document.createElement('canvas'); this.c.setAttribute('aria-hidden', 'true'); this.replaceChildren(this.c);
@@ -68,12 +68,12 @@
     draw(t) {
       const { x, w } = this, mode = this.getAttribute('mode'), R = w / 2, mom = this.getAttribute('who') === 'mom', p = t % 4;
       const want = mode === 'ring' ? (p < .55 || (p > .8 && p < 1.35) ? 1 : 0) : mode === 'call' ? .35 + .65 * Math.abs(Math.sin(t * 2.3) * Math.sin(t * 5.1 + 1)) : 0;
-      this.l += (want - this.l) * .14; this.m += ((mom ? 1 : 0) - this.m) * .08; x.clearRect(0, 0, w, w); x.lineWidth = 1.8; x.lineCap = 'round';
-      for (let i = 0; i < 72; i++) {
-        const a = i / 72 * 2 * Math.PI - Math.PI / 2, side = Math.abs(((i + 36) % 72) - 36) / 36, sweep = Math.pow(.5 + .5 * Math.cos(a - t * (mode === 'ring' ? 1.5 : .9)), 1.6);
-        const v = this.l * (mode === 'call' ? .25 + .75 * Math.abs(Math.sin(side * 9 - t * 4.2) * Math.sin(side * 4 + t * 2.7)) : .75 + .25 * Math.sin(i * 1.7 + t * 22)), out = R - 15 + v * 13, inn = R - 27 - v * (mode === 'call' ? 4 : 0);
-        x.strokeStyle = `rgba(255,255,${Math.round(255 - 110 * this.m)},${(.38 + .62 * Math.max(sweep, this.l * .9)).toFixed(3)})`;
-        x.beginPath(); x.moveTo(R + Math.cos(a) * inn, R + Math.sin(a) * inn); x.lineTo(R + Math.cos(a) * out, R + Math.sin(a) * out); x.stroke();
+      this.l += (want - this.l) * .14; this.m += ((mom ? 1 : 0) - this.m) * .08; x.clearRect(0, 0, w, w); const N = Math.round(2 * Math.PI * (R - 25) / 6.400), ink = [110, 226, 120].map((v, k) => Math.round(v + ([214, 255, 96][k] - v) * this.m));
+      for (let i = 0; i < N; i++) {
+        const a = i / N * 2 * Math.PI - Math.PI / 2, side = Math.abs(1 - 2 * ((i / N + .5) % 1)), sweep = Math.pow(.5 + .5 * Math.cos(a - t * (mode === 'ring' ? 1.5 : .9)), 1.6);
+        const v = this.l * (mode === 'call' ? .25 + .75 * Math.abs(Math.sin(side * 9 - t * 4.2) * Math.sin(side * 4 + t * 2.7)) : .75 + .25 * Math.sin(i * 1.7 + t * 22));
+        const lit = .38 + .62 * Math.max(sweep, this.l * .9);
+        for (let j = 0; j < 3; j++) { const on = c01(1 - j * .34 + v * 1.100 - .1 * j), d = R - 24 + j * (5.600 + v * 2.200), z = (1.900 - .3 * j) * (.55 + .6 * on); x.fillStyle = `rgba(${ink},${(lit * (.25 + .75 * on)).toFixed(3)})`; x.beginPath(); x.arc(R + Math.cos(a) * d, R + Math.sin(a) * d, z, 0, 6.300); x.fill(); }
       }
     }
   }
@@ -174,18 +174,17 @@
     const clock = {
       name: 'Dot clock', lyrics: true, bg: () => '<div class="heat"></div>', message: momCard(16, 561, 361),
       own: {
-        home: () => `${P.logo(20, 66)}${P.trial(261, 62, 116, 40).replace('7 Days', '<b class="dt">7</b> Days')}${car(110, 396, c => `${dial('still', 196.500, 114, 214, 112, c)}<h2 class="a hero" style="${at(24, 230, 345)}${ty(29, 34, 700)}">Never miss a call from ${c.of}</h2><p class="a hero" style="${at(24, 304, 345)}${ty(17, 22)}">Introduce Equal assistant ${c.to}.</p>${P.call(c.one ? 116.500 : 76.500, 340, c.one ? 160 : 240, 52, '', c.btn)}`, { pad: 0, gap: 0, cls: 'pg' })}${P.pager(518)}${P.search(16, 542, 299, 54)}${P.more(323, 542, 54, 54)}${P.row(16, 606, 361, 78).replace('12:55 PM', '<b class="dt">12:55 PM</b>')}${P.tab(16, 748, 284, 68)}${P.equal(309, 748, 68)}`,
+        home: () => `${P.logo(20, 66)}${P.trial(261, 62, 116, 40).replace('7 Days', '<b class="dt">7</b> Days')}${car(122, 186, c => `<h2 class="a" style="${at(20, 20, 196)}${ty(c.k === 'loved' ? 20 : 21, 26, 600)}letter-spacing:-.4px">Never miss a call from ${c.of}</h2><p class="a mu" style="${at(20, 78, 176)}${ty(14, 19)}">Introduce Equal assistant ${c.to}.</p>${dial('still', 283, 88, 146, 74, c)}${P.call(20, 130, c.one ? 118 : 192, 40, '', c.btn)}`)}${P.pager(322)}${P.search(16, 346, 299, 54)}${P.more(323, 346, 54, 54)}${P.row(16, 412, 361, 78).replace('12:55 PM', '<b class="dt">12:55 PM</b>')}${P.tab(16, 748, 284, 68)}${P.equal(309, 748, 68)}`,
         pre: () => `${P.x('home', 'fb').replace('left:333px', 'left:16px')}<button class="a lang f c" type="button" data-lang aria-haspopup="dialog" aria-label="Language" style="${at(205, 58, 172, 44)}gap:8px;${ty(15, 20, 500)}"><span data-langt>English, Hindi</span>${ic('down', 16)}</button><h2 class="a ttl" style="${at(20, 118, 353)}${ty(27, 33, 700)}">${P.TITLE}</h2>${dial('ring', 196.500, 340, 210, 108)}
           <div class="a card" style="${at(12, 462, 369, 278)}"><b class="a mu" style="${at(18, 16)}${ty(15, 20, 500)}">How I’ll greet her</b><span class="a f" style="right:18px;top:16px;gap:14px">${ic('edit', 18)}${ic('mic', 18)}</span><p class="a" style="${at(18, 44, 333)}${ty(19, 26, 600)}">${GREET}</p>${audio('0:10', `${at(12, 188, 345, 78)}position:absolute`)}</div><button class="a cta press" type="button" data-to="call" style="${at(12, 752, 369, 58)}">Call Mom</button>`,
-        yay: () => `${P.back('call')}${P.prog}${P.x()}<eq-join style="${at(96.500, 78, 200, 200)}"></eq-join><h2 class="a ttl" style="${at(20, 238, 353)}${ty(25, 31, 700)}">${P.DONE}</h2><p class="a card said" style="${at(12, 352, 369, 76)}padding:16px 18px;${ty(17, 22, 500)}">${P.SAID}</p>${audio('1:10', `${at(12, 438, 369, 148)}position:absolute`, 'The full call').replace('pl au', 'pl au fullc')}${P.rate(606, 652)}<button class="a cta press" type="button" data-to="chat" style="${at(12, 752, 369, 58)}">Next</button>`
+        yay: () => `${P.back('call')}${P.prog}${P.x()}<eq-join still style="${at(96.500, 78, 200, 200)}"></eq-join><h2 class="a ttl" style="${at(20, 238, 353)}${ty(25, 31, 700)}">${P.DONE}</h2><p class="a card said" style="${at(12, 352, 369, 76)}padding:16px 18px;${ty(17, 22, 500)}">${P.SAID}</p>${audio('1:10', `${at(12, 438, 369, 148)}position:absolute`, 'The full call').replace('pl au', 'pl au fullc')}${P.rate(606, 652)}<button class="a cta press" type="button" data-to="chat" style="${at(12, 752, 369, 58)}">Next</button>`
       },
       sep: ' ', orbit: { pre: '', call: dial('call', 196.500, 158, 152, 78) }, art: '',
-      enter(k, prev, s) { if (!prev) return; $$('.ttl,.hero,.card,.fullc,.srch,.row,.bub,.mcard', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 40 + i * 50 })); }
+      enter(k, prev, s) { if (!prev) return; $$('.ttl,.ban,.card,.fullc,.srch,.row,.bub,.mcard', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 40 + i * 50 })); }
     };
 
     /* ---------- 13 · Soft meadow ---------- */
     // everything is a circle or a dot: a round grainy halo, the contact in it, and option 4's particles around it, in this option's colours and pace
-    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="ln14" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E9FFC9" stop-opacity=".95"/><stop offset=".5" stop-color="#6FD08A" stop-opacity=".75"/><stop offset="1" stop-color="#2E9C5C" stop-opacity=".8"/></linearGradient></defs></svg>`);
     // x, y = centre, z = the halo, w = the photo, then the height of the dots' area, where they fade out at the top and bottom, and the number of rings
     const halo = (x, y, z, w, [h, top, bottom, rings], attr = '', k = 'g') => `<span class="a hl13 ${k}" style="${at(x - z / 2, y - z / 2, z, z)}"></span><eq-orbit meadow gap="11" ${attr} style="${at(0, 0, 393, h)}" x="${x}" y="${y}" r="${w / 2}" from="${z / 2 + 10}" rings="${rings}" top="${top}" bottom="${bottom}"></eq-orbit>`;
     const it = s => s.replace('your mom', '<em>your mom</em>').replace('Equal to Mom', 'Equal to <em>Mom</em>').replace('me to Mom', 'me to <em>Mom</em>');
@@ -213,15 +212,15 @@
     const nite = {
       name: 'Night glass', message: momCard(16, 561, 361), bg: k => `<div class="leaf l-${k}"></div>`,
       own: {
-        home: () => `<div class="a gs14" style="${at(16, 62, 361, 56)}"></div>${P.logo(34, 76)}${P.trial(249, 73, 116, 34)}${car(140, 268, c => `<h2 class="a hv" style="${at(22, 8, 360)}${ty(c.k === 'loved' ? 35 : 41, 43, 800)}">Never miss a call from ${c.of}</h2><p class="a mu" style="${at(22, 104, 340)}${ty(18, 25)}">Introduce Equal assistant ${c.to}.</p>
-          <div class="a gs14 big" style="${at(16, 156, 361, 112)}">${ph(c, 'ph14', 18, 18, 76, 88)}${c.one ? `<b class="a" style="${at(112, 34)}${ty(25, 44, 700)}">Mom</b>` : ''}${P.call(c.one ? 205 : 119, 30, c.one ? 134 : 220, 52, '', c.btn)}</div>`, { pad: 0, gap: 0, cls: 'pg' })}${P.pager(424)}${P.search(16, 448, 291, 60)}${P.more(317, 448, 60, 60)}${P.row(16, 518, 361, 92)}<div class="a nav14" style="${at(0, 742, 393, 110)}"></div>${P.tab(36, 750, 220, 62)}${P.equal(290, 752, 58)}`,
+        home: () => `<div class="a gs14" style="${at(16, 62, 361, 56)}"></div>${P.logo(34, 76)}${P.trial(249, 73, 116, 34)}${car(140, 356, c => `<h2 class="a hv" style="${at(22, 8, 360)}${ty(c.k === 'loved' ? 35 : 41, 43, 800)}">Never miss a call from ${c.of}</h2><p class="a mu" style="${at(22, 104, 340)}${ty(18, 25)}">Introduce Equal assistant ${c.to}.</p>
+          <div class="a gs14 big" style="${at(16, 156, 361, 200)}"><eq-glow mode="home" style="${at(0, 0, 361, 146)}" x="180.500" y="70" r="${c.one ? 48 : 54}" out="168" top="-14" bottom="140"></eq-glow>${ph(c, 'ph14', 142.500, 32, 76, 88)}${c.one ? `<b class="a" style="${at(26, 135)}${ty(23, 48, 700)}">Mom</b>` : ''}${P.call(c.one ? 209 : 16, 134, c.one ? 136 : 329, 50, '', c.btn)}</div>`, { pad: 0, gap: 0, cls: 'pg' })}${P.pager(512)}${P.search(16, 536, 291, 60)}${P.more(317, 536, 60, 60)}${P.row(16, 606, 361, 92)}<div class="a nav14" style="${at(0, 742, 393, 110)}"></div>${P.tab(36, 750, 220, 62)}${P.equal(290, 752, 58)}`,
         pre: () => `${P.x('home', 'fb')}<h2 class="a hv" style="${at(22, 62, 300)}${ty(32, 35, 800)}">${P.TITLE}</h2>
-          <div class="a card" style="${at(16, 222, 361, 452)}"><svg class="a ln14" width="60" height="330" viewBox="0 0 60 330" aria-hidden="true" style="left:18px;top:22px"><path fill="url(#ln14)" d="M30 0a30 30 0 0 1 14 56.500c-7 4-10 10-10 20v64c0 10 3 15 9 19a26 26 0 0 1 0 43c-6 4-9 9-9 19v26c0 10 3 16 10 20a30 30 0 1 1-28 0c7-4 10-10 10-20v-26c0-10-3-15-9-19a26 26 0 0 1 0-43c6-4 9-9 9-19v-64c0-10-3-16-10-20A30 30 0 0 1 30 0z"/></svg><i class="a dr14"></i><span class="a f c" style="${at(18, 22, 60, 60)}color:#0C2417">${mark(26)}</span><span class="a f c" style="${at(18, 172, 60, 60)}color:#0C2417">${ic('spk', 22)}</span><span class="a ph14" style="${at(23, 289, 50, 50)}">${pic(50)}</span>
+          <div class="a card" style="${at(16, 222, 361, 452)}"><eq-glow mode="line" style="${at(18, 22, 60, 330)}"></eq-glow><span class="a f c c14" style="${at(20, 22, 56, 56)}">${mark(26)}</span><span class="a f c c14 lo" style="${at(22, 176, 52, 52)}">${ic('spk', 22)}</span><span class="a ph14" style="${at(23, 289, 50, 50)}">${pic(50)}</span>
             <b class="a" style="${at(96, 22)}${ty(19, 26, 700)}">How I’ll greet her</b><span class="a f mu" style="right:20px;top:26px;gap:14px">${ic('edit', 18)}${ic('mic', 18)}</span><p class="a mu" style="${at(96, 52, 246)}${ty(15, 21)}">${GREET}</p>${audio('0:10', `${at(92, 170, 253, 72)}position:absolute`)}<b class="a" style="${at(96, 290)}${ty(21, 26, 700)}">Mom</b><span class="a mu" style="${at(96, 317)}${ty(15, 20)}">+91 98201 44562</span>${P.lang(16, 386, 329)}<i class="a sp14"></i></div>
           <button class="a cta press" type="button" data-to="call" style="${at(16, 748, 361, 62)}">Call Mom${go14}</button>`,
-        yay: () => `${P.back('call', 'fb')}${P.prog}${P.x('home', 'fb')}<span class="a f c ti14" style="${at(156.500, 120, 80, 80)}"><i class="f c"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 12.500l4 4L18.500 8"/></svg></i></span><h2 class="a hv ce" style="${at(16, 220, 361)}${ty(30, 34, 800)}">${P.DONE}</h2><p class="a card said" style="${at(16, 342, 361, 80)}padding:18px 26px;${ty(17, 22)}">${P.SAID}</p>${audio('1:10', `${at(16, 432, 361, 128)}position:absolute`, 'The full call').replace('pl au', 'pl au fullc')}${P.rate(586, 626)}<button class="a cta press" type="button" data-to="chat" style="${at(16, 748, 361, 62)}">Next${go14}</button>`
+        yay: () => `${P.back('call', 'fb')}${P.prog}${P.x('home', 'fb')}<span class="a ti14" style="${at(156.500, 120, 80, 80)}"></span><eq-glow mode="yay" style="${at(0, 84, 393, 134)}" x="196.500" y="76" r="52" out="186" top="4" bottom="132"></eq-glow><h2 class="a hv ce" style="${at(16, 220, 361)}${ty(30, 34, 800)}">${P.DONE}</h2><p class="a card said" style="${at(16, 342, 361, 80)}padding:18px 26px;${ty(17, 22)}">${P.SAID}</p>${audio('1:10', `${at(16, 432, 361, 128)}position:absolute`, 'The full call').replace('pl au', 'pl au fullc')}${P.rate(586, 626)}<button class="a cta press" type="button" data-to="chat" style="${at(16, 748, 361, 62)}">Next${go14}</button>`
       },
-      orbit: { pre: '', call: `<span class="a gw14" style="${at(116.500, 88, 160, 160)}"><i></i><i></i></span><span class="a ph14 lg" style="${at(141.500, 114, 110, 110)}">${pic(110)}</span>` }, dock: '<i class="a dock14"></i>', art: '',
+      orbit: { pre: '', call: `<eq-glow mode="call" style="${at(0, 0, 393, 262)}" x="196.500" y="169" r="66" out="178" top="52" bottom="244"></eq-glow><span class="a ph14 lg" style="${at(141.500, 114, 110, 110)}">${pic(110)}</span>` }, dock: '<i class="a dock14"></i>', art: '',
       enter(k, prev, s) { if (!prev) return; $$('.hv,.gs14,.card,.fullc,.srch,.row,.bub,.mcard,.ti14', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'perspective(900px) translate3d(0,24px,-90px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 40 + i * 55, easing: 'cubic-bezier(.2,.8,.2,1)' })); }
     };
     return { 8: glass, 9: cards, 10: lav, 11: paint, 12: clock, 13: mead, 14: nite };
