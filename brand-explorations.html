@@ -35,7 +35,7 @@ h1,h2.t{margin:20px 0 14px;font:600 30px/38px var(--font);letter-spacing:-.6px}
 .pill{display:inline-flex;padding:3px;border-radius:26px;background:#fff}
 .pill button{min-width:116px;height:44px;padding:0 20px;border-radius:22px;text-align:center;color:#5A635D}
 .pill button:hover{color:#1A1A1A}.pill [aria-pressed=true]{background:#8FDDA9;color:#0B1F14}
-.vars{display:flex;width:max-content;max-width:100%;margin-top:12px}.vars button{min-width:0;padding:0 16px}
+.vars{display:flex;width:max-content;max-width:100%;margin-top:12px}.vars button{min-width:0;padding:0 16px;white-space:nowrap}
 .cap{display:none}
 .page:not(.all) .slot:not(.on){display:none}
 .fit,.stage{width:calc(393px*var(--k));height:calc(852px*var(--k))}
@@ -91,12 +91,13 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 .hold.held{transform:scale(1.04)}
 @media (max-width:1180px){.page{padding-top:64px;gap:56px}}
-@media (max-width:860px){html,body{overflow-x:clip}.page{display:flex;flex-direction:column;gap:36px;padding:60px 16px 40px}.side{width:100%;max-width:503px}.ths{gap:8px}h1,h2.t{font-size:25px;line-height:32px}}
+@media (max-width:860px){html,body{overflow-x:clip}.page{display:flex;flex-direction:column;gap:36px;padding:60px 16px 40px}.side{width:100%;max-width:503px}.ths{gap:8px}#ov button{padding:0 9px;font-size:13px}h1,h2.t{font-size:25px;line-height:32px}}
 @media (prefers-reduced-motion:reduce){.th,.bob,.cl,.conf,.w,.page .slot.on .in{animation:none!important}}
 </style>
 <link rel="stylesheet" href="brand-apps.css">
 <link rel="stylesheet" href="brand-refs.css">
 <script src="connect.js"></script>
+<script src="orbits.js"></script>
 <script src="particles.js"></script>
 <script src="smile.js"></script>
 <script src="dots.js"></script>
@@ -113,6 +114,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
       <div class="ths" id="bth"></div>
       <h1 id="bt"></h1>
       <div class="pill" id="bp" role="group" aria-label="Brand exploration options"></div>
+      <div class="pill vars" id="ov" role="group" aria-label="Versions of the dots circling Mom" hidden></div>
     </section>
     <section class="sec" aria-labelledby="mt">
       <div class="ths" id="mth"></div>
@@ -165,7 +167,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
       <span class="a m" style="${at(24, 574)}${ty(14, 20, 500)}">Today</span>
       <div class="a f" style="${at(24, 604, 345, 48)}gap:12px"><span class="f c" style="width:48px;height:48px;border-radius:50%;background:#E6F6EB;color:#00B140">${mark(21)}</span><span style="flex:1"><span class="f" style="justify-content:space-between"><span style="${ty(16, 22, 500)}">Equal AI</span><span class="m" style="${ty(13, 18)}">12:55 PM</span></span><span class="f m" style="justify-content:space-between;${ty(14, 22)}">Hear how I handle your top 3 picks.<b style="width:20px;height:20px;border-radius:50%;background:#0B2E1B;color:#fff;text-align:center;${ty(12, 20, 600)}">3</b></span></span></div>
       <div class="a cd f" style="${at(70, 754, 178, 62)}border-radius:31px;padding:5px;${ty(12, 16, 500)}text-align:center"><span style="flex:1;height:52px;padding-top:7px;border-radius:26px;background:#EAF0EA"><span class="f c">${ic('chat')}</span>Chats</span><span class="m" style="flex:1;height:52px;padding-top:7px"><span class="f c">${pic(20)}</span>You</span></div><span class="a gr" style="${at(262, 754, 62, 62)}">${mark(24)}</span>${sb('#111')}`,
-    pre: () => `${sky(340, cloud(8, 114, 117) + cloud(276, 85, 99), cx(56, 100, 282), cloud(-14, 235, 135) + cloud(268, 239, 135), '#FBFCFA', 114)}
+    pre: () => `${sky(340, cloud(8, 114, 117) + cloud(276, 85, 99), st.orb === 'now' ? cx(56, 100, 282) : `<eq-orbits class="a" v="${st.orb}" style="${at(0, 0, 393, 300)}"></eq-orbits>`, st.orb === 'now' ? cloud(-14, 235, 135) + cloud(268, 239, 135) : cloud(-40, 262, 120) + cloud(312, 264, 120), '#FBFCFA', st.orb === 'now' ? 114 : 50)}
       <button class="a rb press" type="button" data-to="home" aria-label="Close" style="${at(325, 60)}">${ic('x')}</button>
       <h2 class="a se" style="${at(24, 330, 345)}${ty(27, 33)}text-align:center">Introduce Equal to Mom,<br>so she knows it’s me<br>when I pick up</h2>
       <div class="a cd" style="${at(24, 446, 345, 256)}border-radius:24px;padding:18px"><div class="f m" style="justify-content:space-between;${ty(14, 20, 500)}">How I’ll greet her${ic('edit', 18)}</div><p style="margin:12px 0;${ty(15, 21)}">${GREET}</p>${player('0:10', '')}<div class="f" style="justify-content:space-between;margin-top:12px;height:44px">Language<span class="f m" style="gap:6px">English, Hindi${ic('down', 16)}</span></div></div>
@@ -204,11 +206,13 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
     { id: 'voice', name: 'Voice link', phone: 'voice-link.html?clean=phone', solo: 'voice-link.html?clean=art', crop: [10, 10, 393] },
     { id: 'confetti', name: 'Confetti', phone: 'confetti.html?clean=phone', solo: 'confetti.html?clean=art', crop: [10, 10, 393] }
   ];
+  // versions of the dots circling Mom, on option 1's Pre-call
+  const ORBITS = [['now', 'Current'], ['even', 'Even orbit'], ['steps', 'Ring steps'], ['eight', 'Eight'], ['halo', 'Halo']];
   const CLEAN = document.documentElement.classList.contains('clean');
   const KEYS = ['home', 'pre', 'call', 'yay', 'chat'], NAMES = ['Home', 'Pre-call', 'Live call', 'Celebration', 'Mom’s chat'];
 
   /* ---------- state ---------- */
-  const st = { style: 1, scr: 'home', all: false, extras: new Set(), rate: 0, sec: 'brand', mo: 0, solo: false, cel: 'dots' };
+  const st = { style: 1, scr: 'home', all: false, extras: new Set(), rate: 0, sec: 'brand', mo: 0, solo: false, cel: 'dots', orb: 'now' };
   // where an animation plays; Celebration has variations, picked with st.cel
   const src = m => m.vars && st.cel === 'join' && st.solo ? 'connecting-dots.html?clean=art' : m.vars && st.cel !== 'dots' ? `animations.html?clean=${st.solo ? 'cel' : 'phone'}&cel=${st.cel}#g-yay` : st.solo ? m.solo : m.phone;
   let timers = [], clock = 0;
@@ -244,6 +248,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   function marks() {
     $$('[data-th]').forEach(b => b.toggleAttribute('aria-current', st.sec === 'brand' && b.dataset.th === st.scr));
     $$('[data-mo]').forEach(b => b.toggleAttribute('aria-current', st.sec === 'motion' && +b.dataset.mo === st.mo));
+    const o = st.sec === 'brand' && st.style === 1 && st.scr === 'pre'; $('#ov').hidden = !o; if (o) $('#ov').innerHTML = pill('data-orb', ORBITS, st.orb);
     const m = MOTION[st.mo], v = m.vars && st.sec === 'motion'; $('#mt').textContent = `Animation · ${m.name}`;
     $('#mv').hidden = !v; if (v) $('#mv').innerHTML = pill('data-var', m.vars, st.cel);
   }
@@ -260,7 +265,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
     stop(); st.scr = k; st.sec = 'brand'; if (k === 'home' && !first) { st.extras.clear(); st.rate = 0; paint(); }
     $('#stage').hidden = true; $('#stage').innerHTML = ''; $('#phones').hidden = false;
     $$('.slot').forEach(s => s.classList.toggle('on', s.dataset.scr === k));
-    history.replaceState(null, '', `#${st.style}-${st.all ? 'all' : k}`);
+    history.replaceState(null, '', `#${st.style}-${st.all ? 'all' : k}${st.style === 1 && k === 'pre' && !st.all && st.orb !== 'now' ? '-' + st.orb : ''}`);
     if (st.all) { callAt(1); return; }
     marks(); if (k === 'call') runCall();
     if (STYLES[st.style].enter) STYLES[st.style].enter(k, prev, slot(k));
@@ -326,6 +331,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.th) { show(d.th); toPhone(); }
     else if (d.style) { st.style = +d.style; brand(); show('home', true); $(`[data-style="${d.style}"]`).focus({ preventScroll: true }); }
+    else if (d.orb) { st.orb = d.orb; brand(); show('pre', true); $(`[data-orb="${d.orb}"]`).focus({ preventScroll: true }); toPhone(); }
     else if (d.mo) { st.mo = +d.mo; stage(); toPhone(); }
     else if (d.var) { st.cel = d.var; motion(); stage(); $(`[data-var="${d.var}"]`).focus({ preventScroll: true }); }
     else if (d.solo) { st.solo = d.solo === '1'; motion(); stage(); $(`[data-solo="${d.solo}"]`).focus({ preventScroll: true }); }
@@ -338,9 +344,10 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   });
   addEventListener('resize', fit);
 
-  const hash = location.hash.slice(1), m = hash.match(/^\d+-(\w+)$/), mo = MOTION.findIndex(x => x.id === hash.split('-')[0]), cv = hash.split('-')[1];
+  const hash = location.hash.slice(1), m = hash.match(/^\d+-(\w+)(?:-(\w+))?$/), mo = MOTION.findIndex(x => x.id === hash.split('-')[0]), cv = hash.split('-')[1];
   fit();
   if (m && STYLES[parseInt(hash)]) st.style = parseInt(hash);
+  if (m && ORBITS.some(o => o[0] === m[2])) st.orb = m[2];
   if (CLEAN) { st.all = true; phones(); show('home', true); }
   else {
     if (m && KEYS.includes(m[1])) st.scr = m[1];
