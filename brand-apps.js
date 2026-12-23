@@ -69,7 +69,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   const bars = n => `<span class="lv f" aria-hidden="true">${H.slice(0, n).map((h, i) => `<i style="height:${h + 6}px;animation-delay:${-i * .13}s"></i>`).join('')}</span>`;
   const arc = {
     name: 'Flowing light', title: 'Introduce Equal to Mom, so she <em>knows</em> it’s me when I pick up',
-    ban: `<span class="air3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${text(165, 20, 23, 800)}<span class="a cph" style="${at(203, 32, 136, 136)}">${pic(128)}</span>`,
+    ban: `<span class="air3" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="a cph" style="${at(147, 14, 67, 67)}">${pic(61)}</span><h2 class="a" style="${at(12, 88, 337)}${ty(20, 25, 800)}text-align:center;white-space:nowrap">Never miss a call from your mom</h2><p class="a" style="${at(12, 114, 337)}${ty(14, 19)}text-align:center">Introduce Equal assistant to her.</p><button class="a bcta press f c" type="button" data-to="pre" style="${at(118.5, 145, 124, 40)}gap:7px;${ty(14, 18, 600)}">${ic('phone', 15)}Call Mom</button>`,
     art: '', full: record,
     rise: `<div class="a rise" aria-hidden="true"><i></i><i></i><i></i><div>${face}<b>I’m listening</b>${bars(17)}</div></div>`,
     bg: k => `<div class="air2 a-${k}" style="background:${AIR[k][0]}">${(AIR[k][2] ? [] : AIR[k][1]).map(([x, y, z, c]) => `<i style="${at(x, y, z, z)}background:${c}"></i>`).join('')}</div>`,
