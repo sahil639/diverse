@@ -30,7 +30,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
       ${t.orbit ? t.orbit.call : `<div class="a who" style="${at(142, 126, 98, 98)}">${t.halo || ''}</div>${cx(93, 119, 196, 'badge', (t.cx || '') + ' still')}`}
       <p class="a mu" data-status style="${at(0, 242, 393)}${ty(17, 22)}text-align:center">On call with Mom · <span data-time>00:19</span></p>
       <button class="a spk press f c" type="button" data-spk aria-pressed="true" style="${at(139, 278, 115, 34)}gap:7px;${ty(13, 18, 600)}">${ic('spk', 16)}<span data-spkt>Speaker on</span></button>
-      ${t.blocks || ''}<div class="a tx" data-tx role="log" aria-label="Transcript" tabindex="-1"></div><button class="a link" type="button" data-full>View full transcript</button>
+      ${t.blocks || ''}<div class="a tx" data-tx data-talk role="log" aria-label="Transcript" tabindex="0"></div><button class="a late press f c" type="button" data-latest>Latest${ic('down', 16)}</button><button class="a link" type="button" data-full>View full transcript</button>
       <div class="a f" style="${at(20, 626)}gap:8px">${EXTRAS.map(e => `<button class="chip press" type="button" data-extra="${e[0]}" data-em="${e[1]}">${e[2]}</button>`).join('')}</div>
       <span class="a f c kb" style="${at(16, 682, 52, 52)}">${ic('key', 24)}</span><button class="a hold press f c" type="button" data-hold style="${at(80, 682, 297, 52)}gap:12px;${ty(17, 22)}">${ic('mic')}<span>Voice note to Equal</span></button>
       <button class="a cta press" type="button" data-join style="${at(20, 754, 353, 56)}">Join call</button>${t.rise || ''}`,
@@ -54,29 +54,32 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   const text = (w, s, l, wt, y = 22, by = 146) => `<h2 class="a" style="${at(21, y, w)}${ty(s, l, wt)}">Never miss a call from your mom</h2><p class="a" style="${at(21, by - 52, w)}${ty(13, 18)}">Introduce Equal assistant to her.</p><button class="a bcta press f c" type="button" data-to="pre" style="${at(21, by, 109, 36)}gap:7px;${ty(12, 16, 600)}">${ic('phone', 14)}Call Mom</button>`;
 
   /* ---------- 2 · Flowing light: cool colour that never stops moving, and flows from screen to screen ---------- */
-  // four soft colours per screen: x, y, size, colour. Greens, lime and teal only
+  // the live call's deep green and teal, on every screen that has a gradient: x, y, size, colour. Home and the chat are plain, so their colours are only where the flow starts from
   const AIR = {
-    home: ['#EFFAF6', [[-120, -90, 380, '#B4F0D2'], [190, 40, 330, '#AEE6F0'], [-90, 430, 360, '#E0FFB4'], [170, 560, 380, '#BDEEE6']]],
-    pre: ['#FFFFFF', [[-130, -170, 430, '#00863A'], [150, -170, 400, '#0C9FA3'], [210, 60, 210, '#7FE6DC'], [-90, 90, 220, '#BAFF29']]],
+    home: ['#F3F6F4', [[-150, 300, 420, '#DCEBE3'], [170, 200, 380, '#DCEBE3'], [210, -130, 310, '#DCEBE3'], [-130, -150, 310, '#DCEBE3']], 'plain'],
+    pre: ['#03231F', [[-170, 420, 420, '#006F4A'], [190, 330, 380, '#07565E'], [190, -150, 330, '#0E9AA0'], [-140, -130, 330, '#0E9A48']]],
     call: ['#03231F', [[-150, 380, 420, '#006F4A'], [170, 250, 380, '#07565E'], [210, -130, 310, '#0E9AA0'], [-130, -150, 310, '#0E9A48']]],
-    yay: ['#00543A', [[-120, -120, 380, '#007F4C'], [220, 330, 270, '#12A9AC'], [-70, 350, 260, '#A6EE1C'], [120, 640, 380, '#00434A']]],
-    chat: ['#F0FAF7', [[-140, -120, 330, '#C4F2DC'], [200, -60, 290, '#C2EAF3'], [170, 480, 330, '#E6FFC8'], [-140, 600, 330, '#C8EFE9']]]
+    yay: ['#03231F', [[-160, 330, 420, '#006F4A'], [180, 480, 380, '#07565E'], [-150, -140, 320, '#0E9AA0'], [200, -130, 320, '#0E9A48']]],
+    chat: ['#E3EAE5', [[-150, 380, 420, '#D5E3DA'], [170, 250, 380, '#D5E3DA'], [210, -130, 310, '#D5E3DA'], [-130, -150, 310, '#D5E3DA']], 'plain']
   };
+  // the recording is the hero of Celebration: one tall waveform, lime while Equal speaks and white while Mom does
+  const TALK = [[0, 'eq'], [.24, 'mom'], [.38, 'eq'], [.64, 'mom']], N2 = 48;
+  const record = `<div class="pl rec" data-secs="1:10" data-rest="0:00" data-pre="0" data-keep style="${at(20, 300, 353, 321)}position:absolute"><b>The full call</b><span class="who2"><i class="eq"></i>Equal<i class="mom"></i>Mom</span><span class="wave" data-seek role="slider" tabindex="0" aria-label="Position in the call" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0">${Array.from({ length: N2 }, (_, i) => { const u = i / N2, w = TALK.filter(t => t[0] <= u).pop()[1], near = Math.min(...TALK.slice(1).map(t => Math.abs(t[0] - u))), e = Math.abs(Math.sin(i * .62 + .4) * .6 + Math.sin(i * .27 + 1.900) * .5) * (.55 + .45 * Math.abs(Math.sin(i * 2.390))); return `<i class="${w}" style="height:${Math.round(8 + 112 * Math.min(1, e) * Math.min(1, .25 + near * 14))}px"></i>`; }).join('')}</span><span class="pt">0:00</span><button class="pb press" type="button" data-play aria-label="Play, 1:10">${ic('play')}</button><span class="end">1:10</span></div>`;
   const face = '<eq-smile class="wink" aria-hidden="true"></eq-smile>';
   const bars = n => `<span class="lv f" aria-hidden="true">${H.slice(0, n).map((h, i) => `<i style="height:${h + 6}px;animation-delay:${-i * .13}s"></i>`).join('')}</span>`;
   const arc = {
     name: 'Flowing light', title: 'Introduce Equal to Mom, so she <em>knows</em> it’s me when I pick up',
-    ban: `<span class="air3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${text(165, 20, 23, 800)}${cut(196, -4, 162)}`,
-    art: `<i class="halo2"></i>${face}`,
+    ban: `<span class="air3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${text(165, 20, 23, 800)}<span class="a cph" style="${at(203, 32, 136, 136)}">${pic(128)}</span>`,
+    art: '', full: record,
     rise: `<div class="a rise" aria-hidden="true"><i></i><i></i><i></i><div>${face}<b>I’m listening</b>${bars(17)}</div></div>`,
-    bg: k => `<div class="air2 a-${k}" style="background:${AIR[k][0]}">${AIR[k][1].map(([x, y, z, c]) => `<i style="${at(x, y, z, z)}background:${c}"></i>`).join('')}</div>`,
+    bg: k => `<div class="air2 a-${k}" style="background:${AIR[k][0]}">${(AIR[k][2] ? [] : AIR[k][1]).map(([x, y, z, c]) => `<i style="${at(x, y, z, z)}background:${c}"></i>`).join('')}</div>`,
     enter(k, prev, s) {
       if (!prev) return; const from = AIR[prev];
       const box = $('.air2', s); move(box, [{ backgroundColor: from[0] }, { backgroundColor: AIR[k][0] }], { duration: 900 });
       $$('.air2>i', s).forEach((el, i) => { const [x, y, z, c] = from[1][i], [X, Y, Z, C] = AIR[k][1][i]; move(el, [{ transform: `translate(${x - X + (z - Z) / 2}px,${y - Y + (z - Z) / 2}px) scale(${z / Z})`, background: c }, { transform: 'none', background: C }], { duration: 1100, easing: 'cubic-bezier(.3,.1,.1,1)' }); });
       $$('.ttl,.card,.fullc,.ban', s).forEach((el, i) => move(el, [{ opacity: 0, filter: 'blur(12px)', transform: 'translateY(18px)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }], { duration: 620, delay: 120 + i * 70 }));
     },
-    diff: ['Cool gradients only: green, lime and teal. They never stop moving.', 'The banner is one moving gradient behind Mom, with heavy type.', 'Colours flow from one screen into the next, and follow who is speaking.', 'Hold the voice note to raise the colour. Flick the Equal button to spin it.']
+    diff: ['One deep green and teal gradient, kept for the call. Home and Mom’s chat stay plain, so cards and messages stand out.', 'The same gradient, drifting very slowly, with Mom’s contact photo in a circle.', 'Everything moves slowly and quietly, so the words on the call come first.', 'Play the recording on Celebration, or drag through it. Hold the voice note to raise the colour.']
   };
 
   /* ---------- 3 · Soft cards: photos, white cards, soft depth ---------- */
@@ -165,17 +168,22 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     cancelAnimationFrame(box.raf); box.last = box.scrollTop;
     const step = () => { if (!box.isConnected) return; const max = box.scrollHeight - box.clientHeight; if (!box.reading && max - box.scrollTop > .5) box.scrollTop = reduce ? max : box.scrollTop + Math.max(1, (max - box.scrollTop) * .16); box.raf = requestAnimationFrame(step); }; step();
   }
+  window.EQ_FOLLOW = follow; // option 1 uses it too
+  document.addEventListener('click', e => { const b = e.target.closest('[data-latest]'); if (!b) return; const t = b.previousElementSibling; t.reading = false; t.removeAttribute('data-reading'); follow(t); });
+  // with a mouse, the conversation can be dragged like on a phone
+  let drag = null; document.addEventListener('pointerdown', e => { const b = e.pointerType === 'mouse' && e.target.closest('[data-talk]'); if (b) drag = { b, y: e.clientY, k: b.getBoundingClientRect().height / b.offsetHeight }; });
+  document.addEventListener('pointermove', e => { if (!drag) return; if (!e.buttons) { drag = null; return; } const d = (drag.y - e.clientY) / drag.k; if (Math.abs(d) < 1) return; if (d < 0 && drag.b.scrollTop > 0) drag.b.reading = true; drag.b.scrollTop += d; drag.y = e.clientY; }); document.addEventListener('pointerup', () => { drag = null; });
   document.addEventListener('scroll', e => { const b = e.target; if (!b.matches || !b.matches('[data-talk]')) return; const left = b.scrollHeight - b.clientHeight - b.scrollTop; if (left < 12) b.reading = false; else if (b.scrollTop < (b.last || 0) - 1) b.reading = true; b.last = b.scrollTop; b.toggleAttribute('data-reading', !!b.reading); }, true);
 
   function say(slot, i, live, later) {
     const tx = $('[data-tx]', slot), [w, t] = LINES[i], add = (n, html) => { const d = document.createElement('div'); d.className = `ln ${LINES[n][0]}`; d.innerHTML = `<p>${html}</p><small>${LINES[n][0] === 'mom' ? 'Mom' : 'Equal AI'}</small>`; tx.append(d); return $('p', d); };
-    if (!live || i === 0) { tx.innerHTML = ''; for (let n = 0; n < i; n++) add(n, LINES[n][1]); }
+    if (!live || i === 0) { tx.innerHTML = ''; tx.reading = false; tx.removeAttribute('data-reading'); for (let n = 0; n < i; n++) add(n, LINES[n][1]); }
     // Mom's words can't be known ahead, so they arrive as she says them
     const slow = live && w === 'mom', outs = [add(i, slow ? '' : live ? words(t) : t)];
-    slot.dataset.who = w; tx.scrollTop = 1e5; $$('eq-connect, eq-orbit, eq-dots, eq-bubbles, eq-glow', slot).forEach(el => el.setAttribute('who', w));
-    const talk = $('[data-talk]', slot); if (talk) outs.push(turn(talk, i, live, slow ? '' : live ? words(t) : t));
+    slot.dataset.who = w; if (!live) tx.scrollTop = 1e5; follow(tx); $$('eq-connect, eq-orbit, eq-dots, eq-bubbles, eq-glow', slot).forEach(el => el.setAttribute('who', w));
+    const talk = $('.talk', slot); if (talk) outs.push(turn(talk, i, live, slow ? '' : live ? words(t) : t));
     if (!slow) return t.length * 52;
-    let ms = 250; t.split(' ').forEach(x => { later(() => { outs.forEach(o => o.insertAdjacentHTML('beforeend', `<span class="w">${x}</span> `)); tx.scrollTop = 1e5; }, ms); ms += 130 + x.length * 45; }); return ms;
+    let ms = 250; t.split(' ').forEach(x => { later(() => { outs.forEach(o => o.insertAdjacentHTML('beforeend', `<span class="w">${x}</span> `)); }, ms); ms += 130 + x.length * 45; }); return ms;
   }
 
   /* ---------- touch ---------- */
@@ -205,7 +213,6 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     const b = e.target.closest('.slot button'); if (!b || !b.closest('.ap')) return; const d = b.dataset, scr = b.closest('.scr'), n = styleOf(b);
     if ('equal' in d) { if (n === '2' && !d.flick && !reduce) { const m = logo(b); m.v = 1400; settle(m); } if (n === '5') burst(scr, ...where(b, scr), '💚'); if (n === '6' || n === '7') EQ_SPLASH(scr, n === '6' ? 'solid' : 'grid'); }
     else if ('lang' in d) openTray(b);
-    else if ('latest' in d) { const t = $('[data-talk]', scr); t.reading = false; t.removeAttribute('data-reading'); follow(t); }
     else if ('trayx' in d) closeTray();
     else if (d.setlang) {
       const t = $('[data-langt]', scr), set = () => { t.textContent = d.setlang; }, card = $('.card', scr); closeTray();
@@ -214,7 +221,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     }
     else if ('heart' in d) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); move($('svg', b), [{ transform: 'scale(.4)' }, { transform: 'none' }], { duration: 620, easing: SPRING }); }
     else if ('honk' in d) { burst(scr, ...where(b, scr), '💚', 8); move(b.closest('.phone'), [0, -7, 7, -6, 5, -3, 2, 0].map((x, i) => ({ translate: `${x}px 0`, rotate: `${(i % 2 ? .7 : -.7) * (i && i < 7)}deg` })), { duration: 460, easing: 'linear' }); }
-    else if ('full' in d) { const on = b.closest('.slot').classList.toggle('full'); b.textContent = on ? 'Hide full transcript' : 'View full transcript'; const tx = $('[data-tx]', scr); tx.tabIndex = on ? 0 : -1; tx.scrollTop = 1e5; }
+    else if ('full' in d) { const on = b.closest('.slot').classList.toggle('full'); b.textContent = on ? 'Hide full transcript' : 'View full transcript'; const tx = $('[data-tx]', scr); if (!tx.reading) tx.scrollTop = 1e5; }
     else if (d.speed) { d.speed = { 1: 1.5, 1.5: 2, 2: 1 }[d.speed]; }
     else if (d.rate) {
       if (n === '5') burst(scr, ...where(b, scr), d.em);

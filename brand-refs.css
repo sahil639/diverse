@@ -27,7 +27,7 @@ eq-glow{pointer-events:none}eq-glow canvas{position:absolute;inset:0;width:100%;
 
 /* the conversation: one card for every turn */
 .s9 :is(.tx,.link){display:none}
-.talk{display:flex!important;flex-direction:column;gap:8px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;border-radius:32px;scrollbar-width:none}.talk::-webkit-scrollbar{display:none}.talk:focus-visible{outline-offset:-3px}
+.talk{overflow-anchor:none;display:flex!important;flex-direction:column;gap:8px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;border-radius:32px;scrollbar-width:none}.talk::-webkit-scrollbar{display:none}.talk:focus-visible{outline-offset:-3px}
 .tk{position:relative;flex:0 0 auto;overflow:hidden;padding:14px 20px 16px;border-radius:32px;background:#fff;color:#5A605D;transition:background .35s,color .35s}.tk.eq{background:#DDEBE3;color:#2F5B45}
 .tk>b{display:inline-block;font:600 13px/18px var(--font)}.tk>p{margin-top:2px;font:400 16px/22px var(--font)}.tk>:is(.pic,.tkm){display:none!important}
 .tk.now{flex-grow:1;min-height:168px;padding:16px 20px 20px;color:#2F3331}.tk.eq.now{background:#2A7650;color:#fff}

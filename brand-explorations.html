@@ -8,51 +8,51 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:"DM Sans";font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/brand/fonts/DMSans.woff2) format("woff2")}
-@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(assets/brand/fonts/SourceSerif4-Italic.woff2) format("woff2")}
-@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400;font-display:swap;src:url(assets/brand/fonts/SourceSerif4.woff2) format("woff2")}
-:root{--font:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:"Source Serif 4",Georgia,serif}
+:root{--font:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:"Newsreader",Georgia,serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#E8ECE6;color:#1A1A1A;font:400 15px/22px var(--font);-webkit-font-smoothing:antialiased}
+body{margin:0;background:#E8ECE6;color:#1A1A1A;font:400 14px/20px var(--font);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;text-align:inherit}
 h1,h2,h3,p{margin:0}a{color:#007F36}[hidden]{display:none!important}
 :focus-visible{outline:3px solid #007F36;outline-offset:3px}
 
 /* the page: one large phone, and the two sections beside it */
-.page{min-height:calc(100dvh - 86px);padding:32px;display:grid;grid-template-columns:auto minmax(0,503px);gap:88px;justify-content:center;align-items:center}
+.page{padding:52px 32px 28px;display:grid;grid-template-columns:auto minmax(0,440px);gap:72px;justify-content:center;align-items:center}
 .back.side{position:absolute;left:20px;top:20px;width:auto}
 .phones,.stage{grid-area:1/1}.side{grid-column:2;min-width:0}
-.sec+.sec{margin-top:36px;padding-top:36px;border-top:1.5px dotted #7C857E}
-.ths{display:flex;gap:12px}#mth{--t:var(--tm)}
-.th{position:relative;flex:none;width:calc(393px*var(--t));height:calc(852px*var(--t));border-radius:12px;background:#fff;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.sec+.sec{margin-top:24px;padding-top:24px;border-top:1px solid #CDD5CE}
+.ths{display:flex;gap:14px;margin:18px 0 4px;padding-left:3px}#mth{--t:var(--tm)}
+.th{position:relative;flex:none;width:calc(393px*var(--t));height:calc(852px*var(--t));border-radius:calc(56px*var(--t));background:#fff;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .th:hover{transform:translateY(-3px)}
-.th .mini{position:absolute;inset:0;overflow:hidden;border-radius:12px}
+.th .mini{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+/* the real iPhone, drawn over the screen: its body, side buttons and Dynamic Island. --z is the scale it is shown at */
+.fr,.th::after{content:"";position:absolute;z-index:3;left:calc(-21.200px*var(--z));top:calc(-18.400px*var(--z));width:calc(435.300px*var(--z));height:calc(888.800px*var(--z));background:url(assets/iphone-frame.webp) 0 0/100% 100% no-repeat;pointer-events:none}.fr{--z:var(--k)}.th{--z:var(--t)}
 .th .phone{transform:scale(var(--t));box-shadow:none;border-radius:0}
 .th iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
 .th.dk{background:#0E2A1C}
-.th>button{position:absolute;inset:0;border-radius:12px}
-.th>[aria-current]{box-shadow:0 0 0 3px #E8ECE6,0 0 0 5px #00A63E}
-h1,h2.t{margin:20px 0 14px;font:600 30px/38px var(--font);letter-spacing:-.6px}
-.pill{display:inline-flex;padding:3px;border-radius:26px;background:#fff}
-.pill button{min-width:116px;height:44px;padding:0 20px;border-radius:22px;text-align:center;color:#5A635D}
+.th>button{position:absolute;z-index:4;inset:calc(-15px*var(--t));border-radius:calc(70px*var(--t))}
+.th>[aria-current]{box-shadow:0 0 0 2px #E8ECE6,0 0 0 4px #00A63E}
+h1,h2.t{margin:0 0 10px;font:600 20px/26px var(--font);letter-spacing:-.3px}
+.pill{display:inline-flex;padding:3px;border-radius:21px;background:#fff}
+.pill button{min-width:88px;height:36px;padding:0 14px;border-radius:18px;font-size:14px;text-align:center;color:#5A635D}
 .pill button:hover{color:#1A1A1A}.pill [aria-pressed=true]{background:#8FDDA9;color:#0B1F14}
-.vars{display:flex;width:max-content;max-width:100%;margin-top:12px}.vars button{min-width:0;padding:0 16px;white-space:nowrap}
+.vars{display:flex;width:max-content;max-width:100%;margin-top:16px}.vars button{min-width:0;padding:0 13px;white-space:nowrap}
 .cap{display:none}
 .page:not(.all) .slot:not(.on){display:none}
-.fit,.stage{width:calc(393px*var(--k));height:calc(852px*var(--k))}
-.phone{position:relative;width:393px;height:852px;transform:scale(var(--k));transform-origin:0 0;border-radius:48px;overflow:hidden;box-shadow:0 0 0 10px #101311,0 30px 70px rgba(11,46,27,.22);user-select:none;-webkit-user-select:none}
+.fit,.stage{position:relative;width:calc(393px*var(--k));height:calc(852px*var(--k))}
+.phone{position:relative;width:393px;height:852px;transform:scale(var(--k));transform-origin:0 0;border-radius:48px;overflow:hidden;box-shadow:0 34px 60px rgba(11,46,27,.26);user-select:none;-webkit-user-select:none}
 .stage{position:relative}.stage iframe{position:absolute;border:0;transform:scale(var(--k));transform-origin:0 0}
 .stage .in-screen{left:calc(-10px*var(--k));top:calc(-10px*var(--k));width:413px;height:872px}
-.stage .alone{left:0;top:0;width:393px;height:852px;border-radius:48px;background:#0E2A1C;box-shadow:0 0 0 10px #101311,0 30px 70px rgba(11,46,27,.22)}
+.stage .alone{left:0;top:0;width:393px;height:852px;border-radius:48px;background:#0E2A1C;box-shadow:0 34px 60px rgba(11,46,27,.26)}
 .page:not(.all):not(.ap) .slot.on .in{animation:enter .42s cubic-bezier(.2,.8,.2,1)}
 @keyframes enter{from{opacity:0;transform:translateY(14px)}}
 
 /* what is different in this option */
-.diff{max-width:1080px;margin:0 auto;padding:12px 32px 72px}.diff h2{margin:0 0 22px;font:600 24px/32px var(--font);letter-spacing:-.4px}.diff ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.diff li{border-top:1.5px solid #B9C2BB;padding-top:14px}.diff b{display:block;margin-bottom:4px;font-weight:600}.diff p{color:#4A534D}
+.diff{max-width:960px;margin:0 auto;padding:8px 32px 40px;font-size:13px;line-height:19px}.diff h2{margin:0 0 12px;font:600 16px/22px var(--font);letter-spacing:-.2px}.diff ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.diff li{border-top:1px solid #C3CCC5;padding-top:10px}.diff b{display:block;margin-bottom:2px;font-weight:600}.diff p{color:#4A534D}
 @media (max-width:860px){.diff{padding:0 16px 48px}.diff ul{grid-template-columns:1fr;gap:18px}}.clean .diff{display:none}
 .s1{--cx-ring:#fff;--cx-a:#E4FFB0;--cx-b:#A6E86A;--cx-c:#4DB86A;--cx-dot:#0B2E1B;--cx-run:#00B140}
 
 /* clean mode, for the presentation */
-.clean .page{display:block;padding:0;min-height:0}.clean .cap{width:calc(393px*var(--k))}.clean .phones{display:flex;justify-content:center;gap:34px}.clean .phones .slot .cap{display:block!important;margin-bottom:18px;text-align:center}.clean .cap b{font-weight:500;color:#5C675F}.clean .phone{box-shadow:0 0 0 10px #101311}
+.clean .page{display:block;padding:0;min-height:0}.clean .cap{width:calc(393px*var(--k))}.clean .phones{display:flex;justify-content:center;gap:52px}.clean .phones .slot .cap{display:block!important;margin-bottom:18px;text-align:center}.clean .cap b{font-weight:500;color:#5C675F}.clean .phone{box-shadow:none}
 
 /* shared parts */
 .a{position:absolute;display:block}.f{display:flex;align-items:center}.c{justify-content:center;text-align:center}
@@ -72,12 +72,17 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* 1 · Morning sky */
 .s1 .phone{background:#FBFCFA;color:#2E3832}
 .s1{--mute:#667069;--card:0 6px 24px rgba(20,50,30,.07),0 1px 2px rgba(20,50,30,.05)}
-.s1 .se{font-family:var(--serif);font-weight:400}
+.s1 .se{font-family:var(--serif);font-weight:400;font-optical-sizing:auto;letter-spacing:-.018em}
 .s1 .m{color:var(--mute)}
 .s1 .cd{background:#fff;box-shadow:var(--card)}
 .s1 .rb{border-radius:50%;background:rgba(255,255,255,.88);box-shadow:var(--card);display:grid;place-items:center;width:44px;height:44px}
 .s1 .go{height:56px;border-radius:28px;background:linear-gradient(#1B5C39,#0B2E1B);color:#fff;font:600 17px/56px var(--font);text-align:center;box-shadow:inset 0 1px 1px rgba(255,255,255,.28),0 8px 18px rgba(11,46,27,.22)}
 .s1 .pl{border-radius:24px;background:#F2F5F1;color:var(--mute)}.s1 .pb{background:#fff;color:#2E3832;box-shadow:var(--card)}.s1 .wave .on{background:#1B5C39}
+.s1 .lng{gap:10px;padding:0 16px 0 10px;border-radius:20px;background:#E3F4E8;color:#1F4A33;font:500 15px/20px var(--font)}.s1 .lng>span{width:36px;height:36px;border-radius:50%;background:#fff;color:#007A2C}.s1 .lng b{margin-left:auto;font-weight:600}
+.s1 [mode=badge]{--cx-a:#2ACB64;--cx-b:#00B140;--cx-c:#009A38;--cx-dot:#fff}
+.s1 .tx{overflow-y:auto;overflow-anchor:none;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;display:flex;flex-direction:column;-webkit-mask:linear-gradient(transparent,#000 30px);mask:linear-gradient(transparent,#000 30px)}.s1 .tx::before{content:"";flex:0 0 26px}
+.s1 .l1{flex:none;margin-bottom:20px}.s1 .l1 b{display:block;font:500 13px/18px var(--font);color:var(--mute)}.s1 .l1 p{margin-top:3px;font:400 16px/23px var(--font);color:#55605A}.s1 .l1:last-child{margin-bottom:0}.s1 .l1:last-child b{color:#007A2C}.s1 .l1:last-child p{margin-top:5px;font:400 28px/35px var(--serif);letter-spacing:-.014em;color:inherit}
+.s1 .late{top:572px;background:#1B5C39}
 .s1 .gr{border-radius:50%;background:linear-gradient(#1CC659,#009A38);color:#fff;display:grid;place-items:center;box-shadow:var(--card)}
 .sky{position:absolute;left:0;right:0;top:0;overflow:hidden;background:#fff}
 .sky .air{position:absolute;border-radius:50%;filter:blur(23px)}
@@ -90,10 +95,12 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .conf{position:absolute;border-radius:50%;animation:bob 3.4s ease-in-out infinite}
 
 .hold.held{transform:scale(1.04)}
-@media (max-width:1180px){.page{padding-top:64px;gap:56px}}
-@media (max-width:860px){html,body{overflow-x:clip}.page{display:flex;flex-direction:column;gap:36px;padding:60px 16px 40px}.side{width:100%;max-width:503px}.ths{gap:8px}#ov button{padding:0 9px;font-size:13px}h1,h2.t{font-size:25px;line-height:32px}}
+@media (max-width:1000px){.page{gap:48px}}
+@media (max-width:860px){html,body{overflow-x:clip}.page{display:flex;flex-direction:column;gap:36px;padding:60px 16px 40px}.side{width:100%;max-width:503px}.ths{gap:12px}.pill button{height:44px;border-radius:22px}.pill{border-radius:25px}#ov button{padding:0 9px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.th,.bob,.cl,.conf,.w,.page .slot.on .in{animation:none!important}}
 </style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&amp;display=swap">
 <link rel="stylesheet" href="brand-apps.css">
 <link rel="stylesheet" href="brand-refs.css">
 <script src="connect.js"></script>
@@ -111,15 +118,15 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   <div class="stage" id="stage" hidden></div>
   <div class="side">
     <section class="sec" aria-labelledby="bt">
-      <div class="ths" id="bth"></div>
       <h1 id="bt"></h1>
       <div class="pill" id="bp" role="group" aria-label="Brand exploration options"></div>
+      <div class="ths" id="bth"></div>
       <div class="pill vars" id="ov" role="group" aria-label="Versions of the dots circling Mom" hidden></div>
     </section>
     <section class="sec" aria-labelledby="mt">
-      <div class="ths" id="mth"></div>
       <h2 class="t" id="mt"></h2>
       <div class="pill" id="mp" role="group" aria-label="How to show the animations"></div>
+      <div class="ths" id="mth"></div>
       <div class="pill vars" id="mv" role="group" aria-label="Celebration variations" hidden></div>
     </section>
   </div>
@@ -133,7 +140,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   /* ---------- icons and shared parts ---------- */
   const IC = {
     back: '<path d="M15 5l-7 7 7 7"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', down: '<path d="M6 9l6 6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', next: '<path d="M6 6l6 6-6 6M13 6l6 6-6 6"/>',
-    search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>', chat: '<path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/>',
+    globe: '<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c4.700 4.800 4.700 12.200 0 17M12 3.500c-4.700 4.800-4.700 12.200 0 17"/>', search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>', chat: '<path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/>',
     spk: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18.300 6.500a8 8 0 0 1 0 11"/>', edit: '<path d="M4.500 19.500l1-4L16 5l3 3L8.500 18.500z"/>', key: '<rect x="3" y="6" width="18" height="12" rx="2.500"/><path d="M7 10h.01M10.300 10h.01M13.700 10h.01M17 10h.01M8 14h8"/>',
     phone: '<path d="M8.500 4H5.500A1.500 1.500 0 0 0 4 5.600C4.500 13.500 10.500 19.500 18.400 20a1.500 1.500 0 0 0 1.600-1.500v-3l-4-1.500-1.700 2a11 11 0 0 1-5.300-5.300l2-1.700z"/>', play: '<path d="M7 4.500v15l12.500-7.500z"/>', pause: '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>', star: '<path stroke-width="1.500" d="M12 3.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L12 17.100 6.700 20l1.100-6L3.400 9.800l6-.8z"/>'
   };
@@ -160,39 +167,40 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   const S1 = {
     home: () => `<div class="a" style="${at(24, 70)}color:#00B140">${mark(28)}</div>
       <span class="a cd" style="${at(217, 60, 100, 44)}border-radius:22px;text-align:center;${ty(14, 44, 500)}">7 days left</span><span class="a rb" style="${at(325, 60)}">${ic('search')}</span>
-      <h2 class="a se" style="${at(24, 120)}${ty(32, 40)}">Chats</h2>
+      <h2 class="a se" style="${at(24, 120)}${ty(34, 42)}">Chats</h2>
       <div class="a cd" style="${at(24, 176, 345, 374)}border-radius:28px;overflow:hidden">${sky(214, cloud(18, 52, 104) + cloud(236, 32, 77), bot(97, 42, 152), cloud(196, 145, 108) + cloud(30, 155, 95), '#fff', 64)}
-        <h3 class="a se" style="${at(24, 188, 297)}${ty(25, 31)}text-align:center">Never miss a call<br>from your mom</h3><p class="a m" style="${at(24, 256, 297)}${ty(15, 21)}text-align:center">Introduce Equal assistant to her.</p>
+        <h3 class="a se" style="${at(24, 186, 297)}${ty(27, 33)}text-align:center">Never miss a call<br>from your mom</h3><p class="a m" style="${at(24, 256, 297)}${ty(15, 21)}text-align:center">Introduce Equal assistant to her.</p>
         <button class="a go press" type="button" data-to="pre" style="${at(24, 298, 297)}">Call Mom</button></div>
       <span class="a m" style="${at(24, 574)}${ty(14, 20, 500)}">Today</span>
       <div class="a f" style="${at(24, 604, 345, 48)}gap:12px"><span class="f c" style="width:48px;height:48px;border-radius:50%;background:#E6F6EB;color:#00B140">${mark(21)}</span><span style="flex:1"><span class="f" style="justify-content:space-between"><span style="${ty(16, 22, 500)}">Equal AI</span><span class="m" style="${ty(13, 18)}">12:55 PM</span></span><span class="f m" style="justify-content:space-between;${ty(14, 22)}">Hear how I handle your top 3 picks.<b style="width:20px;height:20px;border-radius:50%;background:#0B2E1B;color:#fff;text-align:center;${ty(12, 20, 600)}">3</b></span></span></div>
       <div class="a cd f" style="${at(70, 754, 178, 62)}border-radius:31px;padding:5px;${ty(12, 16, 500)}text-align:center"><span style="flex:1;height:52px;padding-top:7px;border-radius:26px;background:#EAF0EA"><span class="f c">${ic('chat')}</span>Chats</span><span class="m" style="flex:1;height:52px;padding-top:7px"><span class="f c">${pic(20)}</span>You</span></div><span class="a gr" style="${at(262, 754, 62, 62)}">${mark(24)}</span>${sb('#111')}`,
     pre: () => `${sky(340, cloud(8, 114, 117) + cloud(276, 85, 99), st.orb === 'now' ? cx(56, 100, 282) : `<eq-orbits class="a" v="${st.orb}" style="${at(0, 0, 393, 300)}"></eq-orbits>`, st.orb === 'now' ? cloud(-14, 235, 135) + cloud(268, 239, 135) : cloud(-40, 262, 120) + cloud(312, 264, 120), '#FBFCFA', st.orb === 'now' ? 114 : 50)}
       <button class="a rb press" type="button" data-to="home" aria-label="Close" style="${at(325, 60)}">${ic('x')}</button>
-      <h2 class="a se" style="${at(24, 330, 345)}${ty(27, 33)}text-align:center">Introduce Equal to Mom,<br>so she knows it’s me<br>when I pick up</h2>
-      <div class="a cd" style="${at(24, 446, 345, 256)}border-radius:24px;padding:18px"><div class="f m" style="justify-content:space-between;${ty(14, 20, 500)}">How I’ll greet her${ic('edit', 18)}</div><p style="margin:12px 0;${ty(15, 21)}">${GREET}</p>${player('0:10', '')}<div class="f" style="justify-content:space-between;margin-top:12px;height:44px">Language<span class="f m" style="gap:6px">English, Hindi${ic('down', 16)}</span></div></div>
+      <h2 class="a se" style="${at(16, 322, 361)}${ty(29, 36)}text-align:center">Introduce Equal to Mom,<br>so she knows it’s me<br>when I pick up</h2>
+      <div class="a cd" style="${at(24, 446, 345, 220)}border-radius:24px;padding:18px"><div class="f m" style="justify-content:space-between;${ty(14, 20, 500)}">How I’ll greet her${ic('edit', 18)}</div><p style="margin:10px 0 14px;${ty(15, 22)}">${GREET}</p>${player('0:10', '')}</div>
+      <div class="a f lng" style="${at(24, 678, 345, 56)}"><span class="f c">${ic('globe', 18)}</span>Language<b>English, Hindi</b>${ic('down', 16)}</div>
       <button class="a go press" type="button" data-to="call" style="${at(24, 756, 345)}">Call Mom</button>${sb('#111')}`,
     call: () => `${sky(300, cloud(10, 101, 108) + cloud(280, 79, 99) + cloud(250, 188, 117, .8), '', '', '#FBFCFA', 110)}
       <button class="a rb press" type="button" data-to="pre" aria-label="Back" style="${at(24, 60)}">${ic('back')}</button><button class="a rb press" type="button" data-spk aria-pressed="true" aria-label="Speaker" style="${at(325, 60)}">${ic('spk')}</button>
-      <div class="a" style="${at(0, 86, 393)}text-align:center"><span style="display:block;height:98px;position:relative">${cx(107, -7, 180, 'badge', 'still')}</span><h2 class="se" style="${ty(28, 36)}margin:-3px 0 4px">Mom</h2><p class="m f c" style="gap:8px;${ty(14, 20, 500)}"><i style="width:8px;height:8px;border-radius:50%;background:#00B140"></i><span data-status>On the call · <span data-time>00:19</span></span></p></div>
-      <div class="a" data-tx role="log" aria-label="Transcript" style="${at(24, 304, 345, 314)}overflow:hidden"></div>
+      <div class="a" style="${at(0, 86, 393)}text-align:center"><span style="display:block;height:98px;position:relative">${cx(107, -7, 180, 'badge', 'still')}</span><h2 class="se" style="${ty(29, 36)}margin:0 0 3px">Mom</h2><p class="m f c" style="gap:8px;${ty(14, 20, 500)}"><i style="width:8px;height:8px;border-radius:50%;background:#00B140"></i><span data-status>On the call · <span data-time>00:19</span></span></p></div>
+      <div class="a tx" data-tx data-talk role="log" aria-label="Transcript" tabindex="0" style="${at(24, 278, 345, 336)}"></div><button class="a late press f c" type="button" data-latest>Latest${ic('down', 16)}</button>
       <div class="a f" style="${at(24, 626)}gap:8px">${EXTRAS.map(e => `<button class="chip cd press" type="button" data-extra="${e[0]}">${e[2]}</button>`).join('')}</div>
       <div class="a f" style="${at(24, 686, 345, 56)}gap:10px"><span class="cd f c" style="width:56px;height:56px;border-radius:50%">${ic('key', 22)}</span><button class="hold press f c" type="button" data-hold style="flex:1;height:56px;border-radius:28px;background:#DDF5E4;color:#00602A;gap:8px;${ty(16, 22, 600)}">${ic('mic')}<span>Voice note to Equal</span></button></div>
       <button class="a go press" type="button" data-join style="${at(24, 756, 345)}">Join call</button>${sb('#111')}`,
     yay: () => `${sky(330, cloud(16, 110, 113) + cloud(276, 80, 104), bot(99, 78, 196) + [[70, 190, 9, '#BAFF29'], [318, 176, 8, '#00B140'], [88, 84, 6, '#00B140'], [300, 92, 11, '#BAFF29'], [334, 232, 7, '#5FD3C6'], [46, 140, 6, '#5FD3C6']].map(([x, y, z, c], i) => `<i class="conf" style="${at(x, y, z, z)}background:${c};animation-delay:${-i * .7}s"></i>`).join(''), cloud(222, 227, 135) + cloud(34, 234, 131), '#FBFCFA', 90)}
       <button class="a rb press" type="button" data-to="home" aria-label="Close" style="${at(325, 60)}">${ic('x')}</button>
-      <h2 class="a se" style="${at(24, 300, 345)}${ty(30, 37)}text-align:center">You introduced<br>me to Mom</h2><p class="a m" style="${at(24, 382, 345)}${ty(16, 22)}text-align:center">Next time she calls, she’ll know it’s me.</p>
+      <h2 class="a se" style="${at(24, 296, 345)}${ty(34, 40)}text-align:center">You introduced<br>me to Mom</h2><p class="a m" style="${at(24, 384, 345)}${ty(16, 22)}text-align:center">Next time she calls, she’ll know it’s me.</p>
       <div class="a cd" style="${at(24, 434, 345, 146)}border-radius:24px;padding:18px"><div class="f" style="gap:12px;margin:0 0 16px;${ty(16, 22)}">${pic(44)}<p>Mom said she’s proud of you and wants you to eat properly.</p></div>${player('1:10', '')}</div>
       <p class="a m" style="${at(24, 630, 345)}${ty(15, 20, 500)}text-align:center">How did the call with Mom go?</p><div class="a f faces" style="${at(45, 664)}gap:16px">${['😞', '🙁', '😐', '🙂', '😍'].map((e, i) => `<button class="face cd" type="button" data-rate="${i + 1}" aria-label="${i + 1} out of 5">${e}</button>`).join('')}</div>
       <button class="a go press" type="button" data-to="chat" style="${at(24, 756, 345)}">Next</button>${sb('#111')}`,
     chat: () => `<button class="a rb press" type="button" data-to="home" aria-label="Back to Home" style="${at(24, 60)}">${ic('back')}</button><button class="a rb press" type="button" data-to="pre" aria-label="Call Mom" style="${at(325, 60)}">${ic('phone', 19)}</button>
-      <div class="a" style="${at(87, 56, 220)}text-align:center"><span style="display:block;height:48px;position:relative">${cx(62, -3, 96, 'badge', 'still')}</span><h2 class="se" style="${ty(24, 30)}margin:4px 0">Mom</h2><span class="m" style="${ty(13, 18)}">+91 98201 44562</span></div>
+      <div class="a" style="${at(87, 56, 220)}text-align:center"><span style="display:block;height:48px;position:relative">${cx(62, -3, 96, 'badge', 'still')}</span><h2 class="se" style="${ty(25, 32)}margin:3px 0 2px">Mom</h2><span class="m" style="${ty(13, 18)}">+91 98201 44562</span></div>
       ${msg(87, 180, 282, '#E8F7EC', '#00702B', 'Equal AI', HELLO, '7:43 PM', 22, 500)}${msg(24, 332, 282, '#fff', '#0B6B75', 'Mom', 'Aww, my son! Tell him I’m proud of him. And to eat properly.', '7:44 PM', 22, 500)}
       <p class="a m" style="${at(24, 460, 345)}${ty(13, 18)}text-align:center">Call ended 7:44 PM · 1:10</p>
-      <div class="a cd" style="${at(24, 494, 345, 202)}border-radius:28px;overflow:hidden">${sky(150, cloud(236, 32, 90) + cloud(-10, 53, 81), '', '', '#fff', 90)}<div class="a" style="${at(20, 22, 305)}"><p style="color:#3F5547;${ty(14, 20, 500)}">Mom’s message for you</p><p class="se" style="font-style:italic;margin:14px 0;${ty(25, 32)}">“Tell him I’m proud of him. And to eat properly.”</p>${player('0:06', '')}</div></div>
+      <div class="a cd" style="${at(24, 494, 345, 202)}border-radius:28px;overflow:hidden">${sky(150, cloud(236, 32, 90) + cloud(-10, 53, 81), '', '', '#fff', 90)}<div class="a" style="${at(20, 22, 305)}"><p style="color:#3F5547;${ty(14, 20, 500)}">Mom’s message for you</p><p class="se" style="font-style:italic;margin:10px 0 13px;${ty(26, 34)}">“Tell him I’m proud of him. And to eat properly.”</p>${player('0:06', '')}</div></div>
       <div class="a f" style="${at(24, 762, 345, 52)}gap:10px"><span class="cd m" style="flex:1;border-radius:26px;padding-left:20px;${ty(16, 52)}">Type a message…</span><span class="gr" style="width:52px;height:52px">${ic('mic', 22)}</span></div>${sb('#111')}`
   };
-  function msg(x, y, w, bg, c, who, t, time, r, wt) { return `<div class="a cd" style="${at(x, y, w)}border-radius:${r}px;background:${bg};padding:12px 16px 11px"><b style="display:block;color:${c};${ty(13, 18, wt)}">${who}</b><p style="margin:4px 0;${ty(15, 21)}">${t}</p><span class="m" style="display:block;${ty(12, 16)}">${time}</span></div>`; }
+  function msg(x, y, w, bg, c, who, t, time, r, wt) { return `<div class="a cd" style="${at(x, y, w)}border-radius:${r}px;background:${bg};padding:12px 16px 11px"><b style="display:block;color:${c};${ty(13, 18, wt)}">${who}</b><p style="margin:4px 0;${ty(15, 22)}">${t}</p><span class="m" style="display:block;${ty(12, 16)}">${time}</span></div>`; }
 
   // brand options: add the next one here and it gets its own button
   const STYLES = { 1: { name: 'Morning sky', S: S1, diff: ['Serif headlines, soft skies and clouds, in green and mint.', 'The banner is a small sky, with Equal’s mascot floating in it.', 'Slow and quiet. Clouds drift, and words fade in as they are said.', 'Tap Mom and Equal on Pre-call: the dots race. Hold the voice note to tell Equal something.'] }, ...BRAND_APPS({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H, reduce }) };
@@ -224,7 +232,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
   function phones() { // the five screens of the chosen option, at full size
     stop(); $('#page').className = `page s${st.style}${st.style > 1 ? ' ap' : ''}${st.all ? ' all' : ''}`;
-    $('#phones').innerHTML = KEYS.map((k, i) => `<section class="slot" data-scr="${k}" aria-label="${NAMES[i]}"><div class="cap"><b>${i + 1} · ${NAMES[i]}</b></div><div class="fit"><div class="phone"><div class="in">${STYLES[st.style].S[k]()}</div></div></div></section>`).join('');
+    $('#phones').innerHTML = KEYS.map((k, i) => `<section class="slot" data-scr="${k}" aria-label="${NAMES[i]}"><div class="cap"><b>${i + 1} · ${NAMES[i]}</b></div><div class="fit"><div class="phone"><div class="in">${STYLES[st.style].S[k]()}</div></div><i class="fr"></i></div></section>`).join('');
     paint();
   }
   function brand() { // option block: its screens side by side, its name, the option buttons
@@ -242,7 +250,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   function stage() { // the large phone shows one animation
     stop(); st.sec = 'motion'; const m = MOTION[st.mo];
     $('#phones').hidden = true; $('#stage').hidden = false;
-    $('#stage').innerHTML = `<iframe class="${st.solo ? 'alone' : 'in-screen'}" src="${src(m)}" title="${m.name}"></iframe>`;
+    $('#stage').innerHTML = `<iframe class="${st.solo ? 'alone' : 'in-screen'}" src="${src(m)}" title="${m.name}"></iframe><i class="fr"></i>`;
     history.replaceState(null, '', `#${m.id}${m.vars && st.cel !== 'dots' ? '-' + st.cel : ''}${st.solo ? '-isolated' : ''}`); marks();
   }
   function marks() {
@@ -255,10 +263,10 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   const toPhone = () => { if (innerWidth <= 860) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); };
   function fit() {
     const w = document.documentElement.clientWidth, h = innerHeight, set = (n, v) => document.documentElement.style.setProperty(n, v.toFixed(4));
-    if (CLEAN) { st.k = Math.min((w - 4 * 34 - 96) / 1965, (h - 58) / 862); set('--k', st.k); return; }
-    st.k = Math.max(.55, w <= 860 ? Math.min(1, (w - 52) / 393) : Math.min(1, (h - (w <= 1180 ? 182 : 150)) / 852)); set('--k', st.k);
-    const tw = w <= 860 ? Math.min(76, (Math.min(503, w - 32) - 32) / 5) : Math.max(58, Math.min(84, h * .094)); set('--t', tw / 393);
-    set('--tm', (tw * 5 - (w <= 860 ? 8 : 12) * (MOTION.length - 5)) / MOTION.length / 393); // every animation fits in the same row
+    if (CLEAN) { st.k = Math.min((w - 4 * 52 - 96) / 1965, (h - 72) / 889); set('--k', st.k); return; }
+    st.k = w <= 860 ? Math.min(.78, (w - 72) / 393) : Math.max(.52, Math.min(.76, (h - 266) / 889)); set('--k', st.k); // the phone, the controls and the notes fit on one screen
+    const tw = w <= 860 ? Math.min(58, (w - 32 - 56) / 5) : Math.max(46, Math.min(62, h * .066)); set('--t', tw / 393);
+    set('--tm', Math.min(tw, (Math.min(440, w - 32) - (w <= 860 ? 12 : 14) * (MOTION.length - 1) - 6) / MOTION.length) / 393); // every animation fits in the same row
   }
   function show(k, first) {
     const prev = first || st.scr === k ? null : st.scr;
@@ -281,11 +289,11 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   function callAt(i, live) {
     if (STYLES[st.style].say) return STYLES[st.style].say(slot('call'), i, live, later);
     const s = slot('call'), [w, t] = LINES[i], tx = $('[data-tx]', s);
-    // Mom's words can't be known ahead, so they arrive as she says them
-    const body = live && w === 'mom' ? '' : live ? words(t) : t;
-    const p = LINES[i - 1], lab = l => l[0] === 'mom' ? 'Mom' : 'Equal AI';
-    tx.innerHTML = (p ? `<div class="m" style="margin-bottom:22px"><p style="${ty(13, 18, 500)}margin-bottom:4px">${lab(p)}</p><p style="${ty(16, 23)}">${p[1]}</p></div>` : '') + `<p style="${ty(13, 18, 500)}margin-bottom:6px;color:#007A2C">${lab(LINES[i])}</p><p class="se" data-now style="${ty(i === 2 ? 25 : 28, i === 2 ? 31 : 35)}">${body}</p>`;
-    if (live && w === 'mom') { const el = $('[data-now]', s); let at = 250; t.split(' ').forEach(x => { later(() => el.insertAdjacentHTML('beforeend', `<span class="w">${x}</span> `), at); at += 130 + x.length * 45; }); return at; }
+    // every line stays in the list, so the whole call can be read by scrolling up. Mom's words can't be known ahead, so they arrive as she says them
+    const slow = live && w === 'mom', add = (n, html) => { const d = document.createElement('div'); d.className = 'l1'; d.innerHTML = `<b>${LINES[n][0] === 'mom' ? 'Mom' : 'Equal AI'}</b><p>${html}</p>`; tx.append(d); return d.lastChild; };
+    if (!live || i === 0) { tx.innerHTML = ''; tx.reading = false; tx.removeAttribute('data-reading'); for (let n = 0; n < i; n++) add(n, LINES[n][1]); }
+    const el = add(i, slow ? '' : live ? words(t) : t); if (!live) tx.scrollTop = 1e5; EQ_FOLLOW(tx);
+    if (slow) { let at = 250; t.split(' ').forEach(x => { later(() => el.insertAdjacentHTML('beforeend', `<span class="w">${x}</span> `), at); at += 130 + x.length * 45; }); return at; }
     return t.length * 52;
   }
   function runCall() {

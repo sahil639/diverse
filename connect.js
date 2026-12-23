@@ -6,8 +6,8 @@
 (() => {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg', W = 232, H = 136, RB = 26, DOT = 4.4737;
-  const MOM = { x: 164, y: 68, r: 66 }, EQ = { x: 48, y: 68, r: 46 }, MI = { x: 166.5, y: 66, r: 58 }, EI = { x: 49.5, y: 66, r: 38 };
-  const SLOTS = [[41.13, 61.47], [50.1, 61.47], [59.03, 61.47], [41.13, 70.4], [50.1, 70.4], [59.03, 70.4]], ORDER = [0, 3, 1, 4, 2, 5];
+  const MOM = { x: 164, y: 68, r: 66 }, EQ = { x: 48, y: 68, r: 46 }, MI = { x: 164, y: 68, r: 58 }, EI = { x: 48, y: 68, r: 38 };
+  const SLOTS = [-1, 1].flatMap(v => [-1, 0, 1].map(h => [EI.x + h * 2 * DOT, EI.y + v * DOT])), ORDER = [0, 3, 1, 4, 2, 5];
   const S = { stagger: 85, pop: 560, travel: 3900, ret: 680, hold: 1100, morph: 950, bounce: 1.6, stretch: .28, dsize: .7, jelly: .04 }, LEAD = 120;
   const TOTAL = LEAD + 5 * S.stagger + S.pop + S.travel + S.ret + S.hold;
   const lerp = (a, b, t) => a + (b - a) * t, c01 = v => Math.max(0, Math.min(1, v)), smooth = t => t * t * (3 - 2 * t), rad = d => d * Math.PI / 180;
@@ -92,7 +92,7 @@
     loop(t) { const s = give(t); this.p.eq.setAttribute('r', (EI.r * s).toFixed(2)); for (let k = 0; k < 6; k++) { const d = dot(k, t), el = this.p.dots[ORDER[k]]; this.put(el, d.x, d.y, d.rot, d.sx, d.sy); this.tint(el, d.c); } }
     badge(m) {
       const q = (1 - m) * (1 - m), ang = lerp(Math.PI, Math.PI / 4, m), rd = 63.6 + (MOM.x - EQ.x - 63.6) * q, r = 22 + (EQ.r - 22) * q, L = { x: MOM.x + Math.cos(ang) * rd, y: MOM.y + Math.sin(ang) * rd };
-      const I = { x: L.x + (EI.x - EQ.x) * (1 - m), y: L.y + (EI.y - EQ.y) * (1 - m), r: r - 8 }, k = I.r / EI.r * lerp(1, 2.05, smooth(m)), p = this.p;
+      const I = { x: L.x + (EI.x - EQ.x) * (1 - m), y: L.y + (EI.y - EQ.y) * (1 - m), r: r - 8 }, k = I.r / EI.r * lerp(1, 1.3, smooth(m)), p = this.p;
       p.root.setAttribute('transform', `translate(${((W / 2 - MI.x) * m).toFixed(2)} 0)`); p.blob.setAttribute('d', blob(MOM, MOM.r, L, r, lerp(26, 4, smooth(m))));
       p.eq.setAttribute('cx', I.x.toFixed(2)); p.eq.setAttribute('cy', I.y.toFixed(2)); p.eq.setAttribute('r', I.r.toFixed(2));
       SLOTS.forEach(([x, y], i) => { this.put(p.dots[i], I.x + (x - EI.x) * k, I.y + (y - EI.y) * k, 0, k, k); this.tint(p.dots[i], 0); });
@@ -102,7 +102,7 @@
       const mom = Math.max(0, this.mix), eq = Math.max(0, -this.mix), on = Math.max(mom, eq), dt = Math.min(.07, (t - (this.vt || t)) / 1000); this.vt = t;
       this.am = (this.am || 0) + dt * (.32 + .72 * mom); this.ae = (this.ae || 2) + dt * (.32 + .72 * eq);
       p.eq.setAttribute('r', (EI.r + 2 * l * eq).toFixed(2)); const b = 1 + eq * .3 * level(t * 1.100);
-      SLOTS.forEach(([x, y], i) => { this.put(p.dots[i], EI.x + (x - 50.08) * b, EI.y + (y - 65.935) * b, 0, b, b); this.tint(p.dots[i], 0); }); // the logo grows as one, its dots stay together
+      SLOTS.forEach(([x, y], i) => { this.put(p.dots[i], EI.x + (x - EI.x) * b, EI.y + (y - EI.y) * b, 0, b, b); this.tint(p.dots[i], 0); }); // the logo grows as one, its dots stay together
       const [cv, glow] = this.cvs, w = this.clientWidth; if (!w) return; const k = Math.min(4, w / W * 2), cw = Math.round((W + 2 * PAD) * k), ch = Math.round((H + 2 * PAD) * k); if (cv.width !== cw) [cv, glow].forEach(c => { c.width = cw; c.height = ch; });
       const c = cv.getContext('2d'), side = this.side || (this.side = document.createElement('canvas')), sc = side.getContext('2d'); if (side.width !== cw) { side.width = cw; side.height = ch; }
       const shape = new Path2D(blob(MOM, MOM.r + 1 + 9 * l * mom, EQ, EQ.r + 1 + 9 * l * eq, 26 + 16 * l * on)), ready = x => { x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, cw, ch); x.setTransform(k, 0, 0, k, PAD * k, PAD * k); };
