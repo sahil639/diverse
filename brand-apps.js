@@ -28,17 +28,17 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
       <button class="a cta press" type="button" data-to="call" style="${at(20, 754, 353, 56)}">Call Mom</button>`,
     call: t => `<button class="a tb press" type="button" data-to="pre" aria-label="Back" style="${at(10, 54, 44, 44)}">${ic('back', 24)}</button><button class="a tb press" type="button" data-to="home" aria-label="Close" style="${at(339, 54, 44, 44)}">${ic('x', 24)}</button>
       ${t.orbit ? t.orbit.call : `<div class="a who" style="${at(142, 126, 98, 98)}">${t.halo || ''}</div>${cx(93, 119, 196, 'badge', (t.cx || '') + ' still')}`}
-      <p class="a mu" data-status style="${at(0, 242, 393)}${ty(17, 22)}text-align:center">On call with Mom · <span data-time>00:19</span></p>
+      <p class="a mu" data-status style="${at(0, 242, 393)}${ty(17, 22)}text-align:center">On call with Mom${t.sep || ' · '}<span data-time>00:19</span></p>
       <button class="a spk press f c" type="button" data-spk aria-pressed="true" style="${at(139, 278, 115, 34)}gap:7px;${ty(13, 18, 600)}">${ic('spk', 16)}<span data-spkt>Speaker on</span></button>
-      ${t.blocks || ''}<div class="a tx" data-tx data-talk role="log" aria-label="Transcript" tabindex="0"></div><button class="a late press f c" type="button" data-latest>Latest${ic('down', 16)}</button><button class="a link" type="button" data-full>View full transcript</button>
+      ${t.blocks || ''}<div class="a tx" data-tx data-talk role="log" aria-label="Transcript" tabindex="0"></div><button class="a late press f c" type="button" data-latest>Latest${ic('down', 16)}</button>
       <div class="a f exs" style="${at(20, 626)}gap:8px">${EXTRAS.map(e => `<button class="chip press" type="button" data-extra="${e[0]}" data-em="${e[1]}">${e[2]}</button>`).join('')}</div>
       ${t.dock || ''}<span class="a f c kb" style="${at(16, 682, 52, 52)}">${ic('key', 24)}</span><button class="a hold press f c" type="button" data-hold style="${at(80, 682, 297, 52)}gap:12px;${ty(17, 22)}">${ic('mic')}<span>Voice note to Equal</span></button>
       <button class="a cta press" type="button" data-join style="${at(20, 754, 353, 56)}">Join call</button>${t.rise || ''}`,
     yay: t => `<button class="a tb press" type="button" data-to="call" aria-label="Back" style="${at(10, 54, 44, 44)}">${ic('back', 24)}</button><span class="a f prog" style="${at(60, 74, 273)}gap:6px"><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i></span><button class="a tb press" type="button" data-to="home" aria-label="Close" style="${at(339, 54, 44, 44)}">${ic('x', 24)}</button>
-      <h2 class="a ttl" style="${at(20, 122, 353)}${ty(20, 25, 600)}">You introduced me to Mom. Next time she calls, she’ll know it’s me.</h2>
-      <p class="a card said" style="${at(20, 208, 353, 76)}padding:16px;${ty(17, 22)}">Mom said she’s proud of you and wants you to eat properly.</p>
-      ${t.full || audio('1:10', at(20, 300, 353, 101) + 'position:absolute', 'The full call').replace('pl au', 'pl au fullc')}
-      <div class="a art" style="${at(20, 417, 353, 204)}">${t.art}</div>
+      <h2 class="a ttl" style="${t.open ? at(20, 130, 353) + ty(29, 35, 600) : at(20, 122, 353) + ty(20, 25, 600)}">You introduced me to Mom. Next time she calls, she’ll know it’s me.</h2>
+      <p class="a card said" style="${at(20, t.open ? 270 : 208, 353, 76)}padding:16px;${ty(17, 22)}">Mom said she’s proud of you and wants you to eat properly.</p>
+      ${t.full || audio('1:10', (t.open ? at(20, 362, 353, 142) : at(20, 300, 353, 101)) + 'position:absolute', 'The full call').replace('pl au', 'pl au fullc')}
+      ${t.art ? `<div class="a art" style="${at(20, 417, 353, 204)}">${t.art}</div>` : ''}
       <p class="a mu" data-ratet style="${at(20, t.slider ? 618 : 635, 353)}${ty(16, 21)}text-align:center">How did the call with Mom go?</p>${t.slider ? `<eq-rate style="${at(20, 670, 353, 58)}"></eq-rate>` : `<div class="faces">${RATE.map((e, i) => `<button class="a face press" type="button" data-rate="${i + 1}" data-em="${e}" aria-label="${i + 1} out of 5" style="${at(33 + 68 * i, 672, 56, 56)}"><span>${e}</span></button>`).join('')}</div>`}
       <button class="a cta press" type="button" data-to="chat" style="${at(20, 754, 353, 56)}">Next</button>`,
     chat: t => `<button class="a fb press" type="button" data-to="home" aria-label="Back to Home" style="${at(16, 62, 44, 44)}">${ic('back', 24)}</button><div class="a fb tp" style="${at(116, 58, 161, 52)}">${cx(-9, 8, 64, 'badge', 'flat still')}<b class="a" style="${at(47, 7)}${ty(15, 20, 600)}">Mom</b><span class="a mu" style="${at(47, 27)}${ty(13, 18)}white-space:nowrap">+91 98201 44562</span></div><button class="a fb press" type="button" data-to="pre" aria-label="Call Mom" style="${at(333, 62, 44, 44)}">${ic('phone', 22)}</button>
@@ -139,20 +139,21 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   };
 
   /* ---------- 6 and 7: the same dots (dots.js), drawn in two ways ---------- */
-  const dots = (mode, skin, x, y, w, h) => `<eq-dots mode="${mode}" skin="${skin}" style="${at(x, y, w, h)}"></eq-dots>`;
-  const orbit6 = skin => ({ pre: dots('ring', skin, 0, 0, 393, 290), call: dots('wave', skin, 0, 0, 393, 240) });
+  const dots = (mode, skin, x, y, w, h, o = '') => `<eq-dots mode="${mode}" skin="${skin}" ${o} style="${at(x, y, w, h)}"></eq-dots>`;
+  // while the voice note button is held, the logo becomes a face in place of the transcript
+  const hear = skin => `<div class="a hear" aria-hidden="true">${dots('smile', skin, 20, 30, 353, 204)}</div>`;
   // the full call: n columns, each a multiple of one dot. Tap or drag to move through it
-  const full6 = (n, u, max) => `<div class="pl au fullc" data-secs="1:10" data-rest="0:00" data-pre="0" data-keep style="${at(20, 300, 353, 101)}position:absolute"><button class="pb press" type="button" data-play aria-label="Play, 1:10">${ic('play')}</button><span class="tr"><b>The full call</b><span class="wave" data-seek role="slider" tabindex="0" aria-label="Position in the call" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0">${Array.from({ length: n }, (_, i) => { const s = i / n * 60, e = Math.abs(Math.sin(s * .21 + .5) * .75 + Math.sin(s * .083 + 1.900) * .45) * (.55 + .45 * Math.abs(Math.sin(i * 2.390))); return `<i style="height:${u * (1 + 2 * Math.round(Math.min(1, e) * (max - 1) / 2))}px"></i>`; }).join('')}</span><span class="ts"><span class="pt">0:00</span><span>1:10</span></span></span></div>`;
+  const full6 = (n, u, max) => `<div class="pl au fullc" data-secs="1:10" data-rest="0:00" data-pre="0" data-keep style="${at(20, 362, 353, 142)}position:absolute"><button class="pb press" type="button" data-play aria-label="Play, 1:10">${ic('play')}</button><span class="tr"><b>The full call</b><span class="wave" data-seek role="slider" tabindex="0" aria-label="Position in the call" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0">${Array.from({ length: n }, (_, i) => { const s = i / n * 60, e = Math.abs(Math.sin(s * .21 + .5) * .75 + Math.sin(s * .083 + 1.900) * .45) * (.55 + .45 * Math.abs(Math.sin(i * 2.390))); return `<i style="height:${u * (1 + 2 * Math.round(Math.min(1, e) * (max - 1) / 2))}px"></i>`; }).join('')}</span><span class="ts"><span class="pt">0:00</span><span>1:10</span></span></span></div>`;
   const morning = {
     name: 'Morning dots', bg: k => `<div class="sky6"></div>${k === 'chat' ? dots('tex', 'solid', 0, 0, 393, 852) : ''}`,
-    ban: `${dots('home', 'solid', 0, 0, 361, 200)}${text(160, 20, 25, 700)}`,
-    orbit: orbit6('solid'), slider: true, full: full6(30, 5, 7), art: dots('smile', 'solid', 0, 0, 353, 204),
+    ban: `${text(180, 20, 25, 700)}<span class="a ph6" style="${at(219, 40, 120, 120)}">${pic(120)}</span>`,
+    orbit: { pre: `<eq-orbit light green style="${at(0, 0, 393, 290)}" x="196.500" y="166" r="56" rings="17" top="34" bottom="280"></eq-orbit>`, call: dots('wave', 'solid', 0, 0, 393, 240) }, slider: true, full: full6(30, 5, 7), art: '', open: true, rise: hear('solid'),
     enter(k, prev, s) { if (!prev) { if (k === 'home') EQ_SPLASH($('.scr', s), 'solid'); return; } $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: i * 55 })); }
   };
   const night = {
-    name: 'Night signal', cx: 'flat', bg: k => k === 'chat' ? dots('tex', 'grid', 0, 0, 393, 852) : '',
+    name: 'Night signal', cx: 'flat', bg: () => '',
     ban: `${dots('home', 'grid', 0, 0, 361, 200)}${text(150, 20, 25, 500)}`,
-    orbit: orbit6('grid'), full: full6(52, 5, 7), art: dots('smile', 'grid', 0, 0, 353, 204),
+    orbit: { pre: dots('ring', 'grid', 0, 0, 393, 290, 'pace=".45"'), call: dots('wave', 'grid', 0, 0, 393, 240) }, full: full6(52, 5, 7), art: '', open: true, rise: hear('grid'),
     enter(k, prev, s) { if (!prev) { if (k === 'home') EQ_SPLASH($('.scr', s), 'grid'); return; } $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: i * 60, easing: 'linear' })); }
   };
 
@@ -186,7 +187,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     if (!live || i === 0) { tx.innerHTML = ''; tx.reading = false; tx.removeAttribute('data-reading'); for (let n = 0; n < i; n++) add(n, LINES[n][1]); }
     // Mom's words can't be known ahead, so they arrive as she says them
     const slow = live && w === 'mom', outs = [add(i, slow ? '' : live ? words(t) : t)];
-    slot.dataset.who = w; if (!live) tx.scrollTop = 1e5; follow(tx); $$('eq-connect, eq-orbit, eq-dots, eq-bubbles, eq-glow', slot).forEach(el => el.setAttribute('who', w));
+    slot.dataset.who = w; if (!live) tx.scrollTop = 1e5; follow(tx); $$('eq-connect, eq-orbit, eq-dots, eq-bubbles, eq-dial', slot).forEach(el => el.setAttribute('who', w));
     const talk = $('.talk', slot); if (talk) outs.push(turn(talk, i, live, slow ? '' : live ? words(t) : t));
     if (!slow) return t.length * 52;
     let ms = 250; t.split(' ').forEach(x => { later(() => { outs.forEach(o => o.insertAdjacentHTML('beforeend', `<span class="w">${x}</span> `)); }, ms); ms += 130 + x.length * 45; }); return ms;
@@ -227,7 +228,6 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     }
     else if ('heart' in d) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); move($('svg', b), [{ transform: 'scale(.4)' }, { transform: 'none' }], { duration: 620, easing: SPRING }); }
     else if ('honk' in d) { burst(scr, ...where(b, scr), '💚', 8); move(b.closest('.phone'), [0, -7, 7, -6, 5, -3, 2, 0].map((x, i) => ({ translate: `${x}px 0`, rotate: `${(i % 2 ? .7 : -.7) * (i && i < 7)}deg` })), { duration: 460, easing: 'linear' }); }
-    else if ('full' in d) { const on = b.closest('.slot').classList.toggle('full'); b.textContent = on ? 'Hide full transcript' : 'View full transcript'; const tx = $('[data-tx]', scr); if (!tx.reading) tx.scrollTop = 1e5; }
     else if (d.speed) { d.speed = { 1: 1.5, 1.5: 2, 2: 1 }[d.speed]; }
     else if (d.rate) {
       if (n === '5') burst(scr, ...where(b, scr), d.em);
@@ -237,8 +237,8 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     else if ('pop' in d) ['📞', '💙', '💚'].forEach((x, i) => burst(scr, 90 + i * 107, 510, x, 5));
   });
 
-  const DARK = { 2: ['pre', 'call', 'yay'], 3: [], 4: [], 40: ['home', 'pre', 'call', 'yay', 'chat'], 5: [], 6: [], 7: ['home', 'pre', 'call', 'yay', 'chat'], 8: [], 9: [], 10: ['pre'] };
-  const REFS = BRAND_REFS({ $, $$, at, ty, ic, mark, pic, photo, audio, move, SPRING, GREET, HELLO, EXTRAS, RATE });
+  const DARK = { 2: ['pre', 'call', 'yay'], 3: [], 4: [], 40: ['home', 'pre', 'call', 'yay', 'chat'], 5: [], 6: [], 7: ['home', 'pre', 'call', 'yay', 'chat'], 8: [], 9: [], 10: ['pre'], 11: [], 12: [] };
+  const REFS = BRAND_REFS({ $, $$, at, ty, ic, mark, pic, photo, audio, move, SPRING, GREET, HELLO, EXTRAS, RATE, momCard });
   const build = (n, t) => ({ name: t.name, say, enter: t.enter, S: Object.fromEntries(Object.entries({ ...CONTENT, ...t.own }).map(([k, f]) => [k, () => `<div class="scr k-${k}${DARK[n].includes(k) ? ' dkk' : ''}">${t.bg(k)}${f(t)}${sb('currentColor')}</div>`])) });
   // archived 23 Dec: option 3, Soft cards, and option 5, Bold blocks. To bring one back, add  3: build(3, air),  or  5: build(5, honk),  below. Also option 4 in the dark, Night glow: add  40: build(40, feel).  The other options keep their numbers
   return { 2: build(2, arc), 4: build(4, day), 6: build(6, morning), 7: build(7, night), ...Object.fromEntries(Object.entries(REFS).map(([n, t]) => [n, build(n, t)])) };

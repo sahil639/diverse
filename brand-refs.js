@@ -1,6 +1,7 @@
-/* Brand options 8–10, each built from one reference: glass bubbles (Wabi), big flat cards edge to edge (Doco),
-   lavender with a glowing shape. The contents are always the app's own; only layout, style and motion change.
-   Two parts move here: <eq-bubbles> (things in circles you can push) and <eq-glow> (a stack of light that follows the voice). */
+/* Brand options 8–10, each built from one reference: bubbles (Wabi), big flat cards edge to edge (Doco),
+   deep green with soft light. Option 11 is white and grey with painted places (Cesta); its paintings are in assets/scenes.
+   Option 12 is a warm glow turned green, with a dial of fine lines (<eq-dial>) and numbers in Doto. The contents are always the app's own; only layout, style and motion change.
+   <eq-bubbles> moves here: things in circles you can push. */
 (() => {
   'use strict';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, live = new Set(), TAU = Math.PI * 2;
@@ -8,9 +9,7 @@
   const level = t => c01(.5 + .3 * Math.sin(t * 9.700) + .22 * Math.sin(t * 15.300 + 1.300) + .16 * Math.sin(t * 4.300));
   const SETS = {}; window.EQ_SETS = SETS;
 
-  /* mode  stream  bubbles rise from the Equal orb, around the contact
-           voice   small bubbles leave the contact as they speak, and come in when Equal speaks
-           pile    they fall, stack up, and can be thrown. A rating drops in its own bubble
+  /* mode  voice   small bubbles leave the contact as they speak, and come in when Equal speaks
            float   they rest in place, and can be pushed around */
   class Bubbles extends HTMLElement {
     connectedCallback() {
@@ -22,22 +21,12 @@
     frame(dt) {
       if (!this.clientWidth) { this.t = 0; return; } if (this.calm) { const key = `${this.getAttribute('who')}${this.rate}`; if (this.done === key) return; this.done = key; this.t = 6; } else this.t += dt; this[this.mode](dt, this.t);
     }
-    stream(dt, t) {
-      const n = this.b.length, L = 15; for (const b of this.b) {
-        const q = t / L + b.i / n + .5, u = q % 1, turn = Math.floor(q), k = turn * 31 + b.i, side = (rnd(k) * 2 - 1), grow = soft(u / .4); b.pop += dt; if (b.turn !== turn) { b.turn = turn; b.pop = 9; }
-        b.x = 196.500 + side * (24 + 190 * Math.pow(u, .85)) + Math.sin(t * .7 + k) * 7; b.y = 236 - 290 * Math.pow(u, 1.080) + Math.cos(t * .9 + k) * 4; const gone = c01(b.pop / .25); this.put(b, (.16 + .84 * grow) * (b.pop < 1 ? 1 + gone * .35 : 1), soft(u / .06) * (b.pop < 9 ? 1 - gone : 1)); if (b.pop >= 9) b.pop = 9; else b.pop = Math.min(b.pop, 8);
-      }
-    }
     voice(dt, t) {
       const mom = this.getAttribute('who') === 'mom', held = !this.mini && this.closest('.scr').querySelector('.held'), l = this.calm ? .6 : level(t), ph = this.parentNode.querySelector('.voice-ph'); this.out = (this.out ?? (mom ? 1 : 0)) + ((mom && !held ? 1 : 0) - (this.out ?? 0)) * Math.min(1, dt * 3);
       this.ph = (this.ph || 0) + dt * (mom && !held ? .24 : -.24); if (ph) ph.style.transform = `scale(${(1 + .05 * l * this.out).toFixed(3)})`; this.classList.toggle('by-mom', mom && !held);
       for (const b of this.b) { const u = ((this.ph + (this.calm ? .3 : 0) + b.i / this.b.length) % 1 + 1) % 1, a = (b.i * 137.500 + 20) * Math.PI / 180, R = 40 + 104 * u; b.x = 196.500 + Math.cos(a) * R * 1.250; b.y = 160 + Math.sin(a) * R * .62 + Math.sin(t * 1.300 + b.i) * 3; this.put(b, (.55 + .6 * l) * (1.100 - .5 * u), soft(u / .16) * soft((1 - u) / .35)); }
     }
     float(dt, t) { this.move(dt, 0, b => { b.vx += ((b.hx + Math.sin(t * .6 + b.i * 2) * 5 - b.x) * 22 - b.vx * 2.600) * dt; b.vy += ((b.hy + Math.cos(t * .5 + b.i * 1.700) * 6 - b.y) * 22 - b.vy * 2.600) * dt; }); }
-    pile(dt) {
-      const on = this.closest('.scr').querySelector('[data-rate][aria-pressed=true]'), rate = on ? +on.dataset.rate : 0; if (rate !== this.rate) { this.rate = rate; if (this.x) { this.x.el.remove(); this.b = this.b.filter(b => b !== this.x); this.x = null; } if (rate) { this.x = this.add([`<em>${on.dataset.em || on.textContent}</em>`, 34, 40 + rate * 46, -60], this.b.length); this.b.push(this.x); } this.fresh = false; }
-      if (this.calm) { if (!this.fresh) { for (let i = 0; i < 260; i++) this.move(.016, 1500); this.fresh = true; } return; } this.move(dt, 1500);
-    }
     move(dt, g, pull) {
       const w = this.clientWidth, h = this.clientHeight, steps = Math.min(4, Math.max(1, Math.ceil(dt / .009))), d = Math.min(.06, dt) / steps;
       for (let s = 0; s < steps; s++) {
@@ -52,26 +41,19 @@
   customElements.define('eq-bubbles', Bubbles);
   const find = el => { for (const o of live) for (const b of o.b || []) if (b.el === el) return [o, b]; };
   let grab = null; const point = (o, e) => { const r = o.getBoundingClientRect(), k = r.width / o.clientWidth || 1; return [(e.clientX - r.left) / k, (e.clientY - r.top) / k]; };
-  document.addEventListener('pointerdown', e => { const el = e.target.closest('eq-bubbles>span'), f = el && find(el); if (!f || f[0].calm) return; const [o, b] = f; if (o.mode === 'stream') { if (b.pop >= 9) b.pop = 0; return; } if (o.mode === 'voice') return; const [x, y] = point(o, e); grab = o; o.grab = { b, x, y }; });
+  document.addEventListener('pointerdown', e => { const el = e.target.closest('eq-bubbles>span'), f = el && find(el); if (!f || f[0].calm) return; const [o, b] = f; if (o.mode === 'voice') return; const [x, y] = point(o, e); grab = o; o.grab = { b, x, y }; });
   document.addEventListener('pointermove', e => { if (grab) [grab.grab.x, grab.grab.y] = point(grab, e); }); ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => { if (grab) { grab.grab = null; grab = null; } }));
 
-  /* a stack of light: rings that join into one body. It follows who is speaking */
-  class Glow extends HTMLElement {
-    connectedCallback() { this.mode = this.getAttribute('mode'); this.mini = !!this.closest('.mini'); this.calm = this.mini || reduce; this.t = this.calm ? 4 : 0; this.w = 0; this.amp = .6; this.mix = 0; this.ph = 1; this.innerHTML = '<canvas class="gs"></canvas><canvas class="gc"></canvas>'; this.cv = [...this.children]; this.setAttribute('aria-hidden', 'true'); live.add(this); }
-    disconnectedCallback() { live.delete(this); }
-    frame(dt) {
-      const w = this.clientWidth, h = this.clientHeight, who = this.getAttribute('who'), held = !this.mini && this.mode === 'voice' && this.closest('.scr').querySelector('.held'); if (!w) return; if (this.calm && this.key === who && this.w === w) return; this.key = who; const D = this.mini ? .5 : 1; if (w !== this.w) { this.w = w; this.cv.forEach((c, i) => { c.width = w * D * (i ? 2 : 1); c.height = h * D * (i ? 2 : 1); }); }
-      if (!this.calm) this.t += dt; const t = this.t, talk = this.mode === 'voice', k = this.calm ? 1 : Math.min(1, dt * 4), goal = held ? 1 : talk ? .35 + .65 * level(t) : .6 + .2 * Math.sin(t * .9); this.amp += (goal - this.amp) * (this.calm ? 1 : Math.min(1, dt * 10)); this.mix += ((who === 'mom' && !held ? 1 : 0) - this.mix) * k; this.ph += dt * (talk ? (who === 'mom' && !held ? 3.200 : -3.200) : .9);
-      const half = u => { const rise = this.mode === 'rise', body = rise ? -.34 + 1.340 * Math.pow(u, .55) : .98 * Math.pow(1 - Math.pow(Math.abs(2 * u - 1), 1.700), .8) - .1, d = rise ? u : Math.abs(u - .5) * 1.500, s = Math.sin(d * (rise ? 30 : 23) - this.ph), rip = (s > 0 ? Math.pow(s, .7) : -Math.pow(-s, 1.400)) * (rise ? .34 * (1 - .45 * u) : .3); return Math.max(0, body * (talk ? .5 + .55 * this.amp : .92) + rip * (.45 + .75 * this.amp)) * w / 2 * .84; };
-      const mixc = (a, b) => { const f = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), A = f(a), B = f(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * this.mix))})`; };
-      this.cv.forEach((cv, n) => {
-        const c = cv.getContext('2d'), q = D * (n ? 2 : 1); c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, w, h); const g = c.createLinearGradient(0, 0, w, 0), core = mixc('#D9FFE9', '#E4F4FF'), in1 = mixc('#4BE3B0', '#5CC8FF'), in2 = mixc('#3FA9F5', '#4F7BFF'), edge = '#6A3FE8';
-        [[0, edge], [.14, edge], [.27, in2], [.4, in1], [.5, core], [.6, in1], [.73, in2], [.86, edge], [1, edge]].forEach(([o, x]) => g.addColorStop(o, x)); c.fillStyle = g; c.beginPath(); const N = Math.round(h / 3); for (let i = 0; i <= N; i++) c.lineTo(w / 2 - half(i / N), i / N * h); for (let i = N; i >= 0; i--) c.lineTo(w / 2 + half(i / N), i / N * h); c.closePath(); c.fill();
-      });
-    }
-  }
-  customElements.define('eq-glow', Glow);
   let last = performance.now(); requestAnimationFrame(function tick(now) { const dt = Math.max(0, Math.min(.1, (now - last) / 1000)); last = now; live.forEach(o => o.frame(dt)); requestAnimationFrame(tick); });
+
+  // the cards on Home: swipe, or drag with a mouse. The dots follow
+  let car = null, moved = false; const near = c => Math.round(c.scrollLeft / 353);
+  document.addEventListener('scroll', e => { const c = e.target; if (!c.matches || !c.matches('[data-car]')) return; const at = c.scrollLeft > c.scrollWidth - c.clientWidth - 4 ? 2 : near(c); c.nextElementSibling.querySelectorAll('i').forEach((d, i) => d.classList.toggle('on', i === at)); }, true);
+  document.addEventListener('pointerdown', e => { moved = false; const c = e.pointerType === 'mouse' && e.target.closest('.slot [data-car]'); if (c) car = { c, x: e.clientX, from: c.scrollLeft, k: c.getBoundingClientRect().width / c.offsetWidth }; });
+  document.addEventListener('pointermove', e => { if (!car) return; const d = (car.x - e.clientX) / car.k; if (Math.abs(d) > 6) moved = true; if (moved) { car.c.style.scrollSnapType = 'none'; car.c.scrollLeft = car.from + d; } });
+  const letGo = () => { if (!car) return; const { c, from } = car, d = c.scrollLeft - from; car = null; if (!moved) return; const to = Math.max(0, Math.min(2, Math.round(from / 353) + (Math.abs(d) > 50 ? Math.sign(d) : 0))); c.scrollTo({ left: to * 353, behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => { c.style.scrollSnapType = ''; }, 500); };
+  document.addEventListener('pointerup', letGo); document.addEventListener('pointercancel', letGo);
+  document.addEventListener('click', e => { if (moved && e.target.closest('[data-car]')) { e.stopPropagation(); e.preventDefault(); } moved = false; }, true);
 
   // the slide button: tap it, or slide the circle across
   let sl = null, block = false;
@@ -82,9 +64,32 @@
   document.addEventListener('pointerup', end); document.addEventListener('pointercancel', () => { if (sl) { knob(0); sl = null; } });
   document.addEventListener('click', e => { if (block && e.target.closest('.slide')) { e.stopPropagation(); e.preventDefault(); block = false; } }, true);
 
-  window.BRAND_REFS = ({ $, $$, at, ty, ic, mark, pic, photo, audio, move, SPRING, GREET, HELLO, EXTRAS, RATE }) => {
-    const img = (n, bg = '') => `<img src="${n === 'mom' ? 'assets/brand/mom.webp' : `assets/people/${n}.jpg`}" class="${n === 'mom' ? 'm' : ''}" alt="" draggable="false" style="${bg}">`, go = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>', chev = (z, x = '') => go.replace('class="i"', `class="i" style="width:${z}px;height:${z}px;${x}"`), arrow = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-    const icon = (n, bg) => `<u style="background:${bg}">${ic(n)}</u>`, logo = bg => `<u style="background:${bg}">${mark(1)}</u>`, tint = (a, b, c) => `<u style="background:radial-gradient(circle at 30% 25%,${a},transparent 60%),radial-gradient(circle at 75% 70%,${b},transparent 60%),${c}"></u>`;
+  /* <eq-dial>: 72 fine lines around the contact. mode ring: two short rings, then a pause, like a phone.
+     call: the lines follow the voice, white for Equal and pale lime for Mom. still: at rest, with a slow light going round */
+  class Dial extends HTMLElement {
+    connectedCallback() {
+      if (this.c) return; this.c = document.createElement('canvas'); this.c.setAttribute('aria-hidden', 'true'); this.replaceChildren(this.c);
+      const w = this.w = parseFloat(this.style.width); this.c.width = this.c.height = w * 3; this.x = this.c.getContext('2d'); this.x.scale(3, 3); this.t = 0; this.l = 0; this.m = 0;
+      this.quiet = !!this.closest('.mini') || reduce; this.draw(this.quiet ? .9 : 0);
+      if (this.quiet) return; let last = performance.now(); const go = now => { if (!this.isConnected) return; const dt = Math.min(.05, (now - last) / 1000); last = now; if (this.offsetParent) { this.t += dt; this.draw(this.t); } requestAnimationFrame(go); }; requestAnimationFrame(go);
+    }
+    draw(t) {
+      const { x, w } = this, mode = this.getAttribute('mode'), R = w / 2, mom = this.getAttribute('who') === 'mom', p = t % 4;
+      const want = mode === 'ring' ? (p < .55 || (p > .8 && p < 1.35) ? 1 : 0) : mode === 'call' ? .35 + .65 * Math.abs(Math.sin(t * 2.3) * Math.sin(t * 5.1 + 1)) : 0;
+      this.l += (want - this.l) * .14; this.m += ((mom ? 1 : 0) - this.m) * .08; x.clearRect(0, 0, w, w); x.lineWidth = 1.8; x.lineCap = 'round';
+      for (let i = 0; i < 72; i++) {
+        const a = i / 72 * 2 * Math.PI - Math.PI / 2, side = Math.abs(((i + 36) % 72) - 36) / 36, sweep = Math.pow(.5 + .5 * Math.cos(a - t * (mode === 'ring' ? 1.5 : .9)), 1.6);
+        const v = this.l * (mode === 'call' ? .25 + .75 * Math.abs(Math.sin(side * 9 - t * 4.2) * Math.sin(side * 4 + t * 2.7)) : .75 + .25 * Math.sin(i * 1.7 + t * 22)), out = R - 15 + v * 13, inn = R - 27 - v * (mode === 'call' ? 4 : 0);
+        x.strokeStyle = `rgba(255,255,${Math.round(255 - 110 * this.m)},${(.38 + .62 * Math.max(sweep, this.l * .9)).toFixed(3)})`;
+        x.beginPath(); x.moveTo(R + Math.cos(a) * inn, R + Math.sin(a) * inn); x.lineTo(R + Math.cos(a) * out, R + Math.sin(a) * out); x.stroke();
+      }
+    }
+  }
+  customElements.define('eq-dial', Dial);
+
+  window.BRAND_REFS = ({ $, $$, at, ty, ic, mark, pic, photo, audio, move, SPRING, GREET, HELLO, EXTRAS, RATE, momCard }) => {
+    const img = (n, bg) => n === 'mom' ? '<img src="assets/brand/mom.webp" class="m" alt="" draggable="false">' : `<u style="background:${bg}"><img src="assets/people/${n}.webp" class="p" alt="" draggable="false"></u>`, go = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>', chev = (z, x = '') => go.replace('class="i"', `class="i" style="width:${z}px;height:${z}px;${x}"`), arrow = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    const flat = (bg, h = '') => `<u style="background:${bg}">${h}</u>`;
     // parts of the real app, placed by each option
     const P = {
       logo: (x, y) => `<div class="a logo f" style="${at(x, y)}gap:6px;${ty(25, 28, 500)}">${mark(26)}equal ai</div>`,
@@ -104,50 +109,87 @@
       rate: (qy, y) => `<p class="a mu" data-ratet style="${at(20, qy, 353)}${ty(16, 21)}text-align:center">How did the call with Mom go?</p><div class="faces">${RATE.map((e, i) => `<button class="a face press" type="button" data-rate="${i + 1}" data-em="${e}" aria-label="${i + 1} out of 5" style="${at(33 + 68 * i, y, 56, 56)}"><span>${e}</span></button>`).join('')}</div>`,
       TITLE: 'Introduce Equal to Mom, so she knows it’s me when I pick up', DONE: 'You introduced me to Mom. Next time she calls, she’ll know it’s me.', SAID: 'Mom said she’s proud of you and wants you to eat properly.'
     };
-    const bubbles = (mode, set, x, y, w, h, o = '') => `<eq-bubbles class="a" mode="${mode}" set="${set}" ${o} style="${at(x, y, w, h)}"></eq-bubbles>`, sphere = (html, x, y, r, c = '') => `<span class="a gb ${c}" style="${at(x - r, y - r)}font-size:${2 * r}px">${html}</span>`, tag = (x, y, w) => `<span class="a f gtag" style="${at(x, y, w, 34)}">${pic(24)}Mom</span>`;
+    const bubbles = (mode, set, x, y, w, h, o = '') => `<eq-bubbles class="a" mode="${mode}" set="${set}" ${o} style="${at(x, y, w, h)}"></eq-bubbles>`, sphere = (html, x, y, r, c = '') => `<span class="a gb ${c}" style="${at(x - r, y - r)}font-size:${2 * r}px">${html}</span>`;
 
-    /* ---------- 8 · Glass bubbles ---------- */
-    const S = [img('loved-1'), icon('phone', 'linear-gradient(#6FB6FF,#2A63E8)'), tint('#B9F6E4', '#8FA4FF', '#5CC2F2'), img('friend-1'), logo('linear-gradient(#5CE08C,#00903A)'), img('loved-2'), tint('#E3D6FF', '#7FE0E8', '#8D8BF5'), icon('chat', 'linear-gradient(#59D9C9,#0B7F92)'), img('friend-2'), tint('#C9FFD6', '#4FC3F7', '#42B88A'), icon('mic', 'linear-gradient(#8B8CFF,#3E33B8)')];
-    SETS.stream8 = S.concat(S.slice(1, 7)).map((h, i) => [h, 15 + 23 * rnd(i * 3 + 2)]);
+    /* ---------- 8 · Flat bubbles ---------- */
     SETS.voice8 = Array.from({ length: 14 }, (_, i) => ['<u class="v"></u>', 7 + 9 * rnd(i + 5)]);
-    SETS.pile8 = [[img('mom'), 47, 180, 40], [S[4], 37, 80, 20], [`<u style="background:linear-gradient(#7CC8FF,#3E6DF0)">${'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 20.300C5.500 15.900 3 12.700 3 9.200 3 6.500 5 4.500 7.500 4.500c1.800 0 3.500 1 4.500 2.800 1-1.800 2.700-2.800 4.500-2.800C19 4.500 21 6.500 21 9.200c0 3.500-2.500 6.700-9 11.100z"/></svg>'}</u>`, 31, 270, 10], [S[1], 29, 310, -60], [S[6], 25, 130, -70], [S[7], 27, 40, -80], [S[2], 20, 230, -90], [S[9], 17, 150, -120]];
     const glass = {
-      name: 'Glass bubbles', cx: 'flat', bg: () => '',
+      name: 'Flat bubbles', cx: 'flat', bg: () => '', message: momCard(16, 561, 361),
       own: {
-        home: () => `${P.logo(20, 70)}${P.trial(261, 64, 116, 38)}<div class="a ban" style="${at(12, 122, 369, 226)}">${P.head(0, 118, 168, [25, 30, 600], 22, 20)}${P.call(22, 166, 124, 44)}${sphere(S[2], 341, 34, 15)}${sphere(S[6], 192, 190, 11)}${sphere(img('mom'), 270, 104, 76)}${tag(227, 164, 86)}</div>${P.pager(364)}${P.search(12, 386, 305, 54)}${P.more(327, 386, 54, 54)}${P.row(4, 452, 385, 72, `<span class="a gb" style="${at(12, 14)}font-size:44px">${S[4]}</span>`)}${P.tab(12, 750, 288, 68)}${P.equal(312, 750, 68)}`
+        home: () => `${P.logo(20, 70)}${P.trial(261, 64, 116, 38)}<div class="a ban" style="${at(12, 122, 369, 226)}">${P.head(0, 102, 160, [21, 26, 600], 22, 28)}${P.call(22, 158, 124, 44)}${sphere(flat('#8CCBF2'), 341, 34, 15)}${sphere(flat('#A9B6F7'), 192, 196, 11)}${sphere(img('mom'), 270, 113, 78)}</div>${P.pager(364)}${P.search(12, 386, 305, 54)}${P.more(327, 386, 54, 54)}${P.row(4, 452, 385, 72, `<span class="a gb" style="${at(12, 14)}font-size:44px">${flat('#19A152', mark(1))}</span>`)}${P.tab(12, 750, 288, 68)}${P.equal(312, 750, 68)}`
       },
-      orbit: { pre: `${bubbles('stream', 'stream8', 0, 0, 393, 290)}${sphere(img('mom'), 196.500, 138, 58, 'top')}${sphere(logo('radial-gradient(circle at 50% 20%,#fff,#DDF8E8 55%,#9FE8C4)'), 196.500, 236, 34, 'top eqo')}`, call: `${bubbles('voice', 'voice8', 0, 0, 393, 250)}${sphere(img('mom'), 196.500, 160, 56, 'voice-ph')}` },
-      art: bubbles('pile', 'pile8', 0, 0, 353, 204),
-      enter(k, prev, s) { if (!prev) return; $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 640, delay: 40 + i * 50, easing: SPRING })); $$('.gb.top', s).forEach((el, i) => move(el, [{ scale: 0 }, { scale: 1 }], { duration: 800, delay: 120 + i * 140, easing: SPRING })); }
+      orbit: { pre: `<eq-connect class="a" mode="loop" flat style="${at(70, 118, 253, 148.3)}"></eq-connect>`, call: `${bubbles('voice', 'voice8', 0, 0, 393, 250)}${sphere(img('mom'), 196.500, 160, 56, 'voice-ph')}` },
+      art: '', open: true,
+      enter(k, prev, s) { if (!prev) return; $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 640, delay: 40 + i * 50, easing: SPRING })); }
     };
 
     /* ---------- 9 · Big cards ---------- */
     const smile = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M8.500 8v2M15.500 8v2M6.500 14c2.600 4.300 8.400 4.300 11 0"/></svg>', heart = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.300C5.500 15.900 3 12.700 3 9.200 3 6.500 5 4.500 7.500 4.500c1.800 0 3.500 1 4.500 2.800 1-1.800 2.700-2.800 4.500-2.800C19 4.500 21 6.500 21 9.200c0 3.500-2.500 6.700-9 11.100z"/></svg>', f = h => `<u>${h}</u>`;
-    SETS.flat9 = [[img('mom'), 54, 142, 72], [f(smile), 43, 246, 50], [f(ic('phone')), 36, 336, 34], [f(heart), 36, 36, 96], [f(mark(1)), 43, 82, 170], [f(ic('chat')), 40, 184, 172], [f(ic('mic')), 36, 270, 134], [f(ic('spk')), 40, 350, 122]];
+    // Home has one card for each group of people: [who, line, button, its width, circles]
+    const WHO = [
+      ['mom', 'your mom', 'to her', 'Call Mom', 128, [[f(heart), 30, 28, 82], [f(smile), 32, 96, 46], [img('mom'), 50, 178, 64], [f(ic('phone')), 30, 262, 40], [f(mark(1)), 32, 312, 90]]],
+      ['friends', 'your friends', 'to them', 'Select contact to call', 214, [[img('friend-a', '#BFE3D0'), 42, 56, 68], [img('friend-b', '#C9E4F0'), 50, 152, 60], [img('friend-c', '#D5E8B4'), 42, 248, 68], [f(ic('chat')), 26, 316, 34], [f(smile), 24, 332, 96]]],
+      ['loved', 'your loved ones', 'to them', 'Select contact to call', 214, [[img('loved-a', '#C9E4F0'), 42, 98, 68], [img('loved-b', '#D5E8B4'), 50, 194, 60], [img('loved-c', '#BFE3D0'), 42, 290, 68], [f(heart), 26, 30, 34], [f(ic('phone')), 24, 16, 96]]]
+    ];
+    WHO.forEach(w => { SETS['nine-' + w[0]] = w[5]; });
+    const card9 = ([k, who, to, btn, w]) => `<div class="ban"><h2 class="a" style="${at(20, 20, 300)}${ty(29, 33, 700)}">Never miss a call from ${who}</h2><p class="a" style="${at(20, 92, 300)}">Introduce Equal assistant ${to}.</p>${P.call(20, 124, w, 44).replace('Call Mom', btn)}${bubbles('float', 'nine-' + k, 0, 178, 345, 126, 'flat')}</div>`;
     SETS.flat9b = [[f(smile), 40, 70, 50], [img('mom'), 46, 164, 62], [f(heart), 33, 252, 44], [f(mark(1)), 38, 330, 66], [f(ic('phone')), 30, 8, 100]];
     const cards = {
-      name: 'Big cards', bg: () => '',
+      name: 'Big cards', bg: () => '', message: momCard(16, 561, 361), dock: '<i class="a dock9"></i>',
       own: {
-        home: () => `${P.logo(20, 72)}${P.trial(249, 62, 136, 48)}<div class="a ban" style="${at(8, 124, 377, 398)}">${P.head(0, 104, 310, [33, 37, 700], 20, 22)}${P.call(20, 140, 128, 44)}${bubbles('float', 'flat9', 0, 190, 377, 208, 'flat')}${P.pager(0).replace('left:181px;top:0px', 'left:auto;right:22px;top:30px')}</div>${P.search(8, 530, 313, 60)}${P.more(329, 530, 56, 60)}${P.row(8, 598, 377, 76)}${P.tab(57, 750, 196, 68)}${P.equal(267, 750, 68)}`,
-        pre: () => `${P.x('home', 'fb')}<h2 class="a ttl" style="${at(20, 62, 300)}${ty(29, 33, 700)}">${P.TITLE}</h2><div class="a card" style="${at(8, 218, 377, 520)}"><span class="a chipx" style="${at(16, 16, 148, 40)}">How I’ll greet her</span>${photo(237, 16, 124, 124)}<span class="a f mu" style="left:20px;top:78px;gap:14px">${ic('edit', 20)}${ic('mic', 20)}</span><p class="a" style="${at(20, 166, 337)}${ty(24, 33)}letter-spacing:-.5px">${GREET}</p>${audio('0:10', `${at(12, 372, 353, 76)}position:absolute`)}${P.lang(12, 456, 353)}</div><button class="a cta press" type="button" data-to="call" style="${at(8, 746, 377, 68)}">Call Mom</button>`,
+        home: () => `${P.logo(20, 72)}${P.trial(249, 62, 136, 48)}<div class="a car9" data-car role="group" aria-label="Cards: Mom, friends, loved ones. Swipe to see the next" tabindex="0" style="${at(0, 124, 393, 304)}">${WHO.map(card9).join('')}</div>${P.pager(440).replace('<i>', '<i class="on">')}${P.search(8, 460, 313, 60)}${P.more(329, 460, 56, 60)}${P.row(8, 528, 377, 76)}${P.tab(57, 750, 196, 68)}${P.equal(267, 750, 68)}`,
+        pre: () => `${P.x('home', 'fb')}<h2 class="a ttl" style="${at(20, 62, 300)}${ty(29, 33, 700)}">${P.TITLE}</h2><div class="a card" style="${at(8, 218, 377, 520)}"><span class="a photo" style="${at(16, 16, 96, 96)}"><img src="assets/brand/mom.webp" alt="Mom"></span><b class="a" style="${at(128, 34)}${ty(24, 30, 700)}letter-spacing:-.5px">Mom</b><span class="a mu" style="${at(128, 66)}${ty(16, 22)}">+91 98201 44562</span><p class="a" style="${at(20, 128, 337)}${ty(24, 33)}letter-spacing:-.5px">${GREET}</p><span class="a f mu" style="right:22px;top:336px;gap:16px">${ic('edit', 20)}${ic('mic', 20)}</span>${audio('0:10', `${at(12, 372, 353, 76)}position:absolute`)}${P.lang(12, 456, 353)}</div><button class="a cta press" type="button" data-to="call" style="${at(8, 746, 377, 68)}">Call Mom</button>`,
         yay: () => `${P.back('call', 'fb')}${P.prog}${P.x('home', 'fb')}<div class="a ban" style="${at(8, 114, 377, 326)}"><h2 class="a" style="${at(20, 20, 330)}${ty(25, 30, 700)}">${P.DONE}</h2><p class="a" style="${at(20, 122, 330)}${ty(16, 22)}">${P.SAID}</p>${bubbles('float', 'flat9b', 0, 188, 377, 138, 'flat')}</div>${audio('1:10', `${at(8, 448, 377, 104)}position:absolute`, 'The full call').replace('pl au', 'pl au fullc')}<div class="a card" style="${at(8, 560, 377, 178)}"></div><p class="a mu" style="${at(20, 578, 353)}${ty(16, 21)}text-align:center">How did the call with Mom go?</p><eq-rate style="${at(24, 638, 345, 58)}"></eq-rate><button class="a cta press" type="button" data-to="chat" style="${at(8, 746, 377, 68)}">Next</button>`
       },
       orbit: { pre: '', call: `<span class="a sq9" style="${at(140.5, 112, 112, 112)}"><i></i><i></i><i></i></span>${photo(140.5, 112, 112, 112)}` }, blocks: `<div class="a talk" data-talk role="log" aria-label="Conversation" tabindex="0" style="${at(8, 320, 377, 298)}"></div><button class="a late press f c" type="button" data-latest style="${at(144.5, 574, 104, 36)}">Latest${ic('down', 16)}</button>`, art: '',
       enter(k, prev, s) { if (prev) $$('.ban,.card,.fullc,.srch,.row,.bub', s).forEach((el, i) => move(el, [{ transform: 'translateY(60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, delay: i * 60, easing: 'cubic-bezier(.2,.9,.2,1)' })); }
     };
 
-    /* ---------- 10 · Lavender light ---------- */
-    const glow = (mode, x, y, w, h) => `<eq-glow class="a g-${mode}" mode="${mode}" style="${at(x, y, w, h)}"></eq-glow>`;
+    /* ---------- 10 · Green light ---------- */
     const lav = {
-      name: 'Lavender light', cx: 'flat', bg: k => k === 'pre' ? `<div class="deep"></div>${glow('rise', 0, 226, 393, 600)}` : '',
+      name: 'Green light', cx: 'flat', bg: k => k === 'pre' ? '<div class="deep"></div>' : '',
       own: {
         home: () => `<span class="a f c lorb" style="${at(16, 60, 52, 52)}">${mark(24)}</span><b class="a" style="${at(80, 71)}${ty(23, 30, 600)}letter-spacing:-.5px">equal ai</b>${P.trial(253, 64, 124, 44)}<div class="a ban" style="${at(16, 130, 361, 204)}"><span class="a b10" aria-hidden="true" style="inset:0"><i></i><i></i><i></i><i></i></span>${P.head(0, 86, 190, [25, 30, 600], 22, 18)}${P.call(22, 142, 140, 46, chev(15))}<span class="a halo10" style="${at(228, 44, 116, 116)}">${pic(116)}</span></div>${P.pager(348)}${P.search(16, 374, 299, 54)}${P.more(323, 374, 54, 54)}${P.row(16, 440, 361, 80)}<div class="a dock" style="${at(16, 744, 361, 76)}"></div>${P.tab(20, 748, 270, 68)}${P.equal(309, 752, 60)}`,
         pre: () => `${P.x()}<h2 class="a ttl" style="${at(20, 108, 353)}${ty(32, 37, 600)}">${P.TITLE}</h2><span class="a halo10" style="${at(144.5, 292, 104, 104)}">${pic(104)}</span><div class="a card" style="${at(16, 440, 361, 288)}"><b class="a" style="${at(18, 14)}${ty(14, 18, 600)}">How I’ll greet her</b><span class="a f mu" style="right:18px;top:14px;gap:12px">${ic('edit', 18)}${ic('mic', 18)}</span><p class="a" style="${at(18, 44, 325)}${ty(16, 23)}">${GREET}</p>${audio('0:10', `${at(12, 148, 337, 72)}position:absolute`)}${P.lang(12, 230, 337)}</div><button class="a cta slide" type="button" data-to="call" style="${at(16, 744, 361, 64)}"><i>${arrow}</i>Call Mom</button>`
       },
-      orbit: { pre: '', call: `${glow('voice', 26, 98, 341, 150)}<span class="a halo10" style="${at(152.5, 129, 88, 88)}">${pic(88)}</span>` },
-      art: `${glow('still', 40, 4, 273, 196)}<span class="a mk10" style="${at(131.5, 71)}">${mark(90)}</span>`,
-      enter(k, prev, s) { if (!prev) return; $$('.ttl,.card,.fullc,.ban,.bub,.row', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(14px)', filter: 'blur(8px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 560, delay: 40 + i * 60 })); $$('eq-glow', s).forEach(el => move(el, [{ opacity: 0, transform: 'translateY(80px) scaleY(.6)' }, { opacity: 1, transform: 'none' }], { duration: 1100 })); }
+      orbit: { pre: '', call: `<eq-orbit mode="call" light green style="${at(0, 0, 393, 250)}" x="196.500" y="154" r="46" rings="17" top="34" bottom="240"></eq-orbit>` },
+      art: '', open: true,
+      enter(k, prev, s) { if (!prev) return; $$('.ttl,.card,.fullc,.ban,.bub,.row', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(14px)', filter: 'blur(8px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 560, delay: 40 + i * 60 })); }
     };
-    return { 8: glass, 9: cards, 10: lav };
+
+    /* ---------- 11 · Painted places ---------- */
+    const scene = (n, x, y, w) => `<img class="a pt11" src="assets/scenes/${n}.webp" alt="" draggable="false" style="${at(x, y, w)}">`;
+    const paint = {
+      name: 'Painted places', bg: () => '', message: momCard(16, 561, 361),
+      own: {
+        home: () => `${P.logo(20, 66)}${P.trial(265, 64, 112, 36)}<div class="a ban" style="${at(12, 116, 369, 392)}">${scene('house', 0, -14, 369)}<span class="a ph11" style="${at(146.5, 190, 76, 76)}">${pic(76)}</span><h2 class="a" style="${at(12, 276, 345)}${ty(22, 28, 600)}">Never miss a call from your mom</h2><p class="a" style="${at(12, 305, 345)}${ty(16, 22)}">Introduce Equal assistant to her.</p>${P.call(119.500, 336, 130, 44)}</div>${P.pager(520)}${P.search(12, 540, 309, 52)}${P.more(329, 540, 52, 52)}${P.row(12, 604, 369, 72)}<div class="a nav11" style="${at(0, 740, 393, 112)}"></div>${P.tab(36, 748, 220, 64)}${P.equal(286, 750, 60)}`,
+        pre: () => `${P.x()}<h2 class="a ttl" style="${at(20, 62, 300)}${ty(26, 32, 600)}">${P.TITLE}</h2>
+          <div class="a trip" style="${at(12, 178, 369, 192)}" role="img" aria-label="Equal connects to Mom"><i class="l11">${scene('city', -26, -58, 262)}</i><i class="r11">${scene('house', 150, -26, 262)}</i><s></s><span class="a f c eq11" style="${at(22, 28, 56, 56)}">${mark(24)}</span><span class="a ph11" style="${at(291, 28, 56, 56)}">${pic(56)}</span><span class="a f c go11" style="${at(163.500, 35, 42, 42)}">${ic('phone', 18)}</span><b class="a" style="${at(22, 142)}${ty(25, 32, 600)}">Equal</b><b class="a" style="left:auto;right:22px;top:142px;${ty(25, 32, 600)}">Mom</b></div>
+          <div class="a card" style="${at(12, 380, 369, 326)}"><b class="a mu" style="${at(18, 16)}${ty(14, 20, 500)}">How I’ll greet her</b><span class="a f mu" style="right:18px;top:16px;gap:14px">${ic('edit', 18)}${ic('mic', 18)}</span><p class="a" style="${at(18, 46, 333)}${ty(18, 26)}">${GREET}</p>${audio('0:10', `${at(12, 178, 345, 76)}position:absolute`)}${P.lang(12, 266, 345)}</div>
+          <button class="a cta press" type="button" data-to="call" style="${at(12, 754, 369, 56)}">Call Mom</button>`,
+        yay: () => `<div class="a ban" style="${at(12, 112, 369, 300)}"><span class="a kt11" style="inset:0">${scene('kites', 14, -44, 341)}</span><h2 class="a ttl" style="${at(14, 198, 341)}${ty(23, 29, 600)}">${P.DONE}</h2></div>${P.back('call')}${P.prog}${P.x()}<p class="a card said" style="${at(12, 420, 369, 76)}padding:16px 18px;${ty(17, 22)}">${P.SAID}</p>${audio('1:10', `${at(12, 504, 369, 100)}position:absolute`, 'The full call').replace('pl au', 'pl au fullc')}${P.rate(620, 662)}<button class="a cta press" type="button" data-to="chat" style="${at(12, 754, 369, 56)}">Next</button>`
+      },
+      orbit: { pre: '', call: `<span class="a sky11" style="${at(0, 0, 393, 260)}">${scene('bridge', -14, -92, 421)}</span><span class="a rg11" style="${at(146.500, 122, 100, 100)}"><i></i><i></i></span><span class="a ph11" style="${at(146.500, 122, 100, 100)}">${pic(100)}</span>` },
+      art: '',
+      enter(k, prev, s) { if (!prev) return; $$('.pt11', s).forEach(el => move(el, [{ opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 1100 })); $$('.ttl,.card,.fullc,.srch,.row,.bub', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 80 + i * 50 })); }
+    };
+
+    /* ---------- 12 · Dot clock ---------- */
+    // a dial of width w, centred at x, y, with Mom's photo of width z in it
+    const dial = (mode, x, y, w, z) => `<eq-dial class="a" mode="${mode}" style="${at(x - w / 2, y - w / 2, w, w)}"></eq-dial><span class="a ph12" style="${at(x - z / 2, y - z / 2, z, z)}">${pic(z)}</span>`;
+    // paper that has landed: the same places every time
+    const paper = `<div class="a conf" aria-hidden="true" style="inset:0">${Array.from({ length: 90 }, (_, i) => { const u = rnd(i * 3 + 1), v = rnd(i * 5 + 2), X = u * 385, Y = 104 + v * 236; if ((Y > 222 && X > 40 && X < 350) || (Y < 212 && X > 128 && X < 262)) return ''; const k = Math.floor(rnd(i * 7 + 3) * 4), z = 5 + 5 * rnd(i + 9); return `<i class="c${k}" style="left:${(u * 385).toFixed(0)}px;top:${Y.toFixed(0)}px;width:${(k === 1 ? 2 : z).toFixed(1)}px;height:${(k === 1 ? z * 2.4 : z).toFixed(1)}px;rotate:${Math.round(rnd(i + 20) * 180)}deg;background:${['#0E7A3B', '#0B1F14', '#fff', '#E9FF6B', '#12A455'][i % 5]};--dl:${(rnd(i + 40) * .7).toFixed(2)}s;--dx:${Math.round(rnd(i + 60) * 60 - 30)}px"></i>`; }).join('')}</div>`;
+    const clock = {
+      name: 'Dot clock', bg: () => '<div class="heat"></div>', message: momCard(16, 561, 361),
+      own: {
+        home: () => `${P.logo(20, 66)}${P.trial(261, 62, 116, 40).replace('7 Days', '<b class="dt">7</b> Days')}${dial('still', 196.500, 224, 214, 112)}<h2 class="a hero" style="${at(24, 340, 345)}${ty(29, 34, 700)}">Never miss a call from your mom</h2><p class="a hero" style="${at(24, 414, 345)}${ty(17, 22)}">Introduce Equal assistant to her.</p>${P.call(116.500, 450, 160, 52)}${P.pager(518)}${P.search(16, 542, 299, 54)}${P.more(323, 542, 54, 54)}${P.row(16, 606, 361, 78).replace('12:55 PM', '<b class="dt">12:55 PM</b>')}${P.tab(16, 748, 284, 68)}${P.equal(309, 748, 68)}`,
+        pre: () => `${P.x('home', 'fb').replace('left:333px', 'left:16px')}<button class="a lang f c" type="button" data-lang aria-haspopup="dialog" aria-label="Language" style="${at(205, 58, 172, 44)}gap:8px;${ty(15, 20, 500)}"><span data-langt>English, Hindi</span>${ic('down', 16)}</button><h2 class="a ttl" style="${at(20, 118, 353)}${ty(27, 33, 700)}">${P.TITLE}</h2>${dial('ring', 196.500, 340, 210, 108)}
+          <div class="a card" style="${at(12, 462, 369, 278)}"><b class="a mu" style="${at(18, 16)}${ty(15, 20, 500)}">How I’ll greet her</b><span class="a f" style="right:18px;top:16px;gap:14px">${ic('edit', 18)}${ic('mic', 18)}</span><p class="a" style="${at(18, 44, 333)}${ty(19, 26, 600)}">${GREET}</p>${audio('0:10', `${at(12, 188, 345, 78)}position:absolute`)}</div><button class="a cta press" type="button" data-to="call" style="${at(12, 752, 369, 58)}">Call Mom</button>`,
+        yay: () => `${paper}${P.back('call')}${P.prog}${P.x()}<span class="a f c ok12" style="${at(160.500, 134, 72, 72)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.500 4.500L19 7"/></svg></span><h2 class="a ttl" style="${at(20, 238, 353)}${ty(25, 31, 700)}">${P.DONE}</h2><p class="a card said" style="${at(12, 352, 369, 76)}padding:16px 18px;${ty(17, 22, 500)}">${P.SAID}</p>${audio('1:10', `${at(12, 438, 369, 148)}position:absolute`, 'The full call').replace('pl au', 'pl au fullc')}${P.rate(606, 652)}<button class="a cta press" type="button" data-to="chat" style="${at(12, 752, 369, 58)}">Next</button>`
+      },
+      sep: ' ', orbit: { pre: '', call: dial('call', 196.500, 146, 176, 92) }, dock: '<i class="a dock12"></i>', art: '',
+      enter(k, prev, s) { if (!prev) return; $$('.ttl,.hero,.card,.fullc,.srch,.row,.bub,.mcard', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 40 + i * 50 })); }
+    };
+    return { 8: glass, 9: cards, 10: lav, 11: paint, 12: clock };
   };
 })();

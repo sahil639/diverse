@@ -2,9 +2,10 @@
    mode  home    dots around the contact's photo
          ring    calling: the logo's dots leave, circle the photo and come back. 12 s = four double rings of an Indian phone
          wave    live call: the dots lengthen into the voice. who="eq|mom" says who is speaking
-         smile   the logo becomes a face. The rating changes its mouth
+         smile   the logo becomes a face: Equal is listening, while the voice note button is held
          splash  the dots scatter and gather into the logo
          tex     a still texture
+   pace  1 is normal speed, .45 is less than half
    skin  solid   every dot is drawn as it is, always a true circle or a circle made longer
          grid    a fixed grid; its dots grow and shrink in place to show the same movement
    Each scene is a list of capsules [x1, y1, x2, y2, radius]. A capsule with no length is a circle. Both skins draw the same list. */
@@ -21,7 +22,7 @@
 
   const SKIN = { solid: { eq: '#00A63E', mom: '#123D28' }, grid: { eq: '#5BE07A', mom: '#FFFFFF' } };
   const CALL = { x: 238, y: 180, r: 54, R: 74, lx: 84.500, start: .9, out: 1.100, w: 2, from: -120 * Math.PI / 180, turn: 600 * Math.PI / 180 }, OUT = [2, 5, 1, 4, 0, 3], BACK = [0, 3, 1, 4, 2, 5];
-  const PHOTO = { home: { solid: [272, 100, 45], grid: [268, 100, 43] }, ring: { solid: [CALL.x, CALL.y, CALL.r], grid: [CALL.x, CALL.y, CALL.r] }, wave: { solid: [196.500, 130, 38], grid: [196.500, 164, 46] } };
+  const PHOTO = { home: { solid: [272, 100, 45], grid: [268, 100, 43] }, ring: { solid: [CALL.x, CALL.y, CALL.r], grid: [CALL.x, CALL.y, CALL.r] }, wave: { solid: [196.500, 126, 42], grid: [196.500, 164, 46] } };
   const MOUTH = [-1.600, -.8, .02, 1.500, 2.500]; // how far the mouth bends for each rating
 
   const scenes = {
@@ -35,15 +36,15 @@
       });
     },
     wave(o, t) {
-      const [x, y, r] = o.ph, n = o.solid ? 15 : 29, gap = o.solid ? 18 : U, line = o.solid ? 203 : y, tall = o.solid ? 17 : 47, dir = o.getAttribute('who') === 'mom' && !o.held ? -1 : 1, open = o.calm ? 1 : io((o.t - .15) / .9);
+      const [x, y, r] = o.ph, n = o.solid ? 37 : 29, gap = o.solid ? 8 : U, line = o.solid ? 208 : y, tall = o.solid ? 17 : 47, dir = o.getAttribute('who') === 'mom' && !o.held ? -1 : 1, open = o.calm ? 1 : io((o.t - .15) / .9);
       return Array.from({ length: n }, (_, i) => {
-        const d = Math.abs(i - (n - 1) / 2), f = t * 5.200 + dir * d * .75, say = c01(.42 + .4 * Math.sin(f) + .26 * Math.sin(f * 1.730 + 1.200) + .12 * Math.sin(t * 9.100 + i * 2.100)), env = o.solid ? 1 - .72 * Math.pow(d / 8, 2) : .35 + .65 * Math.sin(Math.PI * c01((d - 1) / 14)), h = tall * say * env * o.loud * open;
+        const d = Math.abs(i - (n - 1) / 2), f = t * 5.200 + dir * d * (o.solid ? .42 : .75), say = c01(.42 + .4 * Math.sin(f) + .26 * Math.sin(f * 1.730 + 1.200) + .12 * Math.sin(t * 9.100 + i * 2.100)), env = o.solid ? 1 - .72 * Math.pow(d / 19, 2) : .35 + .65 * Math.sin(Math.PI * c01((d - 1) / 14)), h = tall * say * env * o.loud * open;
         if (!o.solid) return [x + (i - 14) * gap, line - h, x + (i - 14) * gap, line + h, 3 + 4 * c01(h / 16)];
-        const a = i / n * TAU - Math.PI / 2, px = lerp(x + Math.cos(a) * (r + 13), x + (i - 7) * gap, open), py = lerp(y + Math.sin(a) * (r + 13), line, open); return [px, py - h, px, py + h, 5];
+        const a = i / n * TAU - Math.PI / 2, px = lerp(x + Math.cos(a) * (r + 13), x + (i - (n - 1) / 2) * gap, open), py = lerp(y + Math.sin(a) * (r + 13), line, open); return [px, py - h, px, py + h, 2];
       });
     },
     smile(o, t) {
-      const x = 176.500, y = o.solid ? 104 : 98, u = o.solid ? 20 : U, stay = o.rate || o.calm, T = t % 9, p = stay ? Math.max(o.p || 0, c01((t - (o.rated || 0)) / 1.100)) : T < 7.200 ? c01((T - .7) / 1.100) : 1 - c01((T - 7.200) / 1.100); o.p = p;
+      const x = 176.500, y = o.solid ? 104 : 98, u = o.solid ? 20 : U, p = Math.max(o.p || 0, c01((t - (o.rated || 0)) / 1.100)); o.p = p;
       const go = io(p / .62), grow = io((p - .5) / .5), blink = p === 1 && !o.calm ? Math.sin(Math.PI * c01((t % 3.300 - 2.900) / .3)) : 0, W = 3.500 * u, c = o.bend * u, curve = X => y + 1.500 * u - c / 2 + c * (1 - X * X / W / W), r0 = u / 2 + .1, list = [];
       [0, 2].forEach(k => { const [a, b] = slot(k, x, y, u), X = lerp(a, x + (k - 1) * 2 * u, go), Y = lerp(b, y - 2 * u, go), h = .5 * u * grow * (1 - blink); list.push([X, Y - h, X, Y + h, lerp(r0, u * .46, go)]); }); // a blink is the eye becoming a dot again
       [3, 4, 1, 5].forEach((k, j) => { const [a, b] = slot(k, x, y, u), mid = -W + (j + .5) * W / 2, r = lerp(r0, u * (o.solid ? .36 : .56), go), half = W / 4 * grow; if (half < .1) { list.push(dot(lerp(a, x + mid, go), lerp(b, curve(mid), go), r)); return; } for (let i = 0; i < 6; i++) { const A = mid - half + i * half / 3, B = A + half / 3; list.push([x + A, curve(A), x + B, curve(B), r]); } });
@@ -67,9 +68,9 @@
       if (w !== this.w) { this.w = w; const d = this.mini ? 1 : 2; this.cv.width = w * d; this.cv.height = h * d; this.c.setTransform(d, 0, 0, d, 0, 0); this.key = ''; }
       const scr = this.closest('.scr'), who = this.getAttribute('who'), on = this.mode === 'smile' && scr.querySelector('[data-rate][aria-pressed=true]'), rate = on ? +on.dataset.rate : 0; this.held = this.mode === 'wave' && !this.mini && !!scr.querySelector('.held');
       if (rate !== this.rate) { if (rate && !this.rate) this.rated = this.t - (this.p || 0) * 1.100; if (!rate) this.t = 2; this.rate = rate; }
-      const bend = rate ? MOUTH[rate - 1] : 2, mix = who === 'mom' && !this.held ? 1 : 0;
+      const bend = rate ? MOUTH[rate - 1] : 2, mix = who === 'mom' && !this.held && this.mode !== 'smile' ? 1 : 0;
       if (this.calm || this.mode === 'tex') { const key = [who, rate, this.held].join(); if (key === this.key) return; this.key = key; this.t = { ring: 5.400, wave: 2.300, smile: 4, home: 1 }[this.mode] || 0; this.bend = bend; this.mix = mix; }
-      else { this.t += dt; const k = 1 - Math.exp(-dt * 9); this.bend += (bend - this.bend) * k; this.mix += (mix - this.mix) * k; this.loud += ((this.held ? 1 : .78 + .22 * Math.sin(this.t * 1.900)) - this.loud) * k; }
+      else { this.t += dt * (+this.getAttribute('pace') || 1); const k = 1 - Math.exp(-dt * 9); this.bend += (bend - this.bend) * k; this.mix += (mix - this.mix) * k; this.loud += ((this.held ? 1 : .78 + .22 * Math.sin(this.t * 1.900)) - this.loud) * k; }
       if (this.mode === 'ring') { const T = this.t % 12, away = soft((T - 1.100) / 2.600) * (1 - soft((T - 6.400) / 3.200)); this.dx = -41.500 * away; this.lastElementChild.style.transform = `translateX(${this.dx.toFixed(2)}px)`; } // Mom sits in the middle while the dots circle her, and makes room for the logo when they return
       const c = this.c; c.clearRect(0, 0, w, h); this.lit = this.tone(); if (this.mode === 'tex') this.texture(w, h); else if (this.mode === 'home' && !this.solid) this.rings(this.t); else this.draw(scenes[this.mode](this, this.t), w, h);
     }

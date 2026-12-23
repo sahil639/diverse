@@ -1,13 +1,13 @@
 /* <eq-orbit x y r rings mode="calm|call" who="eq|mom"> — a contact photo with rings of small particles around it.
    x, y = centre of the photo, r = its radius. top / bottom / left = where the particles fade out, so they never sit behind text.
    calm: the rings breathe. call: waves of sound run through them; outwards when Mom speaks, in towards her when Equal does.
-   Press or drag and the particles move aside, then find their place again. Nothing reacts to hover. Add "light" on a light background: the same colours, deeper. */
+   Press or drag and the particles move aside, then find their place again. Nothing reacts to hover. Add "light" on a light background: the same colours, deeper. "green" uses greens only. */
 (() => {
   'use strict';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, live = new Set(), GAP = 7.6;
   const c01 = v => Math.max(0, Math.min(1, v)), smooth = v => { v = c01(v); return v * v * (3 - 2 * v); }, hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   // lime, green, teal, blue, soft violet
-  const STOPS = ['#D6FF5C', '#7BE38B', '#5FE0C8', '#62D0E6', '#8F9BFF'].map(hex), DEEP = ['#5E9A00', '#00A03C', '#00907A', '#0F86A8', '#4A6FE0'].map(hex), ramp = S => Array.from({ length: 48 }, (_, i) => { const p = i / 47 * 4, a = Math.min(3, Math.floor(p)); return `rgb(${S[a].map((v, k) => Math.round(v + (S[a + 1][k] - v) * (p - a)))})`; }), INK = ramp(STOPS), INKD = ramp(DEEP);
+  const STOPS = ['#D6FF5C', '#7BE38B', '#5FE0C8', '#62D0E6', '#8F9BFF'].map(hex), DEEP = ['#5E9A00', '#00A03C', '#00907A', '#0F86A8', '#4A6FE0'].map(hex), ramp = S => Array.from({ length: 48 }, (_, i) => { const p = i / 47 * 4, a = Math.min(3, Math.floor(p)); return `rgb(${S[a].map((v, k) => Math.round(v + (S[a + 1][k] - v) * (p - a)))})`; }), INK = ramp(STOPS), INKD = ramp(DEEP), INKG = ramp(['#86C440', '#3DB54A', '#00A63E', '#00853A', '#006B38'].map(hex));
   const level = t => c01(.5 + .3 * Math.sin(t * 9.700) + .22 * Math.sin(t * 15.300 + 1.300) + .16 * Math.sin(t * 4.300)) * (.75 + .25 * Math.sin(t * 1.500));
 
   class Orbit extends HTMLElement {
@@ -26,7 +26,7 @@
       const t = this.t, o = this.o, c = this.c, who = this.getAttribute('who'), call = this.getAttribute('mode') === 'call' && who, held = !this.mini && this.parentNode.querySelector('.held');
       const k = 1 - Math.exp(-dt * 4), goal = held ? 0 : call ? (who === 'eq' ? .24 : .78) : .5, amp = held ? .9 : call ? level(t) : .55 + .25 * Math.sin(t * 1.100);
       this.tone += (goal - this.tone) * k; this.amp += (amp - this.amp) * (1 - Math.exp(-dt * 12)); this.tight += ((held ? 1 : 0) - this.tight) * k; this.phase += step * (held ? -7 : call ? (who === 'eq' ? -5 : 5) : 1.700);
-      c.clearRect(0, 0, w, h); const ink = this.hasAttribute('light') ? INKD : INK, T = this.touch, spread = call || held ? .16 : .42;
+      c.clearRect(0, 0, w, h); const ink = this.hasAttribute('green') ? INKG : this.hasAttribute('light') ? INKD : INK, T = this.touch, spread = call || held ? .16 : .42;
       for (const p of this.p) {
         const q = p.j / o.rings, e = 1 - Math.pow(1 - c01((t - .1 - p.j * .045) / 1.200), 4), a = p.a + t * (.075 - .045 * q) * (p.j % 2 ? 1 : -1) * (1 + this.tight * 5) + (1 - e) * .9;
         const wave = .5 + .5 * Math.sin(p.j * .72 - this.phase + 1.100 * Math.sin(a * 3 + t * .5) + .5 * Math.sin(a * 5 - t * .8)), R = (p.R - this.tight * p.j * GAP * .42) + wave * this.amp * 6 + (1 - e) * 110;

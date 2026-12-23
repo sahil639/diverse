@@ -1,5 +1,5 @@
 /* The Equal button's tap. The six logo dots do something different in each option, then come back and touch again.
-   1 a smile that winks · 2 an orbit with ripples of light · 4 rings of particles · 8 rising bubbles · 9 a voice beat · 10 a coin flip with a glow.
+   1 a smile that winks · 2 an orbit with ripples of light · 4 rings of particles · 8 rising bubbles · 9 a voice beat · 10 a coin flip with a glow · 11 a flock of birds over soft paint · 12 a dial that lights up line by line.
    Options 6 and 7 fill the whole screen with dots instead (EQ_SPLASH in dots.js). */
 (() => {
   'use strict';
@@ -29,7 +29,7 @@
     },
     8(run, dots, z, box, b, R) {
       dots.forEach((d, i) => { const [x, y] = REST[i]; go(run, d, i, z, [[0, x, y], [.36, x * 1.1, y - 2.2, .5, .5, 0], [.37, x, y + 2.4, .4, .4, 0], [.8, x, y - .22, 1.06], [1, x, y]], 1250, SOFT, [90, 0, 140, 210, 60, 170][i]); });
-      [[-20, 11, 92, 0], [8, 16, 118, 90], [24, 9, 84, 180], [-7, 8, 132, 250], [15, 12, 104, 340]].forEach(([x, s, h, delay]) => spark(box, `left:${x - s / 2}px;top:${-R * .5}px;width:${s}px;height:${s}px;background:radial-gradient(circle at 32% 26%,#fff 0 9%,rgba(190,215,255,.75) 34%,rgba(84,126,240,.8));box-shadow:inset -1px -2px 3px rgba(40,60,190,.35)`, [{ transform: 'translate(0,0) scale(.3)', opacity: 0 }, { transform: `translate(${x > 0 ? -5 : 5}px,${-h * .35}px) scale(1)`, opacity: 1, offset: .3 }, { transform: `translate(${x > 0 ? 6 : -6}px,${-h * .85}px) scale(1.05)`, opacity: 1, offset: .85 }, { transform: `translate(0,${-h}px) scale(1.7)`, opacity: 0 }], { duration: 1500, delay, easing: 'ease-out' }));
+      [[-20, 11, 92, 0], [8, 16, 118, 90], [24, 9, 84, 180], [-7, 8, 132, 250], [15, 12, 104, 340]].forEach(([x, s, h, delay]) => spark(box, `left:${x - s / 2}px;top:${-R * .5}px;width:${s}px;height:${s}px;background:${['#35C988', '#5B8DF6', '#8CCBF2'][s % 3]}`, [{ transform: 'translate(0,0) scale(.3)', opacity: 0 }, { transform: `translate(${x > 0 ? -5 : 5}px,${-h * .35}px) scale(1)`, opacity: 1, offset: .3 }, { transform: `translate(${x > 0 ? 6 : -6}px,${-h * .85}px) scale(1.05)`, opacity: 1, offset: .85 }, { transform: `translate(0,${-h}px) scale(1.7)`, opacity: 0 }], { duration: 1500, delay, easing: 'ease-out' }));
     },
     9(run, dots, z) {
       const beat = [[.2, .9, .35, .75, .15], [.8, .25, 1, .4, .55], [.35, .7, .2, .95, .3]];
@@ -37,7 +37,16 @@
     },
     10(run, dots, z, box, b, R) {
       run.push(b.animate([{ transform: 'perspective(420px) rotateY(0) scale(1)' }, { transform: 'perspective(420px) rotateY(200deg) scale(1.1)', offset: .45 }, { transform: 'perspective(420px) rotateY(372deg) scale(1.03)', offset: .78 }, { transform: 'perspective(420px) rotateY(360deg) scale(1)' }], { duration: 1200, easing: SOFT }));
-      ['#8E9BFF', '#A9DDFB'].forEach((c, k) => spark(box, `left:${-R}px;top:${-R}px;width:${2 * R}px;height:${2 * R}px;background:${c};filter:blur(12px)`, [{ transform: 'scale(.7)', opacity: 0 }, { transform: `scale(${1.5 + k * .35})`, opacity: .8 - k * .25, offset: .4 }, { transform: 'scale(1)', opacity: 0 }], { duration: 1300, delay: k * 120, easing: 'ease-in-out' }));
+      ['#4CCB7F', '#BDF0A0'].forEach((c, k) => spark(box, `left:${-R}px;top:${-R}px;width:${2 * R}px;height:${2 * R}px;background:${c};filter:blur(12px)`, [{ transform: 'scale(.7)', opacity: 0 }, { transform: `scale(${1.5 + k * .35})`, opacity: .8 - k * .25, offset: .4 }, { transform: 'scale(1)', opacity: 0 }], { duration: 1300, delay: k * 120, easing: 'ease-in-out' }));
+    },
+    11(run, dots, z, box, b, R) {
+      const V = [[-1.6, -.9], [-.36, .7], [1.6, -.9], [-1, -.1], [.36, .7], [1, -.1]];
+      dots.forEach((d, i) => { const [x, y] = REST[i], [a, c] = V[i], up = Math.abs(a) > .5 ? .55 : -.12; go(run, d, i, z, [[0, x, y], [.24, a, c, .8], [.38, a, c + up, .8], [.52, a, c - .1, .8], [.66, a, c + up, .8], [.76, a, c, .8], [1, x, y]], 1700); });
+      [['#A9CDEB', -12, 10], ['#C9E2A4', 12, 4], ['#B9C1EE', 0, -12]].forEach(([c, x, y], k) => spark(box, `left:${-R}px;top:${-R}px;width:${2 * R}px;height:${2 * R}px;background:${c};border-radius:46% 54% 60% 40%/52% 44% 56% 48%;filter:blur(7px)`, [{ transform: 'scale(.6)', opacity: 0 }, { transform: `translate(${x}px,${y}px) scale(1.4) rotate(${40 + k * 30}deg)`, opacity: .8, offset: .45 }, { transform: `translate(${x * 1.3}px,${y * 1.3}px) scale(1.6) rotate(${70 + k * 30}deg)`, opacity: 0 }], { duration: 1700, delay: k * 90, easing: 'ease-out' }));
+    },
+    12(run, dots, z, box, b, R) {
+      dots.forEach((d, i) => { const [x, y] = REST[i], a = rad(-120 + (i % 3) * 60 + (i > 2 ? 180 - (i % 3) * 120 : 0)), X = Math.cos(a) * 1.35, Y = Math.sin(a) * 1.35; go(run, d, i, z, [[0, x, y], [.25, X, Y, .8], [.5, X * .8, Y * .8, .95], [.72, X, Y, .8], [1, x, y]], 1600); });
+      for (let n = 0; n < 36; n++) spark(box, `left:-1px;top:-5px;width:2px;height:10px;border-radius:1px;background:#fff`, [{ transform: `rotate(${n * 10}deg) translateY(${-R}px) scaleY(.2)`, opacity: 0 }, { transform: `rotate(${n * 10}deg) translateY(${-R - 12}px)`, opacity: 1, offset: .3 }, { transform: `rotate(${n * 10}deg) translateY(${-R - 12}px)`, opacity: .9, offset: .6 }, { transform: `rotate(${n * 10}deg) translateY(${-R - 4}px) scaleY(.2)`, opacity: 0 }], { duration: 1000, delay: n * 18, easing: SOFT });
     }
   };
 
