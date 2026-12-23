@@ -1,6 +1,7 @@
 /* Brand options 8–10, each built from one reference: bubbles (Wabi), big flat cards edge to edge (Doco),
    deep green with soft light. Option 11 is white and grey with painted places (Cesta); its paintings are in assets/scenes.
-   Option 12 is a warm glow turned green, with a dial of fine lines (<eq-dial>) and numbers in Doto. The contents are always the app's own; only layout, style and motion change.
+   Option 12 is a warm glow turned green, with a dial of fine lines (<eq-dial>) and numbers in Doto.
+   Option 13 is a soft grainy meadow with a serif, option 14 dark glass over blurred leaves; both backgrounds were made in Gemini. The contents are always the app's own; only layout, style and motion change.
    <eq-bubbles> moves here: things in circles you can push. */
 (() => {
   'use strict';
@@ -190,6 +191,49 @@
       sep: ' ', orbit: { pre: '', call: dial('call', 196.500, 146, 176, 92) }, dock: '<i class="a dock12"></i>', art: '',
       enter(k, prev, s) { if (!prev) return; $$('.ttl,.hero,.card,.fullc,.srch,.row,.bub,.mcard', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 40 + i * 50 })); }
     };
-    return { 8: glass, 9: cards, 10: lav, 11: paint, 12: clock };
+
+    /* ---------- 13 · Soft meadow ---------- */
+    // a five-petal flower with paper grain, in two colours; the contact or the logo sits in the middle
+    // colours and grain live in one drawing on the page, so hidden screens and thumbnails can use them too
+    const lg = (id, a, b, c = '') => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="40" y1="20" x2="160" y2="185"><stop stop-color="${a}"/>${c}<stop offset="1" stop-color="${b}"/></linearGradient>`;
+    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>${lg('fl-g', '#D9F2B8', '#6FBE86')}${lg('fl-b', '#D5EBF7', '#83BCD9')}<linearGradient id="ln14" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E9FFC9" stop-opacity=".95"/><stop offset=".5" stop-color="#6FD08A" stop-opacity=".75"/><stop offset="1" stop-color="#2E9C5C" stop-opacity=".8"/></linearGradient><filter id="grain13" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.6 1.05"/><feComposite in2="SourceGraphic" operator="in" result="n"/><feBlend in="n" in2="SourceGraphic" mode="soft-light"/></filter></defs></svg>`);
+    const flower = (z, c) => `<svg viewBox="0 0 200 200" width="${z}" height="${z}" aria-hidden="true"><g fill="url(#fl-${c})" filter="url(#grain13)"><circle cx="100" cy="100" r="56"/>${[0, 1, 2, 3, 4].map(i => { const t = (i * 72 - 90) * Math.PI / 180; return `<circle cx="${(100 + 52 * Math.cos(t)).toFixed(1)}" cy="${(100 + 52 * Math.sin(t)).toFixed(1)}" r="45"/>`; }).join('')}</g></svg>`;
+    const bloom = (x, y, z, k, mid, w, c = '') => `<span class="a bl13 ${c}" style="${at(x - z / 2, y - z / 2, z, z)}"><i>${flower(z, k)}</i><span class="a f c" style="${at((z - w) / 2, (z - w) / 2, w, w)}">${mid}</span></span>`;
+    const it = s => s.replace('your mom', '<em>your mom</em>').replace('Equal to Mom', 'Equal to <em>Mom</em>').replace('me to Mom', 'me to <em>Mom</em>');
+    const mead = {
+      name: 'Soft meadow', sep: ' ', message: momCard(16, 561, 361),
+      bg: k => k === 'home' ? '<div class="sky13"></div>' : `<div class="mist m-${k}"><i></i><i></i><i></i></div>`,
+      own: {
+        home: () => `${P.logo(20, 66)}${P.trial(265, 64, 112, 36)}<h2 class="a sf" style="${at(20, 122, 353)}${ty(32, 41, 400)}">${it('Never miss a call from your mom')}</h2><p class="a mu ce" style="${at(20, 212, 353)}${ty(16, 22)}">Introduce Equal assistant to her.</p>${bloom(196.500, 324, 168, 'g', pic(92), 92)}${P.call(121.500, 414, 150, 50)}${P.pager(478)}
+          <div class="a gl13" style="${at(12, 500, 369, 172)}">${P.search(12, 12, 281, 52)}${P.more(305, 12, 52, 52)}${P.row(12, 76, 345, 84)}</div><div class="a nav13" style="${at(0, 742, 393, 110)}"></div>${P.tab(36, 750, 220, 62)}${P.equal(290, 752, 58)}`,
+        pre: () => `${P.x('home', 'fb')}<h2 class="a sf" style="${at(20, 112, 353)}${ty(27, 36, 400)}">${it(P.TITLE)}</h2>${bloom(242, 334, 190, 'g', pic(104), 104, 'mo')}${bloom(116, 352, 120, 'b', mark(28), 60, 'eq')}
+          <b class="a mu ce" style="${at(20, 446, 353)}${ty(14, 20, 500)}">How I’ll greet her</b><p class="a ce" style="${at(28, 470, 337)}${ty(16, 23)}">${GREET}</p>
+          <div class="pl bell" data-secs="0:10" data-rest="0:00" data-pre="0" style="${at(20, 574, 353, 158)}position:absolute"><span class="wave" aria-hidden="true">${Array.from({ length: 33 }, (_, i) => `<i style="height:${Math.round(10 + 66 * Math.exp(-Math.pow((i - 16) / 7.2, 2)))}px"></i>`).join('')}</span><span class="ts"><span class="pt">0:00</span><span>0:10</span></span><button class="pb press" type="button" data-play aria-label="Play, 0:10">${ic('play')}</button><span class="a f c pi13" style="${at(8, 104, 108, 44)}gap:18px">${ic('edit', 18)}${ic('mic', 18)}</span><button class="a pi13 f c" type="button" data-lang aria-haspopup="dialog" aria-label="Language" style="${at(218, 104, 135, 44)}gap:6px;${ty(14, 18, 500)}"><span data-langt>English, Hindi</span>${ic('down', 15)}</button></div>
+          <button class="a cta press" type="button" data-to="call" style="${at(20, 752, 353, 58)}">Call Mom</button>`,
+        yay: () => `${P.back('call', 'fb')}${P.prog}${P.x('home', 'fb')}<h2 class="a sf" style="${at(20, 122, 353)}${ty(25, 34, 400)}">${it(P.DONE)}</h2><p class="a card said ce" style="${at(20, 238, 353, 76)}padding:16px 18px;${ty(16, 22)}">${P.SAID}</p>
+          <div class="pl disc" data-secs="1:10" data-rest="0:00" data-pre="0" data-keep style="${at(83.500, 330, 226, 226)}position:absolute"><span class="wave" aria-hidden="true">${Array.from({ length: 60 }, (_, i) => `<i style="transform:rotate(${i * 6}deg) translateY(-99px)"></i>`).join('')}</span><b>The full call</b><button class="pb press" type="button" data-play aria-label="Play, 1:10">${ic('play')}</button><span class="ts"><span class="pt">0:00</span><s>/</s><span>1:10</span></span></div>
+          ${P.rate(584, 624)}<button class="a cta press" type="button" data-to="chat" style="${at(20, 752, 353, 58)}">Next</button>`
+      },
+      orbit: { pre: '', call: bloom(196.500, 180, 150, 'g', pic(84), 84) }, art: '',
+      enter(k, prev, s) { if (!prev) return; $$('.sf,.ce,.card,.gl13,.bell,.disc,.bub,.mcard', s).forEach((el, i) => move(el, [{ opacity: 0, filter: 'blur(8px)', transform: 'translateY(12px)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }], { duration: 700, delay: 40 + i * 60 })); $$('.bl13', s).forEach((el, i) => move(el, [{ scale: .5, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 900, delay: 60 + i * 120, easing: SPRING })); }
+    };
+
+    /* ---------- 14 · Night glass ---------- */
+    const go14 = `<i class="f c">${arrow}</i>`;
+    const nite = {
+      name: 'Night glass', message: momCard(16, 561, 361), bg: k => `<div class="leaf l-${k}"></div>`,
+      own: {
+        home: () => `<div class="a gs14" style="${at(16, 62, 361, 56)}"></div>${P.logo(34, 76)}${P.trial(249, 73, 116, 34)}<h2 class="a hv" style="${at(22, 148, 350)}${ty(41, 43, 800)}">Never miss a call from your mom</h2><p class="a mu" style="${at(22, 244, 340)}${ty(18, 25)}">Introduce Equal assistant to her.</p>
+          <div class="a gs14 big" style="${at(16, 296, 361, 112)}"><span class="a ph14" style="${at(18, 18, 76, 76)}">${pic(76)}</span><b class="a" style="${at(112, 34)}${ty(25, 44, 700)}">Mom</b>${P.call(205, 30, 134, 52)}</div>${P.pager(424)}${P.search(16, 448, 291, 60)}${P.more(317, 448, 60, 60)}${P.row(16, 518, 361, 92)}<div class="a nav14" style="${at(0, 742, 393, 110)}"></div>${P.tab(36, 750, 220, 62)}${P.equal(290, 752, 58)}`,
+        pre: () => `${P.x('home', 'fb')}<h2 class="a hv" style="${at(22, 62, 300)}${ty(32, 35, 800)}">${P.TITLE}</h2>
+          <div class="a card" style="${at(16, 222, 361, 452)}"><svg class="a ln14" width="60" height="330" viewBox="0 0 60 330" aria-hidden="true" style="left:18px;top:22px"><path fill="url(#ln14)" d="M30 0a30 30 0 0 1 14 56.500c-7 4-10 10-10 20v64c0 10 3 15 9 19a26 26 0 0 1 0 43c-6 4-9 9-9 19v26c0 10 3 16 10 20a30 30 0 1 1-28 0c7-4 10-10 10-20v-26c0-10-3-15-9-19a26 26 0 0 1 0-43c6-4 9-9 9-19v-64c0-10-3-16-10-20A30 30 0 0 1 30 0z"/></svg><i class="a dr14"></i><span class="a f c" style="${at(18, 22, 60, 60)}color:#0C2417">${mark(26)}</span><span class="a f c" style="${at(18, 172, 60, 60)}color:#0C2417">${ic('spk', 22)}</span><span class="a ph14" style="${at(23, 289, 50, 50)}">${pic(50)}</span>
+            <b class="a" style="${at(96, 22)}${ty(19, 26, 700)}">How I’ll greet her</b><span class="a f mu" style="right:20px;top:26px;gap:14px">${ic('edit', 18)}${ic('mic', 18)}</span><p class="a mu" style="${at(96, 52, 246)}${ty(15, 21)}">${GREET}</p>${audio('0:10', `${at(92, 170, 253, 72)}position:absolute`)}<b class="a" style="${at(96, 290)}${ty(21, 26, 700)}">Mom</b><span class="a mu" style="${at(96, 317)}${ty(15, 20)}">+91 98201 44562</span>${P.lang(16, 386, 329)}<i class="a sp14"></i></div>
+          <button class="a cta press" type="button" data-to="call" style="${at(16, 748, 361, 62)}">Call Mom${go14}</button>`,
+        yay: () => `${P.back('call', 'fb')}${P.prog}${P.x('home', 'fb')}<span class="a f c ti14" style="${at(156.500, 120, 80, 80)}"><i class="f c"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 12.500l4 4L18.500 8"/></svg></i></span><h2 class="a hv ce" style="${at(16, 220, 361)}${ty(30, 34, 800)}">${P.DONE}</h2><p class="a card said" style="${at(16, 342, 361, 80)}padding:18px 26px;${ty(17, 22)}">${P.SAID}</p>${audio('1:10', `${at(16, 432, 361, 128)}position:absolute`, 'The full call').replace('pl au', 'pl au fullc')}${P.rate(586, 626)}<button class="a cta press" type="button" data-to="chat" style="${at(16, 748, 361, 62)}">Next${go14}</button>`
+      },
+      orbit: { pre: '', call: `<span class="a gw14" style="${at(116.500, 88, 160, 160)}"><i></i><i></i></span><span class="a ph14 lg" style="${at(141.500, 114, 110, 110)}">${pic(110)}</span>` }, dock: '<i class="a dock14"></i>', art: '',
+      enter(k, prev, s) { if (!prev) return; $$('.hv,.gs14,.card,.fullc,.srch,.row,.bub,.mcard,.ti14', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'perspective(900px) translate3d(0,24px,-90px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 40 + i * 55, easing: 'cubic-bezier(.2,.8,.2,1)' })); }
+    };
+    return { 8: glass, 9: cards, 10: lav, 11: paint, 12: clock, 13: mead, 14: nite };
   };
 })();
