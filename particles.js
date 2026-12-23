@@ -13,7 +13,7 @@
   class Orbit extends HTMLElement {
     connectedCallback() {
       const n = (k, d) => this.hasAttribute(k) ? +this.getAttribute(k) : d; this.o = { x: n('x', 100), y: n('y', 100), r: n('r', 46), rings: n('rings', 12), top: n('top', -99), bottom: n('bottom', 9999), left: n('left', -999) };
-      const { x, y, r } = this.o; this.innerHTML = `<canvas aria-hidden="true"></canvas><span class="orb-ph" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px"><img src="assets/brand/mom.webp" alt="Mom"></span>`;
+      const { x, y, r } = this.o; this.innerHTML = `<canvas aria-hidden="true"></canvas><span class="orb-ph" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px"><img src="assets/brand/mom.webp" alt="Mom"></span>`; EQ_CARDS.ring(this, r);
       this.cv = this.firstChild; this.c = this.cv.getContext('2d'); this.mini = !!this.closest('.mini'); this.w = 0; this.t = 0; this.tone = .5; this.amp = .5; this.tight = 0; this.phase = 0; this.touch = null; this.p = [];
       for (let j = 0; j < this.o.rings; j++) { const R = r + 9 + j * GAP, k = Math.floor(2 * Math.PI * R / GAP); for (let i = 0; i < k; i++) this.p.push({ j, R, a: (i + (j % 2) * .5) / k * 2 * Math.PI, ox: 0, oy: 0, vx: 0, vy: 0, s: Math.random() }); }
       live.add(this);

@@ -59,7 +59,7 @@
   class Dots extends HTMLElement {
     connectedCallback() {
       this.mode = this.getAttribute('mode'); this.skin = this.getAttribute('skin') || 'solid'; this.solid = this.skin === 'solid'; const p = (PHOTO[this.mode] || {})[this.skin]; this.ph = p;
-      this.innerHTML = `<canvas aria-hidden="true"></canvas>${p ? `<span class="orb-ph" style="left:${p[0] - p[2]}px;top:${p[1] - p[2]}px;width:${2 * p[2]}px;height:${2 * p[2]}px"><img src="assets/brand/mom.webp" alt="Mom"></span>` : ''}`;
+      this.innerHTML = `<canvas aria-hidden="true"></canvas>${p ? `<span class="orb-ph" style="left:${p[0] - p[2]}px;top:${p[1] - p[2]}px;width:${2 * p[2]}px;height:${2 * p[2]}px"><img src="assets/brand/mom.webp" alt="Mom"></span>` : ''}`; if (p) EQ_CARDS.ring(this, p[2]);
       this.cv = this.firstChild; this.c = this.cv.getContext('2d'); this.mini = !!this.closest('.mini'); this.calm = this.mini || reduce; this.t = 0; this.w = 0; this.loud = .7; this.bend = 2; this.mix = 0; this.rate = 0; this.key = ''; live.add(this);
     }
     disconnectedCallback() { live.delete(this); }

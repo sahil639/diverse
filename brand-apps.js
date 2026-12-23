@@ -1,4 +1,4 @@
-/* Brand options 2–10. 8–10 live in brand-refs.js. All use one template with the positions of the real app screens (Figma, 21 Dec page),
+/* Brand options 2–14. 8–14 live in brand-refs.js. All use one template with the positions of the real app screens (Figma, 21 Dec page),
    so the layout is always the app's own. An option only changes style and motion.
    References: github.com/21ar/open-ui — Arc Search, Airbnb, How We Feel, Honk. */
 window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H, reduce, momCard }) => {
@@ -15,8 +15,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   const RATE = ['😞', '🙁', '😐', '🙂', '😍'];
   const CONTENT = {
     home: t => `<div class="a hd" style="${at(0, 0, 393, 114)}"></div><div class="a logo f" style="${at(16, 70)}gap:6px;${ty(25, 28, 500)}">${mark(26)}equal ai</div><span class="a trial" style="${at(265, 67, 112, 34)}"><span style="margin-right:7px">👑</span>7 Days Left</span>
-      <div class="a ban" style="${at(16, 126, 361, 200)}">${t.ban}</div>
-      <span class="a f pg3" style="${at(181, 338)}gap:6px"><i></i><i></i><i></i></span>
+      ${EQ_CARDS.car(126, 200, t.ban)}<span class="a f pg3" style="${at(181, 338)}gap:6px">${EQ_CARDS.pager}</span>
       <span class="a f srch" style="${at(24, 358, 287, 52)}gap:12px;padding-left:18px;${ty(17, 22)}">${ic('search', 18)}Search for names</span><span class="a f c srch rd" style="${at(327, 363, 42, 42)}"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><circle cx="9" cy="3.500" r="1.500"/><circle cx="9" cy="9" r="1.500"/><circle cx="9" cy="14.500" r="1.500"/></svg></span>
       <div class="a row" style="${at(0, 418, 393, 68)}"><span class="a f c av" style="${at(12, 13, 42, 42)}">${mark(17)}</span><b class="a" style="${at(66, 12)}${ty(17, 22, 600)}">Equal AI</b><span class="a mu" style="${at(66, 36)}${ty(15, 20)}">Hear how I handle your top 3 picks.</span><span class="a mu" style="left:auto;right:12px;top:12px;${ty(13, 18)}">12:55 PM</span><b class="a cnt" style="left:auto;right:12px;top:35px">3</b></div>
       <div class="a tab" style="${at(59, 751, 190, 64)}"><i class="a sel" style="${at(5, 5, 88, 54)}"></i><span class="a on" style="${at(5, 5, 88, 54)}"><span class="f c">${t.chatIcon || ic('chat', 24)}</span>Chats</span><span class="a" style="${at(97, 5, 88, 54)}"><span class="f c">${pic(24)}</span>You</span></div>
@@ -30,7 +29,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
       ${t.orbit ? t.orbit.call : `<div class="a who" style="${at(142, 126, 98, 98)}">${t.halo || ''}</div>${cx(93, 119, 196, 'badge', (t.cx || '') + ' still')}`}
       <p class="a mu" data-status style="${at(0, 242, 393)}${ty(17, 22)}text-align:center">On call with Mom${t.sep || ' · '}<span data-time>00:19</span></p>
       <button class="a spk press f c" type="button" data-spk aria-pressed="true" style="${at(139, 278, 115, 34)}gap:7px;${ty(13, 18, 600)}">${ic('spk', 16)}<span data-spkt>Speaker on</span></button>
-      ${t.blocks || ''}<div class="a tx" data-tx data-talk role="log" aria-label="Transcript" tabindex="0"></div><button class="a late press f c" type="button" data-latest>Latest${ic('down', 16)}</button>
+      ${t.blocks || ''}<div class="a tx${t.lyrics ? ' lyr' : ''}" data-tx data-talk role="log" aria-label="Transcript" tabindex="0"></div><button class="a late press f c" type="button" data-latest>Latest${ic('down', 16)}</button>
       <div class="a f exs" style="${at(20, 626)}gap:8px">${EXTRAS.map(e => `<button class="chip press" type="button" data-extra="${e[0]}" data-em="${e[1]}">${e[2]}</button>`).join('')}</div>
       ${t.dock || ''}<span class="a f c kb" style="${at(16, 682, 52, 52)}">${ic('key', 24)}</span><button class="a hold press f c" type="button" data-hold style="${at(80, 682, 297, 52)}gap:12px;${ty(17, 22)}">${ic('mic')}<span>Voice note to Equal</span></button>
       <button class="a cta press" type="button" data-join style="${at(20, 754, 353, 56)}">Join call</button>${t.rise || ''}`,
@@ -39,7 +38,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
       <p class="a card said" style="${at(20, t.open ? 270 : 208, 353, 76)}padding:16px;${ty(17, 22)}">Mom said she’s proud of you and wants you to eat properly.</p>
       ${t.full || audio('1:10', (t.open ? at(20, 362, 353, 142) : at(20, 300, 353, 101)) + 'position:absolute', 'The full call').replace('pl au', 'pl au fullc')}
       ${t.art ? `<div class="a art" style="${at(20, 417, 353, 204)}">${t.art}</div>` : ''}
-      <p class="a mu" data-ratet style="${at(20, t.slider ? 618 : 635, 353)}${ty(16, 21)}text-align:center">How did the call with Mom go?</p>${t.slider ? `<eq-rate style="${at(20, 670, 353, 58)}"></eq-rate>` : `<div class="faces">${RATE.map((e, i) => `<button class="a face press" type="button" data-rate="${i + 1}" data-em="${e}" aria-label="${i + 1} out of 5" style="${at(33 + 68 * i, 672, 56, 56)}"><span>${e}</span></button>`).join('')}</div>`}
+      <p class="a mu" data-ratet style="${at(20, t.slider ? 624 : 635, 353)}${ty(16, 21)}text-align:center">How did the call with Mom go?</p>${t.slider ? `<eq-rate look="${t.slider}" style="${at(66.500, 660, 260, 44)}"></eq-rate>` : `<div class="faces">${RATE.map((e, i) => `<button class="a face press" type="button" data-rate="${i + 1}" data-em="${e}" aria-label="${i + 1} out of 5" style="${at(33 + 68 * i, 672, 56, 56)}"><span>${e}</span></button>`).join('')}</div>`}
       <button class="a cta press" type="button" data-to="chat" style="${at(20, 754, 353, 56)}">Next</button>`,
     chat: t => `<button class="a fb press" type="button" data-to="home" aria-label="Back to Home" style="${at(16, 62, 44, 44)}">${ic('back', 24)}</button><div class="a fb tp" style="${at(116, 58, 161, 52)}">${cx(-9, 8, 64, 'badge', 'flat still')}<b class="a" style="${at(47, 7)}${ty(15, 20, 600)}">Mom</b><span class="a mu" style="${at(47, 27)}${ty(13, 18)}white-space:nowrap">+91 98201 44562</span></div><button class="a fb press" type="button" data-to="pre" aria-label="Call Mom" style="${at(333, 62, 44, 44)}">${ic('phone', 22)}</button>
       <span class="a day" style="${at(164, 122, 65, 30)}">Today</span>
@@ -51,7 +50,8 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
       <span class="a srch" style="${at(16, 758, 297, 52)}padding-left:21px;${ty(17, 52)}">Type a message…</span><span class="a f c orb" style="${at(325, 758, 52, 52)}">${ic('mic', 22)}</span>`
   };
 
-  const text = (w, s, l, wt, y = 22, by = 146) => `<h2 class="a" style="${at(21, y, w)}${ty(s, l, wt)}">Never miss a call from your mom</h2><p class="a" style="${at(21, by - 52, w)}${ty(13, 18)}">Introduce Equal assistant to her.</p><button class="a bcta press f c" type="button" data-to="pre" style="${at(21, by, 109, 36)}gap:7px;${ty(12, 16, 600)}">${ic('phone', 14)}Call Mom</button>`;
+  const who3 = EQ_CARDS.face, grp = c => c.one ? '' : ` group="${c.k}"`;
+  const text = (c, w, s, l, wt, y = 22, by = 146) => `<h2 class="a" style="${at(21, y, w)}${ty(s, l, wt)}">Never miss a call from ${c.of}</h2><p class="a" style="${at(21, by - 50, w)}${ty(13, 18)}">Introduce Equal assistant ${c.to}.</p><button class="a bcta press f c" type="button" data-to="pre" style="${at(21, by, c.one ? 109 : 172, 36)}gap:7px;${ty(12, 16, 600)}">${ic('phone', 14)}${c.btn}</button>`;
 
   /* ---------- 2 · Flowing light: cool colour that never stops moving, and flows from screen to screen ---------- */
   // the live call's deep green and teal, on every screen that has a gradient: x, y, size, colour. Home and the chat are plain, so their colours are only where the flow starts from
@@ -68,9 +68,9 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   const face = '<eq-smile class="wink" aria-hidden="true"></eq-smile>';
   const bars = n => `<span class="lv f" aria-hidden="true">${H.slice(0, n).map((h, i) => `<i style="height:${h + 6}px;animation-delay:${-i * .13}s"></i>`).join('')}</span>`;
   const arc = {
-    name: 'Flowing light', title: 'Introduce Equal to Mom, so she <em>knows</em> it’s me when I pick up',
-    ban: `<span class="air3" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h2 class="a" style="${at(22, 27, 200)}${ty(23, 28, 800)}">Never miss a call<br>from your mom</h2><p class="a" style="${at(22, 91, 190)}${ty(14, 19)}">Introduce Equal<br>assistant to her.</p><button class="a bcta press f c" type="button" data-to="pre" style="${at(22, 139, 122, 40)}gap:7px;${ty(14, 18, 600)}">${ic('phone', 15)}Call Mom</button><span class="a cph" style="${at(226, 43, 114, 114)}">${pic(106)}</span>`,
-    art: '', full: record, av: 30, message: momCard(16, 561, 361), slider: true, dock: '<i class="a dock2"></i>',
+    name: 'Flowing light', lyrics: true, title: 'Introduce Equal to Mom, so she <em>knows</em> it’s me when I pick up',
+    ban: c => `<span class="air3" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h2 class="a" style="${at(22, 27, 212)}${ty(c.k === 'loved' ? 20 : 23, 28, 800)}white-space:nowrap">Never miss a call<br>from ${c.of}</h2><p class="a" style="${at(22, 91, 190)}${ty(14, 19)}">Introduce Equal<br>assistant ${c.to}.</p><button class="a bcta press f c" type="button" data-to="pre" style="${at(22, 139, c.one ? 122 : 194, 40)}gap:7px;${ty(14, 18, 600)}">${ic('phone', 15)}${c.btn}</button><span class="a${c.one ? ' cph' : ''}" style="${c.one ? at(226, 43, 114, 114) : at(232, 38)}">${who3(c, c.one ? 106 : 112)}</span>`,
+    art: '', full: record, av: 30, message: momCard(16, 561, 361), slider: 'glow', dock: '<i class="a dock2"></i>',
     rise: `<div class="a rise" aria-hidden="true"><i></i><i></i><i></i><div>${face}<b>I’m listening</b>${bars(17)}</div></div>`,
     bg: k => `<div class="air2 a-${k}" style="background:${AIR[k][0]}">${(AIR[k][2] ? [] : AIR[k][1]).map(([x, y, z, c]) => `<i style="${at(x, y, z, z)}background:${c}"></i>`).join('')}</div>`,
     enter(k, prev, s) {
@@ -86,7 +86,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   const bub3d = `<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><defs><linearGradient id="b3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BE8A2"/><stop offset=".55" stop-color="#1DB457"/><stop offset="1" stop-color="#007A34"/></linearGradient><linearGradient id="b3b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M16 4C8.800 4 3 8.700 3 14.800c0 3.300 1.700 6.200 4.400 8.200L6 28l5.800-2.800c1.300.3 2.700.5 4.200.5 7.200 0 13-4.800 13-10.900S23.200 4 16 4z" fill="url(#b3a)"/><path d="M16 5.200c-5.600 0-10.400 3-11.300 7.400C8 10.300 24 10.300 27.300 12.600 26.400 8.200 21.600 5.200 16 5.200z" fill="url(#b3b)"/><g fill="#fff"><circle cx="10.500" cy="15.500" r="1.900"/><circle cx="16" cy="15.500" r="1.900"/><circle cx="21.500" cy="15.500" r="1.900"/></g></svg>`;
   const air = {
     name: 'Soft cards', bg: () => '', chatIcon: bub3d,
-    ban: `${text(172, 18, 23, 600)}${photo(204, 14, 143, 172)}`,
+    ban: c => `${text(c, 172, 18, 23, 600)}${photo(204, 14, 143, 172)}`,
     art: '',
     heart: `<button class="a hrt press" type="button" data-heart aria-pressed="false" aria-label="Save Mom’s message">${heart}</button>`,
     enter(k, prev, s) {
@@ -110,7 +110,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   const MOOD = [['#8F9BFF', 'That was a hard one'], ['#6FA8FF', 'It could be better'], ['#62D0E6', 'It was okay'], ['#5FE0A8', 'It went well'], ['#D6FF5C', 'You loved it']];
   const feel = {
     name: 'Night glow', cx: 'flat', bg: k => `${k === 'chat' ? '<img class="night" src="assets/brand/chat-night.webp" alt="">' : ''}<div class="mood" aria-hidden="true"></div>`,
-    ban: `<eq-orbit style="${at(0, 0, 361, 200)}" x="268" y="100" r="47" rings="15" left="142"></eq-orbit>${text(150, 18, 23, 500)}`,
+    ban: c => `<eq-orbit${grp(c)} style="${at(0, 0, 361, 200)}" x="268" y="${c.one ? 100 : 94}" r="${c.one ? 47 : 52}" rings="15" left="142"></eq-orbit>${text(c, 150, 18, 23, 500)}`,
     orbit: { pre: `<eq-orbit style="${at(0, 0, 393, 290)}" x="196.500" y="166" r="56" rings="17" top="34" bottom="280"></eq-orbit>`, call: `<eq-orbit mode="call" style="${at(0, 0, 393, 250)}" x="196.500" y="154" r="46" rings="17" top="34" bottom="240"></eq-orbit>` },
     full: wave4(),
     art: '',
@@ -118,10 +118,10 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   };
 
   /* the same idea by day: a light page, the particles in deeper colours, and Pre-call laid out with the title first */
-  const light = html => html.replace('<eq-orbit ', '<eq-orbit light ');
+  const light = html => html.replace('<eq-orbit', '<eq-orbit light');
   const day = {
     ...feel, name: 'Day glow', bg: k => `${k === 'chat' ? '<img class="night" src="assets/brand/chat-day.webp" alt="">' : ''}<div class="mood" aria-hidden="true"></div>`,
-    ban: light(feel.ban), orbit: { pre: '', call: light(feel.orbit.call) },
+    ban: c => light(feel.ban(c)), orbit: { pre: '', call: light(feel.orbit.call) },
     own: {
       pre: () => `<eq-orbit light style="${at(0, 0, 393, 460)}" x="196.500" y="334" r="54" rings="17" top="214" bottom="446"></eq-orbit><button class="a tb press" type="button" data-to="home" aria-label="Close" style="${at(333, 58, 44, 44)}">${ic('x', 22)}</button><h2 class="a ttl" style="${at(20, 108, 353)}${ty(32, 37, 600)}">Introduce Equal to Mom, so she knows it’s me when I pick up</h2>
         <div class="a card" style="${at(16, 440, 361, 288)}"><b class="a" style="${at(18, 14)}${ty(14, 18, 600)}">How I’ll greet her</b><span class="a f mu" style="right:18px;top:14px;gap:12px">${ic('edit', 18)}${ic('mic', 18)}</span><p class="a" style="${at(18, 44, 325)}${ty(16, 23)}">${GREET}</p>${audio('0:10', `${at(12, 148, 337, 72)}position:absolute`)}<button class="a lang f" type="button" data-lang aria-haspopup="dialog" style="${at(12, 230, 337, 48)}justify-content:space-between;padding:0 16px;${ty(14, 18)}">Language<span class="f" style="gap:8px"><span data-langt>English, Hindi</span>${ic('down', 16)}</span></button></div>
@@ -132,7 +132,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   /* ---------- 5 · Bold blocks: big blocks of colour, loud and live ---------- */
   const honk = {
     name: 'Bold blocks', cx: 'flat', bg: () => '',
-    ban: `${text(240, 27, 27, 800, 18, 146).replace(/<p class="a".*?<\/p>/, '')}${cut(206, 14, 146, 'stick')}`,
+    ban: c => `${text(c, 240, 27, 27, 800, 18, 146).replace(/<p class="a".*?<\/p>/, '')}${cut(206, 14, 146, 'stick')}`,
     halo: '<i class="pulse"></i><i class="pulse"></i><i class="pulse"></i><button class="a honkb" type="button" data-honk aria-label="Nudge Mom"></button>',
     art: `${cut(104, 4, 146, 'stick')}<button class="stk" type="button" data-pop aria-label="Celebrate">${[['📞', 4, 92, -14], ['💚', 268, 6, 12]].map(([e, x, y, r], i) => `<span style="${at(x, y)}--r:${r}deg;--d:${i * .09}s">${e}</span>`).join('')}</button>`,
     enter(k, prev, s) { if (prev) $$('.ttl,.card,.fullc,.ban,.bub,.cta', s).forEach((el, i) => move(el, [{ transform: 'scale(.86)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, delay: i * 45, easing: SPRING })); }
@@ -145,14 +145,14 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   // the full call: n columns, each a multiple of one dot. Tap or drag to move through it
   const full6 = (n, u, max) => `<div class="pl au fullc" data-secs="1:10" data-rest="0:00" data-pre="0" data-keep style="${at(20, 362, 353, 142)}position:absolute"><button class="pb press" type="button" data-play aria-label="Play, 1:10">${ic('play')}</button><span class="tr"><b>The full call</b><span class="wave" data-seek role="slider" tabindex="0" aria-label="Position in the call" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0">${Array.from({ length: n }, (_, i) => { const s = i / n * 60, e = Math.abs(Math.sin(s * .21 + .5) * .75 + Math.sin(s * .083 + 1.900) * .45) * (.55 + .45 * Math.abs(Math.sin(i * 2.390))); return `<i style="height:${u * (1 + 2 * Math.round(Math.min(1, e) * (max - 1) / 2))}px"></i>`; }).join('')}</span><span class="ts"><span class="pt">0:00</span><span>1:10</span></span></span></div>`;
   const morning = {
-    name: 'Morning dots', bg: k => `<div class="sky6"></div>${k === 'chat' ? dots('tex', 'solid', 0, 0, 393, 852) : ''}`,
-    ban: `${text(180, 20, 25, 700)}<span class="a ph6" style="${at(219, 40, 120, 120)}">${pic(120)}</span>`,
-    orbit: { pre: `<eq-orbit light green style="${at(0, 0, 393, 290)}" x="196.500" y="166" r="56" rings="17" top="34" bottom="280"></eq-orbit>`, call: dots('wave', 'solid', 0, 0, 393, 240) }, slider: true, full: full6(30, 5, 7), art: '', open: true, rise: hear('solid'),
+    name: 'Morning dots', lyrics: true, bg: k => `<div class="sky6"></div>${k === 'chat' ? dots('tex', 'solid', 0, 0, 393, 852) : ''}`,
+    ban: c => `${text(c, 184, 20, 25, 700, 20, 148)}<span class="a${c.one ? ' ph6' : ''}" style="${at(c.one ? 219 : 214, c.one ? 40 : 30)}">${who3(c, c.one ? 120 : 130)}</span>`,
+    orbit: { pre: `<eq-orbit light green style="${at(0, 0, 393, 290)}" x="196.500" y="166" r="56" rings="17" top="34" bottom="280"></eq-orbit>`, call: dots('wave', 'solid', 0, 0, 393, 240) }, slider: 'dots', full: full6(30, 5, 7), art: '', open: true, rise: hear('solid'),
     enter(k, prev, s) { if (!prev) { if (k === 'home') EQ_SPLASH($('.scr', s), 'solid'); return; } $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: i * 55 })); }
   };
   const night = {
     name: 'Night signal', cx: 'flat', bg: () => '',
-    ban: `${dots('home', 'grid', 0, 0, 361, 200)}${text(150, 20, 25, 500)}`,
+    ban: c => `${dots('home', 'grid', 0, 0, 361, 200, grp(c))}${text(c, 152, 20, 25, 500, 20, 148)}`,
     orbit: { pre: dots('ring', 'grid', 0, 0, 393, 290, 'pace=".45"'), call: dots('wave', 'grid', 0, 0, 393, 240) }, full: full6(52, 5, 7), art: '', open: true, rise: hear('grid'),
     enter(k, prev, s) { if (!prev) { if (k === 'home') EQ_SPLASH($('.scr', s), 'grid'); return; } $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: i * 60, easing: 'linear' })); }
   };
@@ -182,11 +182,16 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   document.addEventListener('pointermove', e => { if (!drag) return; if (!e.buttons) { drag = null; return; } const d = (drag.y - e.clientY) / drag.k; if (Math.abs(d) < 1) return; if (d < 0 && drag.b.scrollTop > 0) drag.b.reading = true; drag.b.scrollTop += d; drag.y = e.clientY; }); document.addEventListener('pointerup', () => { drag = null; });
   document.addEventListener('scroll', e => { const b = e.target; if (!b.matches || !b.matches('[data-talk]')) return; const left = b.scrollHeight - b.clientHeight - b.scrollTop; if (left < 12) b.reading = false; else if (b.scrollTop < (b.last || 0) - 1) b.reading = true; b.last = b.scrollTop; b.toggleAttribute('data-reading', !!b.reading); }, true);
 
+  // the Live transcript animation (animations.html, f-lyrics): Equal's words light up as it says them, and earlier lines blur as they rise
+  const sing = t => { let n = 0; return t.split(' ').map(w => { const h = `<span class="w" style="--at:${n * 52}ms;--t:${Math.max(180, w.length * 62)}ms">${w}</span>`; n += w.length + 1; return h; }).join(' '); };
+  const depth = tx => { const a = $$('.ln', tx); a.forEach((el, i) => { const d = a.length - 1 - i; el.style.setProperty('--d', Math.min(3, Math.max(0, d - 1))); el.classList.toggle('now', !d); }); };
+
   function say(slot, i, live, later) {
     const tx = $('[data-tx]', slot), [w, t] = LINES[i], add = (n, html) => { const d = document.createElement('div'); d.className = `ln ${LINES[n][0]}`; d.innerHTML = `<p>${html}</p><small>${LINES[n][0] === 'mom' ? 'Mom' : 'Equal AI'}</small>`; tx.append(d); return $('p', d); };
     if (!live || i === 0) { tx.innerHTML = ''; tx.reading = false; tx.removeAttribute('data-reading'); for (let n = 0; n < i; n++) add(n, LINES[n][1]); }
     // Mom's words can't be known ahead, so they arrive as she says them
-    const slow = live && w === 'mom', outs = [add(i, slow ? '' : live ? words(t) : t)];
+    const slow = live && w === 'mom', lyr = tx.classList.contains('lyr'), outs = [add(i, slow ? '' : live ? (lyr ? sing : words)(t) : t)];
+    if (lyr) { if (live && !slow) tx.lastChild.classList.add('sing'); void tx.offsetHeight; depth(tx); }
     slot.dataset.who = w; if (!live) tx.scrollTop = 1e5; follow(tx); $$('eq-connect, eq-orbit, eq-dots, eq-bubbles, eq-dial', slot).forEach(el => el.setAttribute('who', w));
     const talk = $('.talk', slot); if (talk) outs.push(turn(talk, i, live, slow ? '' : live ? words(t) : t));
     if (!slow) return t.length * 52;
@@ -237,7 +242,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     else if ('pop' in d) ['📞', '💙', '💚'].forEach((x, i) => burst(scr, 90 + i * 107, 510, x, 5));
   });
 
-  const DARK = { 2: ['pre', 'call', 'yay'], 3: [], 4: [], 40: ['home', 'pre', 'call', 'yay', 'chat'], 5: [], 6: [], 7: ['home', 'pre', 'call', 'yay', 'chat'], 8: [], 9: [], 10: ['pre'], 11: [], 12: [], 13: [], 14: ['home', 'pre', 'call', 'yay', 'chat'] };
+  const DARK = { 2: ['pre', 'call', 'yay'], 3: [], 4: [], 40: ['home', 'pre', 'call', 'yay', 'chat'], 5: [], 6: [], 7: ['home', 'pre', 'call', 'yay', 'chat'], 8: [], 9: [], 10: ['pre'], 11: [], 12: ['home', 'pre', 'call', 'yay', 'chat'], 13: [], 14: ['home', 'pre', 'call', 'yay', 'chat'] };
   const REFS = BRAND_REFS({ $, $$, at, ty, ic, mark, pic, photo, audio, move, SPRING, GREET, HELLO, EXTRAS, RATE, momCard });
   const build = (n, t) => ({ name: t.name, say, enter: t.enter, S: Object.fromEntries(Object.entries({ ...CONTENT, ...t.own }).map(([k, f]) => [k, () => `<div class="scr k-${k}${DARK[n].includes(k) ? ' dkk' : ''}">${t.bg(k)}${f(t)}${sb('currentColor')}</div>`])) });
   // archived 23 Dec: option 3, Soft cards, and option 5, Bold blocks. To bring one back, add  3: build(3, air),  or  5: build(5, honk),  below. Also option 4 in the dark, Night glow: add  40: build(40, feel).  The other options keep their numbers
