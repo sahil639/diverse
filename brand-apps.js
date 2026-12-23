@@ -122,10 +122,9 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     name: 'Bold blocks', cx: 'flat', bg: () => '',
     ban: `${text(240, 27, 27, 800, 18, 146).replace(/<p class="a".*?<\/p>/, '')}${cut(206, 14, 146, 'stick')}`,
     halo: '<i class="pulse"></i><i class="pulse"></i><i class="pulse"></i><button class="a honkb" type="button" data-honk aria-label="Nudge Mom"></button>',
-    blocks: `<div class="a blocks" aria-hidden="true"><div class="hb mom"><b>Mom</b><p></p></div><div class="hb eq"><b>Equal AI</b><p></p></div></div>`,
     art: `${cut(104, 4, 146, 'stick')}<button class="stk" type="button" data-pop aria-label="Celebrate">${[['📞', 4, 92, -14], ['💚', 268, 6, 12]].map(([e, x, y, r], i) => `<span style="${at(x, y)}--r:${r}deg;--d:${i * .09}s">${e}</span>`).join('')}</button>`,
     enter(k, prev, s) { if (prev) $$('.ttl,.card,.fullc,.ban,.bub,.cta', s).forEach((el, i) => move(el, [{ transform: 'scale(.86)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, delay: i * 45, easing: SPRING })); },
-    diff: ['Flat, loud blocks: green for Equal, blue for Mom, and black.', 'The banner is one lime block with very big type, and Mom as a sticker.', 'On the call, rings pulse around Mom and the speaker’s block grows.', 'Tap Mom on the call to honk: the whole phone shakes. Ratings and notes throw emoji.']
+    diff: ['Flat, loud blocks: green for Equal, blue for Mom, and black.', 'The banner is one lime block with very big type, and Mom as a sticker.', 'On the call, rings pulse around Mom.', 'Tap Mom on the call to honk: the whole phone shakes. Ratings and notes throw emoji.']
   };
 
   /* ---------- 6 and 7: the same dots (dots.js), drawn in two ways ---------- */
@@ -153,14 +152,28 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
 
   /* ---------- the live transcript ---------- */
   const words = t => t.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+  /* the conversation as a stack of cards: every turn adds one, the one speaking is the largest, and all of them can be scrolled */
+  function turn(box, i, live, html) {
+    const add = (n, h) => { const [w, t] = LINES[n], d = document.createElement('div'); d.className = `tk ${w}`; d.innerHTML = `<b>${w === 'mom' ? 'Mom' : 'Equal AI'}</b>${w === 'mom' ? pic(44) : `<span class="tkm f c">${mark(20)}</span>`}<p>${h ?? t}</p>`; box.append(d); return d; };
+    if (!live || i === 0) { box.innerHTML = ''; box.reading = false; box.removeAttribute('data-reading'); for (let n = 0; n < i; n++) add(n); }
+    const old = $$('.tk', box).map(d => [d, d.offsetHeight]); old.forEach(([d]) => d.classList.remove('now')); const now = add(i, html); now.classList.add('now');
+    if (live && !reduce) [...old, [now, 0]].forEach(([d, h]) => { const to = d.offsetHeight; if (Math.abs(to - h) > 1) d.animate([{ height: `${h}px`, minHeight: '0px', flexGrow: 0 }, { height: `${to}px`, minHeight: '0px', flexGrow: 0 }], { duration: 520, easing: 'cubic-bezier(.25,.9,.25,1)' }); });
+    follow(box); return $('p', now);
+  }
+  // keep the newest card in view, unless the person has scrolled up to read
+  function follow(box) {
+    cancelAnimationFrame(box.raf); box.last = box.scrollTop;
+    const step = () => { if (!box.isConnected) return; const max = box.scrollHeight - box.clientHeight; if (!box.reading && max - box.scrollTop > .5) box.scrollTop = reduce ? max : box.scrollTop + Math.max(1, (max - box.scrollTop) * .16); box.raf = requestAnimationFrame(step); }; step();
+  }
+  document.addEventListener('scroll', e => { const b = e.target; if (!b.matches || !b.matches('[data-talk]')) return; const left = b.scrollHeight - b.clientHeight - b.scrollTop; if (left < 12) b.reading = false; else if (b.scrollTop < (b.last || 0) - 1) b.reading = true; b.last = b.scrollTop; b.toggleAttribute('data-reading', !!b.reading); }, true);
+
   function say(slot, i, live, later) {
     const tx = $('[data-tx]', slot), [w, t] = LINES[i], add = (n, html) => { const d = document.createElement('div'); d.className = `ln ${LINES[n][0]}`; d.innerHTML = `<p>${html}</p><small>${LINES[n][0] === 'mom' ? 'Mom' : 'Equal AI'}</small>`; tx.append(d); return $('p', d); };
     if (!live || i === 0) { tx.innerHTML = ''; for (let n = 0; n < i; n++) add(n, LINES[n][1]); }
     // Mom's words can't be known ahead, so they arrive as she says them
     const slow = live && w === 'mom', outs = [add(i, slow ? '' : live ? words(t) : t)];
     slot.dataset.who = w; tx.scrollTop = 1e5; $$('eq-connect, eq-orbit, eq-dots, eq-bubbles, eq-glow', slot).forEach(el => el.setAttribute('who', w));
-    const bl = $('.blocks', slot);
-    if (bl) { if (!live || i === 0) $$('.hb p', bl).forEach(p => p.textContent = ''); if (!live && i) $(`.hb.${LINES[i - 1][0]} p`, bl).textContent = LINES[i - 1][1]; $$('.hb', bl).forEach(b => b.classList.toggle('now', b.classList.contains(w))); const p = $(`.hb.${w} p`, bl); p.innerHTML = slow ? '' : live ? words(t) : t; outs.push(p); }
+    const talk = $('[data-talk]', slot); if (talk) outs.push(turn(talk, i, live, slow ? '' : live ? words(t) : t));
     if (!slow) return t.length * 52;
     let ms = 250; t.split(' ').forEach(x => { later(() => { outs.forEach(o => o.insertAdjacentHTML('beforeend', `<span class="w">${x}</span> `)); tx.scrollTop = 1e5; }, ms); ms += 130 + x.length * 45; }); return ms;
   }
@@ -192,6 +205,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     const b = e.target.closest('.slot button'); if (!b || !b.closest('.ap')) return; const d = b.dataset, scr = b.closest('.scr'), n = styleOf(b);
     if ('equal' in d) { if (n === '2' && !d.flick && !reduce) { const m = logo(b); m.v = 1400; settle(m); } if (n === '5') burst(scr, ...where(b, scr), '💚'); if (n === '6' || n === '7') EQ_SPLASH(scr, n === '6' ? 'solid' : 'grid'); }
     else if ('lang' in d) openTray(b);
+    else if ('latest' in d) { const t = $('[data-talk]', scr); t.reading = false; t.removeAttribute('data-reading'); follow(t); }
     else if ('trayx' in d) closeTray();
     else if (d.setlang) {
       const t = $('[data-langt]', scr), set = () => { t.textContent = d.setlang; }, card = $('.card', scr); closeTray();
@@ -213,6 +227,6 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   const DARK = { 2: ['pre', 'call', 'yay'], 3: [], 4: ['home', 'pre', 'call', 'yay', 'chat'], 5: [], 6: [], 7: ['home', 'pre', 'call', 'yay', 'chat'], 8: [], 9: [], 10: ['pre'] };
   const REFS = BRAND_REFS({ $, $$, at, ty, ic, mark, pic, photo, audio, move, SPRING, GREET, HELLO, EXTRAS, RATE });
   const build = (n, t) => ({ name: t.name, diff: t.diff, say, enter: t.enter, S: Object.fromEntries(Object.entries({ ...CONTENT, ...t.own }).map(([k, f]) => [k, () => `<div class="scr k-${k}${DARK[n].includes(k) ? ' dkk' : ''}">${t.bg(k)}${f(t)}${sb('currentColor')}</div>`])) });
-  // archived 23 Dec: option 3, Soft cards. To bring it back, add  3: build(3, air),  below. The other options keep their numbers
-  return { 2: build(2, arc), 4: build(4, feel), 5: build(5, honk), 6: build(6, morning), 7: build(7, night), ...Object.fromEntries(Object.entries(REFS).map(([n, t]) => [n, build(n, t)])) };
+  // archived 23 Dec: option 3, Soft cards, and option 5, Bold blocks. To bring one back, add  3: build(3, air),  or  5: build(5, honk),  below. The other options keep their numbers
+  return { 2: build(2, arc), 4: build(4, feel), 6: build(6, morning), 7: build(7, night), ...Object.fromEntries(Object.entries(REFS).map(([n, t]) => [n, build(n, t)])) };
 };

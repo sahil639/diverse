@@ -286,7 +286,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   function runCall() {
     const s = slot('call'), t0 = performance.now(), T = $('[data-time]', s);
     const tick = () => { const n = Math.floor((performance.now() - t0) / 1000); T.textContent = `00:${String(n % 60).padStart(2, '0')}`; }; tick(); clock = setInterval(tick, 250);
-    const go = i => { if (i >= LINES.length) { show('yay'); return; } later(() => go(i + 1), callAt(i, true) + 1300); }; go(0);
+    const go = i => { if (i >= LINES.length) { if ($('[data-reading]', s)) later(() => go(i), 600); else show('yay'); return; } // someone reading back is not moved on
+      later(() => go(i + 1), callAt(i, true) + 1300); }; go(0);
   }
 
   /* ---------- players: they show progress, there is no sound ---------- */
