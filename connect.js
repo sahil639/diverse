@@ -1,7 +1,7 @@
 /* <eq-connect> — "Equal connects to Mom" as one reusable piece. Same drawing, path and timing as precall-connect.html.
    mode="loop"   the six dots run around Mom, then around Equal, and drop back
    mode="badge"  joined for a moment, then Equal shrinks and swings under Mom to become her badge (the call has started)
-   mode="voice"  sound travels through the link; who="eq" or who="mom" says who is speaking
+   mode="voice"  gradients revolve around both circles and melt together in the link; who="eq" or who="mom" says who is speaking
    Colours come from CSS: --cx-ring, --cx-dot, --cx-run, --cx-a / --cx-b / --cx-c (Equal's circle), --cx-mom. Add "flat" for no shading, "still" for no motion. */
 (() => {
   'use strict';
@@ -35,8 +35,8 @@
   }
   const TP = join(join(ring(EI, EQ, 205, 330), ring(MI, MOM, 205, 515)), ring(EI, EQ, 30, 390)), track = polyline(TP);
   const START = TP[0], END = TP[TP.length - 1], ENDDIR = norm(END.x - TP[TP.length - 3].x, END.y - TP[TP.length - 3].y);
-  // voice: over or under Equal, through the link, then around Mom. Mom's voice runs the same paths backwards
-  const VOICE = [polyline(join(ring(EI, EQ, 250, 330), ring(MI, MOM, 205, 340))), polyline(join(ring(EI, EQ, 110, 30), ring(MI, MOM, 155, 20)))];
+  // voice: the colours that revolve around each side, from dark to light and back, and the room left for their glow
+  const PAD = 34, HUES = { mom: [[0, '#0E3A2A'], [.16, '#1493B8'], [.34, '#62D0E6'], [.46, '#C9FBF0'], [.5, '#8CF5C0'], [.62, '#12735A'], [.76, '#3F8BFF'], [.88, '#7FB4FF'], [1, '#0E3A2A']], eq: [[0, '#0E3A2A'], [.2, '#12A150'], [.4, '#7BE38B'], [.52, '#EEFFB0'], [.6, '#BAFF29'], [.76, '#12735A'], [.88, '#22C7A0'], [1, '#0E3A2A']] };
 
   function bezier(x1, y1, x2, y2) {
     const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by, sx = t => ((ax * t + bx) * t + cx) * t;
@@ -75,10 +75,14 @@
         <radialGradient id="${id}g" cx=".64" cy=".28" r=".8"><stop offset="0" style="stop-color:var(--cx-a,#DEFF9A)"/><stop offset=".665" style="stop-color:var(--cx-b,#BAFF29)"/><stop offset="1" style="stop-color:var(--cx-c,#86C00C)"/></radialGradient>
         <filter id="${id}s" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#00180C" flood-opacity=".22"/></filter><clipPath id="${id}c"><circle cx="${MI.x}" cy="${MI.y}" r="${MI.r}"/></clipPath></defs>
         <g><path d="${JOINED}" style="fill:var(--cx-ring,#0E2A1C)"${flat ? '' : ` filter="url(#${id}s)"`}/><g clip-path="url(#${id}c)"><circle cx="${MI.x}" cy="${MI.y}" r="${MI.r}" style="fill:var(--cx-mom,#CDEFE0)"/><image href="assets/brand/mom.webp" x="${MI.x - MI.r - 5.65}" y="${MI.y - MI.r - 4.6}" width="127.3" height="169.7" preserveAspectRatio="xMidYMid slice"/></g>
-        <circle cx="${EI.x}" cy="${EI.y}" r="${EI.r}" fill="url(#${id}g)"/><g>${`<ellipse rx="${DOT}" ry="${DOT}"/>`.repeat(6)}</g><g opacity="0">${`<ellipse rx="${DOT}" ry="${DOT}" style="fill:var(--cx-run,#17C45A)"/>`.repeat(10)}</g></g></svg>`;
-      const root = this.querySelector('svg>g'); this.p = { root, blob: root.children[0], eq: root.children[2], dots: [...root.children[3].children], drops: root.children[4] };
+        <circle cx="${EI.x}" cy="${EI.y}" r="${EI.r}" fill="url(#${id}g)"/><g>${`<ellipse rx="${DOT}" ry="${DOT}"/>`.repeat(6)}</g></g></svg>`;
+      const root = this.querySelector('svg>g'); this.p = { root, blob: root.children[0], eq: root.children[2], dots: [...root.children[3].children] };
       if (!this.hasAttribute('role')) { this.setAttribute('role', 'img'); this.setAttribute('aria-label', 'Equal connecting to Mom'); }
       this.t0 = 0; this.t = 0; this.boost = 0; this.mix = 0; this.onpointerdown = () => { if (reduce) return; this.boost = 1; this.p.root.animate([{ scale: 1 }, { scale: .93 }, { scale: 1.05 }, { scale: 1 }], { duration: 520, easing: 'ease-out' }); this.p.root.style.transformOrigin = '116px 68px'; }; const mode = this.getAttribute('mode') || 'loop';
+      if (mode === 'voice') {
+        const svg = this.firstElementChild, box = `position:absolute;left:${-PAD / W * 100}%;top:${-PAD / H * 100}%;width:${(W + 2 * PAD) / W * 100}%;height:${(H + 2 * PAD) / H * 100}%;pointer-events:none`; if (getComputedStyle(this).position === 'static') this.style.position = 'relative';
+        this.cvs = [0, 1].map(i => { const c = document.createElement('canvas'); c.style.cssText = box + (i ? `;filter:blur(${Math.max(8, this.clientWidth / 17).toFixed(0)}px)` : ''); svg.before(c); return c; }); this.prepend(this.cvs[1]); svg.style.position = 'relative'; this.p.blob.style.fill = 'none'; this.p.blob.removeAttribute('filter');
+      }
       if (this.closest('.mini') || reduce || this.hasAttribute('still')) { if (mode === 'badge') this.badge(1); else if (mode === 'voice') this.voice(700); else this.loop(reduce ? 0 : 2300); }
       else { if (mode !== 'voice') this.loop(0); live.add(this); start(); }
     }
@@ -93,12 +97,20 @@
       p.eq.setAttribute('cx', I.x.toFixed(2)); p.eq.setAttribute('cy', I.y.toFixed(2)); p.eq.setAttribute('r', I.r.toFixed(2));
       SLOTS.forEach(([x, y], i) => { this.put(p.dots[i], I.x + (x - EI.x) * k, I.y + (y - EI.y) * k, 0, k, k); this.tint(p.dots[i], 0); });
     }
-    voice(t) { // the speaker's side swells, and drops carry the sound to the other side
-      const who = this.getAttribute('who'), goal = who === 'mom' ? 1 : who === 'eq' ? -1 : 0, l = level(t), p = this.p; this.mix += (goal - this.mix) * (reduce || this.closest('.mini') ? 1 : .07);
-      const mom = Math.max(0, this.mix), eq = Math.max(0, -this.mix), on = Math.max(mom, eq);
-      p.blob.setAttribute('d', blob(MOM, MOM.r + 7 * l * mom, EQ, EQ.r + 7 * l * eq, 26 + 16 * l * on)); p.eq.setAttribute('r', (EI.r + 2 * l * eq).toFixed(2)); p.drops.setAttribute('opacity', c01(on * 1.6 - .3).toFixed(2));
-      SLOTS.forEach(([x, y], i) => { const c = i % 3, b = eq * (.55 * level(t * 1.1 + c * 310) - .12); this.put(p.dots[i], x, y + (i < 3 ? -1 : 1) * b * 5, 0, 1, 1 + b); this.tint(p.dots[i], 0); });
-      [...p.drops.children].forEach((d, i) => { const u = (t / 1700 + i / 10) % 1, e = this.mix > 0 ? 1 - u : u, q = VOICE[i % 2](e), z = Math.sin(Math.PI * u) ** .6 * (.42 + .42 * level(t - i * 90)); this.put(d, q.x, q.y, q.ang, z * 1.22, z / 1.12); });
+    voice(t) { // colour revolves around both circles. The speaker's side swells, brightens and turns faster
+      const who = this.getAttribute('who'), goal = who === 'mom' ? 1 : who === 'eq' ? -1 : 0, l = level(t), p = this.p, set = reduce || this.closest('.mini'); this.mix += (goal - this.mix) * (set ? 1 : .07);
+      const mom = Math.max(0, this.mix), eq = Math.max(0, -this.mix), on = Math.max(mom, eq), dt = Math.min(.07, (t - (this.vt || t)) / 1000); this.vt = t;
+      this.am = (this.am || 0) + dt * (.32 + .72 * mom); this.ae = (this.ae || 2) + dt * (.32 + .72 * eq);
+      p.eq.setAttribute('r', (EI.r + 2 * l * eq).toFixed(2)); const b = 1 + eq * .3 * level(t * 1.100);
+      SLOTS.forEach(([x, y], i) => { this.put(p.dots[i], EI.x + (x - 50.08) * b, EI.y + (y - 65.935) * b, 0, b, b); this.tint(p.dots[i], 0); }); // the logo grows as one, its dots stay together
+      const [cv, glow] = this.cvs, w = this.clientWidth; if (!w) return; const k = Math.min(4, w / W * 2), cw = Math.round((W + 2 * PAD) * k), ch = Math.round((H + 2 * PAD) * k); if (cv.width !== cw) [cv, glow].forEach(c => { c.width = cw; c.height = ch; });
+      const c = cv.getContext('2d'), side = this.side || (this.side = document.createElement('canvas')), sc = side.getContext('2d'); if (side.width !== cw) { side.width = cw; side.height = ch; }
+      const shape = new Path2D(blob(MOM, MOM.r + 1 + 9 * l * mom, EQ, EQ.r + 1 + 9 * l * eq, 26 + 16 * l * on)), ready = x => { x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, cw, ch); x.setTransform(k, 0, 0, k, PAD * k, PAD * k); };
+      const turn = (x, a, at, stops, lit) => { const g = x.createConicGradient(a, at.x, at.y); stops.forEach(([o, col]) => g.addColorStop(o, col)); x.globalAlpha = lit; x.fillStyle = g; x.fill(shape); x.globalAlpha = 1; };
+      ready(c); c.fillStyle = '#0E3A2A'; c.fill(shape); turn(c, this.am, MOM, HUES.mom, .5 + .5 * mom);
+      ready(sc); sc.fillStyle = '#0E3A2A'; sc.fill(shape); turn(sc, -this.ae, EQ, HUES.eq, .5 + .5 * eq);
+      const m = sc.createLinearGradient(78, 0, 116, 0); m.addColorStop(0, '#000'); m.addColorStop(1, 'rgba(0,0,0,0)'); sc.globalCompositeOperation = 'destination-in'; sc.fillStyle = m; sc.fillRect(-PAD, -PAD, W + 2 * PAD, H + 2 * PAD); // the two melt together in the link
+      c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(side, 0, 0); const g = glow.getContext('2d'); g.clearRect(0, 0, cw, ch); g.drawImage(cv, 0, 0); glow.style.opacity = (.35 + .6 * on * (.5 + .5 * l)).toFixed(2);
     }
     tick(now) {
       if (!this.checkVisibility()) { this.t0 = this.t = 0; return; }

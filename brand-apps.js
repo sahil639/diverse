@@ -21,13 +21,13 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
       <div class="a row" style="${at(0, 418, 393, 68)}"><span class="a f c av" style="${at(12, 13, 42, 42)}">${mark(17)}</span><b class="a" style="${at(66, 12)}${ty(17, 22, 600)}">Equal AI</b><span class="a mu" style="${at(66, 36)}${ty(15, 20)}">Hear how I handle your top 3 picks.</span><span class="a mu" style="left:auto;right:12px;top:12px;${ty(13, 18)}">12:55 PM</span><b class="a cnt" style="left:auto;right:12px;top:35px">3</b></div>
       <div class="a tab" style="${at(59, 751, 190, 64)}"><i class="a sel" style="${at(5, 5, 88, 54)}"></i><span class="a on" style="${at(5, 5, 88, 54)}"><span class="f c">${t.chatIcon || ic('chat', 24)}</span>Chats</span><span class="a" style="${at(97, 5, 88, 54)}"><span class="f c">${pic(24)}</span>You</span></div>
       <button class="a eqb f c press" type="button" data-equal aria-label="Equal" style="${at(265, 748, 70, 70)}">${mark(28)}</button>`,
-    pre: t => `<button class="a tb press" type="button" data-to="home" aria-label="Close" style="${at(339, 54, 44, 44)}">${ic('x', 24)}</button>${t.back || ''}${cx(81, 126, 232, 'loop', t.cx)}
+    pre: t => `<button class="a tb press" type="button" data-to="home" aria-label="Close" style="${at(339, 54, 44, 44)}">${ic('x', 24)}</button>${t.orbit ? t.orbit.pre : cx(81, 126, 232, 'loop', t.cx)}
       <h2 class="a ttl" style="${at(20, 286, 353)}${ty(28, 34, 700)}">${t.title || 'Introduce Equal to Mom, so she knows it’s me when I pick up'}</h2>
       <div class="a card" style="${at(20, 412, 353, 299)}"><b class="a" style="${at(16, 16)}${ty(12, 16, 600)}">How I’ll greet her</b><div class="a quote" style="${at(16, 42, 321, 124)}"><p style="${ty(15, 20)}font-style:italic">${GREET}</p><span class="a f mu" style="right:13px;bottom:9px;gap:9px">${ic('edit', 16)}${ic('mic', 16)}</span></div>${audio('0:10', at(16, 176, 321, 71) + 'position:absolute')}
         <button class="a lang f" type="button" data-lang aria-haspopup="dialog" style="${at(0, 255, 353, 44)}justify-content:space-between;padding:0 16px;${ty(12, 16)}">Language<span class="f" style="gap:10px"><span data-langt>English, Hindi</span>${ic('down', 16)}</span></button></div>
       <button class="a cta press" type="button" data-to="call" style="${at(20, 754, 353, 56)}">Call Mom</button>`,
     call: t => `<button class="a tb press" type="button" data-to="pre" aria-label="Back" style="${at(10, 54, 44, 44)}">${ic('back', 24)}</button><button class="a tb press" type="button" data-to="home" aria-label="Close" style="${at(339, 54, 44, 44)}">${ic('x', 24)}</button>
-      <div class="a who" style="${at(142, 126, 98, 98)}">${t.halo || ''}</div>${cx(93, 119, 196, 'badge', (t.cx || '') + ' still')}
+      ${t.orbit ? t.orbit.call : `<div class="a who" style="${at(142, 126, 98, 98)}">${t.halo || ''}</div>${cx(93, 119, 196, 'badge', (t.cx || '') + ' still')}`}
       <p class="a mu" data-status style="${at(0, 242, 393)}${ty(17, 22)}text-align:center">On call with Mom · <span data-time>00:19</span></p>
       <button class="a spk press f c" type="button" data-spk aria-pressed="true" style="${at(139, 278, 115, 34)}gap:7px;${ty(13, 18, 600)}">${ic('spk', 16)}<span data-spkt>Speaker on</span></button>
       ${t.blocks || ''}<div class="a tx" data-tx role="log" aria-label="Transcript" tabindex="-1"></div><button class="a link" type="button" data-full>View full transcript</button>
@@ -37,7 +37,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     yay: t => `<button class="a tb press" type="button" data-to="call" aria-label="Back" style="${at(10, 54, 44, 44)}">${ic('back', 24)}</button><span class="a f prog" style="${at(60, 74, 273)}gap:6px"><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i></span><button class="a tb press" type="button" data-to="home" aria-label="Close" style="${at(339, 54, 44, 44)}">${ic('x', 24)}</button>
       <h2 class="a ttl" style="${at(20, 122, 353)}${ty(20, 25, 600)}">You introduced me to Mom. Next time she calls, she’ll know it’s me.</h2>
       <p class="a card said" style="${at(20, 208, 353, 76)}padding:16px;${ty(17, 22)}">Mom said she’s proud of you and wants you to eat properly.</p>
-      ${audio('1:10', at(20, 300, 353, 101) + 'position:absolute', 'The full call').replace('pl au', 'pl au fullc')}
+      ${t.full || audio('1:10', at(20, 300, 353, 101) + 'position:absolute', 'The full call').replace('pl au', 'pl au fullc')}
       <div class="a art" style="${at(20, 417, 353, 204)}">${t.art}</div>
       <p class="a mu" data-ratet style="${at(20, 635, 353)}${ty(16, 21)}text-align:center">How did the call with Mom go?</p><div class="faces">${RATE.map((e, i) => `<button class="a face press" type="button" data-rate="${i + 1}" data-em="${e}" aria-label="${i + 1} out of 5" style="${at(33 + 68 * i, 672, 56, 56)}"><span>${e}</span></button>`).join('')}</div>
       <button class="a cta press" type="button" data-to="chat" style="${at(20, 754, 353, 56)}">Next</button>`,
@@ -62,7 +62,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     yay: ['#00543A', [[-120, -120, 380, '#007F4C'], [220, 330, 270, '#12A9AC'], [-70, 350, 260, '#A6EE1C'], [120, 640, 380, '#00434A']]],
     chat: ['#F0FAF7', [[-140, -120, 330, '#C4F2DC'], [200, -60, 290, '#C2EAF3'], [170, 480, 330, '#E6FFC8'], [-140, 600, 330, '#C8EFE9']]]
   };
-  const face = `<span class="wink" aria-hidden="true">${'<i></i>'.repeat(6)}</span>`;
+  const face = '<eq-smile class="wink" aria-hidden="true"></eq-smile>';
   const bars = n => `<span class="lv f" aria-hidden="true">${H.slice(0, n).map((h, i) => `<i style="height:${h + 6}px;animation-delay:${-i * .13}s"></i>`).join('')}</span>`;
   const arc = {
     name: 'Flowing light', title: 'Introduce Equal to Mom, so she <em>knows</em> it’s me when I pick up',
@@ -100,15 +100,21 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     diff: ['White cards with layered soft shadows, pressed-in buttons, glossy 3D icons and photos.', 'The banner is a white card with a large photo of Mom, with soft depth around it.', 'Mom’s photo flies out of the banner and becomes her circle on the next screen.', 'Change the language and the card flips. Tap the heart to save Mom’s message.']
   };
 
-  /* ---------- 4 · Night glow: dark, with colours that breathe ---------- */
+  /* ---------- 4 · Night glow: dark, with rings of particles around the contact ---------- */
+  // the full call: a tall waveform you can drag through, like a podcast player
+  const wave4 = () => { const N = 60, bars = Array.from({ length: N }, (_, i) => { const e = Math.pow(Math.abs(Math.sin(i * .21 + .5) * .75 + Math.sin(i * .083 + 1.900) * .45), .8), j = .62 + .38 * Math.abs(Math.sin(i * 2.390) * Math.cos(i * 1.170)); return Math.round(5 + 59 * Math.min(1, e * j)); });
+    return `<div class="pl fullc wf" data-secs="1:10" data-rest="0:00" data-pre="0" data-keep style="${at(20, 300, 353, 208)}position:absolute"><span class="a mono" style="${at(18, 18)}">Call with Mom</span><span class="a mono" style="left:auto;right:18px;top:18px">7:43 PM</span><b class="a" style="${at(18, 36)}${ty(24, 30, 500)}letter-spacing:-.4px">The full call</b>
+      <button class="a pb press" type="button" data-play aria-label="Play, 1:10" style="${at(18, 91, 66, 44)}">${ic('play')}</button><span class="a wave" data-seek role="slider" tabindex="0" aria-label="Position in the call" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0" style="${at(100, 79, 235, 68)}">${bars.map((h, i) => `<i style="height:${h}px;--p:${(i / N).toFixed(2)}"></i>`).join('')}</span>
+      <span class="a rule" style="${at(18, 161, 317, 1)}"></span><span class="a mono" style="${at(18, 176)}"><span class="pt">0:00</span> / 1:10</span><span class="a mono" data-left style="left:auto;right:18px;top:176px">70 sec left</span></div>`; };
   const MOOD = [['#8F9BFF', 'That was a hard one'], ['#6FA8FF', 'It could be better'], ['#62D0E6', 'It was okay'], ['#5FE0A8', 'It went well'], ['#D6FF5C', 'You loved it']];
   const feel = {
-    name: 'Night glow', cx: 'flat', bg: () => '<div class="mood" aria-hidden="true"></div>', halo: '<i class="blob b1"></i><i class="blob b2"></i>',
-    ban: `<i class="blob" style="${at(196, -50, 230, 230)}background:#62D0E6"></i><i class="blob rev" style="${at(150, 96, 150, 150)}background:#5FE0A8"></i><i class="blob" style="${at(286, 110, 120, 120)}background:#D6FF5C"></i>${text(150, 18, 23, 500)}<span class="a blob face4" style="${at(200, 28, 144, 144)}"><img src="assets/brand/mom.webp" alt="Mom"></span>`,
-    back: `<i class="blob soft" style="${at(175, 118, 146, 146)}background:#62D0E6"></i><i class="blob rev soft" style="${at(76, 138, 108, 108)}background:#5FE0A8"></i>`,
+    name: 'Night glow', cx: 'flat', bg: k => `${k === 'chat' ? '<img class="night" src="assets/brand/chat-night.webp" alt="">' : ''}<div class="mood" aria-hidden="true"></div>`,
+    ban: `<eq-orbit style="${at(0, 0, 361, 200)}" x="268" y="100" r="47" rings="15" left="142"></eq-orbit>${text(150, 18, 23, 500)}`,
+    orbit: { pre: `<eq-orbit style="${at(0, 0, 393, 290)}" x="196.500" y="166" r="56" rings="17" top="34" bottom="280"></eq-orbit>`, call: `<eq-orbit mode="call" style="${at(0, 0, 393, 250)}" x="196.500" y="154" r="46" rings="17" top="34" bottom="240"></eq-orbit>` },
+    full: wave4(),
     art: '',
     enter(k, prev, s) { if (prev) $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 60 + i * 70 })); },
-    diff: ['Black, with soft shapes that breathe. Five cool colours stand for five feelings.', 'Mom’s photo sits in a living shape, over three more.', 'The shape behind Mom changes colour and size with who is speaking.', 'Rate the call and that colour fills the screen, with new words.']
+    diff: ['Black, with rings of small light particles around the contact’s photo. The chat has a landscape made of the same dots.', 'Mom’s photo in a circle, with particles turning slowly around it.', 'On the call, waves run through the particles: blue and outwards when Mom speaks, green and inwards when Equal does.', 'Press the particles and they move aside. Hold the voice note and they gather. Drag through the call’s waveform. Rate the call and that colour fills the screen.']
   };
 
   /* ---------- 5 · Bold blocks: big blocks of colour, loud and live ---------- */
@@ -131,7 +137,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     if (!live || i === 0) { tx.innerHTML = ''; for (let n = 0; n < i; n++) add(n, LINES[n][1]); }
     // Mom's words can't be known ahead, so they arrive as she says them
     const slow = live && w === 'mom', outs = [add(i, slow ? '' : live ? words(t) : t)];
-    slot.dataset.who = w; tx.scrollTop = 1e5; $('eq-connect', slot).setAttribute('who', w);
+    slot.dataset.who = w; tx.scrollTop = 1e5; $('eq-connect, eq-orbit', slot).setAttribute('who', w);
     const bl = $('.blocks', slot);
     if (bl) { if (!live || i === 0) $$('.hb p', bl).forEach(p => p.textContent = ''); if (!live && i) $(`.hb.${LINES[i - 1][0]} p`, bl).textContent = LINES[i - 1][1]; $$('.hb', bl).forEach(b => b.classList.toggle('now', b.classList.contains(w))); const p = $(`.hb.${w} p`, bl); p.innerHTML = slow ? '' : live ? words(t) : t; outs.push(p); }
     if (!slow) return t.length * 52;

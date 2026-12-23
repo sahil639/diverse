@@ -58,7 +58,7 @@ h1,h2.t{margin:20px 0 14px;font:600 30px/38px var(--font);letter-spacing:-.6px}
 .a{position:absolute;display:block}.f{display:flex;align-items:center}.c{justify-content:center;text-align:center}
 .in{position:absolute;inset:0}
 .pic{position:relative;display:block;flex:none;border-radius:50%;overflow:hidden;background:#CDEFE0}.pic img{position:absolute;width:110%;left:-5%;top:-4%}
-.mark{display:grid;grid-template-columns:repeat(3,1fr);row-gap:28%;flex:none}.mark i{aspect-ratio:1;border-radius:50%;background:currentColor}
+.mark{display:grid;grid-template-columns:repeat(3,1fr);flex:none}.mark i{aspect-ratio:1;border-radius:50%;background:currentColor}
 .sb{z-index:5;left:36px;right:28px;top:24px;display:flex;justify-content:space-between;align-items:center;font:600 17px/22px var(--font);pointer-events:none}
 .hi{z-index:5;left:130px;top:834px;width:134px;height:5px;border-radius:3px;background:#1A1A1A;pointer-events:none}
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
@@ -96,6 +96,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 </style>
 <link rel="stylesheet" href="brand-apps.css">
 <script src="connect.js"></script>
+<script src="particles.js"></script>
+<script src="smile.js"></script>
 <script src="brand-apps.js"></script>
 </head>
 <body>
@@ -195,7 +197,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
     { id: 'gradient', name: 'Moving gradient', phone: 'animations.html?clean=phone#f-ring', solo: 'animations.html?clean=bg#f-ring', crop: [15.1, 10.6, 383] },
     { id: 'transcript', name: 'Live transcript', phone: 'animations.html?clean=phone#f-lyrics', solo: 'animations.html?clean=tx#f-lyrics', crop: [15.1, 10.6, 383] },
     { id: 'celebration', name: 'Celebration', phone: 'animations.html?clean=phone#g-yay', solo: 'celebration-dots.html?clean=art', crop: [15.1, 10.6, 383],
-      vars: [['dots', 'Dots'], ['gather', 'Gather'], ['ripple', 'Ripple'], ['halftone', 'Halftone'], ['burst', 'Confetti']] },
+      vars: [['dots', 'Dots'], ['join', 'Join'], ['gather', 'Gather'], ['ripple', 'Ripple'], ['halftone', 'Halftone'], ['burst', 'Confetti']] },
     { id: 'voice', name: 'Voice link', phone: 'voice-link.html?clean=phone', solo: 'voice-link.html?clean=art', crop: [10, 10, 393] },
     { id: 'confetti', name: 'Confetti', phone: 'confetti.html?clean=phone', solo: 'confetti.html?clean=art', crop: [10, 10, 393] }
   ];
@@ -205,7 +207,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   /* ---------- state ---------- */
   const st = { style: 1, scr: 'home', all: false, extras: new Set(), rate: 0, sec: 'brand', mo: 0, solo: false, cel: 'dots' };
   // where an animation plays; Celebration has variations, picked with st.cel
-  const src = m => m.vars && st.cel !== 'dots' ? `animations.html?clean=${st.solo ? 'cel' : 'phone'}&cel=${st.cel}#g-yay` : st.solo ? m.solo : m.phone;
+  const src = m => m.vars && st.cel === 'join' && st.solo ? 'connecting-dots.html?clean=art' : m.vars && st.cel !== 'dots' ? `animations.html?clean=${st.solo ? 'cel' : 'phone'}&cel=${st.cel}#g-yay` : st.solo ? m.solo : m.phone;
   let timers = [], clock = 0;
   const later = (f, ms) => timers.push(setTimeout(f, ms));
   const stop = () => { timers.forEach(clearTimeout); timers = []; clearInterval(clock); stopPlay(); };
@@ -286,13 +288,23 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
   /* ---------- players: they show progress, there is no sound ---------- */
   let playing = null;
-  function stopPlay() { if (!playing) return; clearInterval(playing.id); const p = playing.el; playing = null; $('.pb svg', p).innerHTML = IC.play; $('.pb', p).setAttribute('aria-label', `Play, ${p.dataset.secs}`); $('.pt', p).textContent = p.dataset.rest || p.dataset.secs; $$('.wave i', p).forEach((b, i) => b.classList.toggle('on', i < +p.dataset.pre)); }
+  const secs = p => { const [m, s] = p.dataset.secs.split(':'); return +m * 60 + +s; };
+  function showAt(p, e) { // show the player at second e
+    const total = secs(p), bars = $$('.wave i', p), left = $('[data-left]', p), sl = $('[data-seek]', p); $('.pt', p).textContent = `${Math.floor(e / 60)}:${String(Math.floor(e % 60)).padStart(2, '0')}`; bars.forEach((b, i) => b.classList.toggle('on', i / bars.length <= e / total));
+    if (left) left.textContent = `${Math.ceil(total - e)} sec left`; if (sl) { sl.setAttribute('aria-valuenow', Math.round(e)); sl.setAttribute('aria-valuetext', `${Math.round(e)} seconds of ${total}`); }
+  }
+  // a player with data-keep stays where it was paused; the others go back to the start
+  function stopPlay(ended) { if (!playing) return; clearInterval(playing.id); const p = playing.el, e = (performance.now() - playing.t0) / 1000; playing = null; $('.pb svg', p).innerHTML = IC.play; $('.pb', p).setAttribute('aria-label', `Play, ${p.dataset.secs}`); if ('keep' in p.dataset && ended !== true) { p.dataset.at = e; return; } p.dataset.at = 0; $('.pt', p).textContent = p.dataset.rest || p.dataset.secs; const l = $('[data-left]', p); if (l) l.textContent = `${secs(p)} sec left`; $$('.wave i', p).forEach((b, i) => b.classList.toggle('on', i < +p.dataset.pre)); }
   function play(p) {
     const same = playing && playing.el === p; stopPlay(); if (same) return;
-    const [m, s] = p.dataset.secs.split(':'), total = +m * 60 + +s, t0 = performance.now(), bars = $$('.wave i', p); $('.pb svg', p).innerHTML = IC.pause; $('.pb', p).setAttribute('aria-label', 'Pause');
-    const tick = () => { const e = (performance.now() - t0) / 1000; if (e >= total) { stopPlay(); return; } $('.pt', p).textContent = `${Math.floor(e / 60)}:${String(Math.floor(e % 60)).padStart(2, '0')}`; bars.forEach((b, i) => b.classList.toggle('on', i / bars.length <= e / total)); };
-    playing = { el: p, id: setInterval(tick, 100) }; tick();
+    const total = secs(p); $('.pb svg', p).innerHTML = IC.pause; $('.pb', p).setAttribute('aria-label', 'Pause');
+    const tick = () => { const e = (performance.now() - playing.t0) / 1000; if (e >= total) stopPlay(true); else showAt(p, e); };
+    playing = { el: p, t0: performance.now() - (+p.dataset.at || 0) * 1000, id: setInterval(tick, 100) }; tick();
   }
+  const seekTo = (p, e) => { e = Math.max(0, Math.min(secs(p) - .1, e)); p.dataset.at = e; if (playing && playing.el === p) playing.t0 = performance.now() - e * 1000; showAt(p, e); };
+  let seeking = null; const seekAt = e => { const r = seeking.getBoundingClientRect(), p = seeking.closest('.pl'); seekTo(p, (e.clientX - r.left) / r.width * secs(p)); };
+  document.addEventListener('pointerdown', e => { seeking = e.target.closest('[data-seek]'); if (seeking) seekAt(e); }); document.addEventListener('pointermove', e => { if (seeking) seekAt(e); }); ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => { seeking = null; }));
+  document.addEventListener('keydown', e => { const w = e.target.closest && e.target.closest('[data-seek]'), d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key]; if (!w || !d) return; e.preventDefault(); e.stopPropagation(); const p = w.closest('.pl'); seekTo(p, (playing && playing.el === p ? (performance.now() - playing.t0) / 1000 : +p.dataset.at || 0) + d); });
 
   /* ---------- hold to tell Equal something ---------- */
   let held = null;
