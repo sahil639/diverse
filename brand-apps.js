@@ -69,14 +69,14 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     ban: `<span class="air3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${text(165, 20, 23, 800)}${cut(196, -4, 162)}`,
     art: `<i class="halo2"></i>${face}`,
     rise: `<div class="a rise" aria-hidden="true"><i></i><i></i><i></i><div>${face}<b>I’m listening</b>${bars(17)}</div></div>`,
-    bg: k => `<div class="air2 a-${k}" style="background:${AIR[k][0]}">${AIR[k][1].map(([x, y, z, c]) => `<i style="${at(x, y, z, z)}background:${c}"></i>`).join('')}<b class="glow"></b></div>`,
+    bg: k => `<div class="air2 a-${k}" style="background:${AIR[k][0]}">${AIR[k][1].map(([x, y, z, c]) => `<i style="${at(x, y, z, z)}background:${c}"></i>`).join('')}</div>`,
     enter(k, prev, s) {
       if (!prev) return; const from = AIR[prev];
       const box = $('.air2', s); move(box, [{ backgroundColor: from[0] }, { backgroundColor: AIR[k][0] }], { duration: 900 });
       $$('.air2>i', s).forEach((el, i) => { const [x, y, z, c] = from[1][i], [X, Y, Z, C] = AIR[k][1][i]; move(el, [{ transform: `translate(${x - X + (z - Z) / 2}px,${y - Y + (z - Z) / 2}px) scale(${z / Z})`, background: c }, { transform: 'none', background: C }], { duration: 1100, easing: 'cubic-bezier(.3,.1,.1,1)' }); });
       $$('.ttl,.card,.fullc,.ban', s).forEach((el, i) => move(el, [{ opacity: 0, filter: 'blur(12px)', transform: 'translateY(18px)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }], { duration: 620, delay: 120 + i * 70 }));
     },
-    diff: ['Cool gradients only: green, lime and teal. They never stop moving.', 'The banner is one moving gradient behind Mom, with heavy type.', 'Colours flow from one screen into the next, and follow who is speaking.', 'Drag a finger and light follows it. Hold the voice note to raise the colour. Flick the Equal button to spin it.']
+    diff: ['Cool gradients only: green, lime and teal. They never stop moving.', 'The banner is one moving gradient behind Mom, with heavy type.', 'Colours flow from one screen into the next, and follow who is speaking.', 'Hold the voice note to raise the colour. Flick the Equal button to spin it.']
   };
 
   /* ---------- 3 · Soft cards: photos, white cards, soft depth ---------- */
@@ -85,7 +85,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   const air = {
     name: 'Soft cards', bg: () => '', chatIcon: bub3d,
     ban: `${text(172, 18, 23, 600)}${photo(204, 14, 143, 172)}`,
-    art: `<button class="fan3" type="button" data-fan aria-label="Spread the photos"><span class="p1 f c">${mark(50)}</span><span class="p3"><img src="assets/flows/phone-avatar.webp" alt=""></span><span class="p2">${photo(0, 0, 116, 148)}</span></button>`,
+    art: '',
     heart: `<button class="a hrt press" type="button" data-heart aria-pressed="false" aria-label="Save Mom’s message">${heart}</button>`,
     enter(k, prev, s) {
       const scr = $('.scr', s);
@@ -97,7 +97,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
       if (prev) $$('.card,.fullc,.bub,.chip,.ban', s).forEach((el, i) => move(el, [{ transform: 'translateY(34px) scale(.95)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 640, delay: 50 + i * 55, easing: SPRING }));
       $$('.tab .f', s).forEach((el, i) => move(el, [{ transform: 'translateY(14px) scale(.3) rotate(-14deg)' }, { transform: 'none' }], { duration: 760, delay: 220 + i * 110, easing: SPRING }));
     },
-    diff: ['White cards with layered soft shadows, pressed-in buttons, glossy 3D icons and photos.', 'The banner is a white card with a large photo of Mom, with soft depth around it.', 'Mom’s photo flies out of the banner and becomes her circle on the next screen.', 'Change the language and the card flips. Tap the photos to spread them. Tap the heart to save Mom’s message.']
+    diff: ['White cards with layered soft shadows, pressed-in buttons, glossy 3D icons and photos.', 'The banner is a white card with a large photo of Mom, with soft depth around it.', 'Mom’s photo flies out of the banner and becomes her circle on the next screen.', 'Change the language and the card flips. Tap the heart to save Mom’s message.']
   };
 
   /* ---------- 4 · Night glow: dark, with colours that breathe ---------- */
@@ -171,7 +171,6 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
       const a = n === '3' && move(card, [{ transform: 'perspective(900px)' }, { transform: 'perspective(900px) rotateY(90deg)' }], { duration: 230, delay: 160, easing: 'ease-in' });
       if (a) a.onfinish = () => { set(); move(card, [{ transform: 'perspective(900px) rotateY(-90deg)' }, { transform: 'perspective(900px)' }], { duration: 620, easing: SPRING }); }; else set();
     }
-    else if ('fan' in d) b.classList.toggle('open');
     else if ('heart' in d) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); move($('svg', b), [{ transform: 'scale(.4)' }, { transform: 'none' }], { duration: 620, easing: SPRING }); }
     else if ('honk' in d) { burst(scr, ...where(b, scr), '💚', 8); move(b.closest('.phone'), [0, -7, 7, -6, 5, -3, 2, 0].map((x, i) => ({ translate: `${x}px 0`, rotate: `${(i % 2 ? .7 : -.7) * (i && i < 7)}deg` })), { duration: 460, easing: 'linear' }); }
     else if ('full' in d) { const on = b.closest('.slot').classList.toggle('full'); b.textContent = on ? 'Hide full transcript' : 'View full transcript'; const tx = $('[data-tx]', scr); tx.tabIndex = on ? 0 : -1; tx.scrollTop = 1e5; }
@@ -182,13 +181,6 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     }
     else if (d.extra && n === '5' && b.getAttribute('aria-pressed') !== 'true') burst(scr, ...where(b, scr), d.em, 7);
     else if ('pop' in d) ['📞', '💙', '💚'].forEach((x, i) => burst(scr, 90 + i * 107, 510, x, 5));
-  });
-
-  // Flowing light: light follows the finger. Soft cards: the shine on a button follows it.
-  document.addEventListener('pointermove', e => {
-    if (reduce || !e.target.closest) return; const scr = e.target.closest('.s2 .slot .scr'), cta = e.target.closest('.s3 .slot .cta');
-    if (scr) { const r = scr.getBoundingClientRect(), g = $('.glow', scr), k = 393 / r.width; g.style.transform = `translate(${(e.clientX - r.left) * k - 120}px,${(e.clientY - r.top) * k - 120}px)`; g.style.opacity = 1; }
-    if (cta) { const r = cta.getBoundingClientRect(); cta.style.setProperty('--mx', `${(e.clientX - r.left) / r.width * 100}%`); }
   });
 
   const DARK = { 2: ['pre', 'call', 'yay'], 3: [], 4: ['home', 'pre', 'call', 'yay', 'chat'], 5: [] };

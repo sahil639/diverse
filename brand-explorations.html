@@ -22,7 +22,7 @@ h1,h2,h3,p{margin:0}a{color:#007F36}[hidden]{display:none!important}
 .back.side{position:absolute;left:20px;top:20px;width:auto}
 .phones,.stage{grid-area:1/1}.side{grid-column:2;min-width:0}
 .sec+.sec{margin-top:36px;padding-top:36px;border-top:1.5px dotted #7C857E}
-.ths{display:flex;gap:12px}
+.ths{display:flex;gap:12px}#mth{--t:var(--tm)}
 .th{position:relative;flex:none;width:calc(393px*var(--t));height:calc(852px*var(--t));border-radius:12px;background:#fff;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .th:hover{transform:translateY(-3px)}
 .th .mini{position:absolute;inset:0;overflow:hidden;border-radius:12px}
@@ -57,7 +57,7 @@ h1,h2.t{margin:20px 0 14px;font:600 30px/38px var(--font);letter-spacing:-.6px}
 /* shared parts */
 .a{position:absolute;display:block}.f{display:flex;align-items:center}.c{justify-content:center;text-align:center}
 .in{position:absolute;inset:0}
-.pic{position:relative;display:block;flex:none;border-radius:50%;overflow:hidden;background:#CDEFE0}.pic img{position:absolute;width:110%;left:-5%;top:-18%}
+.pic{position:relative;display:block;flex:none;border-radius:50%;overflow:hidden;background:#CDEFE0}.pic img{position:absolute;width:110%;left:-5%;top:-4%}
 .mark{display:grid;grid-template-columns:repeat(3,1fr);row-gap:28%;flex:none}.mark i{aspect-ratio:1;border-radius:50%;background:currentColor}
 .sb{z-index:5;left:36px;right:28px;top:24px;display:flex;justify-content:space-between;align-items:center;font:600 17px/22px var(--font);pointer-events:none}
 .hi{z-index:5;left:130px;top:834px;width:134px;height:5px;border-radius:3px;background:#1A1A1A;pointer-events:none}
@@ -196,7 +196,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
     { id: 'transcript', name: 'Live transcript', phone: 'animations.html?clean=phone#f-lyrics', solo: 'animations.html?clean=tx#f-lyrics', crop: [15.1, 10.6, 383] },
     { id: 'celebration', name: 'Celebration', phone: 'animations.html?clean=phone#g-yay', solo: 'celebration-dots.html?clean=art', crop: [15.1, 10.6, 383],
       vars: [['dots', 'Dots'], ['gather', 'Gather'], ['ripple', 'Ripple'], ['halftone', 'Halftone'], ['burst', 'Confetti']] },
-    { id: 'voice', name: 'Voice link', phone: 'voice-link.html?clean=phone', solo: 'voice-link.html?clean=art', crop: [10, 10, 393] }
+    { id: 'voice', name: 'Voice link', phone: 'voice-link.html?clean=phone', solo: 'voice-link.html?clean=art', crop: [10, 10, 393] },
+    { id: 'confetti', name: 'Confetti', phone: 'confetti.html?clean=phone', solo: 'confetti.html?clean=art', crop: [10, 10, 393] }
   ];
   const CLEAN = document.documentElement.classList.contains('clean');
   const KEYS = ['home', 'pre', 'call', 'yay', 'chat'], NAMES = ['Home', 'Pre-call', 'Live call', 'Celebration', 'Mom’s chat'];
@@ -246,7 +247,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
     const w = document.documentElement.clientWidth, h = innerHeight, set = (n, v) => document.documentElement.style.setProperty(n, v.toFixed(4));
     if (CLEAN) { st.k = Math.min((w - 4 * 34 - 96) / 1965, (h - 58) / 862); set('--k', st.k); return; }
     st.k = Math.max(.55, w <= 860 ? Math.min(1, (w - 52) / 393) : Math.min(1, (h - (w <= 1180 ? 182 : 150)) / 852)); set('--k', st.k);
-    set('--t', (w <= 860 ? Math.min(76, (Math.min(503, w - 32) - 32) / 5) : Math.max(58, Math.min(84, h * .094))) / 393);
+    const tw = w <= 860 ? Math.min(76, (Math.min(503, w - 32) - 32) / 5) : Math.max(58, Math.min(84, h * .094)); set('--t', tw / 393);
+    set('--tm', (tw * 5 - (w <= 860 ? 8 : 12) * (MOTION.length - 5)) / MOTION.length / 393); // every animation fits in the same row
   }
   function show(k, first) {
     const prev = first || st.scr === k ? null : st.scr;
