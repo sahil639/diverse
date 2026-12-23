@@ -1,4 +1,4 @@
-/* Clean mode, used by present.html: page.html?clean=<part> shows only the design, with no notes or controls.
+/* Clean mode, used by brand-explorations.html: page.html?clean=<part> shows only the design, with no notes or controls.
    phone = the phone · art = the animation alone · tx = the transcript alone · bg = the background alone · cel = the celebration alone (&cel=gather, ripple, halftone or burst picks one) · all = every screen in a row */
 (() => {
   const part = (location.search.match(/[?&]clean=(\w+)/) || [])[1]; if (!part) return;
