@@ -78,8 +78,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
       const box = $('.air2', s); move(box, [{ backgroundColor: from[0] }, { backgroundColor: AIR[k][0] }], { duration: 900 });
       $$('.air2>i', s).forEach((el, i) => { const [x, y, z, c] = from[1][i], [X, Y, Z, C] = AIR[k][1][i]; move(el, [{ transform: `translate(${x - X + (z - Z) / 2}px,${y - Y + (z - Z) / 2}px) scale(${z / Z})`, background: c }, { transform: 'none', background: C }], { duration: 1100, easing: 'cubic-bezier(.3,.1,.1,1)' }); });
       $$('.ttl,.card,.fullc,.ban', s).forEach((el, i) => move(el, [{ opacity: 0, filter: 'blur(12px)', transform: 'translateY(18px)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }], { duration: 620, delay: 120 + i * 70 }));
-    },
-    diff: ['One deep green and teal gradient, kept for the call. Home and Mom’s chat stay plain, so cards and messages stand out.', 'The same gradient, drifting very slowly, with Mom’s contact photo in a circle.', 'Everything moves slowly and quietly, so the words on the call come first.', 'Play the recording on Celebration, or drag through it. Hold the voice note to raise the colour.']
+    }
   };
 
   /* ---------- 3 · Soft cards: photos, white cards, soft depth ---------- */
@@ -99,8 +98,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
       }
       if (prev) $$('.card,.fullc,.bub,.chip,.ban', s).forEach((el, i) => move(el, [{ transform: 'translateY(34px) scale(.95)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 640, delay: 50 + i * 55, easing: SPRING }));
       $$('.tab .f', s).forEach((el, i) => move(el, [{ transform: 'translateY(14px) scale(.3) rotate(-14deg)' }, { transform: 'none' }], { duration: 760, delay: 220 + i * 110, easing: SPRING }));
-    },
-    diff: ['White cards with layered soft shadows, pressed-in buttons, glossy 3D icons and photos.', 'The banner is a white card with a large photo of Mom, with soft depth around it.', 'Mom’s photo flies out of the banner and becomes her circle on the next screen.', 'Change the language and the card flips. Tap the heart to save Mom’s message.']
+    }
   };
 
   /* ---------- 4 · Night glow: dark, with rings of particles around the contact ---------- */
@@ -116,8 +114,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     orbit: { pre: `<eq-orbit style="${at(0, 0, 393, 290)}" x="196.500" y="166" r="56" rings="17" top="34" bottom="280"></eq-orbit>`, call: `<eq-orbit mode="call" style="${at(0, 0, 393, 250)}" x="196.500" y="154" r="46" rings="17" top="34" bottom="240"></eq-orbit>` },
     full: wave4(),
     art: '',
-    enter(k, prev, s) { if (prev) $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 60 + i * 70 })); },
-    diff: ['Black, with rings of small light particles around the contact’s photo. The chat has a landscape made of the same dots.', 'Mom’s photo in a circle, with particles turning slowly around it.', 'On the call, waves run through the particles: blue and outwards when Mom speaks, green and inwards when Equal does.', 'Press the particles and they move aside. Hold the voice note and they gather. Drag through the call’s waveform. Rate the call and that colour fills the screen.']
+    enter(k, prev, s) { if (prev) $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 60 + i * 70 })); }
   };
 
   /* ---------- 5 · Bold blocks: big blocks of colour, loud and live ---------- */
@@ -126,8 +123,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     ban: `${text(240, 27, 27, 800, 18, 146).replace(/<p class="a".*?<\/p>/, '')}${cut(206, 14, 146, 'stick')}`,
     halo: '<i class="pulse"></i><i class="pulse"></i><i class="pulse"></i><button class="a honkb" type="button" data-honk aria-label="Nudge Mom"></button>',
     art: `${cut(104, 4, 146, 'stick')}<button class="stk" type="button" data-pop aria-label="Celebrate">${[['📞', 4, 92, -14], ['💚', 268, 6, 12]].map(([e, x, y, r], i) => `<span style="${at(x, y)}--r:${r}deg;--d:${i * .09}s">${e}</span>`).join('')}</button>`,
-    enter(k, prev, s) { if (prev) $$('.ttl,.card,.fullc,.ban,.bub,.cta', s).forEach((el, i) => move(el, [{ transform: 'scale(.86)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, delay: i * 45, easing: SPRING })); },
-    diff: ['Flat, loud blocks: green for Equal, blue for Mom, and black.', 'The banner is one lime block with very big type, and Mom as a sticker.', 'On the call, rings pulse around Mom.', 'Tap Mom on the call to honk: the whole phone shakes. Ratings and notes throw emoji.']
+    enter(k, prev, s) { if (prev) $$('.ttl,.card,.fullc,.ban,.bub,.cta', s).forEach((el, i) => move(el, [{ transform: 'scale(.86)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, delay: i * 45, easing: SPRING })); }
   };
 
   /* ---------- 6 and 7: the same dots (dots.js), drawn in two ways ---------- */
@@ -139,15 +135,13 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     name: 'Morning dots', bg: k => `<div class="sky6"></div>${k === 'chat' ? dots('tex', 'solid', 0, 0, 393, 852) : ''}`,
     ban: `${dots('home', 'solid', 0, 0, 361, 200)}${text(160, 20, 25, 700)}`,
     orbit: orbit6('solid'), full: full6(30, 5, 7), art: dots('smile', 'solid', 0, 0, 353, 204),
-    enter(k, prev, s) { if (!prev) { if (k === 'home') EQ_SPLASH($('.scr', s), 'solid'); return; } $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: i * 55 })); },
-    diff: ['Light and calm: a still sky, white cards and flat buttons. The solid green dots are the only strong colour.', 'Mom’s photo in a circle, with six dots resting evenly around it.', 'The logo’s dots circle Mom in time with the ringing, lengthen into her voice on the call, then become a face.', 'Rate the call and the face answers. Drag through the full call. Tap the Equal button to scatter and gather the dots.']
+    enter(k, prev, s) { if (!prev) { if (k === 'home') EQ_SPLASH($('.scr', s), 'solid'); return; } $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: i * 55 })); }
   };
   const night = {
     name: 'Night signal', cx: 'flat', bg: k => k === 'chat' ? dots('tex', 'grid', 0, 0, 393, 852) : '',
     ban: `${dots('home', 'grid', 0, 0, 361, 200)}${text(150, 20, 25, 500)}`,
     orbit: orbit6('grid'), full: full6(52, 5, 7), art: dots('smile', 'grid', 0, 0, 353, 204),
-    enter(k, prev, s) { if (!prev) { if (k === 'home') EQ_SPLASH($('.scr', s), 'grid'); return; } $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: i * 60, easing: 'linear' })); },
-    diff: ['Near-black, one green and white text, with no gradients. Everything sits on one strict grid of dots.', 'Mom’s photo with three clean circles of dots. Light walks around them.', 'No dot ever moves. They grow and shrink in place to show the ringing, the voice and the face: green for Equal, white for Mom.', 'Rate the call and the grid changes its face. Drag through the full call. Tap the Equal button to see the logo gather on the grid.']
+    enter(k, prev, s) { if (!prev) { if (k === 'home') EQ_SPLASH($('.scr', s), 'grid'); return; } $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: i * 60, easing: 'linear' })); }
   };
 
   const burst = (scr, x, y, e, n = 9) => { if (reduce) return; for (let i = 0; i < n; i++) { const s = document.createElement('span'); s.className = 'a pop'; s.textContent = e; s.style.cssText = `left:${x - 18}px;top:${y - 22}px`; scr.append(s); const a = (i / n - .5) * 2.300, d = 90 + Math.random() * 170, r = (Math.random() - .5) * 90;

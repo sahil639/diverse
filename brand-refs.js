@@ -118,8 +118,7 @@
       },
       orbit: { pre: `${bubbles('stream', 'stream8', 0, 0, 393, 290)}${sphere(img('mom'), 196.500, 138, 58, 'top')}${sphere(logo('radial-gradient(circle at 50% 20%,#fff,#DDF8E8 55%,#9FE8C4)'), 196.500, 236, 34, 'top eqo')}`, call: `${bubbles('voice', 'voice8', 0, 0, 393, 250)}${sphere(img('mom'), 196.500, 160, 56, 'voice-ph')}` },
       art: bubbles('pile', 'pile8', 0, 0, 353, 204),
-      enter(k, prev, s) { if (!prev) return; $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 640, delay: 40 + i * 50, easing: SPRING })); $$('.gb.top', s).forEach((el, i) => move(el, [{ scale: 0 }, { scale: 1 }], { duration: 800, delay: 120 + i * 140, easing: SPRING })); },
-      diff: ['Off-white and very clean, with bold black type. All the colour lives inside glass bubbles.', 'One large card, with Mom inside a big glass bubble and her name on a small glass label.', 'On Pre-call, bubbles rise out of the Equal orb. On the call, small bubbles leave Mom as she speaks and come in as Equal speaks.', 'Tap a rising bubble to pop it. Throw the bubbles on the Celebration screen. Rate the call and that face drops into the pile.']
+      enter(k, prev, s) { if (!prev) return; $$('.ttl,.card,.fullc,.ban,.bub', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 640, delay: 40 + i * 50, easing: SPRING })); $$('.gb.top', s).forEach((el, i) => move(el, [{ scale: 0 }, { scale: 1 }], { duration: 800, delay: 120 + i * 140, easing: SPRING })); }
     };
 
     /* ---------- 9 · Big cards ---------- */
@@ -134,8 +133,7 @@
         yay: () => `${P.back('call', 'fb')}${P.prog}${P.x('home', 'fb')}<div class="a ban" style="${at(8, 114, 377, 326)}"><h2 class="a" style="${at(20, 20, 330)}${ty(25, 30, 700)}">${P.DONE}</h2><p class="a" style="${at(20, 122, 330)}${ty(16, 22)}">${P.SAID}</p>${bubbles('float', 'flat9b', 0, 188, 377, 138, 'flat')}</div>${audio('1:10', `${at(8, 448, 377, 104)}position:absolute`, 'The full call').replace('pl au', 'pl au fullc')}<div class="a card" style="${at(8, 560, 377, 178)}"></div>${P.rate(588, 636)}<button class="a cta press" type="button" data-to="chat" style="${at(8, 746, 377, 68)}">Next</button>`
       },
       orbit: { pre: '', call: `<span class="a sq9" style="${at(140.5, 112, 112, 112)}"><i></i><i></i><i></i></span>${photo(140.5, 112, 112, 112)}` }, blocks: `<div class="a talk" data-talk role="log" aria-label="Conversation" tabindex="0" style="${at(8, 320, 377, 298)}"></div><button class="a late press f c" type="button" data-latest style="${at(144.5, 574, 104, 36)}">Latest${ic('down', 16)}</button>`, art: '',
-      enter(k, prev, s) { if (prev) $$('.ban,.card,.fullc,.srch,.row,.bub', s).forEach((el, i) => move(el, [{ transform: 'translateY(60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, delay: i * 60, easing: 'cubic-bezier(.2,.9,.2,1)' })); },
-      diff: ['Warm grey page, white cards and one flat green. Cards run almost edge to edge, with thin gaps and very round corners.', 'A banner twice as tall, with a large tight headline and a field of soft discs around Mom.', 'On the call, every turn adds a new card. The one speaking opens up, green for Equal and white for Mom, then folds down as the next one arrives.', 'Scroll back through the conversation while the call goes on. Push or throw the discs in the banner and they drift back.']
+      enter(k, prev, s) { if (prev) $$('.ban,.card,.fullc,.srch,.row,.bub', s).forEach((el, i) => move(el, [{ transform: 'translateY(60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, delay: i * 60, easing: 'cubic-bezier(.2,.9,.2,1)' })); }
     };
 
     /* ---------- 10 · Lavender light ---------- */
@@ -148,8 +146,7 @@
       },
       orbit: { pre: '', call: `${glow('voice', 26, 98, 341, 150)}<span class="a halo10" style="${at(152.5, 129, 88, 88)}">${pic(88)}</span>` },
       art: `${glow('still', 40, 4, 273, 196)}<span class="a mk10" style="${at(131.5, 71)}">${mark(90)}</span>`,
-      enter(k, prev, s) { if (!prev) return; $$('.ttl,.card,.fullc,.ban,.bub,.row', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(14px)', filter: 'blur(8px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 560, delay: 40 + i * 60 })); $$('eq-glow', s).forEach(el => move(el, [{ opacity: 0, transform: 'translateY(80px) scaleY(.6)' }, { opacity: 1, transform: 'none' }], { duration: 1100 })); },
-      diff: ['Pale lavender with dark ink. Your messages are dark, replies are white, and everything is softly rounded.', 'A dark banner of blurred light in blue, violet and mint, with a white button and Mom’s photo glowing.', 'One shape of stacked light runs through the app. It rises on Pre-call, and on the call it moves with the voice: blue for Mom, mint for Equal.', 'Slide the circle to call Mom, or just tap it. Hold the voice note and the light opens fully.']
+      enter(k, prev, s) { if (!prev) return; $$('.ttl,.card,.fullc,.ban,.bub,.row', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(14px)', filter: 'blur(8px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 560, delay: 40 + i * 60 })); $$('eq-glow', s).forEach(el => move(el, [{ opacity: 0, transform: 'translateY(80px) scaleY(.6)' }, { opacity: 1, transform: 'none' }], { duration: 1100 })); }
     };
     return { 8: glass, 9: cards, 10: lav };
   };

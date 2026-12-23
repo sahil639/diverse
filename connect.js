@@ -2,7 +2,7 @@
    mode="loop"   the six dots run around Mom, then around Equal, and drop back
    mode="badge"  joined for a moment, then Equal shrinks and swings under Mom to become her badge (the call has started)
    mode="voice"  gradients revolve around both circles and melt together in the link; who="eq" or who="mom" says who is speaking
-   Colours come from CSS: --cx-ring, --cx-dot, --cx-run, --cx-a / --cx-b / --cx-c (Equal's circle), --cx-mom. Add "flat" for no shading, "still" for no motion. */
+   Colours come from CSS: --cx-ring, --cx-dot, --cx-run, --cx-a / --cx-b / --cx-c (Equal's circle), --cx-mom. Add "flat" for no shading, "still" for no motion, out="7" to push the badge further down and to the right. */
 (() => {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg', W = 232, H = 136, RB = 26, DOT = 4.4737;
@@ -91,7 +91,7 @@
     tint(el, c) { el.style.fill = c <= 0 ? 'var(--cx-dot,#050F08)' : `color-mix(in srgb,var(--cx-run,#17C45A) ${Math.round(c * 100)}%,var(--cx-dot,#050F08))`; }
     loop(t) { const s = give(t); this.p.eq.setAttribute('r', (EI.r * s).toFixed(2)); for (let k = 0; k < 6; k++) { const d = dot(k, t), el = this.p.dots[ORDER[k]]; this.put(el, d.x, d.y, d.rot, d.sx, d.sy); this.tint(el, d.c); } }
     badge(m) {
-      const q = (1 - m) * (1 - m), ang = lerp(Math.PI, Math.PI / 4, m), rd = 63.6 + (MOM.x - EQ.x - 63.6) * q, r = 22 + (EQ.r - 22) * q, L = { x: MOM.x + Math.cos(ang) * rd, y: MOM.y + Math.sin(ang) * rd };
+      const q = (1 - m) * (1 - m), ang = lerp(Math.PI, Math.PI / 4, m), far = 63.6 + (+this.getAttribute('out') || 0), rd = far + (MOM.x - EQ.x - far) * q, r = 22 + (EQ.r - 22) * q, L = { x: MOM.x + Math.cos(ang) * rd, y: MOM.y + Math.sin(ang) * rd };
       const I = { x: L.x + (EI.x - EQ.x) * (1 - m), y: L.y + (EI.y - EQ.y) * (1 - m), r: r - 8 }, k = I.r / EI.r * lerp(1, 1.3, smooth(m)), p = this.p;
       p.root.setAttribute('transform', `translate(${((W / 2 - MI.x) * m).toFixed(2)} 0)`); p.blob.setAttribute('d', blob(MOM, MOM.r, L, r, lerp(26, 4, smooth(m))));
       p.eq.setAttribute('cx', I.x.toFixed(2)); p.eq.setAttribute('cy', I.y.toFixed(2)); p.eq.setAttribute('r', I.r.toFixed(2));
