@@ -53,7 +53,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
 
   const text = (w, s, l, wt, y = 22, by = 146) => `<h2 class="a" style="${at(21, y, w)}${ty(s, l, wt)}">Never miss a call from your mom</h2><p class="a" style="${at(21, by - 52, w)}${ty(13, 18)}">Introduce Equal assistant to her.</p><button class="a bcta press f c" type="button" data-to="pre" style="${at(21, by, 109, 36)}gap:7px;${ty(12, 16, 600)}">${ic('phone', 14)}Call Mom</button>`;
 
-  /* ---------- 2 · Arc: cool colour that never stops moving, and flows from screen to screen ---------- */
+  /* ---------- 2 · Flowing light: cool colour that never stops moving, and flows from screen to screen ---------- */
   // four soft colours per screen: x, y, size, colour. Greens, lime and teal only
   const AIR = {
     home: ['#EFFAF6', [[-120, -90, 380, '#B4F0D2'], [190, 40, 330, '#AEE6F0'], [-90, 430, 360, '#E0FFB4'], [170, 560, 380, '#BDEEE6']]],
@@ -65,7 +65,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   const face = `<span class="wink" aria-hidden="true">${'<i></i>'.repeat(6)}</span>`;
   const bars = n => `<span class="lv f" aria-hidden="true">${H.slice(0, n).map((h, i) => `<i style="height:${h + 6}px;animation-delay:${-i * .13}s"></i>`).join('')}</span>`;
   const arc = {
-    name: 'Arc', title: 'Introduce Equal to Mom, so she <em>knows</em> it’s me when I pick up',
+    name: 'Flowing light', title: 'Introduce Equal to Mom, so she <em>knows</em> it’s me when I pick up',
     ban: `<span class="air3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${text(165, 20, 23, 800)}${cut(196, -4, 162)}`,
     art: `<i class="halo2"></i>${face}`,
     rise: `<div class="a rise" aria-hidden="true"><i></i><i></i><i></i><div>${face}<b>I’m listening</b>${bars(17)}</div></div>`,
@@ -79,11 +79,11 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     diff: ['Cool gradients only: green, lime and teal. They never stop moving.', 'The banner is one moving gradient behind Mom, with heavy type.', 'Colours flow from one screen into the next, and follow who is speaking.', 'Drag a finger and light follows it. Hold the voice note to raise the colour. Flick the Equal button to spin it.']
   };
 
-  /* ---------- 3 · Airbnb: photos, white cards, soft depth ---------- */
+  /* ---------- 3 · Soft cards: photos, white cards, soft depth ---------- */
   const heart = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.300C5.500 15.900 3 12.700 3 9.200 3 6.500 5 4.500 7.500 4.500c1.800 0 3.500 1 4.500 2.800 1-1.800 2.700-2.800 4.500-2.800C19 4.500 21 6.500 21 9.200c0 3.500-2.500 6.700-9 11.100z"/></svg>';
   const bub3d = `<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><defs><linearGradient id="b3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BE8A2"/><stop offset=".55" stop-color="#1DB457"/><stop offset="1" stop-color="#007A34"/></linearGradient><linearGradient id="b3b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M16 4C8.800 4 3 8.700 3 14.800c0 3.300 1.700 6.200 4.400 8.200L6 28l5.800-2.800c1.300.3 2.700.5 4.200.5 7.200 0 13-4.800 13-10.900S23.200 4 16 4z" fill="url(#b3a)"/><path d="M16 5.200c-5.600 0-10.400 3-11.300 7.400C8 10.300 24 10.300 27.300 12.600 26.400 8.200 21.600 5.200 16 5.200z" fill="url(#b3b)"/><g fill="#fff"><circle cx="10.500" cy="15.500" r="1.900"/><circle cx="16" cy="15.500" r="1.900"/><circle cx="21.500" cy="15.500" r="1.900"/></g></svg>`;
   const air = {
-    name: 'Airbnb', bg: () => '', chatIcon: bub3d,
+    name: 'Soft cards', bg: () => '', chatIcon: bub3d,
     ban: `${text(172, 18, 23, 600)}${photo(204, 14, 143, 172)}`,
     art: `<button class="fan3" type="button" data-fan aria-label="Spread the photos"><span class="p1 f c">${mark(50)}</span><span class="p3"><img src="assets/flows/phone-avatar.webp" alt=""></span><span class="p2">${photo(0, 0, 116, 148)}</span></button>`,
     heart: `<button class="a hrt press" type="button" data-heart aria-pressed="false" aria-label="Save Mom’s message">${heart}</button>`,
@@ -100,10 +100,10 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     diff: ['White cards with layered soft shadows, pressed-in buttons, glossy 3D icons and photos.', 'The banner is a white card with a large photo of Mom, with soft depth around it.', 'Mom’s photo flies out of the banner and becomes her circle on the next screen.', 'Change the language and the card flips. Tap the photos to spread them. Tap the heart to save Mom’s message.']
   };
 
-  /* ---------- 4 · How We Feel: dark, with colours that breathe ---------- */
+  /* ---------- 4 · Night glow: dark, with colours that breathe ---------- */
   const MOOD = [['#8F9BFF', 'That was a hard one'], ['#6FA8FF', 'It could be better'], ['#62D0E6', 'It was okay'], ['#5FE0A8', 'It went well'], ['#D6FF5C', 'You loved it']];
   const feel = {
-    name: 'How We Feel', cx: 'flat', bg: () => '<div class="mood" aria-hidden="true"></div>', halo: '<i class="blob b1"></i><i class="blob b2"></i>',
+    name: 'Night glow', cx: 'flat', bg: () => '<div class="mood" aria-hidden="true"></div>', halo: '<i class="blob b1"></i><i class="blob b2"></i>',
     ban: `<i class="blob" style="${at(196, -50, 230, 230)}background:#62D0E6"></i><i class="blob rev" style="${at(150, 96, 150, 150)}background:#5FE0A8"></i><i class="blob" style="${at(286, 110, 120, 120)}background:#D6FF5C"></i>${text(150, 18, 23, 500)}<span class="a blob face4" style="${at(200, 28, 144, 144)}"><img src="assets/brand/mom.webp" alt="Mom"></span>`,
     back: `<i class="blob soft" style="${at(175, 118, 146, 146)}background:#62D0E6"></i><i class="blob rev soft" style="${at(76, 138, 108, 108)}background:#5FE0A8"></i>`,
     art: '',
@@ -111,9 +111,9 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     diff: ['Black, with soft shapes that breathe. Five cool colours stand for five feelings.', 'Mom’s photo sits in a living shape, over three more.', 'The shape behind Mom changes colour and size with who is speaking.', 'Rate the call and that colour fills the screen, with new words.']
   };
 
-  /* ---------- 5 · Honk: big blocks of colour, loud and live ---------- */
+  /* ---------- 5 · Bold blocks: big blocks of colour, loud and live ---------- */
   const honk = {
-    name: 'Honk', cx: 'flat', bg: () => '',
+    name: 'Bold blocks', cx: 'flat', bg: () => '',
     ban: `${text(240, 27, 27, 800, 18, 146).replace(/<p class="a".*?<\/p>/, '')}${cut(206, 14, 146, 'stick')}`,
     halo: '<i class="pulse"></i><i class="pulse"></i><i class="pulse"></i><button class="a honkb" type="button" data-honk aria-label="Nudge Mom"></button>',
     blocks: `<div class="a blocks" aria-hidden="true"><div class="hb mom"><b>Mom</b><p></p></div><div class="hb eq"><b>Equal AI</b><p></p></div></div>`,
@@ -184,7 +184,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     else if ('pop' in d) ['📞', '💙', '💚'].forEach((x, i) => burst(scr, 90 + i * 107, 510, x, 5));
   });
 
-  // Arc: light follows the finger. Airbnb: the shine on a button follows it.
+  // Flowing light: light follows the finger. Soft cards: the shine on a button follows it.
   document.addEventListener('pointermove', e => {
     if (reduce || !e.target.closest) return; const scr = e.target.closest('.s2 .slot .scr'), cta = e.target.closest('.s3 .slot .cta');
     if (scr) { const r = scr.getBoundingClientRect(), g = $('.glow', scr), k = 393 / r.width; g.style.transform = `translate(${(e.clientX - r.left) * k - 120}px,${(e.clientY - r.top) * k - 120}px)`; g.style.opacity = 1; }

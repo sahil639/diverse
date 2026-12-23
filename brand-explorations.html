@@ -69,7 +69,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .w{animation:word .4s cubic-bezier(.23,1,.32,1) both;display:inline-block}@keyframes word{from{opacity:0;filter:blur(5px)}}
 .bob{animation:bob 4.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px) rotate(1.2deg)}}
 
-/* 1 · Soft serif */
+/* 1 · Morning sky */
 .s1 .phone{background:#FBFCFA;color:#2E3832}
 .s1{--mute:#667069;--card:0 6px 24px rgba(20,50,30,.07),0 1px 2px rgba(20,50,30,.05)}
 .s1 .se{font-family:var(--serif);font-weight:400}
@@ -149,7 +149,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   const cloud = (x, y, w, o = 1) => `<span class="cl" style="${at(x, y)}opacity:${o};animation-delay:${-(x % 9)}s">${[[0, 0, 1, .29], [.18, -.155, .42, .42], [.47, -.1, .33, .33]].map(([a, b, c, d]) => `<i style="left:${a * w}px;top:${b * w}px;width:${c * w}px;height:${d * w}px;filter:blur(${w * .045}px)"></i>`).join('')}</span>`;
   const sky = (h, clouds, inner = '', front = '', to = '#FBFCFA', fade = 100) => `<div class="sky" style="height:${h}px;background:${to}">${[[-15, -28, 130, 85, 'rgba(169,228,190,.95)'], [42, -12, 75, 50, 'rgba(111,212,148,.55)'], [-2, 38, 60, 40, 'rgba(227,248,184,.95)'], [50, 42, 50, 38, 'rgba(196,238,236,.9)']].map(([x, y, w, k, c]) => `<i class="air" style="left:${x}%;top:${y}%;width:${w}%;height:${k}%;background:${c}"></i>`).join('')}${clouds}${inner}${front}<i class="a" style="left:0;right:0;bottom:0;height:${fade}px;background:linear-gradient(transparent,${to})"></i></div>`;
 
-  /* ---------- 1 · Soft serif ---------- */
+  /* ---------- 1 · Morning sky ---------- */
   const S1 = {
     home: () => `<div class="a" style="${at(24, 70)}color:#00B140">${mark(28)}</div>
       <span class="a cd" style="${at(217, 60, 100, 44)}border-radius:22px;text-align:center;${ty(14, 44, 500)}">7 days left</span><span class="a rb" style="${at(325, 60)}">${ic('search')}</span>
@@ -188,7 +188,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   function msg(x, y, w, bg, c, who, t, time, r, wt) { return `<div class="a cd" style="${at(x, y, w)}border-radius:${r}px;background:${bg};padding:12px 16px 11px"><b style="display:block;color:${c};${ty(13, 18, wt)}">${who}</b><p style="margin:4px 0;${ty(15, 21)}">${t}</p><span class="m" style="display:block;${ty(12, 16)}">${time}</span></div>`; }
 
   // brand options: add the next one here and it gets its own button
-  const STYLES = { 1: { name: 'Soft serif', S: S1, diff: ['Serif headlines, soft skies and clouds, in green and mint.', 'The banner is a small sky, with Equal’s mascot floating in it.', 'Slow and quiet. Clouds drift, and words fade in as they are said.', 'Tap Mom and Equal on Pre-call: the dots race. Hold the voice note to tell Equal something.'] }, ...BRAND_APPS({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H, reduce }) };
+  const STYLES = { 1: { name: 'Morning sky', S: S1, diff: ['Serif headlines, soft skies and clouds, in green and mint.', 'The banner is a small sky, with Equal’s mascot floating in it.', 'Slow and quiet. Clouds drift, and words fade in as they are said.', 'Tap Mom and Equal on Pre-call: the dots race. Hold the voice note to tell Equal something.'] }, ...BRAND_APPS({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H, reduce }) };
   // animations: phone = in the screen, solo = on its own, crop = where the screen sits inside the page (x, y, width)
   const MOTION = [
     { id: 'connect', name: 'Equal connects to Mom', phone: 'precall-connect.html?clean=phone', solo: 'precall-connect.html?clean=art', crop: [10, 10, 393] },
