@@ -101,10 +101,13 @@
   const css = document.createElement('style'); css.textContent = 'eq-dots{position:absolute;display:block;pointer-events:none}eq-dots canvas{position:absolute;inset:0;width:100%;height:100%}'; document.head.append(css);
 
   // the opening: plays over Home, and again when the Equal button is tapped
-  window.EQ_SPLASH = (scr, skin) => {
-    if (reduce || scr.querySelector('.splash')) return; const el = document.createElement('div'), solid = skin === 'solid'; el.className = 'splash'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = `<i></i><eq-dots mode="splash" skin="${skin}" style="left:0;top:0;width:393px;height:852px"></eq-dots>`; scr.append(el);
-    const m = scr.querySelector('.logo .mark'), a = m.getBoundingClientRect(), b = scr.getBoundingClientRect(), k = b.width / 393; el.lastChild.head = [(a.left + a.width / 2 - b.left) / k, (a.top + a.height / 2 - b.top) / k, a.width / k / 3];
-    el.firstChild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, delay: 1550, fill: 'both', easing: 'ease-out' }); el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: solid ? 120 : 400, delay: solid ? 2100 : 1550, fill: 'both' }).onfinish = () => el.remove();
+  // it is the Join animation (join.js): loose dots come together as the Equal logo, which then flies to its place in the header
+  window.EQ_SPLASH = scr => {
+    if (reduce || scr.querySelector('.splash') || scr.querySelector('.joinin')) return; const el = document.createElement('div'); el.className = 'splash'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<i></i><eq-join style="left:46.500px;top:276px;width:300px;height:300px"></eq-join>'; scr.append(el);
+    const m = scr.querySelector('.logo .mark'), a = m.getBoundingClientRect(), b = scr.getBoundingClientRect(), k = b.width / 393, x = (a.left + a.width / 2 - b.left) / k - 196.500, y = (a.top + a.height / 2 - b.top) / k - 426, z = a.width / k / 34.300, j = el.lastChild, o = { duration: 620, easing: 'cubic-bezier(.5,0,.15,1)', fill: 'forwards' }; let done = false;
+    const end = () => { if (done || !el.isConnected) return; done = true; j.querySelector('.b').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, fill: 'forwards' }); j.querySelector('.m').animate([{ fill: getComputedStyle(m).color }], { duration: 420, fill: 'forwards' });
+      el.firstChild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 240, fill: 'both', easing: 'ease-out' }); j.animate([{ transform: 'none' }, { transform: `translate(${x}px,${y}px) scale(${z})` }], o).onfinish = () => el.remove(); };
+    j.addEventListener('landed', end); setTimeout(end, 9000); // the timer is only a safety net
   };
   let last = performance.now(); requestAnimationFrame(function tick(now) { const dt = c01((now - last) / 1000) * 1; last = now; live.forEach(o => o.frame(Math.min(.25, dt))); requestAnimationFrame(tick); });
 })();

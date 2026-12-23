@@ -62,13 +62,13 @@
     connectedCallback() {
       if (this.c) return; this.c = document.createElement('canvas'); this.c.setAttribute('aria-hidden', 'true'); this.replaceChildren(this.c);
       const w = this.w = parseFloat(this.style.width); this.c.width = this.c.height = w * 3; this.x = this.c.getContext('2d'); this.x.scale(3, 3); this.t = 0; this.l = 0; this.m = 0;
-      this.quiet = !!this.closest('.mini') || reduce; this.draw(this.quiet ? .9 : 0);
+      this.day = !!this.closest('.s16'); this.quiet = !!this.closest('.mini') || reduce; this.draw(this.quiet ? .9 : 0);
       if (this.quiet) return; let last = performance.now(); const go = now => { if (!this.isConnected) return; const dt = Math.min(.05, (now - last) / 1000); last = now; if (this.offsetParent) { this.t += dt; this.draw(this.t); } requestAnimationFrame(go); }; requestAnimationFrame(go);
     }
     draw(t) {
       const { x, w } = this, mode = this.getAttribute('mode'), R = w / 2, mom = this.getAttribute('who') === 'mom', p = t % 4;
       const want = mode === 'ring' ? (p < .55 || (p > .8 && p < 1.35) ? 1 : 0) : mode === 'call' ? .35 + .65 * Math.abs(Math.sin(t * 2.3) * Math.sin(t * 5.1 + 1)) : 0;
-      this.l += (want - this.l) * .14; this.m += ((mom ? 1 : 0) - this.m) * .08; x.clearRect(0, 0, w, w); const N = Math.round(2 * Math.PI * (R - 25) / 6.400), ink = [110, 226, 120].map((v, k) => Math.round(v + ([214, 255, 96][k] - v) * this.m));
+      this.l += (want - this.l) * .14; this.m += ((mom ? 1 : 0) - this.m) * .08; x.clearRect(0, 0, w, w); const N = Math.round(2 * Math.PI * (R - 25) / 6.400), [C, D] = this.day ? [[24, 140, 74], [104, 172, 30]] : [[110, 226, 120], [214, 255, 96]], ink = C.map((v, k) => Math.round(v + (D[k] - v) * this.m));
       for (let i = 0; i < N; i++) {
         const a = i / N * 2 * Math.PI - Math.PI / 2, side = Math.abs(1 - 2 * ((i / N + .5) % 1)), sweep = Math.pow(.5 + .5 * Math.cos(a - t * (mode === 'ring' ? 1.5 : .9)), 1.6);
         const v = this.l * (mode === 'call' ? .25 + .75 * Math.abs(Math.sin(side * 9 - t * 4.2) * Math.sin(side * 4 + t * 2.7)) : .75 + .25 * Math.sin(i * 1.7 + t * 22));
@@ -78,6 +78,34 @@
     }
   }
   customElements.define('eq-dial', Dial);
+
+  /* <eq-reach>: option 11's Pre-call. Equal's voice runs along a ribbon of dots to Mom and lights the rings around her, in green.
+     Then her answer runs back to Equal, in blue. The photo and the logo give a little as it lands. Tap the card to send it again */
+  class Reach extends HTMLElement {
+    connectedCallback() {
+      if (this.c) return; const c = this.c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); this.replaceChildren(c); c.width = 369 * 3; c.height = 214 * 3; this.x = c.getContext('2d'); this.x.scale(3, 3);
+      const P = this.p = [], X = 275, Y = 94, A = 96, B = 196, n = 14; // d = how far the voice has gone when it reaches this dot, and back = the same for her answer
+      for (let i = 0; i < n; i++) for (let j = -2; j <= 2; j++) { const u = i / (n - 1); P.push({ x: A + (B - A) * u, y: Y, j, u, d: u * 100 + Math.abs(j) * 5, back: 330 + (1 - u) * 100 + Math.abs(j) * 5 }); }
+      [64, 72, 80].forEach((R, k) => { const m = Math.round(Math.PI * 2 * R / 8); for (let i = 0; i < m; i++) { const a = i / m * Math.PI * 2 - Math.PI, v = Math.abs(a) / Math.PI; P.push({ x: X, y: Y, R, k, a, d: 104 + (1 - v) * 150 + k * 16, back: 104 + v * 215 + k * 10 }); } });
+      this.quiet = !!this.closest('.mini') || reduce; this.T = 0; this.draw(this.quiet ? .86 : 0); if (this.quiet) return;
+      const box = this.parentNode; box.addEventListener('pointerdown', () => { this.T = 0; });
+      let last = performance.now(); const go = now => { if (!this.isConnected) return; const dt = Math.min(.05, (now - last) / 1000); last = now; if (this.offsetParent) { this.T = (this.T + dt) % 5.200; this.draw(this.T); } requestAnimationFrame(go); }; requestAnimationFrame(go);
+    }
+    draw(T) {
+      const x = this.x, G = [76, 122, 56], B = [47, 111, 173], t = performance.now() / 1000, out = (T - .25) * 235, ans = (T - 2.500) * 250;
+      // a bright front with a soft tail behind it
+      const hit = (h, d) => { const g = h - d; return g < 0 ? Math.exp(-g * g / 130) : Math.exp(-g / 62); };
+      x.clearRect(0, 0, 369, 214);
+      for (const p of this.p) {
+        const e = T > .2 ? hit(out, p.d) : 0, w = T > 2.300 ? hit(ans, p.back) : 0, f = Math.min(1, e + w), m = w / (e + w + .001), col = G.map((v, i) => Math.round(v + (B[i] - v) * m)); let X, Y, edge = 1;
+        if (p.R) { const R = p.R + f * 3.500 + Math.sin(t * 1.300 + p.k) * .7, a = p.a + t * .05 * (p.k % 2 ? -1 : 1); X = p.x + Math.cos(a) * R; Y = p.y + Math.sin(a) * R; edge = 1 - p.k * .24; }
+        else { const open = .35 + .65 * Math.pow(p.u, 1.500); X = p.x; Y = p.y + p.j * 8 * open + Math.sin(p.u * 5.500 - t * 1.700 + p.j * .35) * (5 - 3 * p.u) + Math.sin(p.u * 9 - T * 7) * f * 3; edge = 1 - Math.abs(p.j) * .2; }
+        x.fillStyle = `rgba(${col},${((.2 + .8 * f) * (.35 + .65 * edge)).toFixed(3)})`; x.beginPath(); x.arc(X, Y, (1.250 + 1.900 * f) * (.7 + .3 * edge), 0, 6.300); x.fill();
+      }
+      const bump = v => 1 + .05 * Math.exp(-Math.pow(v / .2, 2)), s = this.parentNode.style; s.setProperty('--mom', bump(T - .8).toFixed(4)); s.setProperty('--eq', Math.max(bump(T - .2), bump(T - 4.250)).toFixed(4));
+    }
+  }
+  customElements.define('eq-reach', Reach);
 
   window.BRAND_REFS = ({ $, $$, at, ty, ic, mark, pic, photo, audio, move, SPRING, GREET, HELLO, EXTRAS, RATE, momCard }) => {
     const img = (n, bg) => n === 'mom' ? '<img src="assets/brand/mom.webp" class="m" alt="" draggable="false">' : `<u style="background:${bg}"><img src="assets/people/${n}.webp" class="p" alt="" draggable="false"></u>`, go = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>', chev = (z, x = '') => go.replace('class="i"', `class="i" style="width:${z}px;height:${z}px;${x}"`), arrow = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -152,14 +180,13 @@
 
     /* ---------- 11 · Soft sky ---------- */
     // dots in a wave that runs from Equal to Mom; the call sits in the middle
-    const wave11 = `<span class="a wv11" aria-hidden="true" style="${at(94, 60, 181)}">${Array.from({ length: 23 }, (_, i) => `<i style="left:${(i * 8.05).toFixed(1)}px;--a:${(4 + 11 * Math.sin(Math.PI * (i + .5) / 23)).toFixed(1)}px;animation-delay:${(i * .085 - 4).toFixed(3)}s"></i>`).join('')}</span>`;
     const paint = {
       name: 'Soft sky', bg: () => '', message: momCard(16, 561, 361),
       own: {
         home: () => `${P.logo(20, 66)}${P.trial(265, 64, 112, 36)}${car(116, 184, c => `${P.head(c, 80, 216, [c.k === 'loved' ? 21 : 22, 27, 600], 20, 20)}${P.call(20, 122, c.one ? 126 : 206, 44, '', c.btn)}${ph(c, 'ph11', 247, 44, 96, 108)}`, { pad: 12 })}${P.pager(312)}${P.search(12, 334, 309, 52)}${P.more(329, 334, 52, 52)}${P.row(12, 398, 369, 72)}<div class="a nav11" style="${at(0, 740, 393, 112)}"></div>${P.tab(36, 748, 220, 64)}${P.equal(286, 750, 60)}`,
         pre: () => `${P.x()}<h2 class="a ttl" style="${at(20, 62, 300)}${ty(26, 32, 600)}">${P.TITLE}</h2>
-          <div class="a trip" style="${at(12, 182, 369, 168)}" role="img" aria-label="Equal connects to Mom">${wave11}<span class="a f c eq11" style="${at(22, 30, 60, 60)}">${mark(26)}</span><span class="a ph11" style="${at(287, 30, 60, 60)}">${pic(60)}</span><span class="a f c go11" style="${at(161.500, 37, 46, 46)}">${ic('phone', 19)}</span><b class="a" style="${at(22, 112)}${ty(24, 32, 600)}">Equal</b><b class="a" style="left:auto;right:22px;top:112px;${ty(24, 32, 600)}">Mom</b></div>
-          <div class="a card" style="${at(12, 362, 369, 326)}"><b class="a mu" style="${at(18, 16)}${ty(14, 20, 500)}">How I’ll greet her</b><span class="a f mu" style="right:18px;top:16px;gap:14px">${ic('edit', 18)}${ic('mic', 18)}</span><p class="a" style="${at(18, 46, 333)}${ty(18, 26)}">${GREET}</p>${audio('0:10', `${at(12, 178, 345, 76)}position:absolute`)}${P.lang(12, 266, 345)}</div>
+          <div class="a trip" style="${at(12, 176, 369, 214)}" role="img" aria-label="Equal connects to Mom"><eq-reach style="${at(0, 0, 369, 214)}"></eq-reach><span class="a f c eq11" style="${at(26, 62, 64, 64)}">${mark(28)}</span><span class="a ph11" style="${at(221, 40, 108, 108)}">${pic(108)}</span><b class="a" style="${at(18, 176, 80)}${ty(18, 24, 600)}text-align:center">Equal</b><b class="a" style="${at(215, 176, 120)}${ty(18, 24, 600)}text-align:center">Mom</b></div>
+          <div class="a card" style="${at(12, 402, 369, 326)}"><b class="a mu" style="${at(18, 16)}${ty(14, 20, 500)}">How I’ll greet her</b><span class="a f mu" style="right:18px;top:16px;gap:14px">${ic('edit', 18)}${ic('mic', 18)}</span><p class="a" style="${at(18, 46, 333)}${ty(18, 26)}">${GREET}</p>${audio('0:10', `${at(12, 178, 345, 76)}position:absolute`)}${P.lang(12, 266, 345)}</div>
           <button class="a cta press" type="button" data-to="call" style="${at(12, 754, 369, 56)}">Call Mom</button>`,
         yay: () => `<div class="a ban" style="${at(12, 116, 369, 206)}"><span class="a f c eq11" style="${at(130, 24, 60, 60)}">${mark(26)}</span><span class="a ph11" style="${at(180, 24, 60, 60)}">${pic(60)}</span><h2 class="a ttl" style="${at(14, 100, 341)}${ty(23, 29, 600)}">${P.DONE}</h2></div>${P.back('call')}${P.prog}${P.x()}<p class="a card said" style="${at(12, 332, 369, 76)}padding:16px 18px;${ty(17, 22)}">${P.SAID}</p>${audio('1:10', `${at(12, 418, 369, 128)}position:absolute`, 'The full call').replace('pl au', 'pl au fullc')}${P.rate(588, 634)}<button class="a cta press" type="button" data-to="chat" style="${at(12, 754, 369, 56)}">Next</button>`
       },
@@ -223,6 +250,6 @@
       orbit: { pre: '', call: `<eq-glow mode="call" style="${at(0, 0, 393, 262)}" x="196.500" y="169" r="66" out="178" top="52" bottom="244"></eq-glow><span class="a ph14 lg" style="${at(141.500, 114, 110, 110)}">${pic(110)}</span>` }, dock: '<i class="a dock14"></i>', art: '',
       enter(k, prev, s) { if (!prev) return; $$('.hv,.gs14,.card,.fullc,.srch,.row,.bub,.mcard,.ti14', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'perspective(900px) translate3d(0,24px,-90px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 40 + i * 55, easing: 'cubic-bezier(.2,.8,.2,1)' })); }
     };
-    return { 8: glass, 9: cards, 10: lav, 11: paint, 12: clock, 13: mead, 14: nite };
+    return { 8: glass, 9: cards, 10: lav, 11: paint, 12: clock, 13: mead, 14: nite, 15: { ...nite, name: 'Morning glass' }, 16: { ...clock, name: 'Day clock' } };
   };
 })();

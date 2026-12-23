@@ -11,21 +11,23 @@
   const c01 = v => Math.max(0, Math.min(1, v)), soft = v => { v = c01(v); return v * v * (3 - 2 * v); }, out3 = v => 1 - Math.pow(1 - c01(v), 3), lerp = (a, b, t) => a + (b - a) * t;
   const voice = t => c01(.5 + .3 * Math.sin(t * 8.300) + .24 * Math.sin(t * 13.700 + 1) + .16 * Math.sin(t * 3.900)) * (.78 + .22 * Math.sin(t * 1.300));
   // one light, drawn once for each of 16 colours from lime to blue: a bright middle and a soft edge
-  const A = [214, 255, 150], M = [126, 232, 160], B = [150, 226, 245]; let set = null;
-  const lights = () => set || (set = Array.from({ length: 16 }, (_, i) => {
-    const p = i / 15, col = A.map((v, k) => Math.round(p < .5 ? lerp(v, M[k], p * 2) : lerp(M[k], B[k], p * 2 - 1))), c = document.createElement('canvas'), g = c.getContext('2d'), l = g.createRadialGradient(24, 24, 0, 24, 24, 24); c.width = c.height = 48;
-    l.addColorStop(0, '#fff'); l.addColorStop(.2, `rgb(${col.map(v => Math.round(v + (255 - v) * .35))})`); l.addColorStop(.34, `rgba(${col},.95)`); l.addColorStop(.42, `rgba(${col},.3)`); l.addColorStop(1, `rgba(${col},0)`); g.fillStyle = l; g.fillRect(0, 0, 48, 48); return c;
+  const A = [214, 255, 150], M = [126, 232, 160], B = [150, 226, 245]; const sets = {};
+  // by day they are small inked dots, from green to blue, with no glow
+  const DAY = [[34, 122, 62], [30, 140, 110], [44, 122, 170]];
+  const lights = day => sets[day] || (sets[day] = Array.from({ length: 16 }, (_, i) => {
+    const p = i / 15, [A1, M1, B1] = day ? DAY : [A, M, B], col = A1.map((v, k) => Math.round(p < .5 ? lerp(v, M1[k], p * 2) : lerp(M1[k], B1[k], p * 2 - 1))), c = document.createElement('canvas'), g = c.getContext('2d'), l = g.createRadialGradient(24, 24, 0, 24, 24, 24); c.width = c.height = 48;
+    if (day) { l.addColorStop(0, `rgb(${col})`); l.addColorStop(.36, `rgb(${col})`); l.addColorStop(.42, `rgba(${col},0)`); } else { l.addColorStop(0, '#fff'); l.addColorStop(.2, `rgb(${col.map(v => Math.round(v + (255 - v) * .35))})`); l.addColorStop(.34, `rgba(${col},.95)`); l.addColorStop(.42, `rgba(${col},.3)`); l.addColorStop(1, `rgba(${col},0)`); } g.fillStyle = l; g.fillRect(0, 0, 48, 48); return c;
   }));
   const TICK = [[-15, 1], [-10, 6], [-5, 11], [0, 6], [5, 1], [10, -4], [15, -9]];
 
   class Glow extends HTMLElement {
     connectedCallback() {
       const n = (k, d) => this.hasAttribute(k) ? +this.getAttribute(k) : d; this.o = { x: n('x', 100), y: n('y', 100), r: n('r', 50), out: n('out', 150), top: n('top', -99), bottom: n('bottom', 9999) }; this.mode = this.getAttribute('mode') || 'home';
-      this.innerHTML = '<canvas aria-hidden="true"></canvas>'; this.cv = this.firstChild; this.c = this.cv.getContext('2d'); this.mini = !!this.closest('.mini'); this.w = this.t = this.ph = 0; this.tone = .35; this.amp = .5; this.hold = 0; this.rip = [];
+      this.innerHTML = '<canvas aria-hidden="true"></canvas>'; this.cv = this.firstChild; this.c = this.cv.getContext('2d'); this.mini = !!this.closest('.mini'); this.day = +!!this.closest('.s15'); this.w = this.t = this.ph = 0; this.tone = .35; this.amp = .5; this.hold = 0; this.rip = [];
       const { r, out } = this.o, N = this.mode === 'line' ? 0 : Math.floor((out * out - r * r) / STEP / STEP); this.p = Array.from({ length: N }, (_, i) => ({ R: Math.sqrt(r * r + i * STEP * STEP), a: i * GOLD, s: (i * 7919 % 101) / 101 })); live.add(this);
     }
     disconnectedCallback() { live.delete(this); }
-    dot(x, y, r, al, tone) { if (al < .02) return; const z = r * 2.900; this.c.globalAlpha = Math.min(1, al); this.c.drawImage(lights()[Math.round(15 * c01(tone))], x - z, y - z, 2 * z, 2 * z); }
+    dot(x, y, r, al, tone) { if (al < .02) return; const z = r * 2.900; this.c.globalAlpha = Math.min(1, al); this.c.drawImage(lights(this.day)[Math.round(15 * c01(tone))], x - z, y - z, 2 * z, 2 * z); }
     push(x, y) { let px = 0, py = 0, li = 0; for (const q of this.rip) { const dx = x - q.x, dy = y - q.y, d = Math.hypot(dx, dy) || 1, e = Math.exp(-Math.pow((d - q.t * 210) / 20, 2)) * (1 - q.t / 1.200); px += dx / d * e * 11; py += dy / d * e * 11; li += e; } return [px, py, li]; }
     frame(dt) {
       const w = this.clientWidth, h = this.clientHeight; if (!w || this.closest('.joining')) { this.t = 0; this.rip = []; return; }
@@ -34,7 +36,7 @@
       const { c, o, t, mode } = this, who = this.getAttribute('who'), call = mode === 'call' && who, eq = who === 'eq', held = !this.mini && !!this.parentNode.querySelector('.held');
       const near = (k, v, s) => { this[k] += (v - this[k]) * (1 - Math.exp(-dt * s)); }; near('tone', held ? 0 : call ? (eq ? .12 : .95) : .35, 3); near('amp', held ? .85 : call ? voice(t) : .5 + .22 * Math.sin(t * .9), 9); near('hold', held ? 1 : 0, 5);
       this.ph += dt * (held ? -6 : call ? (eq ? -5.200 : 5.200) : 1.500); this.rip = this.rip.filter(q => (q.t += dt) < 1.200);
-      c.clearRect(0, 0, w, h); c.globalCompositeOperation = 'lighter';
+      c.clearRect(0, 0, w, h); c.globalCompositeOperation = this.day ? 'source-over' : 'lighter';
       if (mode === 'line') { this.line(t); return; }
       const inn = mode === 'yay' ? 1.300 : 1.100, flash = mode === 'yay' ? t - 1.750 : 9;
       for (const p of this.p) {

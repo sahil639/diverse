@@ -165,6 +165,7 @@
 .s7 .ban{border-radius:16px}.s7 .ttl{font-weight:500!important;letter-spacing:-.8px}.s7 .ban h2{letter-spacing:-.4px}.s7 .trial,.s7 .spk{border-radius:8px}.s7 .srch{border-radius:12px}.s7 .srch.rd{border-radius:10px}.s7 .tab{border-radius:16px}.s7 .tab .sel{border-radius:12px}.s7 .face{border-radius:12px}
 .s7 :is(.ts,.day,small,[data-status],.cnt){font-family:ui-monospace,"SF Mono",Menlo,monospace!important}.s7 [data-status]{font-size:13px!important}.s7 .day{font-size:11px;font-weight:500;border-radius:8px}
 .s7 .ln.eq:last-child p{color:#5BE07A}.s7 .pb{border-radius:10px}
+.s7 .k-pre .card{--card:#D9F7DF;--ctx:#07130B;--cmu:#3B5744;--in:#fff;--line:rgba(7,40,18,.14);--wave:#8DBD9A;--won:#0B7A36;box-shadow:none}.s7 .k-pre .card .quote{background:#fff;border-color:transparent}.s7 .k-pre .card .lang{background:#BFEBC9}
 .s7 .wave i{width:5px;border-radius:0;background:radial-gradient(circle,var(--wave) 1.700px,transparent 2.100px) center/5px 5px round}.s7 .wave .on{background:radial-gradient(circle,var(--won) 2.200px,transparent 2.500px) center/5px 5px round}
 :is(.s6,.s7) .fullc .wave{height:35px;touch-action:none;cursor:pointer}:is(.s6,.s7) .fullc .tr b{margin-bottom:2px}:is(.s6,.s7) .fullc .ts{margin-top:2px}
 .splash{position:absolute;inset:0;z-index:4;pointer-events:none}.splash>i{position:absolute;inset:0;background:var(--bg)}
