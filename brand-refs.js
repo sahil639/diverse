@@ -168,7 +168,7 @@
 
     /* ---------- 10 · Green light ---------- */
     const lav = {
-      name: 'Green light', cx: 'flat', bg: k => k === 'pre' ? '<div class="deep"></div>' : '',
+      name: 'Green light', cx: 'flat', av: 30, message: momCard(16, 561, 361), bg: k => k === 'pre' ? '<div class="deep"></div>' : '',
       own: {
         home: () => `<span class="a f c lorb" style="${at(16, 60, 52, 52)}">${mark(24)}</span><b class="a" style="${at(80, 71)}${ty(23, 30, 600)}letter-spacing:-.5px">equal ai</b>${P.trial(253, 64, 124, 44)}${car(130, 204, c => `<span class="a b10" aria-hidden="true" style="inset:0"><i></i><i></i><i></i><i></i></span>${P.head(c, 86, c.one ? 190 : 210, [c.k === 'loved' ? 20 : 25, 30, 600], 22, 18)}${P.call(22, 142, c.one ? 140 : 218, 46, chev(15), c.btn)}${ph(c, 'halo10', 228, c.one ? 44 : 34, 116)}`)}${P.pager(348)}${P.search(16, 374, 299, 54)}${P.more(323, 374, 54, 54)}${P.row(16, 440, 361, 80)}<div class="a dock" style="${at(16, 744, 361, 76)}"></div>${P.tab(20, 748, 270, 68)}${P.equal(309, 752, 60)}`,
         pre: () => `${P.x()}<h2 class="a ttl" style="${at(20, 108, 353)}${ty(32, 37, 600)}">${P.TITLE}</h2><span class="a halo10" style="${at(144.5, 292, 104, 104)}">${pic(104)}</span><div class="a card" style="${at(16, 440, 361, 288)}"><b class="a" style="${at(18, 14)}${ty(14, 18, 600)}">How I’ll greet her</b><span class="a f mu" style="right:18px;top:14px;gap:12px">${ic('edit', 18)}${ic('mic', 18)}</span><p class="a" style="${at(18, 44, 325)}${ty(16, 23)}">${GREET}</p>${audio('0:10', `${at(12, 148, 337, 72)}position:absolute`)}${P.lang(12, 230, 337)}</div><button class="a cta slide" type="button" data-to="call" style="${at(16, 744, 361, 64)}"><i>${arrow}</i>Call Mom</button>`
