@@ -12,9 +12,11 @@
     FALL_AT: 830,       // when the dots drop, counted from the start of this circle's turn
     FALL: 430,          // how long the drop takes
     FALL_JITTER: 60,    // small random difference between the dots as they drop
-    SWEEP: 238,         // degrees the dots travel before they stop (they start at the bottom)
-    DRIFT: 5,           // degrees they creep while they wait. 0 is a full stop
-    GAP: 15,            // degrees between two dots
+    MOM_STOP: 350,      // where the lead dot stops on Mom's ring, in degrees (270 is the top, 360 the right)
+    MOM_REST: 484,      // where it settles after the drop: Mom's lower left, by the link
+    EQ_STOP: 300,       // where it stops on Equal's ring, before all six drop into the logo
+    DRIFT: 5,           // how far the dots creep while they wait. 0 is a full stop
+    GAP: 12,            // space between two dots
     DASH_EASE: 'cubic-bezier(.06,.84,.1,1)',   // sharp ease-out
     FALL_EASE: 'cubic-bezier(.6,0,.22,1.1)'    // fast ease-in, soft settle
   };
@@ -27,22 +29,38 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r) => r.querySelector(s), $$ = (s, r) => [...r.querySelectorAll(s)];
 
-  /* ---------- the ring animation: once around Mom, then once around Equal ---------- */
+  /* ---------- the ring animation: the layout of "Equal connects to Mom" (connect.js) with the timing above.
+     The logo's six dots leave it, go once around Mom, once around Equal, and drop back into the logo ---------- */
   class Rings extends HTMLElement {
     connectedCallback() {
-      this.arms = $$('.g-ring', this).map(r => $$('.g-arm', r)); this.rest = this.arms.map(a => a.map((_, i) => 90 + (2.5 - i) * RING.GAP));
-      this.arms.forEach((a, k) => a.forEach((el, i) => { el.style.transform = `rotate(${this.rest[k][i]}deg)`; }));
+      const K = EQ_TRACK; this.dots = $$('.g-dot', this); this.k = this.offsetWidth / K.W || 1.293;
+      this.ways = this.dots.map((_, i) => { const pts = K.way(K.ORDER[i]), cum = [0]; for (let n = 1; n < pts.length; n++) cum.push(cum[n - 1] + Math.hypot(pts[n].x - pts[n - 1].x, pts[n].y - pts[n - 1].y)); return { pts, cum, L: cum[cum.length - 1] }; });
+      this.dots.forEach((el, i) => { const { x, y } = this.ways[i].pts[0]; el.style.transform = `translate(${x * this.k}px,${y * this.k}px)`; });
       if (this.closest('.mini') || reduce) return; this.on = true; this.cycle();
     }
     disconnectedCallback() { this.on = false; clearTimeout(this.id); }
+    at(w, d) { // the point at distance d. Past the end it goes a little further, which gives the soft settle
+      const { pts, cum, L } = w; let lo = 0, hi = cum.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cum[m] <= d) lo = m; else hi = m; }
+      const f = (d - cum[lo]) / (cum[hi] - cum[lo] || 1), a = pts[lo], b = pts[hi], end = Math.min(1, Math.max(0, Math.min(d, L - d)) / 22);
+      return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, ang: Math.atan2(b.y - a.y, b.x - a.x), out: end * end * (3 - 2 * end) };
+    }
     cycle() {
       if (!this.on) return; if (!this.offsetParent) { this.id = setTimeout(() => this.cycle(), 300); return; }
-      const T = RING.CYCLE, turn = T / this.arms.length, rot = d => `rotate(${d}deg)`; let master;
-      this.arms.forEach((arms, k) => arms.forEach((el, i) => {
-        const a = this.rest[k][i], from = k * turn + (i ? RING.STAGGER * i + Math.random() * RING.JITTER : 0), drop = k * turn + RING.FALL_AT + Math.random() * RING.FALL_JITTER;
-        const f = [[0, a, 'linear'], [from, a, RING.DASH_EASE], [from + RING.DASH, a + RING.SWEEP, 'linear'], [drop, a + RING.SWEEP + RING.DRIFT, RING.FALL_EASE], [drop + RING.FALL, a + 360, 'linear'], [T, a + 360, 'linear']];
-        const an = el.animate(f.map(([t, d, easing]) => ({ transform: rot(d), offset: Math.min(1, t / T), easing })), { duration: T }); master = master || an;
-      }));
+      const T = RING.CYCLE, half = T / 2, K = EQ_TRACK, bz = s => K.bezier(...s.match(/[-\d.]+/g).slice(-4).map(Number)), dash = bz(RING.DASH_EASE), fall = bz(RING.FALL_EASE), STEP = 16; let master;
+      this.dots.forEach((el, i) => {
+        const w = this.ways[i], far = n => w.cum[n] - i * RING.GAP, wait = () => i ? RING.STAGGER * i + Math.random() * RING.JITTER : 0, late = () => RING.FALL_AT + Math.random() * RING.FALL_JITTER;
+        const A = far(K.momAt(RING.MOM_STOP)), B = far(K.momAt(RING.MOM_REST)), C = far(K.eqAt(RING.EQ_STOP)), t1 = wait(), t2 = late(), t3 = half + wait(), t4 = half + late(), D = RING.DRIFT;
+        // [from, to, start distance, end distance, easing]: dash, wait, drop around Mom, then the same around Equal
+        const legs = [[t1, t1 + RING.DASH, 0, A, dash], [t1 + RING.DASH, t2, A, A + D], [t2, t2 + RING.FALL, A + D, B, fall], [t3, t3 + RING.DASH, B, C, dash], [t3 + RING.DASH, t4, C, C + D], [t4, t4 + RING.FALL, C + D, w.L, fall]];
+        const where = t => { let d = 0; for (const [a, b, from, to, e] of legs) { if (t < a) break; const u = Math.min(1, (t - a) / (b - a)); d = from + (to - from) * (e ? e(u) : u); } return Math.min(d, w.L + 3); };
+        const N = Math.round(T / STEP), move = [], tint = []; let last = 0, turn = 0, was = null;
+        for (let n = 0; n <= N; n++) {
+          const d = n === N ? w.L : where(n * STEP), p = this.at(w, d), v = Math.min(1, Math.abs(d - last) / STEP / 1.6); last = d;
+          if (was !== null) { let q = p.ang - was; while (q > Math.PI) q -= 2 * Math.PI; while (q < -Math.PI) q += 2 * Math.PI; turn += q; } else turn = p.ang; was = p.ang; // no sudden spin between two frames
+          const z = 1 - .3 * p.out, s = p.out * v * .55; move.push({ transform: `translate(${(p.x * this.k).toFixed(2)}px,${(p.y * this.k).toFixed(2)}px) rotate(${turn.toFixed(3)}rad) scale(${(z * (1 + s)).toFixed(3)},${(z / (1 + s)).toFixed(3)})` }); tint.push({ opacity: p.out.toFixed(2) });
+        }
+        const an = el.animate(move, { duration: T }); el.firstChild.animate(tint, { duration: T }); master = master || an;
+      });
       master.onfinish = () => this.cycle();
     }
   }
@@ -89,7 +107,6 @@
   window.EQ_GLASS = ({ at, pic, mark, GREET, HELLO, EXTRAS, LINES, H, words }) => {
     const GREET_HI = '“नमस्ते आंटी! मैं Equal हूँ, आशीष का असिस्टेंट। वो अभी काम में व्यस्त हैं, और उन्होंने मुझसे कहा कि आपको कॉल करके बताऊँ कि वो आपको याद कर रहे हैं।”';
     /* ---------- shared parts ---------- */
-    const dots6 = (r, cls = '') => `<span class="g-ring ${cls}" style="--r:${r}px" aria-hidden="true">${'<i class="g-arm"><b></b></i>'.repeat(6)}</span>`;
     const wave = (n, k = 1) => `<span class="wave" aria-hidden="true">${H.slice(0, n).map(h => `<i style="height:${Math.round(h * k)}px"></i>`).join('')}</span>`;
     // a voice note: play button, waveform, duration
     const note = (time, n = 33) => `<div class="pl g-note" data-secs="${time}" data-rest="${time}" data-pre="0"><button class="pb press" type="button" data-play aria-label="Play, ${time}">${fi('play', 18)}</button><span class="g-tr">${wave(n)}<span class="pt">${time}</span></span></div>`;
@@ -113,7 +130,7 @@
 
     /* ==================== SCREEN 2 · Ringing ==================== */
     const pre = () => `<div class="g-nav">${icon('back', 'Back', 'data-to="home"')}<p><b data-callst>Mom</b><span>+91 98201 44562</span></p></div>
-      <div class="g-pre"><p class="g-card one">Equal will call Mom and introduce itself.</p><eq-rings class="g-hero" role="img" aria-label="Equal is calling Mom"><span class="g-glow"></span><span class="g-spot">${dots6(64)}${pic(100)}</span><span class="g-spot">${dots6(64, 'l')}<span class="g-eq" style="--z:100px">${mark(42)}</span></span></eq-rings>
+      <div class="g-pre"><p class="g-card one">Equal will call Mom and introduce itself.</p><div class="g-hero"><span class="g-glow"></span><eq-rings role="img" aria-label="Equal is calling Mom"><eq-connect still flat aria-hidden="true"></eq-connect>${'<i class="g-dot"><i></i></i>'.repeat(6)}</eq-rings></div>
         <div class="g-card greet"><div class="g-ch"><b data-greett>What Equal will say</b>${icon('edit', 'Change the words', 'data-edit aria-pressed="false"')}${icon('mic', 'Use my voice', 'data-ownvoice aria-pressed="false"')}</div><p data-greet>${GREET}</p>${note('0:10')}</div>
         <button class="g-btn lng press" type="button" data-lang aria-haspopup="dialog">${fi('globe', 20)}<b>Language</b><span data-langt>English, Hindi</span>${fi('down', 18)}</button>
         <button class="g-btn go press" type="button" data-ring>${fi('phone', 20)}<span>Call Mom</span></button></div>`;
@@ -121,9 +138,10 @@
     /* ==================== SCREEN 3 · Live call: voice view, and the chat behind it ==================== */
     const call = () => `<div class="g-chat" data-talk role="log" aria-label="Chat" tabindex="0"></div>
       <div class="g-bar g-gl"><span class="g-swap">${icon('spk', 'Speaker', 'data-gspk aria-pressed="true"')}${icon('mute', 'Mute', 'data-mute aria-pressed="false"')}</span><p data-status>${fi('phone', 16)}Mom · <span data-time>00:19</span></p><button class="g-ib end press" type="button" data-to="yay" aria-label="End call">${fi('end', 24)}</button></div>
+      <eq-orbit class="g-dust" light green mode="call" who="mom" x="196.5" y="210" r="56" rings="17" top="4" bottom="414" aria-hidden="true"></eq-orbit>
       <div class="g-say mom" aria-live="polite"><b>Mom</b><p></p></div>
       <div class="g-say eq"><b>Equal AI</b><p></p><span class="g-lis" aria-hidden="true">Listening…</span></div>
-      <button class="g-av" type="button" data-av aria-label="Mom. Drag down to open the chat"><span class="g-halo"></span>${dots6(70, 'g-orbit')}${pic(112)}<span class="g-eq" style="--z:44px">${mark(19)}</span></button>
+      <button class="g-av" type="button" data-av aria-label="Mom. Drag down to open the chat">${pic(112)}<span class="g-eq" style="--z:44px">${mark(19)}</span></button>
       ${pills()}<div class="g-ctls">${ctl(pref.v)}</div>${field('')}${keyboard()}`;
 
     /* ---------- Celebration and Mom's chat: the same content, in this option's materials ---------- */
@@ -140,11 +158,12 @@
     const views = new WeakMap(), c01 = v => Math.max(0, Math.min(1, v)), mix = (a, b, t) => a + (b - a) * t;
     const AV = { x: 196.5, y: 352, z: 112 }, DOCK = { x: 42, y: 790, z: 46 }, KB = 236;
     class View {
-      constructor(scr) { this.s = scr; this.p = 0; this.q = 0; this.vp = 0; this.vq = 0; this.tp = 0; this.tq = 0; this.dx = 0; this.e = Object.fromEntries(Object.entries({ av: '.g-av', chat: '.g-chat', mom: '.g-say.mom', eq: '.g-say.eq', pills: '.g-pills', ctl: '.g-ctls', field: '.g-in', kb: '.g-kb', spk: '[data-gspk]', mute: '[data-mute]' }).map(([k, q]) => [k, $(q, scr)])); this.draw(); this.settle(); }
+      constructor(scr) { this.s = scr; this.p = 0; this.q = 0; this.vp = 0; this.vq = 0; this.tp = 0; this.tq = 0; this.dx = 0; this.e = Object.fromEntries(Object.entries({ av: '.g-av', dust: '.g-dust', chat: '.g-chat', mom: '.g-say.mom', eq: '.g-say.eq', pills: '.g-pills', ctl: '.g-ctls', field: '.g-in', kb: '.g-kb', spk: '[data-gspk]', mute: '[data-mute]' }).map(([k, q]) => [k, $(q, scr)])); this.draw(); this.settle(); }
       put(k, x, y, o, z) { const s = this.e[k].style; s.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)${z ? ` scale(${z.toFixed(4)})` : ''}`; if (o != null) s.opacity = c01(o).toFixed(3); }
       draw() {
         const p = this.p, q = this.q, up = -KB * q, z = mix(AV.z, DOCK.z, c01(p)) / AV.z, over = p < 0 ? p * 60 : 0;
-        this.put('av', mix(AV.x, DOCK.x, c01(p) ** 1.6) + this.dx - AV.z / 2, mix(AV.y, DOCK.y + up, c01(p)) + over - AV.z / 2, null, z); this.e.av.style.setProperty('--fade', c01(1 - p * 2.2).toFixed(3));
+        this.put('av', mix(AV.x, DOCK.x, c01(p) ** 1.6) + this.dx - AV.z / 2, mix(AV.y, DOCK.y + up, c01(p)) + over - AV.z / 2, null, z);
+        const fade = c01(1 - p * 2.2); this.e.dust.style.display = fade ? '' : 'none'; this.put('dust', this.dx * 1, mix(AV.y, DOCK.y + up, c01(p)) + over - 210, fade); // the particles go down with the photo and fade; hidden, they cost nothing
         this.put('chat', 0, -(1 - c01(p)) * 90, (p - .22) / .6); this.put('mom', 0, -46 * c01(p), 1 - p * 2.4); this.put('eq', 0, 60 * c01(p), 1 - p * 2.8);
         this.put('pills', 0, mix(0, 116 + up, c01(p))); this.put('ctl', 0, 90 * c01(p), 1 - p * 2); this.put('field', 0, (1 - c01(p)) * 90 + up, (p - .45) / .5); this.put('kb', 0, (1 - q) * 300);
         this.put('spk', 0, 0, 1 - p * 2, mix(1, .8, c01(p))); this.put('mute', 0, 0, p * 2 - 1, mix(.8, 1, c01(p)));
@@ -207,7 +226,7 @@
       const scr = $('.scr', slot), chatEl = $('.g-chat', slot), [w, t] = LINES[i], put = (who, h) => { const b = $(`.g-say.${who}`, slot); $('p', b).innerHTML = h; b.classList.toggle('has', !!h); return $('p', b); };
       const add = (n, h) => { chatEl.insertAdjacentHTML('beforeend', bubble(LINES[n][0], h, '', long(LINES[n][1]))); return $('p', chatEl.lastElementChild); };
       if (!on || i === 0) { chatEl.innerHTML = ''; chatEl.reading = false; put('mom', ''); put('eq', ''); for (let n = 0; n < i; n++) { add(n, LINES[n][1]); put(LINES[n][0], LINES[n][1]); } }
-      const slow = on && w === 'mom', outs = [put(w, slow ? '&nbsp;' : on ? spoken(t) : t), add(i, slow ? '' : t)]; scr.dataset.who = w; if (slow) outs[0].innerHTML = ''; EQ_FOLLOW(chatEl);
+      const slow = on && w === 'mom', outs = [put(w, slow ? '&nbsp;' : on ? spoken(t) : t), add(i, slow ? '' : t)]; scr.dataset.who = w; $('.g-dust', slot).setAttribute('who', w); if (slow) outs[0].innerHTML = ''; EQ_FOLLOW(chatEl);
       if (!slow) return t.length * 52;
       let ms = 250; t.split(' ').forEach(x => { later(() => outs.forEach(o => o.insertAdjacentHTML('beforeend', `<span class="g-w">${x}</span> `)), ms); ms += 130 + x.length * 45; }); return ms;
     }

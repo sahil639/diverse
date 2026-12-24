@@ -64,11 +64,12 @@
 
 /* ==================== SCREEN 2 · Ringing ==================== */
 .g-pre{position:absolute;left:20px;right:20px;top:116px;bottom:36px;display:flex;flex-direction:column;gap:16px}
-.g-hero{position:relative;flex:1;min-height:172px;display:flex;align-items:center;justify-content:center;gap:52px}
+.g-hero{position:relative;flex:1;min-height:176px;display:grid;place-items:center}
 .g-glow{position:absolute;left:-20px;right:-20px;top:50%;height:250px;margin-top:-125px;background:radial-gradient(50% 50% at 34% 50%,rgba(120,184,255,.72),transparent),radial-gradient(50% 50% at 68% 50%,rgba(168,214,255,.6),transparent)}
-.g-spot{position:relative;display:grid;place-items:center}
-.g-ring{position:absolute;left:50%;top:50%;width:0;height:0}.g-arm{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
-.g-arm b{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:#2E86E8;transform:translateX(var(--r))}.g-ring.l .g-arm b{background:#0A7A43}
+/* Equal and Mom joined by one white shape. The six dots are drawn on top, so they move with transforms only */
+.g-hero eq-rings{position:relative;display:block;width:300px;height:175.9px;--cx-ring:#fff;--cx-a:#F0FFC6;--cx-b:#C8F66E;--cx-c:#A2E05A;--cx-mom:#D5EFE2}
+.g-hero eq-connect{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 18px rgba(40,90,150,.16))}.g-hero eq-connect svg>g>g:last-child{display:none}
+.g-dot{position:absolute;left:0;top:0;width:11.6px;height:11.6px;margin:-5.8px;border-radius:50%;background:var(--ink);will-change:transform}.g-dot i{position:absolute;inset:0;border-radius:50%;background:#1FA85A;opacity:0}
 .g-card{padding:14px 16px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(10,20,14,.04)}.g-card.one{text-align:center;padding:12px 8px;letter-spacing:-.35px}
 .g-card.greet{background:#E6F3E8;padding-top:10px}.g-ch{display:flex;align-items:center;gap:8px;margin-bottom:8px}.g-ch b{flex:1}.g-card.greet .g-note{margin-top:12px}
 .g-card [contenteditable]{outline:2px solid var(--leaf);outline-offset:4px;border-radius:6px;user-select:text;-webkit-user-select:text}.g-ch [aria-pressed=true]{background:#D2F3BC}.g-pre .g-ch .g-ib{width:36px;height:36px}.g-pre .g-ch .g-ib::after{content:"";position:absolute;inset:-5px}.g-pre .g-ch .gi{width:18px;height:18px}
@@ -80,16 +81,16 @@
 .g-ib.end{background:#FF6B60}
 .g-say{position:absolute;visibility:hidden;max-width:321px;padding:10px 16px 12px;pointer-events:none}.g-say.has{visibility:visible}.g-say b,.g-msg>b{display:block;font-size:13px;line-height:18px}
 /* Mom: a white bubble that points down to her photo. Equal: green glass that points up to it */
-.g-say.mom{left:36px;right:36px;bottom:576px;width:max-content;margin:0 auto;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(10,20,14,.05)}.g-say.mom b{color:var(--soft)}
+.g-say.mom{left:36px;right:36px;bottom:586px;width:max-content;margin:0 auto;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(10,20,14,.05)}.g-say.mom b{color:var(--soft)}
 .g-say.mom::after,.g-say.eq::before{content:"";position:absolute;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:0 0 4px 0;transform:rotate(45deg);background:inherit}.g-say.mom::after{bottom:-6px}
-.g-say.eq{left:36px;right:36px;top:438px;width:max-content;margin:0 auto;border-radius:24px;background:#C9EFCB}.g-say.eq::before{top:-6px;border-radius:4px 0 0 0}.g-say.eq b{color:#08582F}
+.g-say.eq{left:36px;right:36px;top:446px;width:max-content;margin:0 auto;border-radius:24px;background:#C9EFCB}.g-say.eq::before{top:-6px;border-radius:4px 0 0 0}.g-say.eq b{color:#08582F}
 .g-lis{display:none}.scr:has(.g-voice.held) .g-say.eq{visibility:visible}.scr:has(.g-voice.held) .g-say.eq p{display:none}.scr:has(.g-voice.held) .g-lis{display:block}
 .g-say.eq p:empty,.g-say.mom p:empty{min-height:24px;min-width:48px}
 .g-w{display:inline-block;animation:g-w .32s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0)*70ms)}@keyframes g-w{from{opacity:0;transform:translateY(5px)}}
 .g-av{position:absolute;z-index:4;left:0;top:0;width:112px;height:112px;border-radius:50%;transform:translate3d(140.5px,296px,0);touch-action:none;cursor:grab;will-change:transform}.g-av:active{cursor:grabbing}
 .g-av .pic{box-shadow:0 0 0 4px #fff}.g-av .g-eq{position:absolute;right:-12px;bottom:-6px;box-shadow:0 0 0 3px #fff,inset 0 1px 1px #fff}
-.g-halo{position:absolute;inset:-64px;border-radius:50%;opacity:var(--fade,1);background:radial-gradient(closest-side,rgba(150,205,255,.75),rgba(170,232,190,.4) 62%,transparent)}.g-orbit{opacity:var(--fade,1)}
-.g-orbit .g-arm{animation:orb 9s linear infinite;animation-delay:calc(var(--i)*-1.5s)}@keyframes orb{to{transform:rotate(360deg)}}.g-orbit .g-arm:nth-child(1){--i:0}.g-orbit .g-arm:nth-child(2){--i:1}.g-orbit .g-arm:nth-child(3){--i:2}.g-orbit .g-arm:nth-child(4){--i:3}.g-orbit .g-arm:nth-child(5){--i:4}.g-orbit .g-arm:nth-child(6){--i:5}.g-orbit .g-arm b{width:7px;height:7px;margin:-3.5px;background:#2E86E8;transition:background .3s}[data-who=eq] .g-orbit .g-arm b{background:#0A7A43}
+/* "Particles around Mom": waves run outwards when she speaks and in towards her when Equal does. Holding the voice button pulls them in */
+.g-dust{left:0;top:0;width:393px;height:420px;transform:translate3d(0,142px,0)}.g-dust .orb-ph{visibility:hidden}
 .k-call>.g-pills{position:absolute;z-index:3;left:0;right:0;top:588px}.k-chat>.g-pills{position:absolute;left:0;right:0}
 
 /* the three controls */
@@ -140,4 +141,4 @@
 .rv-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rv-c{position:relative;height:112px;border-radius:18px;background:#F4F5F2;overflow:hidden}.rv-c>button{position:absolute;z-index:3;inset:0;border-radius:18px;padding:8px 12px;font:600 13px/18px var(--font);display:block;text-align:left}.rv-c>button span{position:absolute;left:12px;top:8px}.rv-c>[aria-pressed=true]{box-shadow:inset 0 0 0 2px #00A63E}
 .rv-box{position:absolute;left:50%;top:14px;width:393px;height:188px;transform:translateX(-50%) scale(.54);transform-origin:50% 0}
 @media (max-width:860px){.rv-box{top:22px;transform:translateX(-50%) scale(.42)}.page.s18 :is(.phones,.stage){position:static;align-self:auto}.rv .pill button{height:44px}}
-@media (prefers-reduced-motion:reduce){.g-w,.g-orbit .g-arm,.g-lin i,.g-lout i{animation:none!important}.g-orbit .g-arm{transform:rotate(calc(var(--i)*60deg))}.g-voice,.press{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.g-w,.g-lin i,.g-lout i{animation:none!important}.g-voice,.press{transition:none!important}}

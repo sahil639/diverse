@@ -67,6 +67,11 @@
   function give(t) { let s = 1; for (let k = 0; k < 6; k++) for (const [at, amp] of [[LEAD + k * S.stagger + S.pop * .12, -.6], [LEAD + k * S.stagger + S.pop + S.travel + S.ret * .62, 1]]) { const q = (t - at) / 1000; if (q > 0) s += S.jelly * amp * Math.sin(q * 22) * Math.exp(-q * 7.5); } return s; }
   const level = t => c01(.45 + .3 * Math.sin(t / 97) + .22 * Math.sin(t / 61 + 1.3) + .16 * Math.sin(t / 223)) * (.72 + .28 * Math.sin(t / 640));
 
+  // the same track for other timings (glass.js): each dot's whole way as points, out of the logo, around Mom, around Equal and back in. momAt and eqAt turn a degree into a point's index
+  const HOPS = 24, curve = (A, C, B) => Array.from({ length: HOPS }, (_, i) => { const e = i / HOPS; return { x: (1 - e) ** 2 * A.x + 2 * (1 - e) * e * C.x + e * e * B.x, y: (1 - e) ** 2 * A.y + 2 * (1 - e) * e * C.y + e * e * B.y }; });
+  window.EQ_TRACK = { W, H, DOT, SLOTS, ORDER, bezier, momAt: d => HOPS + 310 + Math.round((d - 205) * 2), eqAt: d => HOPS + 990 + Math.round((d - 30) * 2),
+    way(i) { const [x, y] = SLOTS[i], s = { x, y }, back = curve(END, { x: END.x + ENDDIR[0] * 12, y: END.y + ENDDIR[1] * 12 }, s).slice(1); return [...curve(s, { x: (x + START.x) / 2 - 6, y: Math.min(y, START.y) - 16 }, START), ...TP, ...back, s]; } };
+
   let uid = 0; const live = new Set();
   class Connect extends HTMLElement {
     connectedCallback() {
