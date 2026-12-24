@@ -137,7 +137,7 @@
 
     /* ==================== SCREEN 3 · Live call: voice view, and the chat behind it ==================== */
     const call = () => `<div class="g-chat" data-talk role="log" aria-label="Chat" tabindex="0"></div>
-      <div class="g-bar g-gl"><span class="g-swap">${icon('spk', 'Speaker', 'data-gspk aria-pressed="true"')}${icon('mute', 'Mute', 'data-mute aria-pressed="false"')}</span><p data-status>${fi('phone', 16)}Mom · <span data-time>00:19</span></p><button class="g-ib end press" type="button" data-to="yay" aria-label="End call">${fi('end', 24)}</button></div>
+      <div class="g-bar"><span class="g-swap">${icon('spk', 'Speaker', 'data-gspk aria-pressed="true"')}${icon('mute', 'Mute', 'data-mute aria-pressed="false"')}</span><p class="g-gl" data-status>${fi('phone', 16)}Mom · <span data-time>00:19</span></p><button class="g-ib end press" type="button" data-to="yay" aria-label="End call">${fi('end', 24)}</button></div>
       <eq-orbit class="g-dust" light green mode="call" who="mom" x="196.5" y="210" r="56" rings="17" top="4" bottom="414" aria-hidden="true"></eq-orbit>
       <div class="g-say mom" aria-live="polite"><b>Mom</b><p></p></div>
       <div class="g-say eq"><b>Equal AI</b><p></p><span class="g-lis" aria-hidden="true">Listening…</span></div>
@@ -151,7 +151,7 @@
       <p class="g-q" style="top:560px">How did the call with Mom go?</p><div class="faces g-faces">${['😞', '🙁', '😐', '🙂', '😍'].map((e, i) => `<button class="g-face press" type="button" data-rate="${i + 1}" aria-label="${i + 1} out of 5">${e}</button>`).join('')}</div>
       <button class="g-btn go press" type="button" data-to="chat" style="position:absolute;left:20px;width:353px;top:752px">Next</button>`;
     const chat = () => `<div class="g-chat still" data-talk role="log" aria-label="Chat with Mom" tabindex="0">${bubble('eq', HELLO, '7:43 PM')}${bubble('mom', 'Aww, my son! Tell him I’m proud of him. And to eat properly.', '7:44 PM')}<p class="g-day">Call ended 7:44 PM · 1:10</p><div class="g-msg eq"><b>Mom’s message for you</b>${note('0:06', 30)}<p>“Tell him I’m proud of him. And to eat properly.”</p></div></div>
-      <div class="g-bar g-gl">${icon('back', 'Back to Home', 'data-to="home"')}<p class="two"><b>Mom</b><span>+91 98201 44562</span></p>${icon('phone', 'Call Mom', 'data-to="pre"')}</div>${pills('top:704px')}<div class="g-in own"><span class="g-field">Type a message…</span><button class="g-ib press" type="button" aria-label="Record">${fi('mic')}</button></div>`;
+      <div class="g-bar">${icon('back', 'Back to Home', 'data-to="home"')}<p class="g-gl two"><b>Mom</b><span>+91 98201 44562</span></p>${icon('phone', 'Call Mom', 'data-to="pre"')}</div>${pills('top:704px')}<div class="g-in own"><span class="g-field">Type a message…</span><button class="g-ib press" type="button" aria-label="Record">${fi('mic')}</button></div>`;
 
     /* ==================== the live call: voice view to chat, by drag or by tap ====================
        p = 0 is the voice view, p = 1 the chat. q = 1 when the keyboard is up. Everything that moves is drawn from p and q, with transforms and opacity only */
