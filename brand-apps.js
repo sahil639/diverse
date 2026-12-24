@@ -242,7 +242,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     else if ('pop' in d) ['📞', '💙', '💚'].forEach((x, i) => burst(scr, 90 + i * 107, 510, x, 5));
   });
 
-  const DARK = { 2: ['pre', 'call', 'yay'], 3: [], 4: [], 40: ['home', 'pre', 'call', 'yay', 'chat'], 5: [], 6: [], 7: ['home', 'pre', 'call', 'yay', 'chat'], 8: [], 9: [], 10: ['pre'], 11: [], 12: ['home', 'pre', 'call', 'yay', 'chat'], 13: [], 14: ['home', 'pre', 'call', 'yay', 'chat'], 15: [], 16: [] };
+  const DARK = { 2: ['pre', 'call', 'yay'], 3: [], 4: [], 40: ['home', 'pre', 'call', 'yay', 'chat'], 5: [], 6: [], 7: ['home', 'pre', 'call', 'yay', 'chat'], 8: [], 9: [], 10: ['pre'], 11: [], 12: ['home', 'pre', 'call', 'yay', 'chat'], 13: [], 14: ['home', 'pre', 'call', 'yay', 'chat'], 15: [], 16: [], 17: [] };
   const REFS = BRAND_REFS({ $, $$, at, ty, ic, mark, pic, photo, audio, move, SPRING, GREET, HELLO, EXTRAS, RATE, momCard });
   const build = (n, t) => ({ name: t.name, say, enter: t.enter, S: Object.fromEntries(Object.entries({ ...CONTENT, ...t.own }).map(([k, f]) => [k, () => `<div class="scr k-${k}${DARK[n].includes(k) ? ' dkk' : ''}">${t.bg(k)}${k === 'yay' ? `<div class="yy">${f(t)}</div>` : f(t)}${sb('currentColor')}</div>`])) });
   // archived 23 Dec: option 3, Soft cards, and option 5, Bold blocks. To bring one back, add  3: build(3, air),  or  5: build(5, honk),  below. Also option 4 in the dark, Night glow: add  40: build(40, feel).  The other options keep their numbers
