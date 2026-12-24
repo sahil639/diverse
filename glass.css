@@ -13,6 +13,7 @@
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",Inter,"Noto Sans Devanagari",system-ui,sans-serif;
   --ink:#0A0A0A;--soft:#5B635E;--paper:#F4F5F2;--line:rgba(10,20,14,.09);--leaf:#0A7A43;
   --glass:rgba(255,255,255,.62);--glass-b:blur(18px) saturate(1.7);
+  --join:#BFDDFF;   /* Join call */
   --stroke:#BCC5BE; /* the line around every button */
   --rim:inset 0 1px 0 rgba(255,255,255,.95),inset 1px 0 0 rgba(255,255,255,.5),inset 0 -1px 1px rgba(20,50,34,.06);
   --lime:linear-gradient(160deg,#EEFFC0,#C5F56B 55%,#A5E05A);
@@ -36,7 +37,7 @@
 .g-ib[data-gspk][aria-pressed=false]{background:#DDE2DE}.g-ib[data-mute][aria-pressed=true]{background:#CDEFB0}
 .g-btn{position:relative;width:100%;height:50px;border-radius:25px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 17px/24px var(--font);background:#fff}
 .g-btn.go{height:54px;border-radius:27px;background:linear-gradient(#D6F7A6,#A6E592)}
-.g-btn.lng{padding:0 16px}.g-btn.lng b{flex:1;text-align:left}.g-btn.lng span{font-weight:400}
+.g-btn.lng{height:44px;border-radius:22px;padding:0 14px;font-size:15px;line-height:20px}.g-btn.lng b{flex:1;text-align:left}.g-btn.lng span{font-weight:400}
 .ringing .g-btn.go{background:#fff}
 .g-pills{display:flex;justify-content:center;gap:8px;white-space:nowrap}.g-pill{height:44px;padding:0 13px 0 11px;border-radius:22px;display:flex;align-items:center;gap:6px;font:400 15px/20px var(--font);letter-spacing:-.3px}
 .g-pill [data-on]{display:none!important}.g-pill[aria-pressed=true]{background:#D2F3BC}.g-pill[aria-pressed=true] [data-on]{display:block!important}.g-pill[aria-pressed=true] [data-off]{display:none!important}
@@ -66,12 +67,14 @@
 /* ==================== SCREEN 2 · Ringing ==================== */
 .g-pre{position:absolute;left:20px;right:20px;top:116px;bottom:36px;display:flex;flex-direction:column;gap:16px}
 .g-hero{position:relative;flex:1;min-height:176px;display:grid;place-items:center}
-.g-glow{position:absolute;left:-20px;right:-20px;top:50%;height:250px;margin-top:-125px;background:radial-gradient(50% 50% at 34% 50%,rgba(120,184,255,.72),transparent),radial-gradient(50% 50% at 68% 50%,rgba(168,214,255,.6),transparent)}
+.g-glow{position:absolute;left:-20px;right:-20px;top:50%;height:330px;margin-top:-165px;-webkit-mask:radial-gradient(75% 50% at 50% 50%,#000 35%,transparent);mask:radial-gradient(75% 50% at 50% 50%,#000 35%,transparent);background:
+  radial-gradient(34% 46% at 22% 40%,rgba(96,220,150,.75),transparent),radial-gradient(32% 44% at 36% 74%,rgba(206,244,96,.8),transparent),radial-gradient(36% 46% at 47% 30%,rgba(76,212,214,.7),transparent),
+  radial-gradient(38% 50% at 76% 34%,rgba(110,170,255,.75),transparent),radial-gradient(36% 46% at 74% 70%,rgba(178,150,255,.65),transparent)}
 /* Equal and Mom joined by one white shape. The six dots are drawn on top, so they move with transforms only */
 .g-hero eq-rings{position:relative;display:block;width:300px;height:175.9px;--cx-ring:#fff;--cx-a:#F0FFC6;--cx-b:#C8F66E;--cx-c:#A2E05A;--cx-mom:#D5EFE2}
 .g-hero eq-connect{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 18px rgba(40,90,150,.16))}.g-hero eq-connect svg>g>g:last-child{display:none}
 .g-dot{position:absolute;left:0;top:0;width:11.6px;height:11.6px;margin:-5.8px;border-radius:50%;background:var(--ink);will-change:transform}.g-dot i{position:absolute;inset:0;border-radius:50%;background:#1FA85A;opacity:0}
-.g-card{padding:14px 16px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(10,20,14,.04)}.g-card.one{text-align:center;padding:12px 8px;letter-spacing:-.35px}
+.g-card{padding:14px 16px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(10,20,14,.04)}.g-card.one{text-align:center;padding:8px 0 0;background:none;box-shadow:none}
 .g-card.greet{background:#E6F3E8;padding-top:10px}.g-ch{display:flex;align-items:center;gap:8px;margin-bottom:8px}.g-ch b{flex:1}.g-card.greet .g-note{margin-top:12px}
 .g-card [contenteditable]{outline:2px solid var(--leaf);outline-offset:4px;border-radius:6px;user-select:text;-webkit-user-select:text}.g-ch [aria-pressed=true]{background:#D2F3BC}.g-pre .g-ch .g-ib{width:36px;height:36px}.g-pre .g-ch .g-ib::after{content:"";position:absolute;inset:-5px}.g-pre .g-ch .gi{width:18px;height:18px}
 
@@ -81,11 +84,12 @@
 .g-bar p{height:44px;padding:0 18px;border-radius:22px;display:flex;align-items:center;gap:6px;font-weight:600;color:var(--leaf);font-variant-numeric:tabular-nums}.g-bar .two{display:flex;flex-direction:column;justify-content:center;gap:0;text-align:center;color:var(--ink)}.g-bar .two b{line-height:20px}.g-bar .two span{line-height:16px}
 .g-swap{position:relative;width:44px;height:44px}.g-swap .g-ib{position:absolute;inset:0}.g-swap [data-mute]{opacity:0}
 .g-ib.end{background:#FF6B60}
-.g-say{position:absolute;visibility:hidden;max-width:321px;padding:10px 16px 12px;pointer-events:none}.g-say.has{visibility:visible}.g-say b,.g-msg>b{display:block;font-size:13px;line-height:18px}
-/* Mom: a white bubble that points down to her photo. Equal: green glass that points up to it */
-.g-say.mom{left:36px;right:36px;bottom:586px;width:max-content;margin:0 auto;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(10,20,14,.05)}.g-say.mom b{color:var(--soft)}
-.g-say.mom::after,.g-say.eq::before{content:"";position:absolute;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:0 0 4px 0;transform:rotate(45deg);background:inherit}.g-say.mom::after{bottom:-6px}
-.g-say.eq{left:36px;right:36px;top:446px;width:max-content;margin:0 auto;border-radius:24px;background:#C9EFCB}.g-say.eq::before{top:-6px;border-radius:4px 0 0 0}.g-say.eq b{color:#08582F}
+/* Join call has its own colour, so it is not mistaken for the voice button or the keyboard */
+.scr [data-join],.rv-box [data-join]{background:var(--join)!important;border-color:#9CC3EC!important}
+.g-say{position:absolute;visibility:hidden;text-align:center;pointer-events:none}.g-say.has{visibility:visible}.g-say b,.g-msg>b{display:block;font-size:13px;line-height:18px}
+/* voice view: only the words, no bubbles. Mom's are above her photo and Equal's under it. The one who is not speaking goes grey */
+.g-say.mom{left:24px;right:24px;bottom:610px}.g-say.eq{left:24px;right:24px;top:462px}.g-say b{color:var(--soft)}.g-say.eq b{color:var(--leaf)}
+.g-say p{transition:color .3s;text-wrap:balance}.k-call[data-who=eq] .g-say.mom p,.k-call[data-who=mom] .g-say.eq p{color:var(--soft)}
 .g-lis{display:none}.scr:has(.g-voice.held) .g-say.eq{visibility:visible}.scr:has(.g-voice.held) .g-say.eq p{display:none}.scr:has(.g-voice.held) .g-lis{display:block}
 .g-say.eq p:empty,.g-say.mom p:empty{min-height:24px;min-width:48px}
 .g-w{display:inline-block;animation:g-w .32s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0)*70ms)}@keyframes g-w{from{opacity:0;transform:translateY(5px)}}
@@ -101,7 +105,7 @@
 .g-side{position:relative;flex:none;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:40px;width:56px;height:56px;font:600 17px/22px var(--font);white-space:nowrap}
 .g-voice{position:relative;flex:none;display:flex;align-items:center;justify-content:center;gap:8px;overflow:hidden;touch-action:none;font:600 17px/22px var(--font);white-space:nowrap;border-radius:60px;transition:transform .28s cubic-bezier(.2,.9,.3,1.3);
   background:linear-gradient(#DDF9A8,#9FE28C 60%,#7DD191);box-shadow:0 6px 14px rgba(24,104,60,.14)}
-.g-voice.held{transform:scale(1.05)}.g-voice>*:not(.g-lin){position:relative;z-index:1}
+.g-voice.held{transform:scale(1.05)}.g-voice>*:not(.g-lin,.sr){position:relative;z-index:1}
 .g-cap{display:flex;align-items:center;border-radius:60px;background:var(--glass);-webkit-backdrop-filter:var(--glass-b);backdrop-filter:var(--glass-b);box-shadow:var(--rim),0 6px 22px rgba(20,60,40,.1)}
 /* A · Capsule */ .v-a .g-cap{gap:8px;padding:8px}.v-a .g-voice{width:196px;height:72px}
 /* B · Circles */ .v-b{gap:28px}.g-col{display:flex;flex-direction:column;align-items:center;gap:8px;width:76px}.g-col.big{width:104px}.g-col small{font:400 13px/18px var(--font);white-space:nowrap}.v-b .g-side{width:60px;height:60px}.v-b .g-voice{width:104px;height:104px}.v-b .gi{transform:scale(1.1)}.v-b .g-voice .gi{transform:scale(1.4)}
@@ -118,16 +122,21 @@
 .k-call[data-held]:not(:has(.v-a))::after{content:attr(data-held);position:absolute;z-index:5;left:50%;top:624px;transform:translateX(-50%);padding:4px 12px;border-radius:14px;background:#fff;font:400 13px/18px var(--font);white-space:nowrap}.k-call[data-mode=text]::after{display:none}
 
 /* text mode */
-.g-chat{position:absolute;left:0;right:0;top:0;height:692px;padding:122px 16px 12px;overflow-y:auto;overflow-anchor:none;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;display:flex;flex-direction:column;gap:8px;opacity:0;-webkit-mask:linear-gradient(transparent 44px,#000 108px);mask:linear-gradient(transparent 44px,#000 108px)}.g-chat::-webkit-scrollbar{display:none}.g-chat>:first-child{margin-top:auto}.g-chat.still{opacity:1}.g-chat.still>:first-child{margin-top:0}.keys-up .g-chat{height:458px}
+.g-chat{position:absolute;left:0;right:0;top:0;height:624px;padding:122px 16px 16px;overflow-y:auto;overflow-anchor:none;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;display:flex;flex-direction:column;gap:8px;opacity:0;-webkit-mask:linear-gradient(transparent 92px,#000 128px);mask:linear-gradient(transparent 92px,#000 128px)}.g-chat::-webkit-scrollbar{display:none}.g-chat>:first-child{margin-top:auto}.g-chat.still{opacity:1}.g-chat.still>:first-child{margin-top:0}.keys-up .g-chat{height:418px}.k-chat .g-chat{height:692px}.k-chat.keys-up .g-chat{height:492px}
 .mini .g-chat{overflow:hidden}
 .g-msg{flex:none;max-width:296px;padding:10px 14px 12px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(10,20,14,.05)}.g-msg.mom{align-self:flex-start;border-bottom-left-radius:8px}.g-msg.mom>b{color:var(--soft)}
 .g-msg.eq{align-self:flex-end;width:296px;background:#D3F0D3;border-bottom-right-radius:8px}.g-msg.eq>b{color:#08582F}.g-msg.eq .g-note{margin:6px 0 8px;color:#3F5A49}.g-msg.eq .wave{--wave:#86B092}
-.g-msg.you{align-self:flex-end;background:#DCEBFB;border-bottom-right-radius:8px}.g-msg.you>b{color:#1D4F86}.g-msg p{overflow-wrap:anywhere;min-height:24px}.g-msg small{display:block;font:400 13px/16px var(--font);color:#4C5A51;text-align:right}
+.g-msg.you{align-self:flex-end;background:#DCEBFB;border-bottom-right-radius:8px}.g-msg.you>b{color:#1D4F86}.g-msg.you:has(.g-note){width:256px}.g-msg.you .g-note{margin:6px 0 8px}.g-msg.you .wave{--wave:#8FB0D2}.g-msg p{overflow-wrap:anywhere;min-height:24px}.g-msg small{display:block;font:400 13px/16px var(--font);color:#4C5A51;text-align:right}
 .g-day{flex:none;align-self:center;font-size:13px;line-height:18px;color:var(--soft);padding:6px 0}
-.g-in{position:absolute;z-index:3;left:76px;right:16px;top:764px;height:52px;display:flex;align-items:center;gap:8px;opacity:0}.g-in.own{left:16px;opacity:1}
-.g-field{flex:1;min-width:0;height:48px;padding:0 16px;border:1px solid var(--stroke);border-radius:24px;background:#fff;color:var(--ink);font:400 17px/46px var(--font);letter-spacing:-.2px;user-select:text;-webkit-user-select:text}.g-field::placeholder,span.g-field{color:var(--soft);opacity:1}.g-in .g-ib{width:48px;height:48px;background:var(--lime)}
-.g-kb{position:absolute;z-index:3;left:0;right:0;bottom:0;height:266px;padding:10px 4px 0;background:#DFE3DF;border-radius:26px 26px 0 0;display:flex;flex-direction:column;gap:8px;transform:translate3d(0,300px,0)}
-.g-kb>div{display:flex;justify-content:center;gap:6px;height:44px}.g-kb span{flex:0 1 33px;display:grid;place-items:center;border-radius:9px;background:#fff;font:400 22px/28px var(--font);cursor:pointer}.g-kb span:active{background:#C9D2CB}.g-kb .w{flex:0 0 56px;font-size:17px;background:#F1F3F0}.g-kb .sp{flex:1;font-size:17px}.g-kb>div:last-child{padding:0 3px}.g-kb>div:last-child .w{flex-basis:84px}
+.g-in{position:absolute;z-index:3;left:16px;right:16px;top:764px;height:52px;display:flex;align-items:center;gap:8px;opacity:0}.g-in.own{opacity:1}
+.g-field{flex:1;min-width:0;height:48px;padding:0 16px;border:1px solid var(--stroke);border-radius:24px;background:#fff;color:var(--ink);font:400 17px/46px var(--font);letter-spacing:-.2px;user-select:text;-webkit-user-select:text}.s18 .g-field:focus{outline:none;border-color:var(--leaf)}.g-field::placeholder,span.g-field{color:var(--soft);opacity:1}.g-in .g-ib{width:48px;height:48px;background:var(--lime)}
+.g-in [data-send],.g-in.typed [data-rec]{display:none}.g-in.typed [data-send]{display:grid}.g-in [data-rec]{touch-action:none;transition:transform .2s}.g-in [data-rec].on{transform:scale(1.14);background:linear-gradient(#DDF9A8,#7DD191)}
+.k-chat :is(.g-in,.g-kb,.g-pills){transition:transform .42s cubic-bezier(.2,.9,.25,1),opacity .2s}.k-chat.keys-up .g-in{transform:translate3d(0,-262px,0)}.k-chat.keys-up .g-kb{transform:none}.k-chat.keys-up .g-pills{transform:translate3d(0,-262px,0);opacity:0}
+/* the iPhone keyboard */
+.g-kb{position:absolute;z-index:3;left:0;right:0;bottom:0;height:294px;padding:10px 6px 0;background:#D9DDDB;border-radius:26px 26px 0 0;transform:translate3d(0,320px,0);user-select:none;-webkit-user-select:none}
+.g-kb .keys{display:flex;flex-direction:column;gap:10px}.g-kb .keys>div{display:flex;justify-content:center;gap:6px;height:43px}.g-kb span{position:relative;flex:0 1 33px;display:grid;place-items:center;border-radius:8px;background:#fff;box-shadow:0 1px 0 rgba(10,20,14,.22);font:400 22px/28px var(--font);cursor:pointer}.g-kb.up:not(.num) .keys span:not(.g-wk){text-transform:uppercase}
+.g-kb span:active,.g-kb.up [data-key=shift]{background:#fff}.g-kb span:not(.g-wk,.sp):active{transform:translateY(-6px) scale(1.25);z-index:1}.g-kb .g-wk,.g-kb .sp:active{background:#EDF0EE}.g-kb .g-wk{flex:0 0 46px;font-size:17px}.g-kb .g-wk:active{background:#fff}.g-kb.up [data-key=shift] .l{fill:currentColor}
+.g-kb .r3{justify-content:space-between!important}.g-kb .r3 i{flex:0 0 46px}.g-kb.num .r3 span:not(.g-wk){flex:0 1 46px}.g-kb .sp{flex:1}.g-kb .keys>div:last-child .g-wk{flex-basis:92px}.g-kb .under{display:flex;justify-content:space-between;padding:12px 20px;color:#3C4540}
 .s18 .scr>.hi{z-index:6}
 
 /* ---------- Celebration ---------- */

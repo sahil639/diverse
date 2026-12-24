@@ -211,11 +211,11 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   document.addEventListener('pointerup', drop); document.addEventListener('pointercancel', drop);
 
   // the language tray
-  const LANGS = ['English, Hindi', 'English', 'Hindi']; let tray = null;
+  const LANGS = ['English, Hindi', 'English', 'Hindi']; let tray = null; const inHindi = (el, l) => el.closest('.s18') ? l.replace('Hindi', 'हिन्दी') : l; // Option 2 writes Hindi in Hindi
   function closeTray() { if (!tray) return; const { el, from } = tray; tray = null; const a = move($('.tray', el), [{ transform: 'none' }, { transform: 'translateY(110%)' }], { duration: 240, easing: 'ease-in', fill: 'both' }); el.classList.add('out'); if (a) a.onfinish = () => el.remove(); else el.remove(); if (from.isConnected) from.focus({ preventScroll: true }); }
   function openTray(b) {
     const scr = b.closest('.scr'), cur = $('[data-langt]', b).textContent, el = document.createElement('div'); el.className = 'scrim';
-    el.innerHTML = `<div class="tray" role="dialog" aria-modal="true" aria-label="Language"><div class="f" style="justify-content:space-between"><b style="${ty(20, 26, 700)}">Language</b><button class="tx-x press" type="button" data-trayx aria-label="Close">${ic('x', 18)}</button></div>${LANGS.map(l => `<button type="button" class="opt f press" data-setlang="${l}" aria-pressed="${l === cur}">${l}${ic('check', 20)}</button>`).join('')}</div>`;
+    el.innerHTML = `<div class="tray" role="dialog" aria-modal="true" aria-label="Language"><div class="f" style="justify-content:space-between"><b style="${ty(20, 26, 700)}">Language</b><button class="tx-x press" type="button" data-trayx aria-label="Close">${ic('x', 18)}</button></div>${LANGS.map(l => `<button type="button" class="opt f press" data-setlang="${l}" aria-pressed="${inHindi(b, l) === cur}">${inHindi(b, l)}${ic('check', 20)}</button>`).join('')}</div>`;
     scr.append(el); tray = { el, from: b }; move($('.tray', el), [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 620, easing: SPRING }); $('[aria-pressed=true]', el).focus({ preventScroll: true });
   }
   document.addEventListener('keydown', e => { if (!tray) return; if (e.key === 'Escape') closeTray(); if (e.key === 'Tab') { const f = $$('button', tray.el), i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); } });
@@ -227,7 +227,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     else if ('lang' in d) openTray(b);
     else if ('trayx' in d) closeTray();
     else if (d.setlang) {
-      const t = $('[data-langt]', scr), set = () => { t.textContent = d.setlang; }, card = $('.card', scr); closeTray();
+      const t = $('[data-langt]', scr), set = () => { t.textContent = inHindi(scr, d.setlang); }, card = $('.card', scr); closeTray();
       const a = n === '3' && move(card, [{ transform: 'perspective(900px)' }, { transform: 'perspective(900px) rotateY(90deg)' }], { duration: 230, delay: 160, easing: 'ease-in' });
       if (a) a.onfinish = () => { set(); move(card, [{ transform: 'perspective(900px) rotateY(-90deg)' }, { transform: 'perspective(900px)' }], { duration: 620, easing: SPRING }); }; else set();
     }

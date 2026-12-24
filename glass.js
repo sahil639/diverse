@@ -6,23 +6,24 @@
   /* ==================== TUNE HERE: animation constants (times in ms) ==================== */
   const RING = {
     CYCLE: 2800,        // one phone ring. The whole animation loops at this pace
-    DASH: 460,          // a dot shoots ahead, then stops
-    STAGGER: 34,        // each dot starts this much after the one before it
-    JITTER: 78,         // plus up to this much at random, different in every cycle
-    FALL_AT: 830,       // when the dots drop, counted from the start of this circle's turn
-    FALL: 430,          // how long the drop takes
-    FALL_JITTER: 60,    // small random difference between the dots as they drop
+    DASH: 760,          // a dot glides ahead, then almost stops. Shorter is faster
+    STAGGER: 14,        // each dot starts this much after the one before it
+    JITTER: 20,         // plus up to this much at random, different in every cycle
+    FALL_AT: 850,       // when the dots drop, counted from the start of this circle's turn
+    FALL: 480,          // how long the drop takes
+    FALL_JITTER: 40,    // small random difference between the dots as they drop
     MOM_STOP: 350,      // where the lead dot stops on Mom's ring, in degrees (270 is the top, 360 the right)
-    MOM_REST: 484,      // where it settles after the drop: Mom's lower left, by the link
+    MOM_REST: 500,      // where it settles after the drop: Mom's lower left, by the link
     EQ_STOP: 300,       // where it stops on Equal's ring, before all six drop into the logo
     DRIFT: 5,           // how far the dots creep while they wait. 0 is a full stop
     GAP: 12,            // space between two dots
-    DASH_EASE: 'cubic-bezier(.06,.84,.1,1)',   // sharp ease-out
-    FALL_EASE: 'cubic-bezier(.6,0,.22,1.1)'    // fast ease-in, soft settle
+    DASH_EASE: 'cubic-bezier(.35,.2,.6,.95)',  // an even glide with a soft start and end. No dot goes above about 800 px a second
+    FALL_EASE: 'cubic-bezier(.4,.1,.5,1)'     // the same calm pace, with a soft settle
+    // keep STAGGER * 5 + JITTER + DASH at or under FALL_AT, and FALL_AT + FALL_JITTER + FALL under half of CYCLE, or the dots jump
   };
   const RINGS_BEFORE_ANSWER = 2;                                  // after "Call Mom", she picks up after this many rings
   const SPRING = { stiffness: 250, damping: 27 };                 // the avatar, when it is let go
-  const DRAG = { distance: 380, open: .32, flick: 650 };          // px for a full drag, how far opens the chat, and the speed (px/s) that opens it anyway
+  const DRAG = { distance: 308, open: .32, flick: 650 };          // px for a full drag, how far opens the chat, and the speed (px/s) that opens it anyway
   const HOLD_MIN = 350;                                           // a shorter press on the voice button shows "Hold and speak"
   /* The light around the voice button is tuned in glass.css: --aura-in, --aura-pace and --aura-strength */
 
@@ -117,8 +118,14 @@
     const pills = (x = '') => `<div class="g-pills" role="group" aria-label="Suggestions" style="${x}">${EXTRAS.map(e => `<button class="g-pill press" type="button" data-extra="${e[0]}" data-say="${e[2]}">${fi(PIC[e[0]] || 'chat', 18).replace('<svg', '<svg data-off')}${fi('check', 18).replace('<svg', '<svg data-on')}<span>${e[3]}</span></button>`).join('')}</div>`;
     // the chat: Equal's messages are one bubble with the voice note on top and its words under it
     const bubble = (who, html, time = '', len = '') => who === 'eq' ? `<div class="g-msg eq"><b>Equal AI</b>${note(len || '0:07', 30)}<p>${html}</p>${time ? `<small>${time}</small>` : ''}</div>` : `<div class="g-msg ${who}"><b>${who === 'mom' ? 'Mom' : 'You to Equal'}</b><p>${html}</p>${time ? `<small>${time}</small>` : ''}</div>`;
-    const field = x => `<div class="g-in" style="${x}"><input class="g-field" type="text" inputmode="none" autocomplete="off" placeholder="Tell Equal what to say" aria-label="Tell Equal what to say"><button class="g-ib press" type="button" data-send aria-label="Send">${fi('send')}</button></div>`;
-    const keyboard = () => `<div class="g-kb" aria-hidden="true">${['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r, i) => `<div>${i === 2 ? '<span class="w" data-key="hide">Hide</span>' : ''}${[...r].map(c => `<span data-key="${c}">${c}</span>`).join('')}${i === 2 ? `<span class="w" data-key="del">${fi('back', 18)}</span>` : ''}</div>`).join('')}<div><span class="w" data-key="none">123</span><span class="sp" data-key=" ">space</span><span class="w" data-key="send">Send</span></div></div>`;
+    // the text field: the mic becomes Send as soon as there are words. On the call, Join call is at its left
+    const field = (hint, own) => `<div class="g-in${own ? ' own' : ''}">${own ? '' : icon('phone', 'Join call', 'data-join')}<input class="g-field" type="text" inputmode="none" autocomplete="off" placeholder="${hint}" aria-label="${hint}"><button class="g-ib press" type="button" data-rec aria-label="Hold to record">${fi('mic', 24)}</button><button class="g-ib press" type="button" data-send aria-label="Send">${fi('send')}</button></div>`;
+// an iPhone keyboard: letters with shift, numbers, space, return, and the row under it
+    const SHIFT = '<svg class="gi" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="l" d="M12 4.500 4.800 12H8.500v6.500h7V12h3.700z"/></svg>', DEL = '<svg class="gi" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="l" d="M8.500 5.500h10a2.500 2.500 0 0 1 2.500 2.500v8a2.500 2.500 0 0 1-2.500 2.500h-10L3 12zM11.500 9.500l5 5M16.500 9.500l-5 5"/></svg>', RET = '<svg class="gi" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="l" d="M19.500 6v4.500a3 3 0 0 1-3 3H5M9 9.300l-4.200 4.200L9 17.700"/></svg>', SMILE = '<svg class="gi" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path class="l" d="M12 2.800a9.200 9.200 0 1 0 0 18.400 9.200 9.200 0 0 0 0-18.400zM8 14.200a4.600 4.600 0 0 0 8 0M9 9.300v.4M15 9.300v.4"/></svg>';
+    const keyRow = r => [...r].map(c => `<span data-key="${c.replace('"', '&quot;')}">${c}</span>`).join(''), wide = (k, h) => `<span class="g-wk" data-key="${k}">${h}</span>`;
+    const keyRows = num => { const [a, b, c] = num ? ['1234567890', '-/:;()₹&@"', '.,?!’'] : ['qwertyuiop', 'asdfghjkl', 'zxcvbnm']; return `<div>${keyRow(a)}</div><div>${keyRow(b)}</div><div class="r3">${num ? '<i></i>' : wide('shift', SHIFT)}${keyRow(c)}${wide('del', DEL)}</div><div>${wide('num', num ? 'ABC' : '123')}<span class="sp" data-key=" "></span>${wide('send', RET)}</div>`; };
+    const keyboard = () => `<div class="g-kb up" aria-hidden="true"><div class="keys">${keyRows()}</div><div class="under">${SMILE}${fi('mic', 26)}</div></div>`;
+    const keysIn = k => { const num = k.classList.contains('num'); $('.keys', k).innerHTML = keyRows(num); if (num) k.classList.remove('up'); }, shift = (k, on) => { if (!k.classList.contains('num')) k.classList.toggle('up', on); };
 
     /* ==================== SCREEN 1 · Home ==================== */
     const person = c => `<button class="g-row press" type="button" data-to="pre" aria-label="${c.btn}"><span class="g-ph">${EQ_CARDS.face(c, 48)}</span><span class="g-t"><b>${c.one ? 'Mom' : c.of.replace('your', 'Your')}</b><span>Introduce Equal assistant ${c.to}</span></span><span class="g-ib">${fi('phone', 20)}</span></button>`;
@@ -132,17 +139,17 @@
     const pre = () => `<div class="g-nav">${icon('back', 'Back', 'data-to="home"')}<p><b data-callst>Mom</b><span>+91 98201 44562</span></p></div>
       <div class="g-pre"><p class="g-card one">Equal will call Mom and introduce itself.</p><div class="g-hero"><span class="g-glow"></span><eq-rings role="img" aria-label="Equal is calling Mom"><eq-connect still flat aria-hidden="true"></eq-connect>${'<i class="g-dot"><i></i></i>'.repeat(6)}</eq-rings></div>
         <div class="g-card greet"><div class="g-ch"><b data-greett>What Equal will say</b>${icon('edit', 'Change the words', 'data-edit aria-pressed="false"')}${icon('mic', 'Use my voice', 'data-ownvoice aria-pressed="false"')}</div><p data-greet>${GREET}</p>${note('0:10')}</div>
-        <button class="g-btn lng press" type="button" data-lang aria-haspopup="dialog">${fi('globe', 20)}<b>Language</b><span data-langt>English, Hindi</span>${fi('down', 18)}</button>
+        <button class="g-btn lng press" type="button" data-lang aria-haspopup="dialog">${fi('globe', 20)}<b>Language</b><span data-langt>English, हिन्दी</span>${fi('down', 18)}</button>
         <button class="g-btn go press" type="button" data-ring>${fi('phone', 20)}<span>Call Mom</span></button></div>`;
 
     /* ==================== SCREEN 3 · Live call: voice view, and the chat behind it ==================== */
     const call = () => `<div class="g-chat" data-talk role="log" aria-label="Chat" tabindex="0"></div>
       <div class="g-bar"><span class="g-swap">${icon('spk', 'Speaker', 'data-gspk aria-pressed="true"')}${icon('mute', 'Mute', 'data-mute aria-pressed="false"')}</span><p class="g-gl" data-status>${fi('phone', 16)}Mom · <span data-time>00:19</span></p><button class="g-ib end press" type="button" data-to="yay" aria-label="End call">${fi('end', 24)}</button></div>
-      <eq-orbit class="g-dust" light green mode="call" who="mom" x="196.5" y="210" r="56" rings="17" top="4" bottom="414" aria-hidden="true"></eq-orbit>
+      <eq-orbit class="g-dust" light green mode="call" who="mom" x="196.5" y="210" r="56" rings="17" top="100" bottom="322" aria-hidden="true"></eq-orbit>
       <div class="g-say mom" aria-live="polite"><b>Mom</b><p></p></div>
       <div class="g-say eq"><b>Equal AI</b><p></p><span class="g-lis" aria-hidden="true">Listening…</span></div>
       <button class="g-av" type="button" data-av aria-label="Mom. Drag down to open the chat">${pic(112)}<span class="g-eq" style="--z:44px">${mark(19)}</span></button>
-      ${pills()}<div class="g-ctls">${ctl(pref.v)}</div>${field('')}${keyboard()}`;
+      ${pills()}<div class="g-ctls">${ctl(pref.v)}</div>${field('Tell Equal what to say')}${keyboard()}`;
 
     /* ---------- Celebration and Mom's chat: the same content, in this option's materials ---------- */
     const yay = () => `<div class="g-nav">${icon('back', 'Back', 'data-to="call"')}<span class="g-prog"><i></i><i></i><i></i><i class="o"></i><i class="o"></i></span>${icon('x', 'Close', 'data-to="home"')}</div>
@@ -151,24 +158,24 @@
       <p class="g-q" style="top:560px">How did the call with Mom go?</p><div class="faces g-faces">${['😞', '🙁', '😐', '🙂', '😍'].map((e, i) => `<button class="g-face press" type="button" data-rate="${i + 1}" aria-label="${i + 1} out of 5">${e}</button>`).join('')}</div>
       <button class="g-btn go press" type="button" data-to="chat" style="position:absolute;left:20px;width:353px;top:752px">Next</button>`;
     const chat = () => `<div class="g-chat still" data-talk role="log" aria-label="Chat with Mom" tabindex="0">${bubble('eq', HELLO, '7:43 PM')}${bubble('mom', 'Aww, my son! Tell him I’m proud of him. And to eat properly.', '7:44 PM')}<p class="g-day">Call ended 7:44 PM · 1:10</p><div class="g-msg eq"><b>Mom’s message for you</b>${note('0:06', 30)}<p>“Tell him I’m proud of him. And to eat properly.”</p></div></div>
-      <div class="g-bar">${icon('back', 'Back to Home', 'data-to="home"')}<p class="g-gl two"><b>Mom</b><span>+91 98201 44562</span></p>${icon('phone', 'Call Mom', 'data-to="pre"')}</div>${pills('top:704px')}<div class="g-in own"><span class="g-field">Type a message…</span><button class="g-ib press" type="button" aria-label="Record">${fi('mic')}</button></div>`;
+      <div class="g-bar">${icon('back', 'Back to Home', 'data-to="home"')}<p class="g-gl two"><b>Mom</b><span>+91 98201 44562</span></p>${icon('phone', 'Call Mom', 'data-to="pre"')}</div>${pills('top:704px')}${field('Type a message…', true)}${keyboard()}`;
 
     /* ==================== the live call: voice view to chat, by drag or by tap ====================
        p = 0 is the voice view, p = 1 the chat. q = 1 when the keyboard is up. Everything that moves is drawn from p and q, with transforms and opacity only */
     const views = new WeakMap(), c01 = v => Math.max(0, Math.min(1, v)), mix = (a, b, t) => a + (b - a) * t;
-    const AV = { x: 196.5, y: 352, z: 112 }, DOCK = { x: 42, y: 790, z: 46 }, KB = 236;
+    const AV = { x: 196.5, y: 352, z: 112 }, DOCK = { x: 196.5, y: 658, z: 56 }, KB = 262, PILLS = 56; // DOCK: in the middle, above the text field. With the keyboard up the pills leave, and she takes their place
     class View {
       constructor(scr) { this.s = scr; this.p = 0; this.q = 0; this.vp = 0; this.vq = 0; this.tp = 0; this.tq = 0; this.dx = 0; this.e = Object.fromEntries(Object.entries({ av: '.g-av', dust: '.g-dust', chat: '.g-chat', mom: '.g-say.mom', eq: '.g-say.eq', pills: '.g-pills', ctl: '.g-ctls', field: '.g-in', kb: '.g-kb', spk: '[data-gspk]', mute: '[data-mute]' }).map(([k, q]) => [k, $(q, scr)])); this.draw(); this.settle(); }
       put(k, x, y, o, z) { const s = this.e[k].style; s.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)${z ? ` scale(${z.toFixed(4)})` : ''}`; if (o != null) s.opacity = c01(o).toFixed(3); }
       draw() {
         const p = this.p, q = this.q, up = -KB * q, z = mix(AV.z, DOCK.z, c01(p)) / AV.z, over = p < 0 ? p * 60 : 0;
-        this.put('av', mix(AV.x, DOCK.x, c01(p) ** 1.6) + this.dx - AV.z / 2, mix(AV.y, DOCK.y + up, c01(p)) + over - AV.z / 2, null, z);
+        this.put('av', mix(AV.x, DOCK.x, c01(p) ** 1.6) + this.dx - AV.z / 2, mix(AV.y, DOCK.y + up + PILLS * q, c01(p)) + over - AV.z / 2, null, z);
         const fade = c01(1 - p * 2.2); this.e.dust.style.display = fade ? '' : 'none'; this.put('dust', this.dx * 1, mix(AV.y, DOCK.y + up, c01(p)) + over - 210, fade); // the particles go down with the photo and fade; hidden, they cost nothing
         this.put('chat', 0, -(1 - c01(p)) * 90, (p - .22) / .6); this.put('mom', 0, -46 * c01(p), 1 - p * 2.4); this.put('eq', 0, 60 * c01(p), 1 - p * 2.8);
-        this.put('pills', 0, mix(0, 116 + up, c01(p))); this.put('ctl', 0, 90 * c01(p), 1 - p * 2); this.put('field', 0, (1 - c01(p)) * 90 + up, (p - .45) / .5); this.put('kb', 0, (1 - q) * 300);
+        this.put('pills', 0, mix(0, 116 + up, c01(p)), 1 - q * 2); this.put('ctl', 0, 90 * c01(p), 1 - p * 2); this.put('field', 0, (1 - c01(p)) * 90 + up, (p - .45) / .5); this.put('kb', 0, (1 - q) * 320);
         this.put('spk', 0, 0, 1 - p * 2, mix(1, .8, c01(p))); this.put('mute', 0, 0, p * 2 - 1, mix(.8, 1, c01(p)));
       }
-      settle() { const t = this.tp === 1; this.s.dataset.mode = t ? 'text' : 'voice'; ['chat', 'field', 'mute'].forEach(k => { this.e[k].inert = !t; }); ['ctl', 'spk'].forEach(k => { this.e[k].inert = t; }); this.s.classList.toggle('keys-up', this.tq === 1); this.e.av.setAttribute('aria-label', t ? 'Mom. Back to the voice view' : 'Mom. Drag down to open the chat'); if (t) requestAnimationFrame(() => EQ_FOLLOW(this.e.chat)); document.dispatchEvent(new Event('eq-glass')); }
+      settle() { const t = this.tp === 1; this.s.dataset.mode = t ? 'text' : 'voice'; ['chat', 'field', 'mute'].forEach(k => { this.e[k].inert = !t; }); ['ctl', 'spk'].forEach(k => { this.e[k].inert = t; }); this.s.classList.toggle('keys-up', this.tq === 1); this.e.pills.inert = this.tq === 1; this.e.av.setAttribute('aria-label', t ? 'Mom. Back to the voice view' : 'Mom. Drag down to open the chat'); if (t) requestAnimationFrame(() => EQ_FOLLOW(this.e.chat)); document.dispatchEvent(new Event('eq-glass')); }
       to(text, keys = false, v = 0) { this.tp = +text; this.tq = +(text && keys); this.vp = v; this.settle(); if (reduce) { this.p = this.tp; this.q = this.tq; this.dx = 0; this.draw(); return; } this.run(); }
       run() {
         cancelAnimationFrame(this.id); let last = performance.now();
@@ -178,7 +185,11 @@
         this.id = requestAnimationFrame(f);
       }
     }
-    const view = scr => { if (!views.has(scr)) views.set(scr, new View(scr)); return views.get(scr); }, live = el => { const s = el && el.closest('.s18 .slot .k-call'); return s && view(s); };
+    class Chat { // Mom's chat after the call: the same field and keyboard, moved by glass.css
+      constructor(scr) { this.s = scr; this.tp = 1; this.tq = 0; this.own = true; this.e = { chat: $('.g-chat', scr) }; }
+      to(text, keys) { this.tq = +!!keys; this.s.classList.toggle('keys-up', !!keys); $('.g-pills', this.s).inert = !!keys; requestAnimationFrame(() => EQ_FOLLOW(this.e.chat)); }
+    }
+    const view = scr => { if (!views.has(scr)) views.set(scr, new (scr.matches('.k-chat') ? Chat : View)(scr)); return views.get(scr); }, live = el => { const s = el && el.closest('.s18 .slot :is(.k-call,.k-chat)'); return s && view(s); };
 
     // drag the avatar: it follows the finger, and the spring takes over with the finger's speed when it is let go
     let g = null, dragged = 0;
@@ -188,8 +199,17 @@
     document.addEventListener('pointerup', drop); document.addEventListener('pointercancel', drop);
 
     // the person tells Equal something in the chat, and Equal passes it on
-    const tell = (v, t) => { t = t.trim(); if (!t) return; const add = h => { v.e.chat.insertAdjacentHTML('beforeend', h); EQ_FOLLOW(v.e.chat); }, safe = t.replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]); v.e.chat.reading = false; add(bubble('you', safe)); setTimeout(() => { if (v.s.isConnected) { const m = `Aunty, Ashish says: “${safe}”`; add(bubble('eq', m, '', long(m))); } }, 900); };
-    const send = v => { const f = $('.g-field', v.s); tell(v, f.value); f.value = ''; };
+    const tell = (v, t, len) => { t = t.trim(); if (!t) return; const add = h => { v.e.chat.insertAdjacentHTML('beforeend', h); EQ_FOLLOW(v.e.chat); }, safe = t.replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]); v.e.chat.reading = false; add(v.own ? `<div class="g-msg you"><b>You</b>${len ? note(len, 30) : ''}<p>${safe}</p></div>` : bubble('you', safe).replace('<p>', (len ? note(len, 30) : '') + '<p>')); if (v.own) return; setTimeout(() => { if (v.s.isConnected) { const m = `Aunty, Ashish says: “${safe}”`; add(bubble('eq', m, '', long(m))); } }, 900); };
+    const typed = v => { const f = $('.g-field', v.s); f.parentNode.classList.toggle('typed', !!f.value.trim()); if (v.tq) { const k = $('.g-kb', v.s); if (!f.value && !k.classList.contains('up')) shift(k, true); } };
+    const send = v => { const f = $('.g-field', v.s); tell(v, f.value); f.value = ''; typed(v); };
+    // the mic in the field: hold it and speak. A quick tap says what to do
+    let rec = null;
+    document.addEventListener('pointerdown', e => { const b = e.target.closest('[data-rec]'), v = b && live(b); if (!v || e.button) return; const f = $('.g-field', v.s); rec = { v, b, f, t: e.timeStamp, hint: f.dataset.hint || (f.dataset.hint = f.placeholder) }; f.placeholder = 'Listening…'; b.classList.add('on'); });
+    const recEnd = e => { if (!rec) return; const { v, b, f, t, hint } = rec, ms = e.timeStamp - t; rec = null; b.classList.remove('on'); if (e.type === 'pointerup' && ms >= HOLD_MIN) { f.placeholder = hint; tell(v, 'I’ll call you tonight', `0:${String(Math.min(59, Math.max(1, Math.round(ms / 1000)))).padStart(2, '0')}`); } else { f.placeholder = 'Hold and speak'; setTimeout(() => { if (!rec) f.placeholder = hint; }, 1500); } };
+    document.addEventListener('pointerup', recEnd); document.addEventListener('pointercancel', recEnd);
+    document.addEventListener('input', e => { if (!e.target.matches('.s18 .slot .g-field')) return; const v = live(e.target); if (v) { typed(v); if (e.target.value) shift($('.g-kb', v.s), false); } });
+    // a tap on the messages puts the keyboard away, as on an iPhone
+    document.addEventListener('click', e => { const c = e.target.closest('.s18 .slot .g-chat'), v = c && !e.target.closest('button') && live(c); if (v && v.tq) { v.to(true, false); $('.g-field', v.s).blur(); } });
 
     let ringing = 0;
     const stopRing = scr => { clearTimeout(ringing); if (!scr) return; scr.classList.remove('ringing'); $('[data-callst]', scr).textContent = 'Mom'; $('[data-ring] span', scr).textContent = 'Call Mom'; };
@@ -208,9 +228,14 @@
       else if ('av' in d) { if (performance.now() - dragged > 250) v.to(v.tp !== 1); }
       else if ('keys' in d) { v.to(true, true); $('.g-field', scr).focus({ preventScroll: true }); }
       else if ('send' in d) send(v);
-      else if (b.matches('input')) v.to(true, true);
-      else if (d.extra && v.tp === 1) { e.stopPropagation(); tell(v, d.say); }
-      else if (d.key) { const f = $('.g-field', scr); if (d.key === 'hide') v.to(true, false); else if (d.key === 'send') send(v); else if (d.key === 'del') f.value = f.value.slice(0, -1); else if (d.key !== 'none') f.value += d.key; }
+      else if (b.matches('input')) { v.to(true, true); typed(v); }
+      else if (d.extra && v.tp === 1 && !v.own) { e.stopPropagation(); tell(v, d.say); }
+      else if (d.key) {
+        const f = $('.g-field', scr), k = b.closest('.g-kb'), up = k.classList.contains('up');
+        if (d.key === 'shift') shift(k, !up); else if (d.key === 'num') { k.classList.toggle('num'); keysIn(k); } else if (d.key === 'send') send(v);
+        else { f.value = d.key === 'del' ? [...f.value].slice(0, -1).join('') : f.value + (up ? d.key.toUpperCase() : d.key); if (up && d.key !== 'del') shift(k, false); typed(v); }
+        f.focus({ preventScroll: true }); f.setSelectionRange(f.value.length, f.value.length); f.scrollLeft = 1e4;
+      }
     }, true);
     document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('.s18 .slot input')) { const v = live(e.target); if (v) send(v); } });
     // a quick tap on the voice button is not a message: say what to do instead
