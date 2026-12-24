@@ -67,7 +67,7 @@
 /* ==================== SCREEN 2 · Ringing ==================== */
 .g-pre{position:absolute;left:20px;right:20px;top:116px;bottom:36px;display:flex;flex-direction:column;gap:16px}
 .g-hero{position:relative;flex:1;min-height:176px;display:grid;place-items:center}
-.g-glow{position:absolute;left:-20px;right:-20px;top:50%;height:330px;margin-top:-165px;-webkit-mask:radial-gradient(75% 50% at 50% 50%,#000 35%,transparent);mask:radial-gradient(75% 50% at 50% 50%,#000 35%,transparent);background:
+.g-glow{position:absolute;left:4px;right:4px;top:50%;height:250px;margin-top:-125px;opacity:.5;-webkit-mask:radial-gradient(75% 50% at 50% 50%,#000 35%,transparent);mask:radial-gradient(75% 50% at 50% 50%,#000 35%,transparent);background:
   radial-gradient(34% 46% at 22% 40%,rgba(96,220,150,.75),transparent),radial-gradient(32% 44% at 36% 74%,rgba(206,244,96,.8),transparent),radial-gradient(36% 46% at 47% 30%,rgba(76,212,214,.7),transparent),
   radial-gradient(38% 50% at 76% 34%,rgba(110,170,255,.75),transparent),radial-gradient(36% 46% at 74% 70%,rgba(178,150,255,.65),transparent)}
 /* Equal and Mom joined by one white shape. The six dots are drawn on top, so they move with transforms only */
@@ -95,12 +95,15 @@
 .g-w{display:inline-block;animation:g-w .32s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0)*70ms)}@keyframes g-w{from{opacity:0;transform:translateY(5px)}}
 .g-av{position:absolute;z-index:4;left:0;top:0;width:112px;height:112px;border-radius:50%;transform:translate3d(140.5px,296px,0);touch-action:none;cursor:grab;will-change:transform}.g-av:active{cursor:grabbing}
 .g-av .pic{box-shadow:0 0 0 4px #fff}.g-av .g-eq{position:absolute;right:-12px;bottom:-6px;box-shadow:0 0 0 3px #fff,inset 0 1px 1px #fff}
+/* who is talking: that one is in full colour, the other goes black and white */
+.g-av .pic,.g-av .g-eq{transition:filter .4s ease,transform .4s cubic-bezier(.2,.9,.3,1.3)}
+.k-call[data-who=eq] .g-av .pic{filter:grayscale(1)}.k-call[data-who=eq] .g-av .g-eq{filter:saturate(1.45);transform:scale(1.14)}.k-call[data-who=mom] .g-av .g-eq{filter:grayscale(1)}
 /* "Particles around Mom": waves run outwards when she speaks and in towards her when Equal does. Holding the voice button pulls them in */
 .g-dust{left:0;top:0;width:393px;height:420px;transform:translate3d(0,142px,0)}.g-dust .orb-ph{visibility:hidden}
-.k-call>.g-pills{position:absolute;z-index:3;left:0;right:0;top:588px}.k-chat>.g-pills{position:absolute;left:0;right:0}
+.k-call>.g-pills{position:absolute;z-index:3;left:0;right:0;top:604px}.k-chat>.g-pills{position:absolute;left:0;right:0}
 
 /* the three controls */
-.g-ctls{position:absolute;z-index:2;left:0;right:0;top:632px;height:188px}
+.g-ctls{position:absolute;z-index:2;left:0;right:0;top:652px;height:188px}
 .g-ctl{position:relative;height:100%;display:flex;align-items:center;justify-content:center;isolation:isolate}
 .g-side{position:relative;flex:none;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:40px;width:56px;height:56px;font:600 17px/22px var(--font);white-space:nowrap}
 .g-voice{position:relative;flex:none;display:flex;align-items:center;justify-content:center;gap:8px;overflow:hidden;touch-action:none;font:600 17px/22px var(--font);white-space:nowrap;border-radius:60px;transition:transform .28s cubic-bezier(.2,.9,.3,1.3);
@@ -119,14 +122,17 @@
 @keyframes drift18{from{transform:translate(-12%,6%) scale(.92)}to{transform:translate(16%,-8%) scale(1.14)}}
 :is(.aura,.g-ctl:has(.held)) :is(.g-lin,.g-lout){opacity:var(--aura-strength)}:is(.aura,.g-ctl:has(.held)) :is(.g-lin,.g-lout) i{animation-play-state:running}
 /* the answer to a press, for the rows where the voice button has no words */
-.k-call[data-held]:not(:has(.v-a))::after{content:attr(data-held);position:absolute;z-index:5;left:50%;top:624px;transform:translateX(-50%);padding:4px 12px;border-radius:14px;background:#fff;font:400 13px/18px var(--font);white-space:nowrap}.k-call[data-mode=text]::after{display:none}
+.k-call[data-held]:not(:has(.v-a))::after{content:attr(data-held);position:absolute;z-index:5;left:50%;top:654px;transform:translateX(-50%);padding:4px 12px;border-radius:14px;background:#fff;font:400 13px/18px var(--font);white-space:nowrap}.k-call[data-mode=text]::after{display:none}
 
 /* text mode */
-.g-chat{position:absolute;left:0;right:0;top:0;height:624px;padding:122px 16px 16px;overflow-y:auto;overflow-anchor:none;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;display:flex;flex-direction:column;gap:8px;opacity:0;-webkit-mask:linear-gradient(transparent 92px,#000 128px);mask:linear-gradient(transparent 92px,#000 128px)}.g-chat::-webkit-scrollbar{display:none}.g-chat>:first-child{margin-top:auto}.g-chat.still{opacity:1}.g-chat.still>:first-child{margin-top:0}.keys-up .g-chat{height:418px}.k-chat .g-chat{height:692px}.k-chat.keys-up .g-chat{height:492px}
+.g-chat{position:absolute;left:0;right:0;top:0;height:604px;padding:122px 16px 42px;overflow-y:auto;overflow-anchor:none;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;display:flex;flex-direction:column;gap:8px;opacity:0;-webkit-mask:var(--fades);mask:var(--fades);--fades:linear-gradient(transparent 92px,#000 128px,#000 calc(100% - 44px),transparent)}.g-chat::-webkit-scrollbar{display:none}.g-chat>:first-child{margin-top:auto}.g-chat.still{opacity:1}.g-chat.still>:first-child{margin-top:0}.keys-up .g-chat{height:422px}.k-chat .g-chat{height:704px}.k-chat.keys-up .g-chat{height:502px}
 .mini .g-chat{overflow:hidden}
-.g-msg{flex:none;max-width:296px;padding:10px 14px 12px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(10,20,14,.05)}.g-msg.mom{align-self:flex-start;border-bottom-left-radius:8px}.g-msg.mom>b{color:var(--soft)}
-.g-msg.eq{align-self:flex-end;width:296px;background:#D3F0D3;border-bottom-right-radius:8px}.g-msg.eq>b{color:#08582F}.g-msg.eq .g-note{margin:6px 0 8px;color:#3F5A49}.g-msg.eq .wave{--wave:#86B092}
-.g-msg.you{align-self:flex-end;background:#DCEBFB;border-bottom-right-radius:8px}.g-msg.you>b{color:#1D4F86}.g-msg.you:has(.g-note){width:256px}.g-msg.you .g-note{margin:6px 0 8px}.g-msg.you .wave{--wave:#8FB0D2}.g-msg p{overflow-wrap:anywhere;min-height:24px}.g-msg small{display:block;font:400 13px/16px var(--font);color:#4C5A51;text-align:right}
+.g-msg{flex:none;max-width:296px;padding:10px 14px 12px;border-radius:20px;background:#fff;position:relative;filter:drop-shadow(0 .5px .6px rgba(10,30,20,.2))}.g-msg.mom{align-self:flex-start}.g-msg.mom>b{color:var(--soft)}
+.g-msg.eq{align-self:flex-end;width:296px;background:#D3F0D3}.g-msg.eq>b{color:#08582F}.g-msg.eq .g-note{margin:6px 0 8px;color:#3F5A49}.g-msg.eq .wave{--wave:#86B092}
+.g-msg.you{align-self:flex-end;background:#DCEBFB}.g-msg.you>b{color:#1D4F86}.g-msg.you:has(.g-note){width:256px}.g-msg.you .g-note{margin:6px 0 8px}.g-msg.you .wave{--wave:#8FB0D2}.g-msg p{overflow-wrap:anywhere;min-height:24px}.g-msg small{display:block;font:400 13px/16px var(--font);color:#4C5A51;text-align:right}
+/* the bubble's shape is WhatsApp's: the same round corner on all sides, and a small curved tail at the speaker's side */
+.g-msg::after{content:"";position:absolute;bottom:0;left:-5.5px;width:14px;height:18px;background:inherit;--tail:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'%3E%3Cpath d='M5.500 0C5.500 8 4.500 13 .4 16.800-.1 17.400.2 18 1 18c4.200 0 8.500-1.400 11.700-3.800L14 0z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;-webkit-mask:var(--tail);mask:var(--tail)}
+.g-msg:is(.eq,.you)::after{left:auto;right:-5.5px;transform:scaleX(-1)}
 .g-day{flex:none;align-self:center;font-size:13px;line-height:18px;color:var(--soft);padding:6px 0}
 .g-in{position:absolute;z-index:3;left:16px;right:16px;top:764px;height:52px;display:flex;align-items:center;gap:8px;opacity:0}.g-in.own{opacity:1}
 .g-field{flex:1;min-width:0;height:48px;padding:0 16px;border:1px solid var(--stroke);border-radius:24px;background:#fff;color:var(--ink);font:400 17px/46px var(--font);letter-spacing:-.2px;user-select:text;-webkit-user-select:text}.s18 .g-field:focus{outline:none;border-color:var(--leaf)}.g-field::placeholder,span.g-field{color:var(--soft);opacity:1}.g-in .g-ib{width:48px;height:48px;background:var(--lime)}
