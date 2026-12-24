@@ -105,7 +105,10 @@
   const pref = { v: 'a', aura: false };
   const ctl = v => `<div class="g-ctl v-${v}" role="group" aria-label="Call controls">${VARIANTS[v][1]()}</div>`;
 
-  window.EQ_GLASS = ({ at, pic, mark, GREET, HELLO, EXTRAS, LINES, H, words }) => {
+  window.EQ_GLASS = ({ at, pic, mark, GREET, HELLO, EXTRAS, LINES: ALL, H, words }) => {
+    // Mom mixes Hindi and English, in English letters, as families write on WhatsApp. Her two lines on the call; the second is also her message
+    const MOM = ['Aww, mera beta! But aap kaun bol rahe ho?', 'Usko bolna I’m so proud of him. Aur khana time pe khaye.'];
+    let said = 0; const LINES = ALL.map(([w, t]) => [w, w === 'mom' ? MOM[said++] || t : t]);
     const GREET_HI = '“नमस्ते आंटी! मैं Equal हूँ, आशीष का असिस्टेंट। वो अभी काम में व्यस्त हैं, और उन्होंने मुझसे कहा कि आपको कॉल करके बताऊँ कि वो आपको याद कर रहे हैं।”';
     /* ---------- shared parts ---------- */
     const wave = (n, k = 1) => `<span class="wave" aria-hidden="true">${H.slice(0, n).map(h => `<i style="height:${Math.round(h * k)}px"></i>`).join('')}</span>`;
@@ -157,7 +160,7 @@
       <div class="g-stack" style="top:252px"><p class="g-card">Mom said she’s proud of you and wants you to eat properly.</p><div class="g-card greet"><b>The full call</b>${note('1:10')}</div></div>
       <p class="g-q" style="top:560px">How did the call with Mom go?</p><div class="faces g-faces">${['😞', '🙁', '😐', '🙂', '😍'].map((e, i) => `<button class="g-face press" type="button" data-rate="${i + 1}" aria-label="${i + 1} out of 5">${e}</button>`).join('')}</div>
       <button class="g-btn go press" type="button" data-to="chat" style="position:absolute;left:20px;width:353px;top:752px">Next</button>`;
-    const chat = () => `<div class="g-chat still" data-talk role="log" aria-label="Chat with Mom" tabindex="0">${bubble('eq', HELLO, '7:43 PM')}${bubble('mom', 'Aww, my son! Tell him I’m proud of him. And to eat properly.', '7:44 PM')}<p class="g-day">Call ended 7:44 PM · 1:10</p><div class="g-msg eq"><b>Mom’s message for you</b>${note('0:06', 30)}<p>“Tell him I’m proud of him. And to eat properly.”</p></div></div>
+    const chat = () => `<div class="g-chat still" data-talk role="log" aria-label="Chat with Mom" tabindex="0">${bubble('eq', HELLO, '7:43 PM')}${bubble('mom', `Aww, mera beta! ${MOM[1]}`, '7:44 PM')}<p class="g-day">Call ended 7:44 PM · 1:10</p><div class="g-msg eq"><b>Mom’s message for you</b>${note('0:06', 30)}<p>“${MOM[1]}”</p></div></div>
       <div class="g-bar">${icon('back', 'Back to Home', 'data-to="home"')}<p class="g-gl two"><b>Mom</b><span>+91 98201 44562</span></p>${icon('phone', 'Call Mom', 'data-to="pre"')}</div>${pills('top:704px')}${field('Type a message…', true)}${keyboard()}`;
 
     /* ==================== the live call: voice view to chat, by drag or by tap ====================

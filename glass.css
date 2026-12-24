@@ -30,7 +30,7 @@
   radial-gradient(56% 40% at 62% 24%,rgba(222,248,190,.75),transparent);-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}
 .a-home,.a-chat,.a-yay{height:300px}
 
-/* every button: a thin grey line, no inner shadow, black label, filled icon */
+/* buttons: no inner shadow, black label, filled icon. The thin grey line is only for white controls on the plain background, see NO LINE below */
 .g-gl{background:var(--glass);-webkit-backdrop-filter:var(--glass-b);backdrop-filter:var(--glass-b);box-shadow:var(--rim),0 4px 16px rgba(20,50,34,.07)}
 .g-ib,.g-btn,.g-pill,.g-side,.g-voice,.g-face{border:1px solid var(--stroke)!important;color:var(--ink);background:rgba(255,255,255,.88)}
 .g-ib{position:relative;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
@@ -57,7 +57,7 @@
 .g-chip{display:flex;align-items:center;gap:5px;font:400 13px/18px var(--font)}
 .g-search{position:absolute;left:20px;right:20px;top:112px;height:44px;padding:0 14px;border-radius:22px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.75);box-shadow:var(--rim);color:var(--soft)}
 .g-h{position:absolute;left:20px;font-size:17px;line-height:22px}
-.g-list{position:absolute;left:20px;right:20px;border-radius:26px;background:#fff;box-shadow:0 0 0 1px rgba(10,20,14,.04)}
+.g-list{position:absolute;left:20px;right:20px;border-radius:26px;background:#fff}
 .g-row{position:relative;width:100%;height:76px;padding:0 14px;display:flex;align-items:center;gap:12px;text-align:left;color:var(--ink)}.g-row+.g-row::before{content:"";position:absolute;left:74px;right:0;top:0;height:1px;background:var(--line)}
 .g-t{flex:1;min-width:0}.g-t b,.g-t>span{display:flex;justify-content:space-between;align-items:center;line-height:22px}.g-t>span{font-size:13px;line-height:18px;margin-top:2px;color:var(--soft);white-space:nowrap}
 .g-t i{font:400 13px/18px var(--font);color:var(--soft)}.g-t em{min-width:20px;height:20px;border-radius:10px;background:var(--leaf);color:#fff;text-align:center;font:600 13px/20px var(--font)}
@@ -74,7 +74,7 @@
 .g-hero eq-rings{position:relative;display:block;width:300px;height:175.9px;--cx-ring:#fff;--cx-a:#F0FFC6;--cx-b:#C8F66E;--cx-c:#A2E05A;--cx-mom:#D5EFE2}
 .g-hero eq-connect{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 18px rgba(40,90,150,.16))}.g-hero eq-connect svg>g>g:last-child{display:none}
 .g-dot{position:absolute;left:0;top:0;width:11.6px;height:11.6px;margin:-5.8px;border-radius:50%;background:var(--ink);will-change:transform}.g-dot i{position:absolute;inset:0;border-radius:50%;background:#1FA85A;opacity:0}
-.g-card{padding:14px 16px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(10,20,14,.04)}.g-card.one{text-align:center;padding:8px 0 0;background:none;box-shadow:none}
+.g-card{padding:14px 16px;border-radius:24px;background:#fff}.g-card.one{text-align:center;padding:8px 0 0;background:none;box-shadow:none}
 .g-card.greet{background:#E6F3E8;padding-top:10px}.g-ch{display:flex;align-items:center;gap:8px;margin-bottom:8px}.g-ch b{flex:1}.g-card.greet .g-note{margin-top:12px}
 .g-card [contenteditable]{outline:2px solid var(--leaf);outline-offset:4px;border-radius:6px;user-select:text;-webkit-user-select:text}.g-ch [aria-pressed=true]{background:#D2F3BC}.g-pre .g-ch .g-ib{width:36px;height:36px}.g-pre .g-ch .g-ib::after{content:"";position:absolute;inset:-5px}.g-pre .g-ch .gi{width:18px;height:18px}
 
@@ -85,7 +85,7 @@
 .g-swap{position:relative;width:44px;height:44px}.g-swap .g-ib{position:absolute;inset:0}.g-swap [data-mute]{opacity:0}
 .g-ib.end{background:#FF6B60}
 /* Join call has its own colour, so it is not mistaken for the voice button or the keyboard */
-.scr [data-join],.rv-box [data-join]{background:var(--join)!important;border-color:#9CC3EC!important}
+.scr [data-join],.rv-box [data-join]{background:var(--join)!important}
 .g-say{position:absolute;visibility:hidden;text-align:center;pointer-events:none}.g-say.has{visibility:visible}.g-say b,.g-msg>b{display:block;font-size:13px;line-height:18px}
 /* voice view: only the words, no bubbles. Mom's are above her photo and Equal's under it. The one who is not speaking goes grey */
 .g-say.mom{left:24px;right:24px;bottom:610px}.g-say.eq{left:24px;right:24px;top:462px}.g-say b{color:var(--soft)}.g-say.eq b{color:var(--leaf)}
@@ -149,6 +149,12 @@
 .g-prog{display:flex;gap:6px}.g-prog i{width:28px;height:4px;border-radius:2px;background:var(--ink)}.g-prog .o{opacity:.18}
 .g-stack{position:absolute;left:20px;right:20px;display:flex;flex-direction:column;gap:12px}.g-stack .greet b{display:block;margin-bottom:0}
 .g-q{position:absolute;left:20px;right:20px;text-align:center}.g-faces{position:absolute;left:20px;right:20px;top:600px;display:flex;justify-content:space-between}.g-face{width:56px;height:56px;border-radius:50%;font-size:28px;line-height:1;text-align:center;transition:opacity .2s,transform .25s}.g-faces.set .g-face{opacity:.4}.g-faces.set [aria-pressed=true]{opacity:1;transform:scale(1.1);background:#D2F3BC}
+
+/* NO LINE: the button has its own colour, or stands on a coloured or glass area, so its shape is clear without one.
+   The line stays on the suggestions, the language bar and list, the text field, Cancel call, and a keyboard button that stands alone */
+.s18 :is(.g-ib,.g-voice,.g-face,.g-btn.go,.pb,.tx-x,.g-cap .g-side,[data-join],.g-pill[aria-pressed=true],.opt[aria-pressed=true]){--stroke:transparent;background-origin:border-box!important}
+.s18 .ringing .g-btn.go{--stroke:#BCC5BE}
+.g-row .g-ib{background:#EDF3EE}.g-cap [data-keys]{background:#EDF1EE}.s18 .tx-x{background:#E8EDE9!important}
 
 /* the language sheet */
 .s18 .tray{border-radius:36px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:var(--glass-b);backdrop-filter:var(--glass-b)}.s18 .opt{border:1px solid var(--stroke);border-radius:26px;background:#fff;font:400 17px/24px var(--font);color:var(--ink)}.s18 .opt[aria-pressed=true]{background:#D2F3BC;font-weight:600}.s18 .opt svg{color:var(--ink)}.s18 .tx-x{border:1px solid var(--stroke);background:#fff}
