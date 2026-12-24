@@ -1,5 +1,5 @@
 /* Option 2 · Liquid glass (24 Dec). Its screens, its dot animation, the live call and its chat. Styles are in glass.css.
-   In the code this option is number 18; the page shows it as Option 2. The one it replaced, Familiar chat, is archived at #17-home */
+   In the code this option is number 18; the page shows it as Option 2. Familiar chat, which it replaced there, is now Option 1 */
 (() => {
   'use strict';
 

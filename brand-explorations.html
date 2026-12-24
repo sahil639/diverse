@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="clean.js?v=1224k"></script>
+<script src="clean.js?v=1224l"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brand explorations · Equal AI</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -103,22 +103,22 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,900&amp;family=Inter:wght@400;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Libre+Baskerville:ital@0;1&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&amp;display=swap">
-<link rel="stylesheet" href="brand-apps.css?v=1224k">
-<link rel="stylesheet" href="brand-refs.css?v=1224k">
-<link rel="stylesheet" href="glass.css?v=1224k">
-<script src="cards.js?v=1224k"></script>
-<script src="join.js?v=1224k"></script>
-<script src="connect.js?v=1224k"></script>
-<script src="orbits.js?v=1224k"></script>
-<script src="particles.js?v=1224k"></script>
-<script src="glow.js?v=1224k"></script>
-<script src="smile.js?v=1224k"></script>
-<script src="dots.js?v=1224k"></script>
-<script src="brand-refs.js?v=1224k"></script>
-<script src="glass.js?v=1224k"></script>
-<script src="brand-apps.js?v=1224k"></script>
-<script src="tap.js?v=1224k"></script>
-<script src="rate.js?v=1224k"></script>
+<link rel="stylesheet" href="brand-apps.css?v=1224l">
+<link rel="stylesheet" href="brand-refs.css?v=1224l">
+<link rel="stylesheet" href="glass.css?v=1224l">
+<script src="cards.js?v=1224l"></script>
+<script src="join.js?v=1224l"></script>
+<script src="connect.js?v=1224l"></script>
+<script src="orbits.js?v=1224l"></script>
+<script src="particles.js?v=1224l"></script>
+<script src="glow.js?v=1224l"></script>
+<script src="smile.js?v=1224l"></script>
+<script src="dots.js?v=1224l"></script>
+<script src="brand-refs.js?v=1224l"></script>
+<script src="glass.js?v=1224l"></script>
+<script src="brand-apps.js?v=1224l"></script>
+<script src="tap.js?v=1224l"></script>
+<script src="rate.js?v=1224l"></script>
 </head>
 <body>
 <main class="page" id="page">
@@ -213,9 +213,9 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   const momCard = (x, y, w) => `<div class="a mcard" style="${at(x, y, w, 181)}"><div class="a" style="${at(16, 16, w - 32)}"><p style="color:#3F5547;${ty(14, 20, 500)}">Mom’s message for you</p><p class="mq" style="margin:7px 0 11px;${ty(25, 31)}">“Tell him I’m proud of him. And to eat properly.”</p>${player('0:06', '')}</div></div>`;
   // brand options: add the next one here and it gets its own button
   const STYLES = { 1: { name: 'Morning sky', S: S1 }, ...BRAND_APPS({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H, reduce, momCard }) };
-  // the options on the page, in order: the first is shown as Option 1, and so on. The code keeps each option's first number (10 = Green light, 18 = Liquid glass, 1 = Morning sky, 9 = Big cards).
-  // The others were archived on 24 Dec: no button, but #12-home still opens them (archived 2 and 4 are #old2-home and #old4-home, because 1 to 4 are the new numbers). To bring one back, add its number here. Familiar chat (17) was Option 2 until Liquid glass replaced it; #17-home still opens it
-  const KEEP = [10, 18, 1, 9];
+  // the options on the page, in order: the first is shown as Option 1, and so on. The code keeps each option's first number (17 = Familiar chat, 18 = Liquid glass, 1 = Morning sky, 9 = Big cards).
+  // The others were archived on 24 Dec: no button, but #12-home still opens them (archived 2 and 4 are #old2-home and #old4-home, because 1 to 4 are the new numbers). To bring one back, add its number here. Green light (10) was Option 1 until Familiar chat replaced it; #10-home still opens it
+  const KEEP = [17, 18, 1, 9];
   const label = k => KEEP.indexOf(k) + 1 || (k <= KEEP.length ? `old${k}` : k), styleAt = t => t.startsWith('old') ? +t.slice(3) : KEEP[t - 1] || +t;
   // animations: phone = in the screen, solo = on its own, crop = where the screen sits inside the page (x, y, width)
   const MOTION = [
