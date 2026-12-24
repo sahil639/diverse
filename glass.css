@@ -63,7 +63,7 @@
 .s18 .g-fab{position:absolute;left:261px;top:756px;width:60px;height:60px;background:var(--lime)}
 
 /* ==================== SCREEN 2 · Ringing ==================== */
-.g-pre{position:absolute;left:20px;right:20px;top:108px;bottom:36px;display:flex;flex-direction:column;gap:16px}
+.g-pre{position:absolute;left:20px;right:20px;top:116px;bottom:36px;display:flex;flex-direction:column;gap:16px}
 .g-hero{position:relative;flex:1;min-height:172px;display:flex;align-items:center;justify-content:center;gap:52px}
 .g-glow{position:absolute;left:-20px;right:-20px;top:50%;height:250px;margin-top:-125px;background:radial-gradient(50% 50% at 34% 50%,rgba(120,184,255,.72),transparent),radial-gradient(50% 50% at 68% 50%,rgba(168,214,255,.6),transparent)}
 .g-spot{position:relative;display:grid;place-items:center}

@@ -113,8 +113,7 @@
 
     /* ==================== SCREEN 2 · Ringing ==================== */
     const pre = () => `<div class="g-nav">${icon('back', 'Back', 'data-to="home"')}<p><b data-callst>Mom</b><span>+91 98201 44562</span></p></div>
-      <div class="g-pre"><eq-rings class="g-hero" role="img" aria-label="Equal is calling Mom"><span class="g-glow"></span><span class="g-spot">${dots6(64)}${pic(100)}</span><span class="g-spot">${dots6(64, 'l')}<span class="g-eq" style="--z:100px">${mark(42)}</span></span></eq-rings>
-        <p class="g-card one">Equal will call Mom and introduce itself.</p>
+      <div class="g-pre"><p class="g-card one">Equal will call Mom and introduce itself.</p><eq-rings class="g-hero" role="img" aria-label="Equal is calling Mom"><span class="g-glow"></span><span class="g-spot">${dots6(64)}${pic(100)}</span><span class="g-spot">${dots6(64, 'l')}<span class="g-eq" style="--z:100px">${mark(42)}</span></span></eq-rings>
         <div class="g-card greet"><div class="g-ch"><b data-greett>What Equal will say</b>${icon('edit', 'Change the words', 'data-edit aria-pressed="false"')}${icon('mic', 'Use my voice', 'data-ownvoice aria-pressed="false"')}</div><p data-greet>${GREET}</p>${note('0:10')}</div>
         <button class="g-btn lng press" type="button" data-lang aria-haspopup="dialog">${fi('globe', 20)}<b>Language</b><span data-langt>English, Hindi</span>${fi('down', 18)}</button>
         <button class="g-btn go press" type="button" data-ring>${fi('phone', 20)}<span>Call Mom</span></button></div>`;
