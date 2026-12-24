@@ -96,7 +96,7 @@
     const long = t => `0:${String(Math.max(2, Math.round(t.length / 14))).padStart(2, '0')}`;
     const icon = (n, label, attr, x = '') => `<button class="g-ib press" type="button" ${attr} aria-label="${label}" style="${x}">${fi(n)}</button>`;
     const PIC = { visit: 'cal', bp: 'pill' };
-    // suggestion pills: on every state of the call, and in the chat
+    // suggestion pills: on the live call and in the chat. Not on Ringing, to keep that screen calm
     const pills = (x = '') => `<div class="g-pills" role="group" aria-label="Suggestions" style="${x}">${EXTRAS.map(e => `<button class="g-pill press" type="button" data-extra="${e[0]}" data-say="${e[2]}">${fi(PIC[e[0]] || 'chat', 18).replace('<svg', '<svg data-off')}${fi('check', 18).replace('<svg', '<svg data-on')}<span>${e[3]}</span></button>`).join('')}</div>`;
     // the chat: Equal's messages are one bubble with the voice note on top and its words under it
     const bubble = (who, html, time = '', len = '') => who === 'eq' ? `<div class="g-msg eq"><b>Equal AI</b>${note(len || '0:07', 30)}<p>${html}</p>${time ? `<small>${time}</small>` : ''}</div>` : `<div class="g-msg ${who}"><b>${who === 'mom' ? 'Mom' : 'You to Equal'}</b><p>${html}</p>${time ? `<small>${time}</small>` : ''}</div>`;
@@ -116,9 +116,8 @@
       <div class="g-pre"><eq-rings class="g-hero" role="img" aria-label="Equal is calling Mom"><span class="g-glow"></span><span class="g-spot">${dots6(64)}${pic(100)}</span><span class="g-spot">${dots6(64, 'l')}<span class="g-eq" style="--z:100px">${mark(42)}</span></span></eq-rings>
         <p class="g-card one">Equal will call Mom and introduce itself.</p>
         <div class="g-card greet"><div class="g-ch"><b data-greett>What Equal will say</b>${icon('edit', 'Change the words', 'data-edit aria-pressed="false"')}${icon('mic', 'Use my voice', 'data-ownvoice aria-pressed="false"')}</div><p data-greet>${GREET}</p>${note('0:10')}</div>
-        ${pills()}
-        <button class="g-btn go press" type="button" data-ring>${fi('phone', 20)}<span>Call Mom</span></button>
-        <button class="g-btn press" type="button" data-lang aria-haspopup="dialog" aria-label="Language">${fi('globe', 20)}<span data-langt>English, Hindi</span>${fi('down', 18)}</button></div>`;
+        <button class="g-btn lng press" type="button" data-lang aria-haspopup="dialog">${fi('globe', 20)}<b>Language</b><span data-langt>English, Hindi</span>${fi('down', 18)}</button>
+        <button class="g-btn go press" type="button" data-ring>${fi('phone', 20)}<span>Call Mom</span></button></div>`;
 
     /* ==================== SCREEN 3 · Live call: voice view, and the chat behind it ==================== */
     const call = () => `<div class="g-chat" data-talk role="log" aria-label="Chat" tabindex="0"></div>

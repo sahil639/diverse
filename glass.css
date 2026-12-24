@@ -35,6 +35,7 @@
 .g-ib[data-gspk][aria-pressed=false]{background:#DDE2DE}.g-ib[data-mute][aria-pressed=true]{background:#CDEFB0}
 .g-btn{position:relative;width:100%;height:50px;border-radius:25px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 17px/24px var(--font);background:#fff}
 .g-btn.go{height:54px;border-radius:27px;background:linear-gradient(#D6F7A6,#93DE83);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -6px 12px rgba(30,120,60,.2)}
+.g-btn.lng{padding:0 16px}.g-btn.lng b{flex:1;text-align:left}.g-btn.lng span{font-weight:400}
 .ringing .g-btn.go{background:#fff}
 .g-pills{display:flex;justify-content:center;gap:8px;white-space:nowrap}.g-pill{height:44px;padding:0 13px 0 11px;border-radius:22px;display:flex;align-items:center;gap:6px;font:400 15px/20px var(--font);letter-spacing:-.3px}
 .g-pill [data-on]{display:none!important}.g-pill[aria-pressed=true]{background:#D2F3BC}.g-pill[aria-pressed=true] [data-on]{display:block!important}.g-pill[aria-pressed=true] [data-off]{display:none!important}
@@ -62,7 +63,7 @@
 .s18 .g-fab{position:absolute;left:261px;top:756px;width:60px;height:60px;background:var(--lime)}
 
 /* ==================== SCREEN 2 · Ringing ==================== */
-.g-pre{position:absolute;left:20px;right:20px;top:108px;bottom:30px;display:flex;flex-direction:column;gap:12px}
+.g-pre{position:absolute;left:20px;right:20px;top:108px;bottom:36px;display:flex;flex-direction:column;gap:16px}
 .g-hero{position:relative;flex:1;min-height:172px;display:flex;align-items:center;justify-content:center;gap:52px}
 .g-glow{position:absolute;left:-20px;right:-20px;top:50%;height:250px;margin-top:-125px;background:radial-gradient(50% 50% at 34% 50%,rgba(120,184,255,.72),transparent),radial-gradient(50% 50% at 68% 50%,rgba(168,214,255,.6),transparent)}
 .g-spot{position:relative;display:grid;place-items:center}
