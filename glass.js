@@ -5,7 +5,10 @@
 
   /* ==================== TUNE HERE: animation constants (times in ms) ==================== */
   const RING = {
-    CYCLE: 2800,        // one phone ring. The whole animation loops at this pace
+    SLOW: 1.4,          // the speed of the whole run. 1 is the first version, 2 is twice as slow. The rhythm stays the same
+    REST: 1,            // how long the logo then stays still, compared with one run. 1 is the same length, 0 is no rest
+    FIRST: 700,         // the logo also shows for this long before the very first run
+    CYCLE: 2800,        // one run of the six dots: around Mom, around Equal, back into the logo (before SLOW)
     DASH: 760,          // a dot glides ahead, then almost stops. Shorter is faster
     STAGGER: 14,        // each dot starts this much after the one before it
     JITTER: 20,         // plus up to this much at random, different in every cycle
@@ -17,11 +20,11 @@
     EQ_STOP: 300,       // where it stops on Equal's ring, before all six drop into the logo
     DRIFT: 5,           // how far the dots creep while they wait. 0 is a full stop
     GAP: 12,            // space between two dots
-    DASH_EASE: 'cubic-bezier(.35,.2,.6,.95)',  // an even glide with a soft start and end. No dot goes above about 800 px a second
+    DASH_EASE: 'cubic-bezier(.35,.2,.6,.95)',  // an even glide with a soft start and end. At SLOW 1.4 no dot goes above about 550 px a second
     FALL_EASE: 'cubic-bezier(.4,.1,.5,1)'     // the same calm pace, with a soft settle
     // keep STAGGER * 5 + JITTER + DASH at or under FALL_AT, and FALL_AT + FALL_JITTER + FALL under half of CYCLE, or the dots jump
   };
-  const RINGS_BEFORE_ANSWER = 2;                                  // after "Call Mom", she picks up after this many rings
+  const ANSWER = 5600;                                            // after "Call Mom", she picks up after this many ms: one full run, and a moment on the logo
   const SPRING = { stiffness: 250, damping: 27 };                 // the avatar, when it is let go
   const DRAG = { distance: 294, open: .32, flick: 650 };          // px for a full drag, how far opens the chat, and the speed (px/s) that opens it anyway
   const HOLD_MIN = 350;                                           // a shorter press on the voice button shows "Hold and speak"
@@ -37,7 +40,7 @@
       const K = EQ_TRACK; this.dots = $$('.g-dot', this); this.k = this.offsetWidth / K.W || 1.293;
       this.ways = this.dots.map((_, i) => { const pts = K.way(K.ORDER[i]), cum = [0]; for (let n = 1; n < pts.length; n++) cum.push(cum[n - 1] + Math.hypot(pts[n].x - pts[n - 1].x, pts[n].y - pts[n - 1].y)); return { pts, cum, L: cum[cum.length - 1] }; });
       this.dots.forEach((el, i) => { const { x, y } = this.ways[i].pts[0]; el.style.transform = `translate(${x * this.k}px,${y * this.k}px)`; });
-      if (this.closest('.mini') || reduce) return; this.on = true; this.cycle();
+      if (this.closest('.mini') || reduce) return; this.on = true; this.id = setTimeout(() => this.cycle(), RING.FIRST);
     }
     disconnectedCallback() { this.on = false; clearTimeout(this.id); }
     at(w, d) { // the point at distance d. Past the end it goes a little further, which gives the soft settle
@@ -45,6 +48,7 @@
       const f = (d - cum[lo]) / (cum[hi] - cum[lo] || 1), a = pts[lo], b = pts[hi], end = Math.min(1, Math.max(0, Math.min(d, L - d)) / 22);
       return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, ang: Math.atan2(b.y - a.y, b.x - a.x), out: end * end * (3 - 2 * end) };
     }
+    now() { if (this.on && !this.busy) { clearTimeout(this.id); this.cycle(); } } // ends the rest early: Call Mom was pressed
     cycle() {
       if (!this.on) return; if (!this.offsetParent) { this.id = setTimeout(() => this.cycle(), 300); return; }
       const T = RING.CYCLE, half = T / 2, K = EQ_TRACK, bz = s => K.bezier(...s.match(/[-\d.]+/g).slice(-4).map(Number)), dash = bz(RING.DASH_EASE), fall = bz(RING.FALL_EASE), STEP = 16; let master;
@@ -60,9 +64,9 @@
           if (was !== null) { let q = p.ang - was; while (q > Math.PI) q -= 2 * Math.PI; while (q < -Math.PI) q += 2 * Math.PI; turn += q; } else turn = p.ang; was = p.ang; // no sudden spin between two frames
           const z = 1 - .3 * p.out, s = p.out * v * .55; move.push({ transform: `translate(${(p.x * this.k).toFixed(2)}px,${(p.y * this.k).toFixed(2)}px) rotate(${turn.toFixed(3)}rad) scale(${(z * (1 + s)).toFixed(3)},${(z / (1 + s)).toFixed(3)})` }); tint.push({ opacity: p.out.toFixed(2) });
         }
-        const an = el.animate(move, { duration: T }); el.firstChild.animate(tint, { duration: T }); master = master || an;
+        const an = el.animate(move, { duration: T * RING.SLOW }); el.firstChild.animate(tint, { duration: T * RING.SLOW }); master = master || an;
       });
-      master.onfinish = () => this.cycle();
+      this.busy = true; master.onfinish = () => { this.busy = false; this.id = setTimeout(() => this.cycle(), T * RING.SLOW * RING.REST); }; // the logo rests here
     }
   }
   customElements.define('eq-rings', Rings);
@@ -220,8 +224,8 @@
       const b = e.target.closest('.s18 .slot button, .s18 .slot [data-key], .s18 .slot input'); if (!b) return; const d = b.dataset, scr = b.closest('.scr'), v = live(b);
       if ('ring' in d) { // SCREEN 2: rings, then Mom picks up. A second tap cancels
         if (scr.classList.contains('ringing')) { stopRing(scr); return; }
-        scr.classList.add('ringing'); $('[data-callst]', scr).textContent = 'Ringing Mom…'; $('[data-ring] span', scr).textContent = 'Cancel call';
-        ringing = setTimeout(() => { if (!scr.isConnected || !scr.offsetParent) { stopRing(scr); return; } stopRing(scr); const t = document.createElement('button'); t.dataset.to = 'call'; t.hidden = true; scr.append(t); t.click(); t.remove(); }, RING.CYCLE * RINGS_BEFORE_ANSWER);
+        scr.classList.add('ringing'); $('eq-rings', scr).now(); $('[data-callst]', scr).textContent = 'Ringing Mom…'; $('[data-ring] span', scr).textContent = 'Cancel call';
+        ringing = setTimeout(() => { if (!scr.isConnected || !scr.offsetParent) { stopRing(scr); return; } stopRing(scr); const t = document.createElement('button'); t.dataset.to = 'call'; t.hidden = true; scr.append(t); t.click(); t.remove(); }, ANSWER);
       }
       else if (d.to && scr.classList.contains('ringing')) stopRing(scr);
       else if ('edit' in d) { const p = $('[data-greet]', scr), on = !p.isContentEditable; b.setAttribute('aria-pressed', on); if (on) { p.contentEditable = 'plaintext-only'; p.focus(); } else p.removeAttribute('contenteditable'); }

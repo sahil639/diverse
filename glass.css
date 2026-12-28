@@ -85,7 +85,7 @@
 .g-swap{position:relative;width:44px;height:44px}.g-swap .g-ib{position:absolute;inset:0}.g-swap [data-mute]{opacity:0}
 .g-ib.end{background:#FF6B60}
 /* Join call has its own colour, so it is not mistaken for the voice button or the keyboard */
-.scr [data-join],.rv-box [data-join]{background:var(--join)!important}
+.s18 .scr [data-join],.s18 .rv-box [data-join]{background:var(--join)!important}
 .g-say{position:absolute;visibility:hidden;text-align:center;pointer-events:none}.g-say.has{visibility:visible}.g-say b,.g-msg>b{display:block;font-size:13px;line-height:18px}
 /* voice view: only the words, no bubbles. Mom's are above her photo and Equal's under it. The one who is not speaking goes grey */
 .g-say.mom{left:24px;right:24px;bottom:610px}.g-say.eq{left:24px;right:24px;top:462px}.g-say b{color:var(--soft)}.g-say.eq b{color:var(--leaf)}
