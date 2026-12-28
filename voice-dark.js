@@ -44,26 +44,25 @@
   }
 
   /* ---------- the light. One WebGL canvas draws it, and each bar copies the picture ---------- */
-  // The colour is one unbroken curve of the light L (no colour stops: they show as stripes). Its three parts: the glass, the green, and the pale light at the very bottom
   const FRAG = `precision highp float;uniform vec2 res,half_;uniform float amp,on,ph,px;
   float pill(vec2 p,vec2 b){p=abs(p)-(b-b.y);return length(max(p,0.))-b.y;}
-  float rnd(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+  vec3 ramp(float e){vec3 c=mix(vec3(.122,.170,.145),vec3(.110,.335,.215),smoothstep(0.,.3,e));c=mix(c,vec3(.135,.545,.320),smoothstep(.3,.5,e));c=mix(c,vec3(.205,.790,.440),smoothstep(.5,.68,e));c=mix(c,vec3(.450,.915,.560),smoothstep(.68,.82,e));return mix(c,vec3(.800,1.,.700),smoothstep(.82,1.,e));}
   void main(){
-    vec2 p=gl_FragCoord.xy/px-res*.5;float H=half_.y*2.,x=p.x/half_.x,d=pill(p,half_),up=max(0.,(p.y+half_.y)/H);
-    float w=.6*sin(x*2.3-ph)+.4*sin(x*3.9+ph*.8+1.);
-    float reach=(${GLOW.REST}+${GLOW.RISE}*amp+w*(${GLOW.WAVE[0].toFixed(2)}+${GLOW.WAVE[1].toFixed(2)}*amp))*.45*(.25+.75*on);
-    float L=exp(-pow(up/reach,1.6))*on;
-    float side=exp(min(d,0.)/(H*.11))*(.30+.25*amp)*exp(-up*up*2.6)*smoothstep(.55,1.,abs(x))*on;L=1.-(1.-L)*(1.-side);
-    float lobes=.5+.5*(.6*sin(x*2.7-ph*.7+.8)+.4*sin(x*4.6+ph*.5));
-    float hot=pow(L,mix(11.,3.6,lobes))*(.5+.5*lobes)*(.85+.15*amp);
-    vec3 c=vec3(.120,.148,.138)*(1.-.85*L)+vec3(.045,.760,.370)*L+vec3(.72,.25,.32)*hot;
-    c+=vec3(.006,.040,.022)*smoothstep(.3,1.,up)*(1.-x*x)*on;
-    c+=vec3(.030,.045,.038)*smoothstep(1.2,0.,abs(d+.6))*smoothstep(.2,1.,up);
-    float in_=smoothstep(.5,-.5,d),o=max(d,0.),low=smoothstep(1.4,-.3,(p.y+half_.y)/H);
-    float g=exp(-o/17.)*(.09+.13*amp)*(.55+.6*low)*on*smoothstep(${M.toFixed(1)},${(M * .3).toFixed(1)},o);
-    vec3 halo=vec3(.16,.72,.40)*g;
-    float n=(rnd(gl_FragCoord.xy)+rnd(gl_FragCoord.xy+17.3)-1.)/255.; // a grain too fine to see, so the screen shows no steps
-    float a=in_*min(1.,on*2.5);gl_FragColor=vec4(max(mix(halo,c,a)+n*max(a,step(.004,g)),0.),max(a,g*.9));
+    vec2 p=gl_FragCoord.xy/px-res*.5;float H=half_.y*2.,x=p.x/half_.x,d=pill(p,half_),up=(p.y+half_.y)/H;
+    float w=.5*sin(x*3.1-ph)+.3*sin(x*5.3+ph*1.35+1.)+.2*sin(x*8.3-ph*2.1+2.);
+    float reach=(${GLOW.REST}+${GLOW.RISE}*amp+w*(${GLOW.WAVE[0].toFixed(2)}+${GLOW.WAVE[1].toFixed(2)}*amp))*on+.001;
+    float e=pow(clamp(1.-up/reach,0.,1.),1.6);
+    float side=exp(d/(H*.07))*smoothstep(1.02,.25,up)*on;e+=side*(.16+.22*amp+.55*smoothstep(.6,.1,up))*(1.-e);
+    float deep=smoothstep(.15,.95,sin(x*4.4+ph*.8+.6)*.6+sin(x*2.3-ph*.55)*.5)*smoothstep(.45,.7,e);
+    vec3 c=ramp(clamp(e-deep*.13,0.,1.));c=mix(c,vec3(.150,.720,.450),deep*.42*(1.-smoothstep(.9,1.,e)));
+    c+=vec3(.015,.075,.04)*smoothstep(.55,1.,up)*(1.-x*x)*on;
+    c+=vec3(.07,.11,.085)*smoothstep(1.6,.2,abs(d+.8))*smoothstep(.3,1.,up);
+    float in_=smoothstep(.5,-.5,d),o=max(d,0.);
+    float low=smoothstep(1.3,-.2,up);
+    float g=(exp(-o/7.)*.10+exp(-o/20.)*.20)*(.55+.9*amp)*(.62+.6*low)*on*smoothstep(${M.toFixed(1)},${(M * .45).toFixed(1)},o);
+    vec3 halo=mix(vec3(.08,.50,.26),vec3(.28,.88,.48),low)*g;
+    float n=(fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.23)))*43758.5)-.5)/200.;
+    float a=in_*min(1.,on*2.5);gl_FragColor=vec4(mix(halo,c+n,a),max(a,g*.9));
   }`;
   let gl, U; const cv = document.createElement('canvas');
   function setup() {
