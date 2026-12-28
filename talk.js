@@ -11,7 +11,7 @@ window.EQ_TALK = (() => {
   const VISIT = 'मैं Sunday को आऊँगा', BP = 'BP tablet का पूछो', TONIGHT = 'मैं रात को call करूँगा';
   const EXTRAS = [['visit', '🚗', VISIT, VISIT], ['bp', '💊', BP, BP]];
   // what the sample voice says in Option 4, on each screen
-  const WORDS = { home: 'Mom को call करके बोलो, मैं उन्हें याद कर रहा हूँ', pre: 'ये भी बोलना, मैं रात को call करूँगा', call: 'उनको बोलना, मैं रात को call करूँगा', chat: TONIGHT };
+  const WORDS = { home: 'Mom को call करके बोलो, मैं उन्हें याद कर रहा हूँ', call: 'उनको बोलना, मैं रात को call करूँगा', chat: TONIGHT };
   // how Equal passes a message on to Mom. Known messages become a real sentence, and anything else is repeated as it was said
   const KNOWN = { [VISIT]: 'आंटी, Ashish Sunday को आपसे मिलने आएँगे।', [BP]: 'आंटी, Ashish पूछ रहे हैं, आपने आज BP की tablet ली?', [TONIGHT]: 'आंटी, Ashish आपको रात को call करेंगे।', [WORDS.call]: 'आंटी, Ashish आपको रात को call करेंगे।' };
   const relay = t => KNOWN[t] || `आंटी, Ashish कह रहे हैं: “${t}”`;

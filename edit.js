@@ -1,8 +1,8 @@
-/* Screen 2, Options 1 to 3: change what Equal will say. The words are edited in the message itself, the iPhone keyboard (glass.js) comes up,
+/* Screen 2, Options 1 to 4: change what Equal will say. The words are edited in the message itself, the iPhone keyboard (glass.js) comes up,
    and the message moves up so the words and Save response stay above it. Return, Save response or a tap outside saves. Escape goes back */
 (() => {
   'use strict';
-  const BTN = '.slot .k-pre :is([data-edit17],[data-vedit],[data-edit])', TOP = 542; // TOP: the message ends here, just above the keyboard
+  const BTN = '.slot .k-pre :is([data-edit17],[data-vedit],[data-edit],[data-medit])', TOP = 542; // TOP: the message ends here, just above the keyboard
   const $ = (s, r) => r.querySelector(s); let now = null; // { b: button, p: words, scr, box: the message, was: the words before }
   const kb = () => window.EQ_GLASS.kb;
   function place() { let y = now.box.offsetHeight, e = now.box; while (e && e !== now.scr) { y += e.offsetTop; e = e.offsetParent; } now.box.style.translate = `0 ${Math.min(0, TOP - y)}px`; }
@@ -10,7 +10,7 @@
   const label = (b, on) => { b.setAttribute('aria-pressed', on); const s = $('span', b); if (s) s.textContent = on ? 'Save response' : 'Edit response'; };
   function open(b) {
     const scr = b.closest('.scr'), p = $('[data-greet]', scr); if (!$('.g-kb', scr)) scr.insertAdjacentHTML('beforeend', kb().html());
-    now = { b, p, scr, box: p.closest('.vn17,.v-draft,.g-card'), was: p.textContent }; p.textContent = now.was.trim().replace(/^“|”$/g, ''); label(b, true); void scr.offsetWidth; scr.classList.add('editing');
+    now = { b, p, scr, box: p.closest('.vn17,.v-draft,.g-card,.m-card'), was: p.textContent }; p.textContent = now.was.trim().replace(/^“|”$/g, ''); label(b, true); void scr.offsetWidth; scr.classList.add('editing');
     p.contentEditable = 'plaintext-only'; p.inputMode = 'none'; p.focus({ preventScroll: true }); getSelection().selectAllChildren(p); getSelection().collapseToEnd(); caps(); place();
   }
   function close(keep = true) {

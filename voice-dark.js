@@ -1,4 +1,4 @@
-/* Option 4 · Voice glow (28 Dec). Option 2's flow in the dark, laid out like Gemini: one "Ask Equal" bar at the bottom of every screen.
+/* Option 4 · Voice glow (28 Dec). Option 2's flow in the dark, laid out like Gemini: one "Ask Equal" bar at the bottom of Home, the call and the chat. Pre-call has only Call Mom, and Edit response in the message (edit.js).
    Tap the mic and green light rises from the bottom of the bar and moves with the voice. Styles are in voice-dark.css. In the code this option is number 20 */
 (() => {
   'use strict';
@@ -99,7 +99,7 @@
   window.EQ_GLOWBAR = ({ pic, mark, ic, GREET, HELLO, EXTRAS, LINES: ALL, H }) => {
     const { MOM, AFTER, WORDS } = EQ_TALK, LINES = ALL;
     // what the sample words are on each screen. A prototype cannot know the real words without sending the voice to a speech service
-    const HINT = { home: 'Ask Equal', pre: 'Ask Equal', call: 'Ask Equal', chat: 'Message Mom' };
+    const HINT = { home: 'Ask Equal', call: 'Ask Equal', chat: 'Message Mom' };
 
     /* ---------- shared parts ---------- */
     const btn = (n, label, attr, cls = '') => `<button class="m-ib press ${cls}" type="button" ${attr} aria-label="${label}">${ic(n, 22)}</button>`;
@@ -108,7 +108,7 @@
     const chips = k => k === 'home' ? `<button class="m-chip press" type="button" data-to="pre">Introduce Equal to Mom</button>` : EXTRAS.map(e => `<button class="m-chip press" type="button" data-tell="${e[2]}">${e[3]}</button>`).join('');
     // the bar. Its five places are Gemini's: plus, action, words, mic, close
     const ask = (k, open) => `<div class="m-heard" aria-live="polite"></div><div class="m-chips" role="group" aria-label="Suggestions"${open ? '' : ' hidden'}>${chips(k)}</div>
-      <div class="m-ask" data-k="${k}"><eq-glowbar></eq-glowbar>${btn('plus', 'Suggestions', `data-more aria-expanded="${!!open}"`, 'p1')}${k === 'pre' ? '' : btn('phone', k === 'call' ? 'Join call' : 'Call Mom', k === 'call' ? 'data-join' : 'data-to="pre"', 'p2')}<input type="text" autocomplete="off" enterkeyhint="send" placeholder="${HINT[k]}" aria-label="${HINT[k]}">${btn('mic', 'Speak', 'data-mic aria-pressed="false"', 'p4')}${btn('up', 'Send', 'data-sendm', 'p5 snd')}${btn('x', 'Cancel', 'data-micx', 'p5 can')}</div>`;
+      <div class="m-ask" data-k="${k}"><eq-glowbar></eq-glowbar>${btn('plus', 'Suggestions', `data-more aria-expanded="${!!open}"`, 'p1')}${btn('phone', k === 'call' ? 'Join call' : 'Call Mom', k === 'call' ? 'data-join' : 'data-to="pre"', 'p2')}<input type="text" autocomplete="off" enterkeyhint="send" placeholder="${HINT[k]}" aria-label="${HINT[k]}">${btn('mic', 'Speak', 'data-mic aria-pressed="false"', 'p4')}${btn('up', 'Send', 'data-sendm', 'p5 snd')}${btn('x', 'Cancel', 'data-micx', 'p5 can')}</div>`;
     const line = (who, html, extra = '') => who === 'you' ? `<div class="m-ln you"><p>${html}</p></div>` : `<div class="m-ln ${who}">${who === 'mom' ? pic(28) : face(28)}<div><b>${who === 'mom' ? 'Mom' : 'Equal AI'}</b><p>${html}</p>${extra}</div></div>`;
 
     /* ==================== the five screens ==================== */
@@ -120,8 +120,8 @@
     const pre = () => `<div class="m-top">${btn('back', 'Back', 'data-to="home"')}<p><b data-callst>Mom</b><small>+91 98201 44562</small></p><i></i></div>
       <div class="g-hero m-hero"><eq-rings role="img" aria-label="Equal is calling Mom"><eq-connect still flat aria-hidden="true"></eq-connect>${'<i class="g-dot"><i></i></i>'.repeat(6)}</eq-rings></div>
       <div class="m-body"><p class="m-lead">Equal will call Mom and introduce itself.</p>
-        <div class="m-card" style="top:372px"><b>What Equal will say</b><p data-greet>${GREET}</p>${note('0:10')}<button class="m-lang press" type="button" data-lang aria-haspopup="dialog">${ic('globe')}Language<span data-langt>English, हिन्दी</span>${ic('down', 18)}</button></div></div>
-      <button class="m-cta press" type="button" data-ringm style="top:676px"><span>Call Mom</span></button>${ask('pre')}`;
+        <div class="m-card" style="top:372px"><b>What Equal will say</b><p data-greet>${GREET}</p>${note('0:10')}<button class="m-edit press" type="button" data-medit aria-pressed="false">${ic('edit', 18)}<span>Edit response</span></button><button class="m-lang press" type="button" data-lang aria-haspopup="dialog">${ic('globe')}Language<span data-langt>English, हिन्दी</span>${ic('down', 18)}</button></div></div>
+      <button class="m-cta press" type="button" data-ringm style="top:756px"><span>Call Mom</span></button>`;
     const call = () => `<div class="m-top">${btn('spk', 'Speaker', 'data-spkm aria-pressed="true"')}<p><b data-status>Mom · <span data-time>00:19</span></b></p>${btn('phone', 'End call', 'data-to="yay"', 'end')}</div>
       <eq-orbit class="m-orb"${pref.light ? ' green' : ''} mode="call" who="mom" x="196.5" y="118" r="48" rings="14" top="8" bottom="222" aria-hidden="true"></eq-orbit>
       <div class="m-talk m-body" data-talk role="log" aria-label="Transcript" tabindex="0"></div>${ask('call', true)}`;
@@ -157,12 +157,11 @@
     function told(scr, k, text) {
       text = text.trim(); if (!text) return; const safe = text.replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]), net = window.EQ_NET ? EQ_NET.send : f => f(), talk = $('.m-talk', scr), add = h => { talk.reading = false; talk.insertAdjacentHTML('beforeend', h); EQ_FOLLOW(talk); };
       if (k === 'home') go(scr, 'pre');
-      else if (k === 'pre') { const p = $('[data-greet]', scr), s = safe === WORDS.pre ? 'वो आपको रात को call करेंगे।' : `वो कह रहे हैं: ${safe}${/[.?!।]$/.test(safe) ? '' : '।'}`; p.innerHTML = p.innerHTML.replace(/ ?<mark>.*<\/mark>/, '').replace(/”$/, '') + ` <mark>${s}</mark>”`; }
       else if (k === 'call') { add(line('you', safe)); const msg = EQ_TALK.relay(safe); net(() => setTimeout(() => { if (scr.isConnected) add(line('eq', msg)); }, 900), talk.lastElementChild); }
       else { add(line('you', safe)); net(() => {}, talk.lastElementChild); }
     }
 
-    let ringing = 0; const stopRing = scr => { clearTimeout(ringing); ringing = 0; if (!scr) return; $('[data-callst]', scr).textContent = 'Mom'; $('[data-ringm] span', scr).textContent = 'Call Mom'; };
+    let ringing = 0, draft = null; const stopRing = scr => { clearTimeout(ringing); ringing = 0; if (!scr) return; $('[data-callst]', scr).textContent = 'Mom'; $('[data-ringm] span', scr).textContent = 'Call Mom'; };
     document.addEventListener('click', e => {
       const b = e.target.closest('.s20 .slot button'); if (!b) return; const d = b.dataset, scr = b.closest('.scr'), bar = $('.m-ask', scr);
       if (d.to || 'join' in d) end(false);
@@ -173,7 +172,7 @@
       else if (d.tell) told(scr, bar.dataset.k, d.tell);
       else if ('sendm' in d) { const i = $('input', bar), t = i.value; i.value = ''; bar.classList.remove('typed'); told(scr, bar.dataset.k, t); }
       else if ('spkm' in d) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
-      else if ('ringm' in d) { if (ringing) { stopRing(scr); return; } $('eq-rings', scr).now(); $('[data-callst]', scr).textContent = 'Ringing Mom…'; $('span', b).textContent = 'Cancel call'; ringing = setTimeout(() => { const live = scr.isConnected && scr.offsetParent; stopRing(scr); if (live) go(scr, 'call'); }, ANSWER); }
+      else if ('ringm' in d) { if (ringing) { stopRing(scr); return; } $('eq-rings', scr).now(); $('[data-callst]', scr).textContent = 'Ringing Mom…'; $('span', b).textContent = 'Cancel call'; ringing = setTimeout(() => { const live = scr.isConnected && scr.offsetParent; stopRing(scr); if (!live) return; const g = $('[data-greet]', scr).textContent.trim(); draft = g === GREET ? null : g.replace(/^“|”$/g, '').replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]); go(scr, 'call'); }, ANSWER); }
       else if (d.setlang) { const p = $('[data-greet]', scr); p.textContent = EQ_TALK.greet(d.setlang); p.lang = d.setlang === 'English' ? 'en' : 'hi'; }
     }, true);
     document.addEventListener('input', e => { const b = e.target.closest('.s20 .m-ask'); if (b) b.classList.toggle('typed', !!e.target.value.trim()); });
@@ -181,8 +180,8 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden && !embed()) end(false); }); // never listens in the background
 
     function say(slot, i, on, later) {
-      const talk = $('.m-talk', slot), [w, t] = LINES[i], add = (n, h) => { talk.insertAdjacentHTML('beforeend', line(LINES[n][0], h)); return $('p', talk.lastElementChild); }, sp = (x, n) => `<span class="mw" style="animation-delay:${n * 70}ms">${x}</span>`;
-      if (!on || i === 0) { talk.innerHTML = '<p class="m-day">Today</p>'; talk.reading = false; for (let n = 0; n < i; n++) add(n, LINES[n][1]); }
+      const talk = $('.m-talk', slot), LN = n => n === 0 && draft || LINES[n][1], w = LINES[i][0], t = LN(i), add = (n, h) => { talk.insertAdjacentHTML('beforeend', line(LINES[n][0], h)); return $('p', talk.lastElementChild); }, sp = (x, n) => `<span class="mw" style="animation-delay:${n * 70}ms">${x}</span>`;
+      if (!on || i === 0) { talk.innerHTML = '<p class="m-day">Today</p>'; talk.reading = false; for (let n = 0; n < i; n++) add(n, LN(n)); }
       const slow = on && w === 'mom', out = add(i, slow ? '' : on ? t.split(' ').map(sp).join(' ') : t); $('.m-orb', slot).setAttribute('who', w); EQ_FOLLOW(talk); if (!slow) return t.length * 52;
       let ms = 250; t.split(' ').forEach(x => { later(() => out.insertAdjacentHTML('beforeend', `${sp(x, 0)} `), window.EQ_NET ? EQ_NET.calm(ms) : ms); ms += 130 + x.length * 45; }); return ms;
     }
