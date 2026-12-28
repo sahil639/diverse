@@ -1,5 +1,5 @@
 /* Option 4 · Voice glow (28 Dec). Option 2's flow in the dark, laid out like Gemini: one "Ask Equal" bar at the bottom of every screen.
-   Tap the mic and blue light rises from the bottom of the bar and moves with the voice. Styles are in voice-dark.css. In the code this option is number 20 */
+   Tap the mic and green light rises from the bottom of the bar and moves with the voice. Styles are in voice-dark.css. In the code this option is number 20 */
 (() => {
   'use strict';
 
@@ -46,7 +46,7 @@
   /* ---------- the light. One WebGL canvas draws it, and each bar copies the picture ---------- */
   const FRAG = `precision highp float;uniform vec2 res,half_;uniform float amp,on,ph,px;
   float pill(vec2 p,vec2 b){p=abs(p)-(b-b.y);return length(max(p,0.))-b.y;}
-  vec3 ramp(float e){vec3 c=mix(vec3(.122,.145,.180),vec3(.153,.271,.435),smoothstep(0.,.3,e));c=mix(c,vec3(.190,.460,.710),smoothstep(.3,.5,e));c=mix(c,vec3(.255,.610,.965),smoothstep(.5,.68,e));c=mix(c,vec3(.40,.765,.985),smoothstep(.68,.82,e));return mix(c,vec3(.67,.99,1.),smoothstep(.82,1.,e));}
+  vec3 ramp(float e){vec3 c=mix(vec3(.122,.170,.145),vec3(.110,.335,.215),smoothstep(0.,.3,e));c=mix(c,vec3(.135,.545,.320),smoothstep(.3,.5,e));c=mix(c,vec3(.205,.790,.440),smoothstep(.5,.68,e));c=mix(c,vec3(.450,.915,.560),smoothstep(.68,.82,e));return mix(c,vec3(.800,1.,.700),smoothstep(.82,1.,e));}
   void main(){
     vec2 p=gl_FragCoord.xy/px-res*.5;float H=half_.y*2.,x=p.x/half_.x,d=pill(p,half_),up=(p.y+half_.y)/H;
     float w=.5*sin(x*3.1-ph)+.3*sin(x*5.3+ph*1.35+1.)+.2*sin(x*8.3-ph*2.1+2.);
@@ -54,13 +54,13 @@
     float e=pow(clamp(1.-up/reach,0.,1.),1.6);
     float side=exp(d/(H*.07))*smoothstep(1.02,.25,up)*on;e+=side*(.16+.22*amp+.55*smoothstep(.6,.1,up))*(1.-e);
     float deep=smoothstep(.15,.95,sin(x*4.4+ph*.8+.6)*.6+sin(x*2.3-ph*.55)*.5)*smoothstep(.45,.7,e);
-    vec3 c=ramp(clamp(e-deep*.13,0.,1.));c=mix(c,vec3(.225,.545,.985),deep*.42*(1.-smoothstep(.9,1.,e)));
-    c+=vec3(.02,.035,.1)*smoothstep(.55,1.,up)*(1.-x*x)*on;
-    c+=vec3(.07,.085,.12)*smoothstep(1.6,.2,abs(d+.8))*smoothstep(.3,1.,up);
+    vec3 c=ramp(clamp(e-deep*.13,0.,1.));c=mix(c,vec3(.150,.720,.450),deep*.42*(1.-smoothstep(.9,1.,e)));
+    c+=vec3(.015,.075,.04)*smoothstep(.55,1.,up)*(1.-x*x)*on;
+    c+=vec3(.07,.11,.085)*smoothstep(1.6,.2,abs(d+.8))*smoothstep(.3,1.,up);
     float in_=smoothstep(.5,-.5,d),o=max(d,0.);
     float low=smoothstep(1.3,-.2,up);
     float g=(exp(-o/7.)*.10+exp(-o/20.)*.20)*(.55+.9*amp)*(.62+.6*low)*on*smoothstep(${M.toFixed(1)},${(M * .45).toFixed(1)},o);
-    vec3 halo=mix(vec3(.12,.33,.80),vec3(.26,.62,1.),low)*g;
+    vec3 halo=mix(vec3(.08,.50,.26),vec3(.28,.88,.48),low)*g;
     float n=(fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.23)))*43758.5)-.5)/200.;
     float a=in_*min(1.,on*2.5);gl_FragColor=vec4(mix(halo,c+n,a),max(a,g*.9));
   }`;
