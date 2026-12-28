@@ -22,7 +22,7 @@
 
   /* ---------- the voice: the microphone when it is allowed, or a sample voice. Sound is only measured, never recorded or sent ---------- */
   const sample = t => c01(.5 + .3 * Math.sin(t * 9.7) + .22 * Math.sin(t * 15.3 + 1.3) + .16 * Math.sin(t * 4.3)) * (.72 + .28 * Math.sin(t * 1.5));
-  const pref = { mic: true, state: '' };
+  const pref = { mic: true, state: '', light: false };
   const tellPage = s => { pref.state = s; document.dispatchEvent(new Event('eq-glowbar')); };
   class Voice {
     constructor(own) {
@@ -44,9 +44,10 @@
   }
 
   /* ---------- the light. One WebGL canvas draws it, and each bar copies the picture ---------- */
-  const FRAG = `precision highp float;uniform vec2 res,half_;uniform float amp,on,ph,px;
+  const FRAG = `precision highp float;uniform vec2 res,half_;uniform float amp,on,ph,px,lt;
   float pill(vec2 p,vec2 b){p=abs(p)-(b-b.y);return length(max(p,0.))-b.y;}
   vec3 ramp(float e){vec3 c=mix(vec3(.122,.170,.145),vec3(.110,.335,.215),smoothstep(0.,.3,e));c=mix(c,vec3(.135,.545,.320),smoothstep(.3,.5,e));c=mix(c,vec3(.205,.790,.440),smoothstep(.5,.68,e));c=mix(c,vec3(.450,.915,.560),smoothstep(.68,.82,e));return mix(c,vec3(.800,1.,.700),smoothstep(.82,1.,e));}
+  vec3 rampL(float e){vec3 c=mix(vec3(.910,.937,.918),vec3(.800,.940,.840),smoothstep(0.,.3,e));c=mix(c,vec3(.600,.890,.690),smoothstep(.3,.5,e));c=mix(c,vec3(.380,.820,.530),smoothstep(.5,.68,e));c=mix(c,vec3(.260,.750,.440),smoothstep(.68,.82,e));return mix(c,vec3(.560,.900,.480),smoothstep(.82,1.,e));} // light mode: starts at the bar's own colour
   void main(){
     vec2 p=gl_FragCoord.xy/px-res*.5;float H=half_.y*2.,x=p.x/half_.x,d=pill(p,half_),up=(p.y+half_.y)/H;
     float w=.5*sin(x*3.1-ph)+.3*sin(x*5.3+ph*1.35+1.)+.2*sin(x*8.3-ph*2.1+2.);
@@ -54,13 +55,13 @@
     float e=pow(clamp(1.-up/reach,0.,1.),1.6);
     float side=exp(d/(H*.07))*smoothstep(1.02,.25,up)*on;e+=side*(.16+.22*amp+.55*smoothstep(.6,.1,up))*(1.-e);
     float deep=smoothstep(.15,.95,sin(x*4.4+ph*.8+.6)*.6+sin(x*2.3-ph*.55)*.5)*smoothstep(.45,.7,e);
-    vec3 c=ramp(clamp(e-deep*.13,0.,1.));c=mix(c,vec3(.150,.720,.450),deep*.42*(1.-smoothstep(.9,1.,e)));
-    c+=vec3(.015,.075,.04)*smoothstep(.55,1.,up)*(1.-x*x)*on;
-    c+=vec3(.07,.11,.085)*smoothstep(1.6,.2,abs(d+.8))*smoothstep(.3,1.,up);
+    float q=clamp(e-deep*.13,0.,1.);vec3 c=mix(ramp(q),rampL(q),lt);c=mix(c,mix(vec3(.150,.720,.450),vec3(.300,.780,.500),lt),deep*.42*(1.-smoothstep(.9,1.,e)));
+    c+=vec3(.015,.075,.04)*smoothstep(.55,1.,up)*(1.-x*x)*on*(1.-lt);
+    c+=vec3(.07,.11,.085)*smoothstep(1.6,.2,abs(d+.8))*smoothstep(.3,1.,up)*(1.-lt);
     float in_=smoothstep(.5,-.5,d),o=max(d,0.);
     float low=smoothstep(1.3,-.2,up);
     float g=(exp(-o/7.)*.10+exp(-o/20.)*.20)*(.55+.9*amp)*(.62+.6*low)*on*smoothstep(${M.toFixed(1)},${(M * .45).toFixed(1)},o);
-    vec3 halo=mix(vec3(.08,.50,.26),vec3(.28,.88,.48),low)*g;
+    vec3 halo=mix(mix(vec3(.08,.50,.26),vec3(.28,.88,.48),low),mix(vec3(.50,.86,.62),vec3(.34,.82,.50),low),lt)*g;
     float n=(fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.23)))*43758.5)-.5)/200.;
     float a=in_*min(1.,on*2.5);gl_FragColor=vec4(mix(halo,c+n,a),max(a,g*.9));
   }`;
@@ -69,7 +70,7 @@
     if (gl !== undefined) return gl; gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false }) || null; if (!gl) return gl;
     const P = gl.createProgram(); [[gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'], [gl.FRAGMENT_SHADER, FRAG]].forEach(([k, s]) => { const h = gl.createShader(k); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(h)); gl.attachShader(P, h); });
     gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) { gl = null; return gl; } gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(P, 0, 'a'); const at = gl.getAttribLocation(P, 'a'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-    U = Object.fromEntries(['res', 'half_', 'amp', 'on', 'ph', 'px'].map(n => [n, gl.getUniformLocation(P, n)])); return gl;
+    U = Object.fromEntries(['res', 'half_', 'amp', 'on', 'ph', 'px', 'lt'].map(n => [n, gl.getUniformLocation(P, n)])); return gl;
   }
   class Glow extends HTMLElement {
     connectedCallback() { this.innerHTML = '<canvas aria-hidden="true"></canvas>'; this.c = this.firstChild; this.amp = 0; this.on = 0; this.ph = 1.2; }
@@ -89,7 +90,7 @@
     draw() {
       const w = this.offsetWidth, h = this.offsetHeight, o = this.on * this.on * (3 - 2 * this.on); if (!w) return; if (window.EQ_STILL || !setup()) { this.classList.add('plain'); this.style.opacity = o; return; }
       const d = Math.min(2, devicePixelRatio || 1), W = Math.round((w + 2 * M) * d), H = Math.round((h + 2 * M) * d); if (this.c.width !== W || this.c.height !== H) { this.c.width = W; this.c.height = H; } if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-      gl.viewport(0, 0, W, H); gl.uniform2f(U.res, W / d, H / d); gl.uniform2f(U.half_, w / 2, h / 2); gl.uniform1f(U.amp, this.amp); gl.uniform1f(U.on, o); gl.uniform1f(U.ph, this.ph); gl.uniform1f(U.px, d); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.viewport(0, 0, W, H); gl.uniform2f(U.res, W / d, H / d); gl.uniform2f(U.half_, w / 2, h / 2); gl.uniform1f(U.amp, this.amp); gl.uniform1f(U.on, o); gl.uniform1f(U.ph, this.ph); gl.uniform1f(U.px, d); gl.uniform1f(U.lt, pref.light ? 1 : 0); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
       const x = this.c.getContext('2d'); x.clearRect(0, 0, W, H); x.drawImage(cv, 0, 0);
     }
   }
@@ -122,7 +123,7 @@
         <div class="m-card" style="top:372px"><b>What Equal will say</b><p data-greet>${GREET}</p>${note('0:10')}<button class="m-lang press" type="button" data-lang aria-haspopup="dialog">${ic('globe')}Language<span data-langt>English, हिन्दी</span>${ic('down', 18)}</button></div></div>
       <button class="m-cta press" type="button" data-ringm style="top:676px"><span>Call Mom</span></button>${ask('pre')}`;
     const call = () => `<div class="m-top">${btn('spk', 'Speaker', 'data-spkm aria-pressed="true"')}<p><b data-status>Mom · <span data-time>00:19</span></b></p>${btn('phone', 'End call', 'data-to="yay"', 'end')}</div>
-      <eq-orbit class="m-orb" mode="call" who="mom" x="196.5" y="118" r="48" rings="14" top="8" bottom="222" aria-hidden="true"></eq-orbit>
+      <eq-orbit class="m-orb"${pref.light ? ' green' : ''} mode="call" who="mom" x="196.5" y="118" r="48" rings="14" top="8" bottom="222" aria-hidden="true"></eq-orbit>
       <div class="m-talk m-body" data-talk role="log" aria-label="Transcript" tabindex="0"></div>${ask('call', true)}`;
     const yay = () => `<div class="m-top">${btn('back', 'Back', 'data-to="call"')}<i></i>${btn('x', 'Close', 'data-to="home"')}</div>
       <h2 class="m-title">You introduced me to Mom. Next time she calls, she’ll know it’s me.</h2>
@@ -185,7 +186,8 @@
       const slow = on && w === 'mom', out = add(i, slow ? '' : on ? t.split(' ').map(sp).join(' ') : t); $('.m-orb', slot).setAttribute('who', w); EQ_FOLLOW(talk); if (!slow) return t.length * 52;
       let ms = 250; t.split(' ').forEach(x => { later(() => out.insertAdjacentHTML('beforeend', `${sp(x, 0)} `), window.EQ_NET ? EQ_NET.calm(ms) : ms); ms += 130 + x.length * 45; }); return ms;
     }
-    Object.assign(EQ_GLOWBAR, { pref, mic(on) { end(false); pref.mic = on; tellPage(''); } });
+    Object.assign(EQ_GLOWBAR, { pref, light(on) { pref.light = on; document.querySelectorAll('.s20 .m-orb').forEach(o => { o.toggleAttribute('green', on); o.still = false; }); }, // light mode: the colours are in voice-dark.css, .lit
+      mic(on) { end(false); pref.mic = on; tellPage(''); } });
     return {
       name: 'Voice glow', say, bg: () => '', own: { home, pre, call, yay, chat }, stay: true,
       enter(k, prev, s) {

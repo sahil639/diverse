@@ -1,6 +1,6 @@
-/* Option 4 · Voice glow (28 Dec). Screens and the light are in voice-dark.js. Type: Google Sans, as in Gemini */
+/* Option 4 · Voice glow (28 Dec). Screens and the light are in voice-dark.js. Type: DM Sans, with Poppins for Hindi: DM Sans has no Hindi letters and was drawn from Poppins */
 .s20 .phone{background:#000}
-.s20 .scr{--font:"Google Sans","Noto Sans Devanagari",system-ui,sans-serif;--bg:#0B0C0E;--tx:#E3E6EA;--mu:#A2A9B1;--card:#1A1C20;--ctx:#E3E6EA;--cmu:#A2A9B1;--in:#26292E;--line:rgba(255,255,255,.07);--g:#7FE3A1;--pri:#7FE3A1;--wave:#5A626C;--won:#7FE3A1;--trio:#1A1C20;--ro:26px;
+.s20 .scr{--font:"DM Sans","Poppins","Noto Sans Devanagari",system-ui,sans-serif;--bg:#0B0C0E;--tx:#E3E6EA;--mu:#A2A9B1;--card:#1A1C20;--ctx:#E3E6EA;--cmu:#A2A9B1;--in:#26292E;--line:rgba(255,255,255,.07);--g:#7FE3A1;--pri:#7FE3A1;--wave:#5A626C;--won:#7FE3A1;--trio:#1A1C20;--ro:26px;
   font:400 16px/24px var(--font);color-scheme:dark}
 .s20 .joinin{--jd:#7FE3A1;--jl:#06281A}.s20 .scr :is(h2,h3,p){margin:0}.s20 .scr :is(b,h2,h3){font-weight:500}.s20 .scr small{font-size:13px;line-height:18px;color:var(--mu)}
 .s20 .scr :focus-visible{outline-color:#7FE3A1}
@@ -25,10 +25,10 @@
 .m-title{position:absolute;left:24px;right:24px;top:134px;font-size:28px;line-height:36px;letter-spacing:-.4px;text-align:center;text-wrap:balance}
 .m-q{position:absolute;left:20px;right:20px;top:556px;text-align:center;color:#C9CED4}.m-faces{position:absolute;left:24px;right:24px;top:598px;display:flex;justify-content:space-between}.m-faces button{width:58px;height:58px;border-radius:50%;background:var(--card);font-size:28px;line-height:58px;text-align:center;transition:opacity .2s,transform .25s}.m-faces.set button{opacity:.4}.m-faces.set [aria-pressed=true]{opacity:1;transform:scale(1.1);background:#1D5236}
 
-/* the conversation: Equal and Mom in plain text, you in a bubble, as in Gemini */
+/* the conversation: every message in its own container */
 .m-orb{left:0;top:104px;width:393px;height:230px}
-.m-talk{position:absolute;left:0;right:0;top:330px;height:356px;padding:22px 20px 14px;display:flex;flex-direction:column;gap:20px;overflow-y:auto;overflow-anchor:none;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 30px,#000 calc(100% - 18px),transparent);mask:linear-gradient(transparent,#000 30px,#000 calc(100% - 18px),transparent)}.m-talk::-webkit-scrollbar{display:none}.m-talk.tall{top:104px;height:636px}.mini .m-talk{overflow:hidden}
-.m-ln{flex:none;display:flex;gap:12px}.m-ln>div{flex:1;min-width:0}.m-ln b{display:block;font-size:13px;line-height:18px;color:var(--mu)}.m-ln p{min-height:25px;font-size:17px;line-height:25px;overflow-wrap:anywhere}.m-ln.mom b{color:#8FE8C4}.m-ln.you{justify-content:flex-end}.m-ln.you p{max-width:280px;padding:10px 16px;border-radius:22px 6px 22px 22px;background:#1F3428}.m-day{flex:none;text-align:center;font-size:13px;color:var(--mu)}
+.m-talk{position:absolute;left:0;right:0;top:330px;height:356px;padding:22px 16px 14px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;overflow-anchor:none;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 30px,#000 calc(100% - 18px),transparent);mask:linear-gradient(transparent,#000 30px,#000 calc(100% - 18px),transparent)}.m-talk::-webkit-scrollbar{display:none}.m-talk.tall{top:104px;height:636px}.mini .m-talk{overflow:hidden}
+.m-ln{flex:none;display:flex;gap:8px}.m-ln>div{flex:0 1 auto;min-width:0;max-width:300px;padding:9px 16px 11px;border-radius:6px 22px 22px 22px;background:#1D2025}.m-ln>div:has(.m-note){flex:1}.m-ln b{display:block;font-size:13px;line-height:18px;color:var(--mu)}.m-ln p{min-height:25px;font-size:17px;line-height:25px;overflow-wrap:anywhere}.m-ln.mom b{color:#8FE8C4}.m-ln.you{justify-content:flex-end}.m-ln.you p{max-width:280px;padding:10px 16px;border-radius:22px 6px 22px 22px;background:#1F3428}.m-day{flex:none;text-align:center;font-size:13px;color:var(--mu)}
 .mw{display:inline-block;animation:mw .42s cubic-bezier(.2,.8,.2,1) both}@keyframes mw{from{opacity:0;filter:blur(4px);transform:translateY(5px)}}
 
 /* ==================== the bar ==================== */
@@ -48,3 +48,17 @@
 @media (prefers-reduced-motion:reduce){.mw{animation:none}.m-body,.m-ask .m-ib{transition:none}}
 @media (min-width:861px){.page.s20 :is(.phones,.stage){align-self:start;position:sticky;top:44px}}
 .m-ib.end svg{transform:rotate(135deg)}
+
+/* ==================== light mode: the same screens, in light colours. The switch adds .lit to the page ==================== */
+.lit.s20 .phone{background:#fff}.lit.s20 .sb{color:#111!important}
+.lit.s20 .scr{--bg:#fff;--tx:#14201A;--mu:#55605A;--card:#F1F5F2;--ctx:#14201A;--cmu:#55605A;--in:#E8EFEA;--line:rgba(10,40,24,.1);--g:#007A3D;--pri:#007A3D;--wave:#A3B3A9;--won:#007A3D;--trio:#F1F5F2;color-scheme:light}
+.lit.s20 .joinin{--jd:#007A3D;--jl:#fff}.lit.s20 .scr :focus-visible{outline-color:#007A3D}
+.lit .m-logo .mark{color:#007A3D}.lit :is(.m-days,.m-lead,.m-q),.lit.s20 .m-body>h3{color:#3A463F}.lit .m-hello{color:#5F6A63}.lit .m-hello span{background-image:linear-gradient(90deg,#006B35,#0E8C48 60%,#3A9F3F)}
+.lit .m-row em{color:#fff}.lit .m-top .m-ib.end{background:#F9D5D2;color:#8C1D18}
+.lit.s20 .m-hero eq-rings{--cx-ring:#E3EFE7}.lit.s20 .g-dot i{background:#19A463}.lit .m-card mark{color:#007A3D}
+.lit.s20 .m-note .pb{background:#fff}.lit .m-cta{background:#007A3D;color:#fff}.lit .m-faces.set [aria-pressed=true]{background:#C9EDD4}
+.lit .m-ln.mom b{color:#007A3D}.lit .m-ln.you p{background:#D9F3E1}
+.lit .m-chip{background:#fff;box-shadow:inset 0 0 0 1px #CBD6CF}.lit .m-ask{background:#E8EFEA}.lit .m-ask .snd{background:#007A3D;color:#fff}.lit .m-ask input::placeholder{color:#4C5A52}
+.lit .m-ask:focus-within:not(.held):has(input:focus){box-shadow:0 0 0 1.5px #007A3D}.lit .m-ask eq-glowbar.plain{background:linear-gradient(#E8EFEA,#CDEFD7 50%,#99E3B0 70%,#61D187 84%,#8FE67A)}
+.lit .m-heard .wait{color:#5F6A63}.lit.s20 .tray{background:#fff}
+.lit .m-ln>div{background:#F1F5F2}

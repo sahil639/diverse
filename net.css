@@ -11,3 +11,7 @@
 /* the chat: the same bubbles, without the word animation */
 .net :is([data-talk],[data-tx],.g-say) :is(.w,.g-w,.mw,.v-w,.v-in){animation:none!important;opacity:1;filter:none;transform:none}
 .net .v-msg.todo .v-w{color:inherit}.net.ap .lyr .sing .w{color:inherit;background:none}
+/* Screen 3: larger words for older people and weaker eyes, in Lite, No signal and Option 4's light mode. 21 px instead of 16 to 17, names and times 15 px */
+:is(.net,.lit) .k-call :is(.ln,.g-say,.g-msg,.v-msg,.m-ln) p{font-size:21px!important;line-height:30px!important}
+:is(.net,.lit) .k-call :is(.ln small,.g-say b,.g-msg>b,.v-msg>b,.m-ln b){font-size:15px!important;line-height:20px!important}:is(.net,.lit) .k-call :is(.v-msg small,.v-sys,.g-day,.m-day,.day17,.net-line){font-size:14px!important;line-height:20px!important}
+.net .k-call :is(.ln,.v-msg,.g-msg){max-width:332px!important}:is(.net,.lit) .k-call .m-ln.you p{max-width:310px}:is(.net,.lit) .k-call .m-ln>div{max-width:325px}
