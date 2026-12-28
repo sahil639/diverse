@@ -247,7 +247,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   /* ---------- state ---------- */
   const st = { style: KEEP[0], scr: 'home', all: false, extras: new Set(), rate: 0, sec: 'brand', mo: 0, solo: false, cel: 'dots', orb: 'rings', net: 'full' };
   // Lite: the same option for a weak network, or with no signal. It is its own small file, lite.html, shown inside the phone
-  const NETS = [['full', 'Normal'], ['lite', 'Lite'], ['off', 'No signal']], LITE_V = '1228g', SAYS = { full: '', lite: 'For weak networks. All five screens are one 15 KB file.', off: 'What people see when the signal drops. Switch to Lite to bring it back.' };
+  const NETS = [['full', 'Normal'], ['lite', 'Lite'], ['off', 'No signal']], LITE_V = '1228h', SAYS = { full: '', lite: 'For weak networks. All five screens are one 15 KB file.', off: 'What people see when the signal drops. Switch to Lite to bring it back.' };
   const isLite = () => st.net !== 'full' && KEEP.includes(st.style) && !CLEAN, liteSrc = (k, mini) => `lite.html?v=${LITE_V}&o=${label(st.style)}&net=${st.net}${mini ? '&mini' : ''}#${k}`;
   const net = n => { st.net = n; brand(); show(st.scr, true); };
   // where an animation plays; Celebration has variations, picked with st.cel
