@@ -55,7 +55,7 @@
     const DOT = .115; // in orb widths
     const dots = '<i><u></u></i>'.repeat(6);
     const orb = (x, y, z) => `<div class="v-orb" style="--z:${z}px;left:${x - z / 2}px;top:${y - z / 2}px" aria-hidden="true"><i class="v-ring"></i><i class="v-ring"></i><span class="v-sky"><b></b><b></b><b></b></span><span class="v-face"><img src="${MOM_PIC}" alt=""></span><span class="v-dots">${dots}</span></div>`;
-    const PRE = [155.5, 216, 88], DOCK = [196.5, 706, 96];
+    const PRE = [155.5, 216, 88], DOCK = [196.5, 650, 96];
 
     /* the logo becomes a sound wave: the six dots glide into one row and each grows into a bar. Only width and height change, never the scale, so the ends always stay perfect half circles */
     const smooth = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }, SHAPE = [.5, .82, 1, .9, .74, .46];
