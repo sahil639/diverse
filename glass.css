@@ -152,12 +152,12 @@
 
 /* NO LINE: the button has its own colour, or stands on a coloured or glass area, so its shape is clear without one.
    The line stays on the suggestions, the language bar and list, the text field, Cancel call, and a keyboard button that stands alone */
-.s18 :is(.g-ib,.g-voice,.g-face,.g-btn.go,.pb,.tx-x,.g-cap .g-side,[data-join],.g-pill[aria-pressed=true],.opt[aria-pressed=true]){--stroke:transparent;background-origin:border-box!important}
+.s18 :is(.g-ib,.g-voice,.g-face,.g-btn.go,.pb,.tx-x,.g-cap .g-side,[data-join],.g-pill[aria-pressed=true]){--stroke:transparent;background-origin:border-box!important}
 .s18 .ringing .g-btn.go{--stroke:#BCC5BE}
 .g-row .g-ib{background:#EDF3EE}.g-cap [data-keys]{background:#EDF1EE}.s18 .tx-x{background:#E8EDE9!important}
 
 /* the language sheet */
-.s18 .tray{border-radius:36px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:var(--glass-b);backdrop-filter:var(--glass-b)}.s18 .opt{border:1px solid var(--stroke);border-radius:26px;background:#fff;font:400 17px/24px var(--font);color:var(--ink)}.s18 .opt[aria-pressed=true]{background:#D2F3BC;font-weight:600}.s18 .opt svg{color:var(--ink)}.s18 .tx-x{border:1px solid var(--stroke);background:#fff}
+.s18 .tray{border-radius:36px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:var(--glass-b);backdrop-filter:var(--glass-b)}.s18 .opt{border:1px solid var(--stroke);border-radius:26px;background:#fff;font:400 17px/24px var(--font);color:var(--ink)}.s18 .tx-x{border:1px solid var(--stroke);background:#fff}
 
 /* ---------- the review panel beside the phone ---------- */
 .page.s18 :is(.phones,.stage){align-self:start;position:sticky;top:44px}.rv{margin-top:18px}.rv-h{display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 14px/20px var(--font)}.rv-h+.rv-g{margin-top:8px}.rv .pill button{min-width:0;height:36px;padding:0 13px}.rv-row{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px}

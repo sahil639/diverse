@@ -233,15 +233,19 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   const drop = () => { if (!spin) return; const s = spin; spin = null; if (s.far > 6) { s.b.dataset.flick = 1; setTimeout(() => delete s.b.dataset.flick, 60); if (reduce) s.m.el.style.transform = ''; else settle(s.m); } };
   document.addEventListener('pointerup', drop); document.addEventListener('pointercancel', drop);
 
-  // the language tray
-  const LANGS = ['English, Hindi', 'English', 'Hindi']; let tray = null; const inHindi = (el, l) => el.closest('.s17,.s18,.s19,.s20') ? l.replace('Hindi', 'हिन्दी') : l; // the four options write Hindi in Hindi
+  // the language tray: tick one language or both. Nothing changes until Done. The close button and a tap outside leave it as it was
+  const LANGS = ['English', 'Hindi']; let tray = null; const inHindi = (el, l) => el.closest('.s17,.s18,.s19,.s20') ? l.replace('Hindi', 'हिन्दी') : l; // the four options write Hindi in Hindi
   function closeTray() { if (!tray) return; const { el, from } = tray; tray = null; const a = move($('.tray', el), [{ transform: 'none' }, { transform: 'translateY(110%)' }], { duration: 240, easing: 'ease-in', fill: 'both' }); el.classList.add('out'); if (a) a.onfinish = () => el.remove(); else el.remove(); if (from.isConnected) from.focus({ preventScroll: true }); }
   function openTray(b) {
     const scr = b.closest('.scr'), cur = $('[data-langt]', b).textContent, el = document.createElement('div'); el.className = 'scrim';
-    el.innerHTML = `<div class="tray" role="dialog" aria-modal="true" aria-label="Language"><div class="f" style="justify-content:space-between"><b style="${ty(20, 26, 700)}">Language</b><button class="tx-x press" type="button" data-trayx aria-label="Close">${ic('x', 18)}</button></div>${LANGS.map(l => `<button type="button" class="opt f press" data-setlang="${l}" aria-pressed="${inHindi(b, l) === cur}">${inHindi(b, l)}${ic('check', 20)}</button>`).join('')}</div>`;
-    scr.append(el); tray = { el, from: b }; move($('.tray', el), [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 620, easing: SPRING }); $('[aria-pressed=true]', el).focus({ preventScroll: true });
+    el.innerHTML = `<div class="tray" role="dialog" aria-modal="true" aria-label="Language"><div class="f" style="justify-content:space-between"><b style="${ty(20, 26, 700)}">Language</b><button class="tx-x press" type="button" data-trayx aria-label="Close">${ic('x', 18)}</button></div>${LANGS.map(l => `<button type="button" class="opt f press" data-lopt="${l}" role="checkbox" aria-checked="${cur.includes(inHindi(b, l))}">${inHindi(b, l)}<i class="ck">${ic('check', 18)}</i></button>`).join('')}<button type="button" class="tray-ok press" data-trayx>Done</button></div>`;
+    scr.append(el); tray = { el, from: b }; move($('.tray', el), [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 620, easing: SPRING }); $('[aria-checked=true]', el).focus({ preventScroll: true });
   }
-  document.addEventListener('keydown', e => { if (!tray) return; if (e.key === 'Escape') closeTray(); if (e.key === 'Tab') { const f = $$('button', tray.el), i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); } });
+  function tick(b) { // Done carries the choice, and each option's own code then changes the greeting. The same choice as before changes nothing, so edited words stay
+    b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'); const ok = $('.tray-ok', tray.el), l = $$('[aria-checked=true]', tray.el).map(x => x.dataset.lopt).join(', ');
+    ok.disabled = !l; delete ok.dataset.setlang; delete ok.dataset.trayx; if (inHindi(b, l) === $('[data-langt]', tray.from).textContent) ok.dataset.trayx = ''; else if (l) ok.dataset.setlang = l;
+  }
+  document.addEventListener('keydown', e => { if (!tray) return; if (e.key === 'Escape') closeTray(); if (e.key === 'Tab') { const f = $$('button:not(:disabled)', tray.el), i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); } });
 
   document.addEventListener('click', e => {
     if (tray && e.target === tray.el) { closeTray(); return; }
@@ -249,6 +253,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     if ('equal' in d) { if (n === '5') burst(scr, ...where(b, scr), '💚'); if (n === '6' || n === '7') EQ_SPLASH(scr, n === '6' ? 'solid' : 'grid'); }
     else if ('lang' in d) openTray(b);
     else if ('trayx' in d) closeTray();
+    else if (d.lopt) tick(b);
     else if (d.setlang) {
       const t = $('[data-langt]', scr), set = () => { t.textContent = inHindi(scr, d.setlang); }, card = $('.card', scr); closeTray();
       const a = n === '3' && move(card, [{ transform: 'perspective(900px)' }, { transform: 'perspective(900px) rotateY(90deg)' }], { duration: 230, delay: 160, easing: 'ease-in' });
