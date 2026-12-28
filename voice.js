@@ -19,30 +19,34 @@
   const tel = (z = 20, x = '') => `<svg class="v-f" viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true"${x}><path d="${PHONE}"/></svg>`;
   const PLAY = '<svg class="v-f" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg>';
 
-  /* <eq-six>: the join before screen 4. Six loose dots, each in its own shade of blue or green, fly to their places and are the Equal logo. The same logo then moves up and stays on the screen.
+  /* <eq-six>: the join before screen 4. Six loose dots, each in its own shade of blue or green, fly to their places and are the Equal logo. Then the sky opens behind them and they turn dark: this is the logo of the orb. The same logo moves up and stays on the screen.
      It plays once and sends "landed". "still", or a small preview, shows only the logo. The dots are always circles, and in the logo they touch */
   const SHADES = ['#2F7BEA', '#2BA3EA', '#19BCC4', '#12A594', '#1FAE5B', '#7BCB4A'], // top row, then bottom row
-    LOOSE = [[30, 150, 215, 20], [20, 205, 262, 26], [13, 215, 322, 18], [17, 195, 150, 24], [26, 160, 86, 17], [11, 225, 28, 28]], // size, distance, angle, drift
-    SIX = { R: 36, FLOAT: 1300, PULL: 760, EACH: 70, HOLD: 520 }; // dot size in the logo; how long they float; the flight; the delay from one dot to the next; how long the logo stays before it moves up
+    LOOSE = [[28, 150, 215, 20], [20, 205, 262, 26], [13, 215, 322, 18], [17, 195, 150, 24], [25, 160, 86, 17], [11, 225, 28, 28]], // size, distance, angle, drift
+    SIX = { R: 17, FLOAT: 1300, PULL: 760, EACH: 70, SKY: 520, HOLD: 1000 }; // dot size in the logo; how long they float; the flight; the delay from one dot to the next; how long the sky takes to open; how long the logo stays before it moves up
   class Six extends HTMLElement {
     connectedCallback() {
-      this.innerHTML = `<svg viewBox="-285 -285 570 570" role="img" aria-label="Equal logo"><circle class="r" fill="none" stroke="${SHADES[1]}"/><circle class="r" fill="none" stroke="${SHADES[4]}"/><g>${SHADES.map(c => `<circle fill="${c}"/>`).join('')}</g></svg>`;
-      this.g = $('g', this); this.c = $$('g circle', this); this.r = $$('.r', this); this.end = SIX.FLOAT + SIX.EACH * 5 + SIX.PULL;
+      this.innerHTML = `<span class="v-sky"><b></b><b></b><b></b></span><svg viewBox="-285 -285 570 570" role="img" aria-label="Equal logo"><circle class="r" fill="none" stroke="${SHADES[1]}"/><circle class="r" fill="none" stroke="${SHADES[4]}"/><g>${SHADES.map(c => `<circle fill="${c}"/>`).join('')}</g></svg>`;
+      this.g = $('g', this); this.c = $$('g circle', this); this.r = $$('.r', this); this.sky = $('.v-sky', this); this.end = SIX.FLOAT + SIX.EACH * 5 + SIX.PULL;
       if (reduce || this.hasAttribute('still') || this.closest('.mini')) { this.draw(1e5); return; }
       let t = 0, last = performance.now(), told = false; this.draw(0);
-      const f = now => { if (!this.isConnected) return; t += Math.max(0, Math.min(50, now - last)); last = now; this.draw(t); if (!told && t > this.end + SIX.HOLD) { told = true; this.dispatchEvent(new Event('landed')); } if (t < this.end + 1000) requestAnimationFrame(f); }; requestAnimationFrame(f);
+      const f = now => { if (!this.isConnected) return; t += Math.max(0, Math.min(50, now - last)); last = now; this.draw(t); if (!told && t > this.end + SIX.HOLD) { told = true; this.dispatchEvent(new Event('landed')); } if (t < this.end + 1400) requestAnimationFrame(f); }; requestAnimationFrame(f);
     }
     draw(t) {
       const c1 = v => Math.max(0, Math.min(1, v));
       this.c.forEach((c, i) => { const [r, far, a, w] = LOOSE[i], q = c1((t - SIX.FLOAT - i * SIX.EACH) / SIX.PULL), e = q < .5 ? 4 * q ** 3 : 1 - (2 - 2 * q) ** 3 / 2, out = 1 - Math.exp(-t / 190), th = (a - 40 * (1 - out) + w * t / 1000 + 50 * e) * Math.PI / 180;
         const x = Math.cos(th) * far * out * (1 - e) + (i % 3 - 1) * 2 * SIX.R * e, y = Math.sin(th) * far * out * (1 - e) + (i < 3 ? -1 : 1) * SIX.R * e; c.setAttribute('cx', x.toFixed(2)); c.setAttribute('cy', y.toFixed(2)); c.setAttribute('r', (r * out + (SIX.R - r * out) * e).toFixed(2)); });
       const s = t - this.end; this.g.setAttribute('transform', `scale(${(1 + .09 * Math.sin(c1(s / 340) * Math.PI)).toFixed(4)})`); // a small beat when the last one lands
-      this.r.forEach((c, i) => { const p = c1((s - i * 110) / 620); c.setAttribute('r', 95 + 130 * (1 - (1 - p) ** 3)); c.setAttribute('stroke-width', 9 - 8 * p); c.setAttribute('opacity', p > 0 && p < 1 ? (.4 * (1 - p)).toFixed(3) : 0); });
+      const o = c1((s - 90) / SIX.SKY), b = o - 1; this.sky.style.transform = `scale(${o ? (1 + 2.2 * b ** 3 + 1.2 * b ** 2).toFixed(4) : 0})`; this.c.forEach((c, i) => { c.style.fill = `color-mix(in srgb,#0B2E1B ${Math.round(100 * c1((s - 120) / 380))}%,${SHADES[i]})`; });
+      this.r.forEach((c, i) => { const p = c1((s - 260 - i * 110) / 620); c.setAttribute('r', 146 + 90 * (1 - (1 - p) ** 3)); c.setAttribute('stroke-width', 9 - 8 * p); c.setAttribute('opacity', p > 0 && p < 1 ? (.4 * (1 - p)).toFixed(3) : 0); });
     }
   }
   customElements.define('eq-six', Six);
 
-  window.EQ_VOICE = ({ pic, mark, GREET, EXTRAS, LINES: ALL, H }) => {
+  // Mom's photo, small and inside this file, so it is there as soon as the screen is
+  const MOM_PIC = 'data:image/webp;base64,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', pic = z => `<span class="pic v-pic" style="width:${z}px;height:${z}px"><img src="${MOM_PIC}" alt=""></span>`;
+
+  window.EQ_VOICE = ({ mark, GREET, EXTRAS, LINES: ALL, H }) => {
     const MOM = ['Aww, mera beta! But aap kaun bol rahe ho?', 'Usko bolna I’m so proud of him. Aur khana time pe khaye.'];
     let said = 0; const bare = t => t.trim().replace(/^“|”$/g, ''), LINES = ALL.map(([w, t], i) => [w, w === 'mom' ? MOM[said++] || t : i === 0 ? bare(GREET) : t]); // the first line is exactly what screen 2 shows
     const GREET_HI = '“नमस्ते आंटी! मैं Equal हूँ, आशीष का असिस्टेंट। वो अभी काम में व्यस्त हैं, और उन्होंने मुझसे कहा कि आपको कॉल करके बताऊँ कि वो आपको याद कर रहे हैं।”';
@@ -51,8 +55,8 @@
     /* ---------- the orb: Morning sky's sky, in ChatGPT's place for the voice. It shows who is talking: Equal's six dots, or Mom's photo ---------- */
     const DOT = .115, RIM = .63, ANG = [210, 270, 330, 150, 90, 30]; // in orb widths. When it rings, the dots leave the logo, run once around the orb, and land as the logo again
     const dots = ANG.map((a, i) => { const x = (i % 3 - 1) * DOT, y = (i < 3 ? -.5 : .5) * DOT, r = a * Math.PI / 180; return `<i style="--x:${(Math.cos(r) * RIM - x).toFixed(4)};--y:${(Math.sin(r) * RIM - y).toFixed(4)};"><u></u></i>`; }).join('');
-    const orb = (x, y, z) => `<div class="v-orb" style="--z:${z}px;left:${x - z / 2}px;top:${y - z / 2}px" aria-hidden="true"><i class="v-ring"></i><i class="v-ring"></i><span class="v-sky"><b></b><b></b><b></b></span><span class="v-face"><img src="assets/brand/mom.webp" alt=""></span><span class="v-dots">${dots}</span></div>`;
-    const PRE = [196.5, 226, 148], DOCK = [196.5, 650, 96];
+    const orb = (x, y, z) => `<div class="v-orb" style="--z:${z}px;left:${x - z / 2}px;top:${y - z / 2}px" aria-hidden="true"><i class="v-ring"></i><i class="v-ring"></i><span class="v-sky"><b></b><b></b><b></b></span><span class="v-face"><img src="${MOM_PIC}" alt=""></span><span class="v-dots">${dots}</span></div>`;
+    const PRE = [155.5, 216, 88], DOCK = [196.5, 650, 96];
 
     /* the logo becomes a sound wave: the six dots glide into one row and each grows into a bar. Only width and height change, never the scale, so the ends always stay perfect half circles */
     const smooth = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }, SHAPE = [.5, .82, 1, .9, .74, .46];
@@ -92,8 +96,8 @@
       <div class="v-bar home"><span>Ask Equal</span><button class="v-ib dark press" type="button" data-equal aria-label="Equal">${mark(20)}</button></div>`;
 
     /* ==================== SCREEN 2 · Before the call: Mom's chat, with the first message ready ==================== */
-    const pre = () => `${head('+91 98201 44562', round(li('back'), 'Back to Home', 'data-to="home"'), '')}${orb(...PRE)}
-      <h2 class="v-h" style="top:316px">Introduce Equal to Mom, so she knows it’s me when I pick up</h2>
+    const pre = () => `${head('+91 98201 44562', round(li('back'), 'Back to Home', 'data-to="home"'), '')}${orb(...PRE)}<span class="v-mom">${pic(88)}</span>
+      <h2 class="v-h" style="top:290px">Introduce Equal to Mom, so she knows it’s me when I pick up</h2>
       <div class="v-draft">${msg('eq', GREET, { name: 'What Equal will say', time: 'Not said yet', tick: 'wait', extra: note('0:10') }).replace('<p>', '<p data-greet>').replace('<b>', '<b data-greett>')}
       <div class="v-tools"><button class="v-chip press" type="button" data-vedit aria-pressed="false">${li('edit', 18)}Edit</button><button class="v-chip press" type="button" data-vown aria-pressed="false">${li('mic', 18)}My voice</button><button class="v-chip press" type="button" data-lang aria-haspopup="dialog" aria-label="Language"><span data-langt>English, हिन्दी</span>${li('down', 16)}</button></div></div>
       <button class="v-go press" type="button" data-to="call" data-dial>${tel()}Call Mom</button>`;
@@ -188,10 +192,10 @@
       enter(k, prev, s) {
         if (reduce || !prev && k !== 'yay') return; const scr = $('.scr', s), ease = 'cubic-bezier(.3,.7,.15,1)', up = (els, d = 0) => els.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: d + i * 45, easing: ease, fill: 'backwards' }));
         if (k === 'call' && prev === 'pre') { // one move: the orb goes down to the message bar, and the draft becomes the first message
-          $('.v-orb', scr).animate([{ transform: `translateY(${PRE[1] - DOCK[1]}px) scale(${PRE[2] / DOCK[2]})` }, { transform: 'none' }], { duration: MOVE, easing: ease });
-          const m = $('.v-msg', scr), k1 = scr.getBoundingClientRect().width / 393; if (m) { const y = (m.getBoundingClientRect().top - scr.getBoundingClientRect().top) / k1; m.animate([{ transform: `translateY(${394 - y}px)` }, { transform: 'none' }], { duration: MOVE, easing: ease }); }
+          $('.v-orb', scr).animate([{ transform: `translate(${PRE[0] - DOCK[0]}px,${PRE[1] - DOCK[1]}px) scale(${PRE[2] / DOCK[2]})` }, { transform: 'none' }], { duration: MOVE, easing: ease });
+          const m = $('.v-msg', scr), k1 = scr.getBoundingClientRect().width / 393; if (m) { const y = (m.getBoundingClientRect().top - scr.getBoundingClientRect().top) / k1; m.animate([{ transform: `translateY(${370 - y}px)` }, { transform: 'none' }], { duration: MOVE, easing: ease }); }
           up($$('.v-side,.v-chips,.v-bar', scr), 220);
-        } else up($$(k === 'call' ? '.v-talk,.v-chips,.v-bar' : '.v-orb,.v-h,.v-row,.v-draft>*,.v-stack>*,.v-q,.v-faces', scr));
+        } else up($$(k === 'call' ? '.v-talk,.v-chips,.v-bar' : '.v-orb,.v-mom,.v-h,.v-row,.v-draft>*,.v-stack>*,.v-q,.v-faces', scr));
       }
     };
   };
