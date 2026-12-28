@@ -108,10 +108,10 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,900&amp;family=Poppins:wght@400;500&amp;family=Inter:wght@400;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Libre+Baskerville:ital@0;1&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&amp;display=swap">
 <link rel="stylesheet" href="brand-apps.css?v=1228b">
 <link rel="stylesheet" href="brand-refs.css?v=1228m">
-<link rel="stylesheet" href="glass.css?v=1228s">
+<link rel="stylesheet" href="glass.css?v=1228t">
 <link rel="stylesheet" href="voice.css?v=1228p">
 <link rel="stylesheet" href="net.css?v=1228r">
-<link rel="stylesheet" href="voice-dark.css?v=1228s">
+<link rel="stylesheet" href="voice-dark.css?v=1228t">
 <script src="talk.js?v=1228s"></script>
 <script src="cards.js?v=1228b"></script>
 <script src="join.js?v=1228m"></script>
@@ -124,7 +124,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 <script src="brand-refs.js?v=1228q"></script>
 <script src="glass.js?v=1228q"></script>
 <script src="voice.js?v=1228q"></script>
-<script src="voice-dark.js?v=1228s"></script>
+<script src="voice-dark.js?v=1228t"></script>
 <script src="edit.js?v=1228s"></script>
 <script src="brand-apps.js?v=1228q"></script>
 <script src="tap.js?v=1228b"></script>
@@ -306,7 +306,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   function review() {
     if (st.sec === 'brand' && st.style === 20 && !['pre', 'yay'].includes(st.scr)) { // Option 4: whose voice moves the light
       const V = EQ_GLOWBAR.pref, says = { mic: 'The light is following your microphone.', wait: 'Allow the microphone, then speak.', blocked: 'The microphone is blocked, so a sample voice plays.' }[V.state] || 'Tap the mic in the phone.';
-      $('#rv').hidden = false; $('#rv').innerHTML = `<div class="rv-h" style="justify-content:flex-start">Voice<div class="pill" role="group" aria-label="Voice that moves the light">${pill('data-rvmic', [['1', 'Yours'], ['0', 'Sample']], V.mic ? '1' : '0')}</div></div><p class="rv-note" role="status">${says}</p>`; return;
+      const rows = st.scr !== 'call' ? '' : `<div class="rv-h">Control row</div><div class="rv-g" role="group" aria-label="Control row versions">${Object.entries(EQ_GLOWBAR.ROWS).map(([v, n]) => `<div class="rv-c"><div class="rv-box" inert aria-hidden="true"><div class="scr"><div class="v-up">${EQ_GLOWBAR.row(v)}</div></div></div><button type="button" data-rv="${v}" aria-label="${v.toUpperCase()}, ${n}" aria-pressed="${v === V.v}"><span>${v.toUpperCase()} · ${n}</span></button></div>`).join('')}</div>`;
+      $('#rv').hidden = false; $('#rv').innerHTML = `${rows}<div class="rv-h" style="justify-content:flex-start">Voice<div class="pill" role="group" aria-label="Voice that moves the light">${pill('data-rvmic', [['1', 'Yours'], ['0', 'Sample']], V.mic ? '1' : '0')}</div></div><p class="rv-note" role="status">${says}</p>`; return;
     }
     if (st.sec === 'brand' && st.style === 19 && st.scr === 'call') { // Option 3: four control rows (voice.js)
       const V = window.EQ_VROW; $('#rv').hidden = false; $('#rv').innerHTML = `<div class="rv-h">Control row</div><div class="rv-g" role="group" aria-label="Control row versions">${Object.entries(V.VARIANTS).map(([v, n]) => `<div class="rv-c"><div class="rv-box" inert aria-hidden="true"><div class="v-up">${V.row(v)}</div></div><button type="button" data-rv="${v}" aria-label="${v.toUpperCase()}, ${n}" aria-pressed="${v === V.pref.v}"><span>${v.toUpperCase()} · ${n}</span></button></div>`).join('')}</div>`; return;
@@ -413,6 +414,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
     else if (d.net) { net(d.net); $(`[data-net="${d.net}"]`).focus({ preventScroll: true }); }
     else if (d.orb) { st.orb = d.orb; brand(); show('pre', true); $(`[data-orb="${d.orb}"]`).focus({ preventScroll: true }); toPhone(); }
     else if (d.rv && st.style === 19) { EQ_VROW.set(d.rv); $$('[data-rv]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+    else if (d.rv && st.style === 20) { EQ_GLOWBAR.setRow(d.rv); $$('[data-rv]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
     else if (d.rv) { EQ_GLASS.variant(d.rv); $$('[data-rv]').forEach(x => x.setAttribute('aria-pressed', x === b)); if (EQ_GLASS.isText()) EQ_GLASS.text(false); }
     else if (d.rvaura) { const on = d.rvaura === '1'; EQ_GLASS.aura(on); $$('[data-rvaura]').forEach(x => x.setAttribute('aria-pressed', x === b)); $$('.rv-box').forEach(x => x.classList.toggle('aura', on)); }
     else if (d.rvmic) { EQ_GLOWBAR.mic(d.rvmic === '1'); $(`[data-rvmic="${d.rvmic}"]`).focus({ preventScroll: true }); }

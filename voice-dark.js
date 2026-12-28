@@ -22,7 +22,7 @@
 
   /* ---------- the voice: the microphone when it is allowed, or a sample voice. Sound is only measured, never recorded or sent ---------- */
   const sample = t => c01(.5 + .3 * Math.sin(t * 9.7) + .22 * Math.sin(t * 15.3 + 1.3) + .16 * Math.sin(t * 4.3)) * (.72 + .28 * Math.sin(t * 1.5));
-  const pref = { mic: true, state: '', light: false };
+  const pref = { mic: true, state: '', light: false, v: 'a' }; // v: the control row on the call
   const tellPage = s => { pref.state = s; document.dispatchEvent(new Event('eq-glowbar')); };
   class Voice {
     constructor(own) {
@@ -107,8 +107,14 @@
     const note = (time, n = 34) => `<div class="pl m-note" data-secs="${time}" data-rest="${time}" data-pre="0"><button class="pb press" type="button" data-play aria-label="Play, ${time}">${ic('play')}</button><span class="wave" aria-hidden="true">${H.slice(0, n).map(h => `<i style="height:${h}px"></i>`).join('')}</span><span class="pt">${time}</span></div>`;
     const chips = k => k === 'home' ? `<button class="m-chip press" type="button" data-to="pre">Introduce Equal to Mom</button>` : EXTRAS.map(e => `<button class="m-chip press" type="button" data-tell="${e[2]}">${e[3]}</button>`).join('');
     // the bar. Its five places are Gemini's: plus, action, words, mic, close
-    const ask = (k, open) => `<div class="m-heard" aria-live="polite"></div><div class="m-chips" role="group" aria-label="Suggestions"${open ? '' : ' hidden'}>${chips(k)}</div>
-      <div class="m-ask" data-k="${k}"><eq-glowbar></eq-glowbar>${btn('plus', 'Suggestions', `data-more aria-expanded="${!!open}"`, 'p1')}${btn('phone', k === 'call' ? 'Join call' : 'Call Mom', k === 'call' ? 'data-join' : 'data-to="pre"', 'p2')}<input type="text" autocomplete="off" enterkeyhint="send" placeholder="${HINT[k]}" aria-label="${HINT[k]}">${btn('mic', 'Speak', 'data-mic aria-pressed="false"', 'p4')}${btn('up', 'Send', 'data-sendm', 'p5 snd')}${btn('x', 'Cancel', 'data-micx', 'p5 can')}</div>`;
+    const ask = (k, open) => `<div class="m-heard" aria-live="polite"></div><div class="m-chips" role="group" aria-label="Suggestions"${open ? '' : ' hidden'}>${chips(k)}</div>${k === 'call' ? `<div class="m-ctl r-${pref.v}" role="group" aria-label="Call controls">${ctl(pref.v)}</div>` : ''}${bar(k, open)}`;
+    const bar = (k, open) => `<div class="m-ask" data-k="${k}"><eq-glowbar></eq-glowbar>${btn('plus', 'Suggestions', `data-more aria-expanded="${!!open}"`, 'p1')}${btn('phone', k === 'call' ? 'Join call' : 'Call Mom', k === 'call' ? 'data-join' : 'data-to="pre"', 'p2')}<input type="text" inputmode="none" autocomplete="off" enterkeyhint="send" placeholder="${HINT[k]}" aria-label="${HINT[k]}">${btn('mic', 'Speak', 'data-mic aria-pressed="false"', 'p4')}${btn('up', 'Send', 'data-sendm', 'p5 snd')}${btn('x', 'Cancel', 'data-micx', 'p5 can')}</div>`;
+    // the call's control row, in five versions. Whichever is chosen, it turns into the glowing bar while you speak or type
+    const ROWS = { a: 'Ask bar', b: 'Two rows', c: 'Capsule', d: 'Circles', e: 'Big button' };
+    const cb = (n, words, attr, cls, label = words) => `<button class="m-cb ${cls} press" type="button" ${attr} aria-label="${label}">${ic(n, 22)}${words ? `<span>${words}</span>` : ''}</button>`;
+    const voice = w => cb('mic', w, 'data-mic', 'vo', 'Instruct via voice'), join = w => cb('phone', w, 'data-join', 'jo', 'Join call'), keys = w => cb('key', w, 'data-mkeys', 'ke', 'Keyboard'), SAY = 'Instruct via voice';
+    const under = (b, w) => `<div class="m-co">${b}<small aria-hidden="true">${w}</small></div>`;
+    const ctl = v => ({ a: '', b: `${join('Join call')}<div>${keys('')}${voice(SAY)}</div>`, c: keys('') + voice(SAY) + join(''), d: under(keys(''), 'Keyboard') + under(voice(''), SAY) + under(join(''), 'Join call'), e: `${voice(SAY)}<div>${keys('Keyboard')}${join('Join call')}</div>` })[v];
     const line = (who, html, extra = '') => who === 'you' ? `<div class="m-ln you"><p>${html}</p></div>` : `<div class="m-ln ${who}">${who === 'mom' ? pic(28) : face(28)}<div><b>${who === 'mom' ? 'Mom' : 'Equal AI'}</b><p>${html}</p>${extra}</div></div>`;
 
     /* ==================== the five screens ==================== */
@@ -161,12 +167,29 @@
       else { add(line('you', safe)); net(() => {}, talk.lastElementChild); }
     }
 
+    /* ---------- the iPhone keyboard (glass.js) comes up with the text field, and the bar moves above it ---------- */
+    let typing = null; const KB = () => EQ_GLASS.kb;
+    function keysOn(scr) { if (typing === scr) return; keysOff(); end(false); if (!$('.g-kb', scr)) scr.insertAdjacentHTML('beforeend', KB().html()); void scr.offsetWidth; typing = scr; scr.classList.add('m-keys'); const t = $('.m-talk', scr); if (t) EQ_FOLLOW(t); }
+    function keysOff() { if (!typing) return; const s = typing; typing = null; s.classList.remove('m-keys'); $('.m-ask input', s).blur(); }
+    document.addEventListener('focusin', e => { if (e.target.matches('.s20 .slot .m-ask input')) keysOn(e.target.closest('.scr')); });
+    document.addEventListener('click', e => { if (e.target.matches('.s20 .slot .m-ask input')) keysOn(e.target.closest('.scr')); });
+    document.addEventListener('mousedown', e => { if (typing && e.target.closest('.g-kb')) e.preventDefault(); }, true); // the cursor stays in the field
+    document.addEventListener('click', e => {
+      if (!typing) return; const s = typing, f = $('.m-ask input', s), k = e.target.closest('.g-kb'); if (!k) { if (!e.target.closest('.m-ask')) keysOff(); return; }
+      const b = e.target.closest('[data-key]'), up = k.classList.contains('up'); if (!b) return; const c = b.dataset.key;
+      if (c === 'shift') KB().shift(k, !up); else if (c === 'num') { k.classList.toggle('num'); KB().keysIn(k); } else if (c === 'send') $('[data-sendm]', s).click();
+      else { f.value = c === 'del' ? [...f.value].slice(0, -1).join('') : f.value + (up ? c.toUpperCase() : c); if (up && c !== 'del') KB().shift(k, false); f.parentNode.classList.toggle('typed', !!f.value.trim()); }
+      f.focus({ preventScroll: true }); f.setSelectionRange(f.value.length, f.value.length); f.scrollLeft = 1e4;
+    }, true);
+
     let ringing = 0, draft = null; const stopRing = scr => { clearTimeout(ringing); ringing = 0; if (!scr) return; $('[data-callst]', scr).textContent = 'Mom'; $('[data-ringm] span', scr).textContent = 'Call Mom'; };
     document.addEventListener('click', e => {
       const b = e.target.closest('.s20 .slot button'); if (!b) return; const d = b.dataset, scr = b.closest('.scr'), bar = $('.m-ask', scr);
+      if (d.to || 'join' in d || 'mic' in d) keysOff();
       if (d.to || 'join' in d) end(false);
       if (d.to && ringing) stopRing(b.closest('.k-pre'));
-      if ('mic' in d) cur && cur.bar === bar ? end(true) : listen(bar);
+      if ('mic' in d) cur && cur.bar === bar ? end(true) : (listen(bar), $('[data-mic]', bar).focus({ preventScroll: true }));
+      else if ('mkeys' in d) { keysOn(scr); $('input', bar).focus({ preventScroll: true }); }
       else if ('micx' in d) end(false);
       else if ('more' in d) { const c = $('.m-chips', scr); c.hidden = !c.hidden; b.setAttribute('aria-expanded', !c.hidden); }
       else if (d.tell) told(scr, bar.dataset.k, d.tell);
@@ -176,7 +199,7 @@
       else if (d.setlang) { const p = $('[data-greet]', scr); p.textContent = EQ_TALK.greet(d.setlang); p.lang = d.setlang === 'English' ? 'en' : 'hi'; }
     }, true);
     document.addEventListener('input', e => { const b = e.target.closest('.s20 .m-ask'); if (b) b.classList.toggle('typed', !!e.target.value.trim()); });
-    document.addEventListener('keydown', e => { const b = e.target.closest && e.target.closest('.s20 .slot .m-ask'); if (b && e.key === 'Enter' && e.target.matches('input') && !e.isComposing) $('[data-sendm]', b).click(); if (e.key === 'Escape') end(false); });
+    document.addEventListener('keydown', e => { const b = e.target.closest && e.target.closest('.s20 .slot .m-ask'); if (b && e.key === 'Enter' && e.target.matches('input') && !e.isComposing) $('[data-sendm]', b).click(); if (e.key === 'Escape') { end(false); keysOff(); } });
     document.addEventListener('visibilitychange', () => { if (document.hidden && !embed()) end(false); }); // never listens in the background
 
     function say(slot, i, on, later) {
@@ -185,12 +208,14 @@
       const slow = on && w === 'mom', out = add(i, slow ? '' : on ? t.split(' ').map(sp).join(' ') : t); $('.m-orb', slot).setAttribute('who', w); EQ_FOLLOW(talk); if (!slow) return t.length * 52;
       let ms = 250; t.split(' ').forEach(x => { later(() => out.insertAdjacentHTML('beforeend', `${sp(x, 0)} `), window.EQ_NET ? EQ_NET.calm(ms) : ms); ms += 130 + x.length * 45; }); return ms;
     }
-    Object.assign(EQ_GLOWBAR, { pref, light(on) { pref.light = on; document.querySelectorAll('.s20 .m-orb').forEach(o => { o.toggleAttribute('green', on); o.still = false; }); }, // light mode: the colours are in voice-dark.css, .lit
+    Object.assign(EQ_GLOWBAR, { pref, ROWS, row: v => v === 'a' ? bar('call', true) : `<div class="m-ctl r-${v}">${ctl(v)}</div>`,
+      setRow(v) { pref.v = v; end(false); keysOff(); document.querySelectorAll('.s20 .k-call').forEach(s => { const c = $('.m-ctl', s); c.className = `m-ctl r-${v}`; c.innerHTML = ctl(v); $('.m-chips', s).hidden = false; $('[data-more]', s).setAttribute('aria-expanded', 'true'); const t = $('.m-talk', s); if (t.closest('.slot')) EQ_FOLLOW(t); }); },
+      light(on) { pref.light = on; document.querySelectorAll('.s20 .m-orb').forEach(o => { o.toggleAttribute('green', on); o.still = false; }); }, // light mode: the colours are in voice-dark.css, .lit
       mic(on) { end(false); pref.mic = on; tellPage(''); } });
     return {
       name: 'Voice glow', say, bg: () => '', own: { home, pre, call, yay, chat }, stay: true,
       enter(k, prev, s) {
-        end(false); const scr = $('.scr', s); if (ringing || k === 'pre') stopRing($('[data-ringm]', scr) ? scr : null); if (embed() && $('.m-ask', scr)) listen($('.m-ask', scr));
+        keysOff(); end(false); const scr = $('.scr', s); if (ringing || k === 'pre') stopRing($('[data-ringm]', scr) ? scr : null); if (embed() && $('.m-ask', scr)) listen($('.m-ask', scr));
         if (prev && !reduce) $$('.m-hello,.m-list,h3,.m-card,.m-title,.m-hero,.m-lead,.m-faces,.m-q', s).forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: i * 35, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
       }
     };
