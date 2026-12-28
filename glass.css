@@ -177,3 +177,8 @@
 .net-off.s18 .g-air{background:#E3E7E4}.net-off.s18 .g-bar p{color:#4A524D}.net-off.s18 :is(.phone,.rv-box){--join:#E3E7E4}.net-off.s18 [data-join]{color:#5B635E}
 .net-off.s18 .k-call:not([data-mode=text]) .g-off{display:block;position:absolute;left:50%;top:124px;transform:translateX(-50%);white-space:nowrap;padding:6px 14px;border-radius:16px;background:#222725;color:#fff;font:400 14px/20px var(--font)}
 .page.s19 :is(.phones,.stage){align-self:start;position:sticky;top:44px}@media (max-width:860px){.page.s19 :is(.phones,.stage){position:static;align-self:auto}}
+/* changing the words on screen 2 (edit.js): the keyboard comes up, the message moves above it, and what is behind it fades */
+.k-pre .g-kb{z-index:8;transition:transform .4s cubic-bezier(.2,.9,.25,1)}.k-pre.editing .g-kb{transform:none}
+.k-pre :is(.vn17,.v-draft,.g-card.greet){z-index:2;transition:translate .4s cubic-bezier(.2,.9,.25,1)}.k-pre :is(.ttl,eq-connect,.v-orb,.v-mom,.v-h,.g-hero,.g-card.one){transition:opacity .2s}
+.k-pre.editing :is(.ttl,eq-connect,.v-orb,.v-mom,.v-h,.g-hero,.g-card.one){opacity:0}.k-pre.editing [data-greet]{outline:2px solid #007A3D;outline-offset:4px;border-radius:4px;margin:10px 0!important;min-height:44px;max-height:200px;overflow-y:auto;scrollbar-width:none;caret-color:#007A3D}
+.k-pre.editing :is(.v-edit,.ed17) svg{display:none}

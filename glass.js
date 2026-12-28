@@ -219,17 +219,16 @@
     // a tap on the messages puts the keyboard away, as on an iPhone
     document.addEventListener('click', e => { const c = e.target.closest('.s18 .slot .g-chat'), v = c && !e.target.closest('button') && live(c); if (v && v.tq) { v.to(true, false); $('.g-field', v.s).blur(); } });
 
-    let ringing = 0;
+    let ringing = 0, draft = null; // draft: the greeting, when its words were changed on screen 2
     const stopRing = scr => { clearTimeout(ringing); if (!scr) return; scr.classList.remove('ringing'); $('[data-callst]', scr).textContent = 'Mom'; $('[data-ring] span', scr).textContent = 'Call Mom'; };
     document.addEventListener('click', e => {
       const b = e.target.closest('.s18 .slot button, .s18 .slot [data-key], .s18 .slot input'); if (!b) return; const d = b.dataset, scr = b.closest('.scr'), v = live(b);
       if ('ring' in d) { // SCREEN 2: rings, then Mom picks up. A second tap cancels
         if (scr.classList.contains('ringing')) { stopRing(scr); return; }
-        scr.classList.add('ringing'); $('eq-rings', scr).now(); $('[data-callst]', scr).textContent = 'Ringing Mom…'; $('[data-ring] span', scr).textContent = 'Cancel call';
+        scr.classList.add('ringing'); const g = $('[data-greet]', scr).textContent.trim(); draft = g === GREET ? null : g.replace(/^“|”$/g, '').replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]); $('eq-rings', scr).now(); $('[data-callst]', scr).textContent = 'Ringing Mom…'; $('[data-ring] span', scr).textContent = 'Cancel call';
         ringing = setTimeout(() => { if (!scr.isConnected || !scr.offsetParent) { stopRing(scr); return; } stopRing(scr); const t = document.createElement('button'); t.dataset.to = 'call'; t.hidden = true; scr.append(t); t.click(); t.remove(); }, ANSWER);
       }
       else if (d.to && scr.classList.contains('ringing')) stopRing(scr);
-      else if ('edit' in d) { const p = $('[data-greet]', scr), on = !p.isContentEditable; b.setAttribute('aria-pressed', on); if (on) { p.contentEditable = 'plaintext-only'; p.focus(); } else p.removeAttribute('contenteditable'); }
       else if ('ownvoice' in d) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); $('[data-greett]', scr).textContent = on ? 'Recording your voice…' : 'What Equal will say'; }
       else if ('gspk' in d || 'mute' in d) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
       else if (!v) return;
@@ -256,9 +255,9 @@
     // the conversation: the last thing each of them said is around the avatar, and all of it is in the chat
     const spoken = t => t.split(' ').map((w, n) => `<span class="g-w" style="--n:${n}">${w}</span>`).join(' ');
     function say(slot, i, on, later) {
-      const scr = $('.scr', slot), chatEl = $('.g-chat', slot), [w, t] = LINES[i], put = (who, h) => { const b = $(`.g-say.${who}`, slot); $('p', b).innerHTML = h; b.classList.toggle('has', !!h); return $('p', b); };
-      const add = (n, h) => { chatEl.insertAdjacentHTML('beforeend', bubble(LINES[n][0], h, '', long(LINES[n][1]))); return $('p', chatEl.lastElementChild); };
-      if (!on || i === 0) { chatEl.innerHTML = '<p class="g-day">Today</p>'; chatEl.reading = false; put('mom', ''); put('eq', ''); for (let n = 0; n < i; n++) { add(n, LINES[n][1]); put(LINES[n][0], LINES[n][1]); } }
+      const scr = $('.scr', slot), chatEl = $('.g-chat', slot), LN = n => n === 0 && draft || LINES[n][1], w = LINES[i][0], t = LN(i), put = (who, h) => { const b = $(`.g-say.${who}`, slot); $('p', b).innerHTML = h; b.classList.toggle('has', !!h); return $('p', b); };
+      const add = (n, h) => { chatEl.insertAdjacentHTML('beforeend', bubble(LINES[n][0], h, '', long(LN(n)))); return $('p', chatEl.lastElementChild); };
+      if (!on || i === 0) { chatEl.innerHTML = '<p class="g-day">Today</p>'; chatEl.reading = false; put('mom', ''); put('eq', ''); for (let n = 0; n < i; n++) { add(n, LN(n)); put(LINES[n][0], LN(n)); } }
       const slow = on && w === 'mom', outs = [put(w, slow ? '&nbsp;' : on ? spoken(t) : t), add(i, slow ? '' : t)]; scr.dataset.who = w; $('.g-dust', slot).setAttribute('who', w); if (slow) outs[0].innerHTML = ''; EQ_FOLLOW(chatEl);
       if (!slow) return t.length * 52;
       let ms = 250; t.split(' ').forEach(x => { later(() => outs.forEach(o => o.insertAdjacentHTML('beforeend', `<span class="g-w">${x}</span> `)), window.EQ_NET ? EQ_NET.calm(ms) : ms); ms += 130 + x.length * 45; }); return ms;

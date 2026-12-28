@@ -275,8 +275,6 @@
     };
     // choosing Hindi shows the greeting in Hindi, so people can read what Mom will hear
     document.addEventListener('click', e => { const b = e.target.closest('.s17 [data-setlang]'), g = b && b.closest('.scr').querySelector('[data-greet]'); if (!g) return; const hi = b.dataset.setlang === 'Hindi'; g.textContent = hi ? GREET_HI : GREET; g.lang = hi ? 'hi' : 'en'; }, true);
-    // Edit response: the words in the green message can be changed in place
-    document.addEventListener('click', e => { const b = e.target.closest('.s17 [data-edit17]'); if (!b) return; const p = b.parentNode.querySelector('[data-greet]'), on = !p.isContentEditable; b.setAttribute('aria-pressed', on); b.querySelector('span').textContent = on ? 'Save response' : 'Edit response'; if (on) { p.contentEditable = 'plaintext-only'; p.focus(); } else p.removeAttribute('contenteditable'); });
 
     return { 8: glass, 9: cards, 10: lav, 11: paint, 12: clock, 13: mead, 14: nite, 15: { ...nite, name: 'Morning glass' }, 16: { ...clock, name: 'Day clock' }, 17: chatty };
   };

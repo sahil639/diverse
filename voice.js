@@ -167,8 +167,7 @@
 
     document.addEventListener('click', e => {
       const b = mine(e, 'button,[data-key],.v-field,.v-chat'); if (!b) return; const d = b.dataset, scr = b.closest('.scr');
-      if ('dial' in d) { dialled = performance.now(); const t = $('[data-greet]', scr).textContent.trim(); draft = t === GREET ? null : bare(t); }
-      else if ('vedit' in d) { const p = $('[data-greet]', scr), on = !p.isContentEditable; b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'Save response' : 'Edit response'; if (on) { p.contentEditable = 'plaintext-only'; p.focus(); } else p.removeAttribute('contenteditable'); }
+      if ('dial' in d) { dialled = performance.now(); const t = $('[data-greet]', scr).textContent.trim(); draft = t === GREET ? null : safe(bare(t)); }
       else if ('vkeys' in d) { keys(scr, true); typed(scr); $('.v-field', scr).focus({ preventScroll: true }); }
       else if (d.setlang) { const p = $('[data-greet]', scr), hi = d.setlang === 'Hindi'; if (p) { p.textContent = hi ? GREET_HI : GREET; p.lang = hi ? 'hi' : 'en'; } }
       else if (d.vsay) { b.hidden = true; tell(scr, d.vsay); }

@@ -195,7 +195,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     send(() => setTimeout(() => { if (mine.isConnected) put('eq', /BP tablet/.test(t) ? 'Aunty, Ashish is asking: have you taken your BP tablet today?' : `Aunty, Ashish says: “${safe(t)}”`, 'Equal AI'); }, 900), mine);
   }
   document.addEventListener('click', e => {
-    const pre = e.target.closest('.s17 .slot .k-pre [data-to=call]'); if (pre) { const v = $('[data-greet]', pre.closest('.scr')).textContent.trim(); draft17 = v === GREET ? null : v.replace(/^“|”$/g, ''); return; }
+    const pre = e.target.closest('.s17 .slot .k-pre [data-to=call]'); if (pre) { const v = $('[data-greet]', pre.closest('.scr')).textContent.trim(); draft17 = v === GREET ? null : v.replace(/^“|”$/g, '').replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]); return; }
     const b = e.target.closest('.s17 .slot .k-call :is([data-extra],[data-kb17],[data-send17],[data-key],[data-tx],.in17 input)'); if (!b) return; const scr = b.closest('.scr'), f = $('.in17 input', scr), d = b.dataset, K = EQ_GLASS.kb, k = $('.g-kb', scr);
     const send = () => { tell17(scr, f.value); f.value = ''; K.shift(k, true); }, open = on => { scr.classList.toggle('typing', on); if (on) f.focus({ preventScroll: true }); else f.blur(); follow($('[data-tx]', scr)); };
     if (d.extra) { e.stopImmediatePropagation(); b.hidden = true; tell17(scr, d.extra === 'bp' ? 'Ask about her BP tablet' : b.textContent); }
