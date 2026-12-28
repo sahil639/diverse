@@ -32,6 +32,7 @@
       [[-20, 11, 92, 0], [8, 16, 118, 90], [24, 9, 84, 180], [-7, 8, 132, 250], [15, 12, 104, 340]].forEach(([x, s, h, delay]) => spark(box, `left:${x - s / 2}px;top:${-R * .5}px;width:${s}px;height:${s}px;background:${['#35C988', '#5B8DF6', '#8CCBF2'][s % 3]}`, [{ transform: 'translate(0,0) scale(.3)', opacity: 0 }, { transform: `translate(${x > 0 ? -5 : 5}px,${-h * .35}px) scale(1)`, opacity: 1, offset: .3 }, { transform: `translate(${x > 0 ? 6 : -6}px,${-h * .85}px) scale(1.05)`, opacity: 1, offset: .85 }, { transform: `translate(0,${-h}px) scale(1.7)`, opacity: 0 }], { duration: 1500, delay, easing: 'ease-out' }));
     },
     18(run, dots, z) { TAPS[9](run, dots, z); },
+    19(run, dots, z) { TAPS[9](run, dots, z); },
     17(run, dots, z) { TAPS[9](run, dots, z); }, // the voice beat again
     9(run, dots, z) {
       const beat = [[.2, .9, .35, .75, .15], [.8, .25, 1, .4, .55], [.35, .7, .2, .95, .3]];

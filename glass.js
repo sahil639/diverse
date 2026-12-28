@@ -266,7 +266,7 @@
     /* ---------- what the page's review panel uses: the variant, the light, and the view ---------- */
     const cur = () => document.querySelector('.s18 .slot .k-call');
     Object.assign(EQ_GLASS, {
-      pref, VARIANTS, ctl,
+      pref, VARIANTS, ctl, kb: { html: keyboard, keysIn, shift }, // the keyboard is also used by Option 3 (voice.js)
       variant(v) { pref.v = v; const s = cur(); if (s) $('.g-ctls', s).innerHTML = ctl(v); },
       aura(on) { pref.aura = on; const s = cur(); if (s) s.classList.toggle('aura', on); },
       text(on) { const s = cur(); if (s) view(s).to(on); }, isText: () => { const s = cur(); return !!s && s.dataset.mode === 'text'; }

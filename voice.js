@@ -1,0 +1,155 @@
+/* Option 3 · Voice in chat (28 Dec). It started as a copy of Morning sky (number 1), with ChatGPT's voice layout: the call happens inside the chat.
+   The messages look like WhatsApp. Styles are in voice.css. In the code this option is number 19 */
+(() => {
+  'use strict';
+  /* ==================== TUNE HERE (times in ms) ==================== */
+  const RINGING = 4800,  // how long it rings before Mom picks up: two runs of the dots
+    PACE = 52,           // Equal's speaking speed, for each letter
+    HOLD_MIN = 350,      // a shorter press on the mic is a tap, not a voice message
+    MOVE = 620;          // the orb and the first message travel from screen 2 into the chat
+
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const L = { back: 'M14.800 5l-7 7 7 7', x: 'M6 6l12 12M18 6L6 18', down: 'M6 9l6 6 6-6', send: 'M12 19.500V5M5.500 11.300 12 4.800l6.500 6.500', edit: 'M4.500 19.500l1-4L16 5l3 3L8.500 18.500zM14 7l3 3', mic: 'M12 3.500a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0v-5a3 3 0 0 0-3-3zM5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3', spk: 'M4 9.500v5h3.500l4.500 4v-13l-4.500 4zM15.500 9a4 4 0 0 1 0 6M18.300 6.500a8 8 0 0 1 0 11', wait: 'M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM12 8.500V12l2.500 1.500' };
+  const li = (n, z = 22) => `<svg class="v-l" viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true"><path d="${L[n]}"/></svg>`;
+  const PHONE = 'M8.500 4H5.500A1.500 1.500 0 0 0 4 5.600C4.500 13.500 10.500 19.500 18.400 20a1.500 1.500 0 0 0 1.600-1.500v-3l-4-1.500-1.700 2a11 11 0 0 1-5.300-5.300l2-1.700z';
+  const tel = (z = 20, x = '') => `<svg class="v-f" viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true"${x}><path d="${PHONE}"/></svg>`;
+  const PLAY = '<svg class="v-f" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg>';
+
+  window.EQ_VOICE = ({ pic, mark, GREET, EXTRAS, LINES: ALL, H }) => {
+    const MOM = ['Aww, mera beta! But aap kaun bol rahe ho?', 'Usko bolna I’m so proud of him. Aur khana time pe khaye.'];
+    let said = 0; const bare = t => t.trim().replace(/^“|”$/g, ''), LINES = ALL.map(([w, t], i) => [w, w === 'mom' ? MOM[said++] || t : i === 0 ? bare(GREET) : t]); // the first line is exactly what screen 2 shows
+    const GREET_HI = '“नमस्ते आंटी! मैं Equal हूँ, आशीष का असिस्टेंट। वो अभी काम में व्यस्त हैं, और उन्होंने मुझसे कहा कि आपको कॉल करके बताऊँ कि वो आपको याद कर रहे हैं।”';
+    const KB = window.EQ_GLASS.kb; // the iPhone keyboard of Option 2
+
+    /* ---------- the orb: Morning sky's sky, in ChatGPT's place for the voice. It shows who is talking: Equal's six dots, or Mom's photo ---------- */
+    const DOT = .115, RIM = .63, ANG = [210, 270, 330, 150, 90, 30]; // in orb widths. When it rings, the dots leave the logo, run once around the orb, and land as the logo again
+    const dots = ANG.map((a, i) => { const x = (i % 3 - 1) * DOT, y = (i < 3 ? -.5 : .5) * DOT, r = a * Math.PI / 180; return `<i style="--x:${(Math.cos(r) * RIM - x).toFixed(4)};--y:${(Math.sin(r) * RIM - y).toFixed(4)};--t:${[760, 620, 880, 690, 940, 800][i]}ms"></i>`; }).join('');
+    const orb = (x, y, z) => `<div class="v-orb" style="--z:${z}px;left:${x - z / 2}px;top:${y - z / 2}px" aria-hidden="true"><i class="v-ring"></i><i class="v-ring"></i><span class="v-sky"><b></b><b></b><b></b></span><span class="v-face"><img src="assets/brand/mom.webp" alt=""></span><span class="v-dots">${dots}</span></div>`;
+    const PRE = [196.5, 226, 148], DOCK = [196.5, 650, 96];
+
+    /* ---------- parts ---------- */
+    const round = (html, label, attr, c = '') => `<button class="v-ib press ${c}" type="button" ${attr} aria-label="${label}">${html}</button>`;
+    const note = (time, n = 30) => `<div class="pl v-note" data-secs="${time}" data-rest="${time}" data-pre="0"><button class="pb press" type="button" data-play aria-label="Play, ${time}">${PLAY}</button><span class="wave" aria-hidden="true">${H.slice(0, n).map(h => `<i style="height:${h}px"></i>`).join('')}</span><span class="pt">${time}</span></div>`;
+    // WhatsApp's marks: a clock while it waits, one tick while Equal says it, two blue ticks when Mom has heard it
+    const TICK = { wait: ['Not said yet', li('wait', 16)], one: ['Being said', '<svg class="v-l" viewBox="0 0 20 14" width="18" height="13" aria-hidden="true"><path d="M4 7.500l3.500 3.500L14 3.500"/></svg>'], two: ['Mom heard this', '<svg class="v-l" viewBox="0 0 20 14" width="18" height="13" aria-hidden="true"><path d="M1.500 7.500L5 11l6.500-7.500M9 10.300l.8.700L16.300 3.500"/></svg>'] };
+    const ticks = k => `<span class="v-tk ${k}" role="img" aria-label="${TICK[k][0]}">${TICK[k][1]}</span>`;
+    const NAME = { eq: 'Equal AI', mom: 'Mom', you: 'You to Equal' };
+    const msg = (who, html, { time = '7:43 PM', tick = '', extra = '', name = NAME[who] } = {}) => `<div class="v-msg ${who}"><b>${name}</b>${extra}<p>${html}</p><small>${time}${tick ? ticks(tick) : ''}</small></div>`;
+    const sys = (t, x = '') => `<p class="v-sys"${x}>${t}</p>`;
+    const head = (sub, left, right) => `<div class="v-head">${left}<span class="v-who">${pic(40)}<span><b>Mom</b><span class="v-sub">${sub}</span></span></span>${right}</div>`;
+    const bar = hint => `<div class="v-bar"><input class="v-field" type="text" inputmode="none" autocomplete="off" placeholder="${hint}" aria-label="${hint}">${round(li('mic', 24), 'Hold to record a voice message', 'data-vrec')}${round(li('send'), 'Send', 'data-vsend', 'dark')}</div>`;
+    const CHIP = { visit: 'I’ll visit Sunday', bp: 'Ask about BP tablet' };
+
+    /* ==================== SCREEN 1 · Home ==================== */
+    const home = () => `<div class="v-top"><span class="v-logo">${mark(24)}equal ai</span><span class="v-days">7 Days Left</span>${pic(40)}</div>
+      ${orb(196.5, 182, 92)}<h2 class="v-h" style="top:246px">Never miss a call from</h2>
+      <div class="v-list">${EQ_CARDS.who.map(c => `<button class="v-row press" type="button" data-to="pre" aria-label="${c.btn}"><span class="v-ph">${EQ_CARDS.face(c, 48)}</span><span class="v-t"><b>${c.one ? 'Mom' : c.of.replace('your', 'Your')}</b><span>Introduce Equal assistant ${c.to}</span></span><span class="v-tel">${tel()}</span></button>`).join('')}</div>
+      <h3 class="v-h3">Chats</h3><div class="v-row plain"><span class="v-ph eq">${mark(20)}</span><span class="v-t"><b>Equal AI<i>12:55 PM</i></b><span>Hear how I handle your top 3 picks.<em>3</em></span></span></div>
+      <div class="v-bar home"><span>Ask Equal</span><button class="v-ib dark press" type="button" data-equal aria-label="Equal">${mark(20)}</button></div>`;
+
+    /* ==================== SCREEN 2 · Before the call: Mom's chat, with the first message ready ==================== */
+    const pre = () => `${head('+91 98201 44562', round(li('back'), 'Back to Home', 'data-to="home"'), '')}${orb(...PRE)}
+      <h2 class="v-h" style="top:316px">Introduce Equal to Mom, so she knows it’s me when I pick up</h2>
+      <div class="v-draft">${msg('eq', GREET, { name: 'What Equal will say', time: 'Not said yet', tick: 'wait', extra: note('0:10') }).replace('<p>', '<p data-greet>').replace('<b>', '<b data-greett>')}
+      <div class="v-tools"><button class="v-chip press" type="button" data-vedit aria-pressed="false">${li('edit', 18)}Edit</button><button class="v-chip press" type="button" data-vown aria-pressed="false">${li('mic', 18)}My voice</button><button class="v-chip press" type="button" data-lang aria-haspopup="dialog" aria-label="Language"><span data-langt>English, हिन्दी</span>${li('down', 16)}</button></div></div>
+      <button class="v-go press" type="button" data-to="call" data-dial>${tel()}Call Mom</button>`;
+
+    /* ==================== SCREEN 3 · The call, inside the chat ==================== */
+    const call = () => `<div class="v-chat" data-talk role="log" aria-label="Chat with Mom, live" tabindex="0"></div><i class="v-fade"></i>
+      ${head('<span data-status><span data-vs>On call</span><span data-clk> · 00:19</span></span><span data-time hidden></span>', round(li('back'), 'Back', 'data-to="pre"'), round(li('spk'), 'Speaker', 'data-spk aria-pressed="true"'))}
+      <div class="v-talk"><button class="v-side end press" type="button" data-to="yay">${tel(20, ' style="transform:rotate(135deg)"')}End</button><button class="v-side join press" type="button" data-join>${tel(20)}Join call</button>${orb(...DOCK)}</div>
+      <div class="v-chips" role="group" aria-label="Suggestions">${EXTRAS.map(e => `<button class="v-chip press" type="button" data-vsay="${e[2]}">${CHIP[e[0]] || e[3]}</button>`).join('')}</div>
+      ${bar('Tell Equal what to say')}${KB.html()}`;
+
+    /* ---------- Celebration, and Mom's chat after the call ---------- */
+    const yay = () => `<div class="v-top end">${round(li('x'), 'Close', 'data-to="home"')}</div>${orb(196.5, 146, 92)}
+      <h2 class="v-h" style="top:210px">You introduced me to Mom. Next time she calls, she’ll know it’s me.</h2>
+      <div class="v-stack">${msg('mom', 'Mom said she’s proud of you and wants you to eat properly.', { name: 'Equal AI', time: '7:44 PM' })}${msg('mom', '', { name: 'The full call', time: '7:44 PM', extra: note('1:10') }).replace('<p></p>', '')}</div>
+      <p class="v-q">How did the call with Mom go?</p><div class="faces v-faces">${['😞', '🙁', '😐', '🙂', '😍'].map((e, i) => `<button class="v-face5 press" type="button" data-rate="${i + 1}" aria-label="${i + 1} out of 5">${e}</button>`).join('')}</div>
+      <button class="v-go press" type="button" data-to="chat">Next</button>`;
+    const chat = () => `<div class="v-chat" data-talk role="log" aria-label="Chat with Mom" tabindex="0">${sys('Today')}${msg('eq', LINES[0][1], { tick: 'two' })}${msg('mom', MOM[0])}${sys('Voice call · 1:10')}${msg('mom', `“${MOM[1]}”`, { name: 'Mom’s message for you', time: '7:44 PM', extra: note('0:06') })}</div><i class="v-fade"></i>
+      ${head('+91 98201 44562', round(li('back'), 'Back to Home', 'data-to="home"'), round(tel(), 'Call Mom', 'data-to="pre"'))}${bar('Message')}${KB.html()}`;
+
+    /* ==================== the call ==================== */
+    const STATUS = { ring: 'Ringing…', eq: 'Equal is talking', mom: 'Mom is talking', idle: 'On call', you: 'Listening to you' };
+    let dialled = -1e9, draft = null;
+    const who = (scr, w) => { scr.dataset.who = w; const s = $('[data-vs]', scr); if (s) s.textContent = STATUS[w]; };
+    const words = t => { let n = 0; return t.split(' ').map(w => { const d = n * PACE; n += w.length + 1; return `<span class="v-w" style="--d:${d}ms">${w}</span>`; }).join(' '); };
+    const mark2 = (el, k) => { const t = $('.v-tk', el); if (t) t.outerHTML = ticks(k); };
+    const put = (c, h) => { c.insertAdjacentHTML('beforeend', h); EQ_FOLLOW(c); return c.lastElementChild; };
+    function say(slot, i, on, later) {
+      const scr = $('.scr', slot), c = $('.v-chat', slot), clk = $('[data-clk]', slot), w = LINES[i][0], t = i === 0 && draft || LINES[i][1];
+      const done = n => msg(LINES[n][0], n === 0 && draft || LINES[n][1], { tick: LINES[n][0] === 'eq' ? 'two' : '' });
+      if (!on || i === 0) { c.innerHTML = sys('Today'); c.reading = false; c.removeAttribute('data-reading'); for (let n = 0; n < i; n++) c.insertAdjacentHTML('beforeend', done(n)); $$('.v-chips .v-chip', slot).forEach(b => { b.hidden = false; }); }
+      if (!on) { put(c, done(i)); who(scr, w); return 0; }
+      if (w === 'mom') { // her words can't be known ahead, so they arrive as she says them
+        who(scr, 'mom'); const p = $('p', put(c, msg('mom', ''))); let ms = 250;
+        t.split(' ').forEach(x => { later(() => { p.insertAdjacentHTML('beforeend', `<span class="v-in">${x}</span> `); EQ_FOLLOW(c); }, ms); ms += 130 + x.length * 45; });
+        later(() => who(scr, 'idle'), ms + 200); return ms;
+      }
+      const ring = i === 0 && performance.now() - dialled < 900 ? RINGING : 0, s = ring && put(c, sys('Ringing Mom…')), el = put(c, msg('eq', words(t), { tick: 'wait' })), ms = t.length * PACE;
+      el.classList.add('todo');
+      const speak = () => { if (i === 0) { // she picked up: the clock starts now
+          const t0 = performance.now(), tick = () => { const n = Math.floor((performance.now() - t0) / 1000); clk.textContent = ` · ${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`; later(tick, 500); }; tick(); }
+        who(scr, 'eq'); el.classList.add('saying'); mark2(el, 'one'); later(() => { el.classList.remove('todo', 'saying'); mark2(el, 'two'); who(scr, 'idle'); }, ms + 200); };
+      if (ring) { who(scr, 'ring'); clk.textContent = ''; later(() => { s.textContent = 'Mom picked up'; speak(); }, ring); } else speak();
+      return ring + ms;
+    }
+
+    /* the person tells Equal something: Equal waits for a pause, then says it to Mom */
+    const safe = t => t.replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]);
+    function tell(scr, t, len) {
+      t = t.trim(); if (!t) return; const c = $('.v-chat', scr), own = scr.matches('.k-chat'); c.reading = false;
+      const mine = put(c, msg('you', safe(t), { name: own ? 'You' : NAME.you, time: 'Now', tick: own ? 'one' : 'wait', extra: len ? note(len, 24) : '' })); if (own) return;
+      const from = performance.now(), go = () => { if (!scr.isConnected || !mine.isConnected || !scr.offsetParent) return; const w = scr.dataset.who; if (w === 'ring' || w === 'you' || w !== 'idle' && performance.now() - from < 9000) { setTimeout(go, 150); return; }
+        const m = `Aunty, Ashish says: “${t}”`, el = put(c, msg('eq', words(m).replace(/>([^<]*)</g, (a, x) => `>${safe(x)}<`), { tick: 'one' })), ms = m.length * PACE; mark2(mine, 'one'); el.classList.add('todo', 'saying'); who(scr, 'eq');
+        setTimeout(() => { if (!el.isConnected) return; el.classList.remove('todo', 'saying'); mark2(el, 'two'); mark2(mine, 'two'); if (scr.dataset.who === 'eq') who(scr, 'idle'); }, ms + 200); };
+      setTimeout(go, 700);
+    }
+    const keys = (scr, on) => { scr.classList.toggle('keys', on); $$('.v-talk,.v-chips', scr).forEach(e => { e.inert = on; }); requestAnimationFrame(() => EQ_FOLLOW($('.v-chat', scr))); };
+    const typed = scr => { const f = $('.v-field', scr); f.parentNode.classList.toggle('typed', !!f.value.trim()); if (!f.value) KB.shift($('.g-kb', scr), true); };
+    const send = scr => { const f = $('.v-field', scr); tell(scr, f.value); f.value = ''; typed(scr); };
+    const mine = (e, q) => e.target.closest && e.target.closest(q.split(',').map(s => `.s19 .slot ${s}`).join(','));
+
+    document.addEventListener('click', e => {
+      const b = mine(e, 'button,[data-key],.v-field,.v-chat'); if (!b) return; const d = b.dataset, scr = b.closest('.scr');
+      if ('dial' in d) { dialled = performance.now(); const t = $('[data-greet]', scr).textContent.trim(); draft = t === GREET ? null : bare(t); }
+      else if ('vedit' in d) { const p = $('[data-greet]', scr), on = !p.isContentEditable; b.setAttribute('aria-pressed', on); if (on) { p.contentEditable = 'plaintext-only'; p.focus(); } else p.removeAttribute('contenteditable'); }
+      else if ('vown' in d) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); $('[data-greett]', scr).textContent = on ? 'Recording your voice…' : 'What Equal will say'; }
+      else if (d.setlang) { const p = $('[data-greet]', scr), hi = d.setlang === 'Hindi'; if (p) { p.textContent = hi ? GREET_HI : GREET; p.lang = hi ? 'hi' : 'en'; } }
+      else if (d.vsay) { b.hidden = true; tell(scr, d.vsay); }
+      else if ('vsend' in d) send(scr);
+      else if (b.matches('.v-field')) { keys(scr, true); typed(scr); }
+      else if (b.matches('.v-chat')) { if (scr.classList.contains('keys')) { keys(scr, false); $('.v-field', scr).blur(); } }
+      else if (d.key) {
+        const f = $('.v-field', scr), k = b.closest('.g-kb'), up = k.classList.contains('up');
+        if (d.key === 'shift') KB.shift(k, !up); else if (d.key === 'num') { k.classList.toggle('num'); KB.keysIn(k); } else if (d.key === 'send') send(scr);
+        else { f.value = d.key === 'del' ? [...f.value].slice(0, -1).join('') : f.value + (up ? d.key.toUpperCase() : d.key); if (up && d.key !== 'del') KB.shift(k, false); typed(scr); }
+        f.focus({ preventScroll: true }); f.setSelectionRange(f.value.length, f.value.length); f.scrollLeft = 1e4;
+      }
+    }, true);
+    document.addEventListener('input', e => { const f = mine(e, '.v-field'); if (f) { typed(f.closest('.scr')); if (f.value) KB.shift($('.g-kb', f.closest('.scr')), false); } });
+    document.addEventListener('keydown', e => { const f = e.key === 'Enter' && mine(e, '.v-field'); if (f) send(f.closest('.scr')); });
+    // the mic: hold it and speak. A quick tap says what to do
+    let rec = null;
+    document.addEventListener('pointerdown', e => { const b = mine(e, '[data-vrec]'); if (!b || e.button) return; const scr = b.closest('.scr'), f = $('.v-field', scr); rec = { b, scr, f, t: e.timeStamp, was: scr.dataset.who }; f.dataset.hint = f.dataset.hint || f.placeholder; f.placeholder = 'Listening…'; b.classList.add('on'); if (scr.dataset.who === 'idle') who(scr, 'you'); });
+    const end = e => { if (!rec) return; const { b, scr, f, t } = rec, ms = e.timeStamp - t; rec = null; b.classList.remove('on'); if (scr.dataset.who === 'you') who(scr, 'idle');
+      if (e.type === 'pointerup' && ms >= HOLD_MIN) { f.placeholder = f.dataset.hint; tell(scr, 'I’ll call you tonight', `0:${String(Math.min(59, Math.max(1, Math.round(ms / 1000)))).padStart(2, '0')}`); } else { f.placeholder = 'Hold and speak'; setTimeout(() => { if (!rec) f.placeholder = f.dataset.hint; }, 1500); } };
+    document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+    document.addEventListener('contextmenu', e => { if (mine(e, '[data-vrec]')) e.preventDefault(); });
+
+    return {
+      name: 'Voice in chat', say, art: '', bg: () => '', own: { home, pre, call, yay, chat },
+      stay: true, // the call goes on until someone ends or joins it
+      enter(k, prev, s) {
+        if (reduce || !prev) return; const scr = $('.scr', s), ease = 'cubic-bezier(.3,.7,.15,1)', up = (els, d = 0) => els.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: d + i * 45, easing: ease, fill: 'backwards' }));
+        if (k === 'call' && prev === 'pre') { // one move: the orb goes down to the message bar, and the draft becomes the first message
+          $('.v-orb', scr).animate([{ transform: `translateY(${PRE[1] - DOCK[1]}px) scale(${PRE[2] / DOCK[2]})` }, { transform: 'none' }], { duration: MOVE, easing: ease });
+          const m = $('.v-msg', scr), k1 = scr.getBoundingClientRect().width / 393; if (m) { const y = (m.getBoundingClientRect().top - scr.getBoundingClientRect().top) / k1; m.animate([{ transform: `translateY(${394 - y}px)` }, { transform: 'none' }], { duration: MOVE, easing: ease }); }
+          up($$('.v-side,.v-chips,.v-bar', scr), 220);
+        } else up($$(k === 'call' ? '.v-talk,.v-chips,.v-bar' : '.v-orb,.v-h,.v-row,.v-draft>*,.v-stack>*,.v-q,.v-faces', scr));
+      }
+    };
+  };
+})();
