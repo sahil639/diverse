@@ -31,7 +31,7 @@
     frame(dt) {
       const w = this.clientWidth, h = this.clientHeight; if (!w) { this.t = 0; return; }
       if (w !== this.w) { this.w = w; const d = this.mini ? 1 : 2; this.cv.width = w * d; this.cv.height = h * d; this.c.setTransform(d, 0, 0, d, 0, 0); this.still = false; }
-      if (this.mini || reduce) { if (this.still) return; this.still = true; this.t = 3; this.phase = 2; } else this.t += dt * this.slow; const step = dt * this.slow; dt = Math.min(.034, dt); // time stays real when frames drop; the springs take small steps
+      if (this.mini || reduce || window.EQ_STILL) { if (this.still) return; this.still = true; this.t = 3; this.phase = 2; } else this.t += dt * this.slow; const step = dt * this.slow; dt = Math.min(.034, dt); // time stays real when frames drop; the springs take small steps
       const t = this.t, o = this.o, c = this.c, who = this.getAttribute('who'), call = this.getAttribute('mode') === 'call' && who, held = !this.mini && this.parentNode.querySelector('.held');
       const k = 1 - Math.exp(-dt * 4), goal = held ? 0 : call ? (who === 'eq' ? .24 : .78) : .5, big = this.slow < 1 && soft(), amp = held ? .9 : call ? level(t) : .55 + .25 * Math.sin(t * 1.100);
       this.tone += (goal - this.tone) * k; this.amp += (amp - this.amp) * (1 - Math.exp(-dt * 12)); this.tight += ((held ? 1 : 0) - this.tight) * k; this.phase += step * (held ? -7 : call ? (who === 'eq' ? -5 : 5) : 1.700);

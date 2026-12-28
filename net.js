@@ -1,6 +1,6 @@
 /* Weak network and no signal, on top of the real screens of Options 1 to 4 (28 Dec). Styles are in net.css.
-   In the app, the screens and the animations are installed on the phone, so they always work. Only what comes from the network changes:
-   Lite       messages appear as whole lines, and a voice note is fetched when it is tapped
+   The screens are the same as the normal ones. Lite is also for low-end phones, so nothing moves: EQ_STILL tells every animation to draw its resting picture once.
+   Lite       no animation, messages appear as whole lines, and a voice note is fetched when it is tapped
    No signal  a photo that is not on the phone becomes a letter, messages wait, and a call to Mom starts when the signal is back */
 (() => {
   'use strict';
@@ -48,13 +48,16 @@
     if (mode !== 'off') return;
     if (b.closest('.k-pre') && b.matches('[data-to=call],[data-ring],[data-ringm]') && !/Cancel/.test(b.textContent)) { halt(); call = b; toast('No signal. Equal will call Mom when it’s back.'); }
     else if ('join' in b.dataset) { halt(); toast('No signal. You can join when it’s back.'); }
-    else if (b.dataset.extra && !(b.closest('.s18') && seen($('.g-chat', b.closest('.scr'))))) toast('No signal. Your message will send later.');
+    else if (b.dataset.extra && b.closest('.s18') && !seen($('.g-chat', b.closest('.scr')))) toast('No signal. Your message will send later.');
   }, true);
+
+  // animations started from code jump straight to their end
+  const run = Element.prototype.animate; Element.prototype.animate = function (...a) { const an = run.apply(this, a); if (window.EQ_STILL && this.closest('.phone')) { try { an.finish(); } catch { an.cancel(); } } return an; };
 
   window.EQ_NET = {
     get mode() { return mode; }, get off() { return mode === 'off'; }, calm: ms => mode === 'full' ? ms : 0, get still() { return mode !== 'full'; }, dress, toast, send,
     set(m) {
-      const was = mode; mode = m; dress(); if (m !== 'off' || !seen($('.slot.on .k-call :is([data-talk],[data-tx])'))) toast(m === 'lite' ? was === 'off' ? 'Signal is back, but weak. Lite mode is on.' : 'Weak network. Lite mode is on.' : m === 'off' ? 'No signal. Your messages will send later.' : ''); if (m === 'full') $$('.net-toast').forEach(x => x.remove());
+      const was = mode; mode = m; window.EQ_STILL = m !== 'full'; dress(); if (m !== 'off' || !seen($('.slot.on .k-call :is([data-talk],[data-tx])'))) toast(m === 'lite' ? was === 'off' ? 'Signal is back, but weak. Lite mode is on.' : 'Weak network. Lite mode is on.' : m === 'off' ? 'No signal. Your messages will send later.' : ''); if (m === 'full') $$('.net-toast').forEach(x => x.remove());
       if (was === 'off' && m !== 'off') { const q = queue, c = call; queue = []; call = null; q.forEach(f => f()); if (c && c.isConnected && c.offsetParent) setTimeout(() => c.click(), 700); }
     },
     leave() { call = null; },

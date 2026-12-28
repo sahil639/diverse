@@ -165,3 +165,15 @@
 .rv-box{position:absolute;left:50%;top:14px;width:393px;height:188px;transform:translateX(-50%) scale(.54);transform-origin:50% 0}
 @media (max-width:860px){.rv-box{top:22px;transform:translateX(-50%) scale(.42)}.page.s18 :is(.phones,.stage){position:static;align-self:auto}.rv .pill button{height:44px}}
 @media (prefers-reduced-motion:reduce){.g-w,.g-lin i,.g-lout i{animation:none!important}.g-voice,.press{transition:none!important}}
+/* the suggestions stay close to the control row in every version (LIFT in glass.js moves them in the large phone) */
+.mini .k-call:has(.v-a)>.g-pills{top:636px}.mini .k-call:has(.v-c)>.g-pills{top:624px}.mini .k-call:has(.v-d)>.g-pills{top:618px}.k-call[data-held]:has(.v-c,.v-d)::after{top:804px}
+/* Lite: the same layout with flat, solid surfaces. No glass, no blur, no soft shadows, so a low-end phone draws it at once */
+.g-off{display:none}
+.net.s18 :is(.phone,.rv-box){--glass:#fff;--rim:0 0 0 1px #D3DAD5;--lime:#C5F56B;--stroke:#C3CCC6}
+.net.s18 .g-air{height:112px;background:#DDF2E2;-webkit-mask:none;mask:none}.net.s18 .a-home{height:102px}
+.net.s18 .phone :is(.g-gl,.g-cap,.g-voice,.g-eq,.g-search),.net.s18 .rv-box :is(.g-cap,.g-voice){box-shadow:none}.net.s18 :is(.g-gl,.g-cap){border:1px solid #D3DAD5}
+.net.s18 .g-voice{background:#A6E592}.net.s18 .g-btn.go{background:#B9EDA0}.net.s18 .g-msg{filter:none}.net.s18 .g-glow,.net.s18 .g-lout,.net.s18 .g-lin{display:none}.net.s18 :is(.g-ib,.g-pill,.g-side):not(.end){background:#fff}.net.s18 .g-av .g-eq{box-shadow:0 0 0 3px #fff}
+/* No signal: the same flat screens, the header goes grey, Join call waits, and one line says what is happening */
+.net-off.s18 .g-air{background:#E3E7E4}.net-off.s18 .g-bar p{color:#4A524D}.net-off.s18 :is(.phone,.rv-box){--join:#E3E7E4}.net-off.s18 [data-join]{color:#5B635E}
+.net-off.s18 .k-call:not([data-mode=text]) .g-off{display:block;position:absolute;left:50%;top:124px;transform:translateX(-50%);white-space:nowrap;padding:6px 14px;border-radius:16px;background:#222725;color:#fff;font:400 14px/20px var(--font)}
+.page.s19 :is(.phones,.stage){align-self:start;position:sticky;top:44px}@media (max-width:860px){.page.s19 :is(.phones,.stage){position:static;align-self:auto}}

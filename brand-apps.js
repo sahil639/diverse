@@ -4,7 +4,7 @@
 window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H, reduce, momCard }) => {
   const $ = (s, r) => r.querySelector(s), $$ = (s, r) => [...r.querySelectorAll(s)];
   const SPRING = 'linear(0,.2 7%,.62 18%,.93 29%,1.05 39%,1.045 48%,1.01 62%,.996 76%,1)', OUT = 'cubic-bezier(.2,.8,.2,1)';
-  const move = (el, frames, o) => { if (el && !reduce) return el.animate(frames, { duration: 600, easing: OUT, fill: 'backwards', ...o }); };
+  const move = (el, frames, o) => { if (el && !reduce && !window.EQ_STILL) return el.animate(frames, { duration: 600, easing: OUT, fill: 'backwards', ...o }); };
 
   /* ---------- the real screens ---------- */
   const audio = (time, x = '', title = '') => `<div class="pl au" data-secs="${time}" data-rest="0:00" data-pre="0" style="${x}"><button class="pb press" type="button" data-play aria-label="Play, ${time}">${ic('play')}</button><span class="tr">${title ? `<b>${title}</b>` : ''}<span class="wave" aria-hidden="true">${H.map(h => `<i style="height:${h}px"></i>`).join('')}</span><span class="ts"><span class="pt">0:00</span><span>${time}</span></span></span></div>`;
@@ -31,7 +31,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
       <button class="a spk press f c" type="button" data-spk aria-pressed="true" style="${at(139, 278, 115, 34)}gap:7px;${ty(13, 18, 600)}">${ic('spk', 16)}<span data-spkt>Speaker on</span></button>
       ${t.blocks || ''}<div class="a tx${t.lyrics ? ' lyr' : ''}" data-tx data-talk role="log" aria-label="Transcript" tabindex="0"></div><button class="a late press f c" type="button" data-latest>Latest${ic('down', 16)}</button>
       <div class="a f exs" style="${at(20, 626)}gap:8px">${EXTRAS.map(e => `<button class="chip press" type="button" data-extra="${e[0]}" data-em="${e[1]}">${e[2]}</button>`).join('')}</div>
-      ${t.dock || ''}<span class="a f c kb" style="${at(16, 682, 52, 52)}">${ic('key', 24)}</span><button class="a hold press f c" type="button" data-hold style="${at(80, 682, 297, 52)}gap:12px;${ty(17, 22)}">${ic('mic')}<span>Voice note to Equal</span></button>
+      ${t.dock || ''}${t.reply ? `<button class="a f c kb press" type="button" data-kb17 aria-label="Type a message to Equal" style="${at(16, 682, 52, 52)}">${ic('key', 24)}</button><div class="a in17" style="${at(16, 494, 361)}"><input type="text" inputmode="none" autocomplete="off" placeholder="Tell Equal what to say" aria-label="Tell Equal what to say"><button class="press" type="button" data-send17 aria-label="Send">${ic('up', 22)}</button></div>${EQ_GLASS.kb.html()}` : `<span class="a f c kb" style="${at(16, 682, 52, 52)}">${ic('key', 24)}</span>`}<button class="a hold press f c" type="button" data-hold style="${at(80, 682, 297, 52)}gap:12px;${ty(17, 22)}">${ic('mic')}<span>Voice note to Equal</span></button>
       <button class="a cta press" type="button" data-join style="${at(20, 754, 353, 56)}">Join call</button>${t.rise || ''}`,
     yay: t => `<button class="a tb press" type="button" data-to="call" aria-label="Back" style="${at(10, 54, 44, 44)}">${ic('back', 24)}</button><span class="a f prog" style="${at(60, 74, 273)}gap:6px"><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i></span><button class="a tb press" type="button" data-to="home" aria-label="Close" style="${at(339, 54, 44, 44)}">${ic('x', 24)}</button>
       <h2 class="a ttl" style="${t.open ? at(20, 130, 353) + ty(29, 35, 600) : at(20, 122, 353) + ty(20, 25, 600)}">You introduced me to Mom. Next time she calls, she’ll know it’s me.</h2>
@@ -173,7 +173,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   // keep the newest card in view, unless the person has scrolled up to read
   function follow(box) {
     cancelAnimationFrame(box.raf); box.last = box.scrollTop;
-    const step = () => { if (!box.isConnected) return; const max = box.scrollHeight - box.clientHeight; if (!box.reading && max - box.scrollTop > .5) box.scrollTop = reduce ? max : box.scrollTop + Math.max(1, (max - box.scrollTop) * .16); box.raf = requestAnimationFrame(step); }; step();
+    const step = () => { if (!box.isConnected) return; const max = box.scrollHeight - box.clientHeight; if (!box.reading && max - box.scrollTop > .5) box.scrollTop = reduce || window.EQ_STILL ? max : box.scrollTop + Math.max(1, (max - box.scrollTop) * .16); box.raf = requestAnimationFrame(step); }; step();
   }
   window.EQ_FOLLOW = follow; // option 1 uses it too
   document.addEventListener('click', e => { const b = e.target.closest('[data-latest]'); if (!b) return; const t = b.previousElementSibling; t.reading = false; t.removeAttribute('data-reading'); follow(t); });
@@ -186,9 +186,32 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   const sing = t => { let n = 0; return t.split(' ').map(w => { const h = `<span class="w" style="--at:${n * 52}ms;--t:${Math.max(180, w.length * 62)}ms">${w}</span>`; n += w.length + 1; return h; }).join(' '); };
   const depth = tx => { const a = $$('.ln', tx); a.forEach((el, i) => { const d = a.length - 1 - i; el.style.setProperty('--d', Math.min(3, Math.max(0, d - 1))); el.classList.toggle('now', !d); }); };
 
+  /* Option 1: the person tells Equal something. It goes into the chat, and Equal passes it on to Mom */
+  let draft17 = null;
+  function tell17(scr, t, note = '') {
+    t = t.trim(); if (!t) return; const tx = $('[data-tx]', scr), safe = x => x.replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]);
+    const put = (w, html, who) => { const d = document.createElement('div'); d.className = `ln ${w}`; d.innerHTML = `<p>${html}</p><small>${who}</small>`; tx.append(d); tx.reading = false; follow(tx); return d; };
+    const mine = put('you', note + safe(t), 'You to Equal'), send = window.EQ_NET ? EQ_NET.send : f => f();
+    send(() => setTimeout(() => { if (mine.isConnected) put('eq', /BP tablet/.test(t) ? 'Aunty, Ashish is asking: have you taken your BP tablet today?' : `Aunty, Ashish says: “${safe(t)}”`, 'Equal AI'); }, 900), mine);
+  }
+  document.addEventListener('click', e => {
+    const pre = e.target.closest('.s17 .slot .k-pre [data-to=call]'); if (pre) { const v = $('[data-greet]', pre.closest('.scr')).textContent.trim(); draft17 = v === GREET ? null : v.replace(/^“|”$/g, ''); return; }
+    const b = e.target.closest('.s17 .slot .k-call :is([data-extra],[data-kb17],[data-send17],[data-key],[data-tx],.in17 input)'); if (!b) return; const scr = b.closest('.scr'), f = $('.in17 input', scr), d = b.dataset, K = EQ_GLASS.kb, k = $('.g-kb', scr);
+    const send = () => { tell17(scr, f.value); f.value = ''; K.shift(k, true); }, open = on => { scr.classList.toggle('typing', on); if (on) f.focus({ preventScroll: true }); else f.blur(); follow($('[data-tx]', scr)); };
+    if (d.extra) { e.stopImmediatePropagation(); b.hidden = true; tell17(scr, d.extra === 'bp' ? 'Ask about her BP tablet' : b.textContent); }
+    else if ('kb17' in d) open(true); else if ('send17' in d) send();
+    else if ('tx' in d) { if (scr.classList.contains('typing')) open(false); }
+    else if (d.key) { const up = k.classList.contains('up'); if (d.key === 'shift') K.shift(k, !up); else if (d.key === 'num') { k.classList.toggle('num'); K.keysIn(k); } else if (d.key === 'send') send(); else { f.value = d.key === 'del' ? [...f.value].slice(0, -1).join('') : f.value + (up ? d.key.toUpperCase() : d.key); if (up && d.key !== 'del') K.shift(k, false); } f.focus({ preventScroll: true }); f.setSelectionRange(f.value.length, f.value.length); f.scrollLeft = 1e4; }
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('.s17 .slot .in17 input')) { tell17(e.target.closest('.scr'), e.target.value); e.target.value = ''; } });
+  // hold the voice button and speak. Letting go sends it, and a quick tap says what to do
+  let held17 = null; document.addEventListener('pointerdown', e => { const h = e.target.closest('.s17 .slot .k-call [data-hold]'); if (h && !e.button) held17 = { h, t: e.timeStamp }; });
+  document.addEventListener('pointerup', e => { if (!held17) return; const { h, t } = held17, ms = e.timeStamp - t; held17 = null; if (ms < 350) setTimeout(() => { $('span', h).textContent = 'Hold and speak'; }, 0); else tell17(h.closest('.scr'), 'I’ll call you tonight', `${ic('mic', 16)}0:${String(Math.min(59, Math.max(1, Math.round(ms / 1000)))).padStart(2, '0')} · `); });
+  document.addEventListener('contextmenu', e => { if (e.target.closest('.s17 [data-hold]')) e.preventDefault(); });
+
   function say(slot, i, live, later) {
-    const tx = $('[data-tx]', slot), [w, t] = LINES[i], add = (n, html) => { const d = document.createElement('div'); d.className = `ln ${LINES[n][0]}`; d.innerHTML = `<p>${html}</p><small>${LINES[n][0] === 'mom' ? 'Mom' : 'Equal AI'}</small>`; tx.append(d); return $('p', d); };
-    if (!live || i === 0) { tx.innerHTML = ''; tx.reading = false; tx.removeAttribute('data-reading'); for (let n = 0; n < i; n++) add(n, LINES[n][1]); }
+    const own = !!slot.closest('.s17'), LN = n => own && n === 0 && draft17 || LINES[n][1], tx = $('[data-tx]', slot), w = LINES[i][0], t = LN(i), add = (n, html) => { const d = document.createElement('div'); d.className = `ln ${LINES[n][0]}`; d.innerHTML = `<p>${html}</p><small>${LINES[n][0] === 'mom' ? 'Mom' : 'Equal AI'}</small>`; tx.append(d); return $('p', d); };
+    if (!live || i === 0) { tx.innerHTML = own ? '<p class="day17">Today</p>' : ''; tx.reading = false; tx.removeAttribute('data-reading'); for (let n = 0; n < i; n++) add(n, LN(n)); if (own) $$('.exs .chip', slot).forEach(c => { c.hidden = false; }); }
     // Mom's words can't be known ahead, so they arrive as she says them
     const slow = live && w === 'mom', lyr = tx.classList.contains('lyr'), outs = [add(i, slow ? '' : live ? (lyr ? sing : words)(t) : t)];
     if (lyr) { if (live && !slow) tx.lastChild.classList.add('sing'); void tx.offsetHeight; depth(tx); }

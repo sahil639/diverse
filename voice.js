@@ -28,7 +28,7 @@
     connectedCallback() {
       this.innerHTML = `<span class="v-sky"><b></b><b></b><b></b></span><svg viewBox="-285 -285 570 570" role="img" aria-label="Equal logo"><circle class="r" fill="none" stroke="${SHADES[1]}"/><circle class="r" fill="none" stroke="${SHADES[4]}"/><g>${SHADES.map(c => `<circle fill="${c}"/>`).join('')}</g></svg>`;
       this.g = $('g', this); this.c = $$('g circle', this); this.r = $$('.r', this); this.sky = $('.v-sky', this); this.end = SIX.FLOAT + SIX.EACH * 5 + SIX.PULL;
-      if (reduce || this.hasAttribute('still') || this.closest('.mini')) { this.draw(1e5); return; }
+      if (reduce || window.EQ_STILL || this.hasAttribute('still') || this.closest('.mini')) { this.draw(1e5); return; }
       let t = 0, last = performance.now(), told = false; this.draw(0);
       const f = now => { if (!this.isConnected) return; t += Math.max(0, Math.min(50, now - last)); last = now; this.draw(t); if (!told && t > this.end + SIX.HOLD) { told = true; this.dispatchEvent(new Event('landed')); } if (t < this.end + 1400) requestAnimationFrame(f); }; requestAnimationFrame(f);
     }
@@ -56,7 +56,7 @@
     const DOT = .115, RIM = .63, ANG = [210, 270, 330, 150, 90, 30]; // in orb widths. When it rings, the dots leave the logo, run once around the orb, and land as the logo again
     const dots = ANG.map((a, i) => { const x = (i % 3 - 1) * DOT, y = (i < 3 ? -.5 : .5) * DOT, r = a * Math.PI / 180; return `<i style="--x:${(Math.cos(r) * RIM - x).toFixed(4)};--y:${(Math.sin(r) * RIM - y).toFixed(4)};"><u></u></i>`; }).join('');
     const orb = (x, y, z) => `<div class="v-orb" style="--z:${z}px;left:${x - z / 2}px;top:${y - z / 2}px" aria-hidden="true"><i class="v-ring"></i><i class="v-ring"></i><span class="v-sky"><b></b><b></b><b></b></span><span class="v-face"><img src="${MOM_PIC}" alt=""></span><span class="v-dots">${dots}</span></div>`;
-    const PRE = [155.5, 216, 88], DOCK = [196.5, 650, 96];
+    const PRE = [155.5, 216, 88], DOCK = [196.5, 706, 96];
 
     /* the logo becomes a sound wave: the six dots glide into one row and each grows into a bar. Only width and height change, never the scale, so the ends always stay perfect half circles */
     const smooth = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }, SHAPE = [.5, .82, 1, .9, .74, .46];
@@ -67,10 +67,10 @@
         u.style.width = `${(w * z).toFixed(2)}px`; u.style.height = `${(h * z).toFixed(2)}px`; u.style.transform = `translate(calc(-50% + ${(x * z).toFixed(2)}px),calc(-50% + ${(y * z).toFixed(2)}px))`; });
     }
     function wave(scr) { // runs while Equal talks, and until the dots are the logo again
-      const el = $('.v-orb', scr); if (!el || !scr.closest('.slot')) return; const o = el.wave || (el.wave = { m: 0, t: 0, u: $$('.v-dots u', el), l: SHAPE.map(() => .3) }), z = el.offsetWidth || 96, on = () => scr.dataset.who === 'eq';
-      if (reduce) { o.m = +on(); o.l = [.6, .9, .7, 1, .6, .8]; draw(o, z); return; }
+      const el = $('.v-orb', scr); if (!el || !scr.closest('.slot')) return; let z = el.offsetWidth || 96; const o = el.wave || (el.wave = { m: 0, t: 0, u: $$('.v-dots u', el), l: SHAPE.map(() => .3) }), on = () => scr.dataset.who === 'eq';
+      if (reduce || window.EQ_STILL) { o.m = +on(); o.l = [.6, .9, .7, 1, .6, .8]; draw(o, z); return; }
       if (o.run) return; o.run = true; let last = performance.now();
-      const f = now => { if (!el.isConnected) { o.run = false; return; } const dt = Math.max(0, Math.min(50, now - last)); last = now; o.t += dt / 1000; o.m = Math.max(0, Math.min(1, o.m + (on() ? 1 : -1) * dt / WAVE.OPEN)); const e = 1 - Math.exp(-dt / 55); o.l = o.l.map((v, k) => v + (level(o.t, k) - v) * e); draw(o, z);
+      const f = now => { if (!el.isConnected) { o.run = false; return; } const dt = Math.max(0, Math.min(50, now - last)); last = now; z = el.offsetWidth || z; o.t += dt / 1000; o.m = Math.max(0, Math.min(1, o.m + (on() ? 1 : -1) * dt / WAVE.OPEN)); const e = 1 - Math.exp(-dt / 55); o.l = o.l.map((v, k) => v + (level(o.t, k) - v) * e); draw(o, z);
         if (o.m > 0 || on()) requestAnimationFrame(f); else o.run = false; };
       requestAnimationFrame(f);
     }
@@ -86,6 +86,7 @@
     const sys = (t, x = '') => `<p class="v-sys"${x}>${t}</p>`;
     const head = (sub, left, right) => `<div class="v-head">${left}<span class="v-who">${pic(40)}<span><b>Mom</b><span class="v-sub">${sub}</span></span></span>${right}</div>`;
     const bar = hint => `<div class="v-bar"><input class="v-field" type="text" inputmode="none" autocomplete="off" placeholder="${hint}" aria-label="${hint}">${round(li('mic', 24), 'Hold to record a voice message', 'data-vrec')}${round(li('send'), 'Send', 'data-vsend', 'dark')}</div>`;
+    const KEYS = '<svg class="v-l" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="2.500" y="5.500" width="19" height="13" rx="3"/><path d="M6.500 9.500h.01M10.200 9.500h.01M13.800 9.500h.01M17.500 9.500h.01M8.500 14.500h7"/></svg>';
     const CHIP = { visit: 'I’ll visit Sunday', bp: 'Ask about BP tablet' };
 
     /* ==================== SCREEN 1 · Home ==================== */
@@ -98,16 +99,21 @@
     /* ==================== SCREEN 2 · Before the call: Mom's chat, with the first message ready ==================== */
     const pre = () => `${head('+91 98201 44562', round(li('back'), 'Back to Home', 'data-to="home"'), '')}${orb(...PRE)}<span class="v-mom">${pic(88)}</span>
       <h2 class="v-h" style="top:290px">Introduce Equal to Mom, so she knows it’s me when I pick up</h2>
-      <div class="v-draft">${msg('eq', GREET, { name: 'What Equal will say', time: 'Not said yet', tick: 'wait', extra: note('0:10') }).replace('<p>', '<p data-greet>').replace('<b>', '<b data-greett>')}
-      <div class="v-tools"><button class="v-chip press" type="button" data-vedit aria-pressed="false">${li('edit', 18)}Edit</button><button class="v-chip press" type="button" data-vown aria-pressed="false">${li('mic', 18)}My voice</button><button class="v-chip press" type="button" data-lang aria-haspopup="dialog" aria-label="Language"><span data-langt>English, हिन्दी</span>${li('down', 16)}</button></div></div>
+      <div class="v-draft">${msg('eq', GREET, { name: 'What Equal will say', time: 'Not said yet', tick: 'wait', extra: note('0:10') }).replace('<p>', '<p data-greet>').replace('<b>', '<b data-greett>').replace(/<\/div>$/, `<button class="v-edit press" type="button" data-vedit aria-pressed="false">${li('edit', 18)}<span>Edit response</span></button></div>`)}
+      </div><button class="v-lang press" type="button" data-lang aria-haspopup="dialog"><b>Language</b><span data-langt>English, हिन्दी</span>${li('down', 18)}</button>
       <button class="v-go press" type="button" data-to="call" data-dial>${tel()}Call Mom</button>`;
+
+    /* the control row: the same five parts in four layouts (voice.css, .r-a to .r-d). The orb shows who is talking */
+    const VARIANTS = { a: 'Two rows', b: 'Capsule', c: 'Circles', d: 'Big button' }, pref = { v: 'a' };
+    const row = v => `<div class="v-talk r-${v}"><button class="v-side end press" type="button" data-to="yay">${tel(20, ' style="transform:rotate(135deg)"')}<span>End</span></button><button class="v-side join press" type="button" data-join>${tel(20)}<span>Join call</span></button><button class="v-side kbd press" type="button" data-vkeys>${KEYS}<span>Keyboard</span></button><button class="v-side ins press" type="button" data-vrec>${li('mic', 22)}<span>Instruct via voice</span></button>${orb(...DOCK)}</div>`;
+    window.EQ_VROW = { VARIANTS, pref, row, set(v) { pref.v = v; const scr = document.querySelector('.s19 .slot .k-call'); if (!scr) return; keys(scr, false); $('.v-talk', scr).className = `v-talk r-${v}`; const el = $('.v-orb', scr); if (el.wave) draw(el.wave, el.offsetWidth); EQ_FOLLOW($('.v-chat', scr)); } };
 
     /* ==================== SCREEN 3 · The call, inside the chat ==================== */
     const call = () => `<div class="v-chat" data-talk role="log" aria-label="Chat with Mom, live" tabindex="0"></div><i class="v-fade"></i>
       ${head('<span data-status><span data-vs>On call</span><span data-clk> · 00:19</span></span><span data-time hidden></span>', round(li('back'), 'Back', 'data-to="pre"'), round(li('spk'), 'Speaker', 'data-spk aria-pressed="true"'))}
-      <div class="v-talk"><button class="v-side end press" type="button" data-to="yay">${tel(20, ' style="transform:rotate(135deg)"')}End</button><button class="v-side join press" type="button" data-join>${tel(20)}Join call</button>${orb(...DOCK)}</div>
+      ${row(pref.v)}
       <div class="v-chips" role="group" aria-label="Suggestions">${EXTRAS.map(e => `<button class="v-chip press" type="button" data-vsay="${e[2]}">${CHIP[e[0]] || e[3]}</button>`).join('')}</div>
-      ${bar('Tell Equal what to say')}${KB.html()}`;
+      ${bar('Tell Equal what to say').replace(/<button[^>]*data-vrec[^]*?<\/button>/, '')}${KB.html()}`;
 
     /* ---------- Celebration, and Mom's chat after the call ---------- */
     const yay = () => `<div class="v-top end">${round(li('x'), 'Close', 'data-to="home"')}</div><eq-six still></eq-six>
@@ -115,7 +121,7 @@
       <div class="v-stack">${msg('mom', 'Mom said she’s proud of you and wants you to eat properly.', { name: 'Equal AI', time: '7:44 PM' })}${msg('mom', '', { name: 'The full call', time: '7:44 PM', extra: note('1:10') }).replace('<p></p>', '')}</div>
       <p class="v-q">How did the call with Mom go?</p><div class="faces v-faces">${['😞', '🙁', '😐', '🙂', '😍'].map((e, i) => `<button class="v-face5 press" type="button" data-rate="${i + 1}" aria-label="${i + 1} out of 5">${e}</button>`).join('')}</div>
       <button class="v-go press" type="button" data-to="chat">Next</button>`;
-    const chat = () => `<div class="v-chat" data-talk role="log" aria-label="Chat with Mom" tabindex="0">${sys('Today')}${msg('eq', LINES[0][1], { tick: 'two' })}${msg('mom', MOM[0])}${sys('Voice call · 1:10')}${msg('mom', `“${MOM[1]}”`, { name: 'Mom’s message for you', time: '7:44 PM', extra: note('0:06') })}</div><i class="v-fade"></i>
+    const chat = () => `<div class="v-chat" data-talk role="log" aria-label="Chat with Mom" tabindex="0">${sys('Today')}${msg('eq', LINES[0][1], { tick: 'two' })}${msg('mom', MOM[0])}${sys('Call ended 7:44 PM · 1:10')}${msg('mom', `“${MOM[1]}”`, { name: 'Mom’s message for you', time: '7:44 PM', extra: note('0:06') })}</div><i class="v-fade"></i>
       ${head('+91 98201 44562', round(li('back'), 'Back to Home', 'data-to="home"'), round(tel(), 'Call Mom', 'data-to="pre"'))}${bar('Message')}${KB.html()}`;
 
     /* ==================== the call ==================== */
@@ -162,8 +168,8 @@
     document.addEventListener('click', e => {
       const b = mine(e, 'button,[data-key],.v-field,.v-chat'); if (!b) return; const d = b.dataset, scr = b.closest('.scr');
       if ('dial' in d) { dialled = performance.now(); const t = $('[data-greet]', scr).textContent.trim(); draft = t === GREET ? null : bare(t); }
-      else if ('vedit' in d) { const p = $('[data-greet]', scr), on = !p.isContentEditable; b.setAttribute('aria-pressed', on); if (on) { p.contentEditable = 'plaintext-only'; p.focus(); } else p.removeAttribute('contenteditable'); }
-      else if ('vown' in d) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); $('[data-greett]', scr).textContent = on ? 'Recording your voice…' : 'What Equal will say'; }
+      else if ('vedit' in d) { const p = $('[data-greet]', scr), on = !p.isContentEditable; b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'Save response' : 'Edit response'; if (on) { p.contentEditable = 'plaintext-only'; p.focus(); } else p.removeAttribute('contenteditable'); }
+      else if ('vkeys' in d) { keys(scr, true); typed(scr); $('.v-field', scr).focus({ preventScroll: true }); }
       else if (d.setlang) { const p = $('[data-greet]', scr), hi = d.setlang === 'Hindi'; if (p) { p.textContent = hi ? GREET_HI : GREET; p.lang = hi ? 'hi' : 'en'; } }
       else if (d.vsay) { b.hidden = true; tell(scr, d.vsay); }
       else if ('vsend' in d) send(scr);
@@ -179,10 +185,10 @@
     document.addEventListener('input', e => { const f = mine(e, '.v-field'); if (f) { typed(f.closest('.scr')); if (f.value) KB.shift($('.g-kb', f.closest('.scr')), false); } });
     document.addEventListener('keydown', e => { const f = e.key === 'Enter' && mine(e, '.v-field'); if (f) send(f.closest('.scr')); });
     // the mic: hold it and speak. A quick tap says what to do
-    let rec = null;
-    document.addEventListener('pointerdown', e => { const b = mine(e, '[data-vrec]'); if (!b || e.button) return; const scr = b.closest('.scr'), f = $('.v-field', scr); rec = { b, scr, f, t: e.timeStamp, was: scr.dataset.who }; f.dataset.hint = f.dataset.hint || f.placeholder; f.placeholder = 'Listening…'; b.classList.add('on'); if (scr.dataset.who === 'idle') who(scr, 'you'); });
+    let rec = null; const hint = (f, t) => { if (f.say) f.say.textContent = t; else f.box.placeholder = t; };
+    document.addEventListener('pointerdown', e => { const b = mine(e, '[data-vrec]'); if (!b || e.button) return; const scr = b.closest('.scr'), f = b.matches('.ins') ? { say: $('span', b), hint: 'Instruct via voice' } : { box: $('.v-field', scr), hint: 'Message' }; rec = { b, scr, f, t: e.timeStamp }; hint(f, 'Listening…'); b.classList.add('on'); if (scr.dataset.who === 'idle') who(scr, 'you'); });
     const end = e => { if (!rec) return; const { b, scr, f, t } = rec, ms = e.timeStamp - t; rec = null; b.classList.remove('on'); if (scr.dataset.who === 'you') who(scr, 'idle');
-      if (e.type === 'pointerup' && ms >= HOLD_MIN) { f.placeholder = f.dataset.hint; tell(scr, 'I’ll call you tonight', `0:${String(Math.min(59, Math.max(1, Math.round(ms / 1000)))).padStart(2, '0')}`); } else { f.placeholder = 'Hold and speak'; setTimeout(() => { if (!rec) f.placeholder = f.dataset.hint; }, 1500); } };
+      if (e.type === 'pointerup' && ms >= HOLD_MIN) { hint(f, f.hint); tell(scr, 'I’ll call you tonight', `0:${String(Math.min(59, Math.max(1, Math.round(ms / 1000)))).padStart(2, '0')}`); } else { hint(f, 'Hold and speak'); setTimeout(() => { if (!rec) hint(f, f.hint); }, 1500); } };
     document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
     document.addEventListener('contextmenu', e => { if (mine(e, '[data-vrec]')) e.preventDefault(); });
 
@@ -192,10 +198,10 @@
       enter(k, prev, s) {
         if (reduce || !prev && k !== 'yay') return; const scr = $('.scr', s), ease = 'cubic-bezier(.3,.7,.15,1)', up = (els, d = 0) => els.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: d + i * 45, easing: ease, fill: 'backwards' }));
         if (k === 'call' && prev === 'pre') { // one move: the orb goes down to the message bar, and the draft becomes the first message
-          $('.v-orb', scr).animate([{ transform: `translate(${PRE[0] - DOCK[0]}px,${PRE[1] - DOCK[1]}px) scale(${PRE[2] / DOCK[2]})` }, { transform: 'none' }], { duration: MOVE, easing: ease });
+          const ob = $('.v-orb', scr), oz = ob.offsetWidth; ob.animate([{ transform: `translate(${PRE[0] - ob.offsetLeft - oz / 2}px,${PRE[1] - ob.offsetTop - oz / 2}px) scale(${PRE[2] / oz})` }, { transform: 'none' }], { duration: MOVE, easing: ease });
           const m = $('.v-msg', scr), k1 = scr.getBoundingClientRect().width / 393; if (m) { const y = (m.getBoundingClientRect().top - scr.getBoundingClientRect().top) / k1; m.animate([{ transform: `translateY(${370 - y}px)` }, { transform: 'none' }], { duration: MOVE, easing: ease }); }
-          up($$('.v-side,.v-chips,.v-bar', scr), 220);
-        } else up($$(k === 'call' ? '.v-talk,.v-chips,.v-bar' : '.v-orb,.v-mom,.v-h,.v-row,.v-draft>*,.v-stack>*,.v-q,.v-faces', scr));
+          up($$('.v-side,.v-chips', scr), 220);
+        } else up($$(k === 'call' ? '.v-talk,.v-chips' : '.v-orb,.v-mom,.v-h,.v-row,.v-draft>*,.v-lang,.v-stack>*,.v-q,.v-faces', scr));
       }
     };
   };

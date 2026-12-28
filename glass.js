@@ -40,7 +40,7 @@
       const K = EQ_TRACK; this.dots = $$('.g-dot', this); this.k = this.offsetWidth / K.W || 1.293;
       this.ways = this.dots.map((_, i) => { const pts = K.way(K.ORDER[i]), cum = [0]; for (let n = 1; n < pts.length; n++) cum.push(cum[n - 1] + Math.hypot(pts[n].x - pts[n - 1].x, pts[n].y - pts[n - 1].y)); return { pts, cum, L: cum[cum.length - 1] }; });
       this.dots.forEach((el, i) => { const { x, y } = this.ways[i].pts[0]; el.style.transform = `translate(${x * this.k}px,${y * this.k}px)`; });
-      if (this.closest('.mini') || reduce) return; this.on = true; this.id = setTimeout(() => this.cycle(), RING.FIRST);
+      if (this.closest('.mini') || reduce || window.EQ_STILL) return; this.on = true; this.id = setTimeout(() => this.cycle(), RING.FIRST);
     }
     disconnectedCallback() { this.on = false; clearTimeout(this.id); }
     at(w, d) { // the point at distance d. Past the end it goes a little further, which gives the soft settle
@@ -153,6 +153,7 @@
     const call = () => `<div class="g-chat" data-talk role="log" aria-label="Chat" tabindex="0"></div>
       <div class="g-bar"><span class="g-swap">${icon('spk', 'Speaker', 'data-gspk aria-pressed="true"')}${icon('mute', 'Mute', 'data-mute aria-pressed="false"')}</span><p class="g-gl" data-status>${fi('phone', 16)}Mom · <span data-time>00:19</span></p><button class="g-ib end press" type="button" data-to="yay" aria-label="End call">${fi('end', 24)}</button></div>
       <eq-orbit class="g-dust" light green mode="call" who="mom" x="196.5" y="210" r="56" rings="17" top="100" bottom="322" aria-hidden="true"></eq-orbit>
+      <p class="g-off">No signal. Equal is still talking to Mom.</p>
       <div class="g-say mom" aria-live="polite"><b>Mom</b><p></p></div>
       <div class="g-say eq"><b>Equal AI</b><p></p><span class="g-lis" aria-hidden="true">Listening…</span></div>
       <button class="g-av" type="button" data-av aria-label="Mom. Drag down to open the chat">${pic(112)}<span class="g-eq" style="--z:44px">${mark(19)}</span></button>
@@ -164,13 +165,13 @@
       <div class="g-stack" style="top:252px"><p class="g-card">Mom said she’s proud of you and wants you to eat properly.</p><div class="g-card greet"><b>The full call</b>${note('1:10')}</div></div>
       <p class="g-q" style="top:560px">How did the call with Mom go?</p><div class="faces g-faces">${['😞', '🙁', '😐', '🙂', '😍'].map((e, i) => `<button class="g-face press" type="button" data-rate="${i + 1}" aria-label="${i + 1} out of 5">${e}</button>`).join('')}</div>
       <button class="g-btn go press" type="button" data-to="chat" style="position:absolute;left:20px;width:353px;top:752px">Next</button>`;
-    const chat = () => `<div class="g-chat still" data-talk role="log" aria-label="Chat with Mom" tabindex="0">${bubble('eq', HELLO, '7:43 PM')}${bubble('mom', `Aww, mera beta! ${MOM[1]}`, '7:44 PM')}<p class="g-day">Call ended 7:44 PM · 1:10</p><div class="g-msg eq"><b>Mom’s message for you</b>${note('0:06', 30)}<p>“${MOM[1]}”</p></div></div>
+    const chat = () => `<div class="g-chat still" data-talk role="log" aria-label="Chat with Mom" tabindex="0"><p class="g-day">Today</p>${bubble('eq', HELLO, '7:43 PM')}${bubble('mom', `Aww, mera beta! ${MOM[1]}`, '7:44 PM')}<p class="g-day">Call ended 7:44 PM · 1:10</p><div class="g-msg eq"><b>Mom’s message for you</b>${note('0:06', 30)}<p>“${MOM[1]}”</p></div></div>
       <div class="g-bar">${icon('back', 'Back to Home', 'data-to="home"')}<p class="g-gl two"><b>Mom</b><span>+91 98201 44562</span></p>${icon('phone', 'Call Mom', 'data-to="pre"')}</div>${pills('top:704px')}${field('Type a message…', true)}${keyboard()}`;
 
     /* ==================== the live call: voice view to chat, by drag or by tap ====================
        p = 0 is the voice view, p = 1 the chat. q = 1 when the keyboard is up. Everything that moves is drawn from p and q, with transforms and opacity only */
     const views = new WeakMap(), c01 = v => Math.max(0, Math.min(1, v)), mix = (a, b, t) => a + (b - a) * t;
-    const AV = { x: 196.5, y: 352, z: 112 }, DOCK = { x: 196.5, y: 646, z: 80, keys: 56 }, KB = 262, PILLS = 68; // DOCK: in the middle, above the text field. With the keyboard up the pills leave, and she takes their place
+    const AV = { x: 196.5, y: 352, z: 112 }, DOCK = { x: 196.5, y: 646, z: 80, keys: 56 }, KB = 262, PILLS = 68, LIFT = { a: 32, b: 0, c: 20, d: 14 }; // LIFT: the suggestions sit 30 px above every control row. // DOCK: in the middle, above the text field. With the keyboard up the pills leave, and she takes their place
     class View {
       constructor(scr) { this.s = scr; this.p = 0; this.q = 0; this.vp = 0; this.vq = 0; this.tp = 0; this.tq = 0; this.dx = 0; this.e = Object.fromEntries(Object.entries({ av: '.g-av', dust: '.g-dust', chat: '.g-chat', mom: '.g-say.mom', eq: '.g-say.eq', pills: '.g-pills', ctl: '.g-ctls', field: '.g-in', kb: '.g-kb', spk: '[data-gspk]', mute: '[data-mute]' }).map(([k, q]) => [k, $(q, scr)])); this.draw(); this.settle(); }
       put(k, x, y, o, z) { const s = this.e[k].style; s.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)${z ? ` scale(${z.toFixed(4)})` : ''}`; if (o != null) s.opacity = c01(o).toFixed(3); }
@@ -179,11 +180,11 @@
         this.put('av', mix(AV.x, DOCK.x, c01(p) ** 1.6) + this.dx - AV.z / 2, mix(AV.y, DOCK.y + up + PILLS * q, c01(p)) + over - AV.z / 2, null, z);
         const fade = c01(1 - p * 2.2); this.e.dust.style.display = fade ? '' : 'none'; this.put('dust', this.dx * 1, mix(AV.y, DOCK.y + up, c01(p)) + over - 210, fade); // the particles go down with the photo and fade; hidden, they cost nothing
         this.put('chat', 0, -(1 - c01(p)) * 90, (p - .22) / .6); this.put('mom', 0, -46 * c01(p), 1 - p * 2.4); this.put('eq', 0, 60 * c01(p), 1 - p * 2.8);
-        this.put('pills', 0, mix(0, 100 + up, c01(p)), 1 - q * 2); this.put('ctl', 0, 90 * c01(p), 1 - p * 2); this.put('field', 0, (1 - c01(p)) * 90 + up, (p - .45) / .5); this.put('kb', 0, (1 - q) * 320);
+        this.put('pills', 0, mix(LIFT[pref.v] || 0, 100 + up, c01(p)), 1 - q * 2); this.put('ctl', 0, 90 * c01(p), 1 - p * 2); this.put('field', 0, (1 - c01(p)) * 90 + up, (p - .45) / .5); this.put('kb', 0, (1 - q) * 320);
         this.put('spk', 0, 0, 1 - p * 2, mix(1, .8, c01(p))); this.put('mute', 0, 0, p * 2 - 1, mix(.8, 1, c01(p)));
       }
       settle() { const t = this.tp === 1; this.s.dataset.mode = t ? 'text' : 'voice'; ['chat', 'field', 'mute'].forEach(k => { this.e[k].inert = !t; }); ['ctl', 'spk'].forEach(k => { this.e[k].inert = t; }); this.s.classList.toggle('keys-up', this.tq === 1); this.e.pills.inert = this.tq === 1; this.e.av.setAttribute('aria-label', t ? 'Mom. Back to the voice view' : 'Mom. Drag down to open the chat'); if (t) requestAnimationFrame(() => EQ_FOLLOW(this.e.chat)); document.dispatchEvent(new Event('eq-glass')); }
-      to(text, keys = false, v = 0) { this.tp = +text; this.tq = +(text && keys); this.vp = v; this.settle(); if (reduce) { this.p = this.tp; this.q = this.tq; this.dx = 0; this.draw(); return; } this.run(); }
+      to(text, keys = false, v = 0) { this.tp = +text; this.tq = +(text && keys); this.vp = v; this.settle(); if (reduce || window.EQ_STILL) { this.p = this.tp; this.q = this.tq; this.dx = 0; this.draw(); return; } this.run(); }
       run() {
         cancelAnimationFrame(this.id); let last = performance.now();
         const f = now => { let dt = Math.min(.05, (now - last) / 1000); last = now; if (!this.s.isConnected) return;
@@ -257,7 +258,7 @@
     function say(slot, i, on, later) {
       const scr = $('.scr', slot), chatEl = $('.g-chat', slot), [w, t] = LINES[i], put = (who, h) => { const b = $(`.g-say.${who}`, slot); $('p', b).innerHTML = h; b.classList.toggle('has', !!h); return $('p', b); };
       const add = (n, h) => { chatEl.insertAdjacentHTML('beforeend', bubble(LINES[n][0], h, '', long(LINES[n][1]))); return $('p', chatEl.lastElementChild); };
-      if (!on || i === 0) { chatEl.innerHTML = ''; chatEl.reading = false; put('mom', ''); put('eq', ''); for (let n = 0; n < i; n++) { add(n, LINES[n][1]); put(LINES[n][0], LINES[n][1]); } }
+      if (!on || i === 0) { chatEl.innerHTML = '<p class="g-day">Today</p>'; chatEl.reading = false; put('mom', ''); put('eq', ''); for (let n = 0; n < i; n++) { add(n, LINES[n][1]); put(LINES[n][0], LINES[n][1]); } }
       const slow = on && w === 'mom', outs = [put(w, slow ? '&nbsp;' : on ? spoken(t) : t), add(i, slow ? '' : t)]; scr.dataset.who = w; $('.g-dust', slot).setAttribute('who', w); if (slow) outs[0].innerHTML = ''; EQ_FOLLOW(chatEl);
       if (!slow) return t.length * 52;
       let ms = 250; t.split(' ').forEach(x => { later(() => outs.forEach(o => o.insertAdjacentHTML('beforeend', `<span class="g-w">${x}</span> `)), window.EQ_NET ? EQ_NET.calm(ms) : ms); ms += 130 + x.length * 45; }); return ms;
@@ -267,7 +268,7 @@
     const cur = () => document.querySelector('.s18 .slot .k-call');
     Object.assign(EQ_GLASS, {
       MOM, GREET_HI, pref, VARIANTS, ctl, kb: { html: keyboard, keysIn, shift }, // the keyboard is also used by Option 3 (voice.js)
-      variant(v) { pref.v = v; const s = cur(); if (s) $('.g-ctls', s).innerHTML = ctl(v); },
+      variant(v) { pref.v = v; const s = cur(); if (s) { $('.g-ctls', s).innerHTML = ctl(v); view(s).draw(); } },
       aura(on) { pref.aura = on; const s = cur(); if (s) s.classList.toggle('aura', on); },
       text(on) { const s = cur(); if (s) view(s).to(on); }, isText: () => { const s = cur(); return !!s && s.dataset.mode === 'text'; }
     });

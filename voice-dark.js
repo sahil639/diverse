@@ -87,7 +87,7 @@
       }; this.id = requestAnimationFrame(f);
     }
     draw() {
-      const w = this.offsetWidth, h = this.offsetHeight, o = this.on * this.on * (3 - 2 * this.on); if (!w) return; if (!setup()) { this.classList.add('plain'); this.style.opacity = o; return; }
+      const w = this.offsetWidth, h = this.offsetHeight, o = this.on * this.on * (3 - 2 * this.on); if (!w) return; if (window.EQ_STILL || !setup()) { this.classList.add('plain'); this.style.opacity = o; return; }
       const d = Math.min(2, devicePixelRatio || 1), W = Math.round((w + 2 * M) * d), H = Math.round((h + 2 * M) * d); if (this.c.width !== W || this.c.height !== H) { this.c.width = W; this.c.height = H; } if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
       gl.viewport(0, 0, W, H); gl.uniform2f(U.res, W / d, H / d); gl.uniform2f(U.half_, w / 2, h / 2); gl.uniform1f(U.amp, this.amp); gl.uniform1f(U.on, o); gl.uniform1f(U.ph, this.ph); gl.uniform1f(U.px, d); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
       const x = this.c.getContext('2d'); x.clearRect(0, 0, W, H); x.drawImage(cv, 0, 0);
@@ -131,7 +131,7 @@
       <p class="m-q">How did the call with Mom go?</p><div class="faces m-faces">${['😞', '🙁', '😐', '🙂', '😍'].map((e, i) => `<button class="press" type="button" data-rate="${i + 1}" aria-label="${i + 1} out of 5">${e}</button>`).join('')}</div>
       <button class="m-cta press" type="button" data-to="chat" style="top:756px">Next</button>`;
     const chat = () => `<div class="m-top">${btn('back', 'Back to Home', 'data-to="home"')}<p><b>Mom</b><small>+91 98201 44562</small></p><i></i></div>
-      <div class="m-talk m-body tall" data-talk role="log" aria-label="Chat with Mom" tabindex="0">${line('eq', HELLO)}${line('mom', `Aww, mera beta! ${MOM[1]}`)}<p class="m-day">Call ended 7:44 PM · 1:10</p>${line('eq', `Mom’s message for you: “${MOM[1]}”`, note('0:06', 28))}</div>${ask('chat')}`;
+      <div class="m-talk m-body tall" data-talk role="log" aria-label="Chat with Mom" tabindex="0"><p class="m-day">Today</p>${line('eq', HELLO)}${line('mom', `Aww, mera beta! ${MOM[1]}`)}<p class="m-day">Call ended 7:44 PM · 1:10</p>${line('eq', `Mom’s message for you: “${MOM[1]}”`, note('0:06', 28))}</div>${ask('chat')}`;
 
     /* ---------- speaking: the bar lights up, the screen steps back, and the words appear above it ---------- */
     let cur = null; // the bar that is listening
@@ -182,7 +182,7 @@
 
     function say(slot, i, on, later) {
       const talk = $('.m-talk', slot), [w, t] = LINES[i], add = (n, h) => { talk.insertAdjacentHTML('beforeend', line(LINES[n][0], h)); return $('p', talk.lastElementChild); }, sp = (x, n) => `<span class="mw" style="animation-delay:${n * 70}ms">${x}</span>`;
-      if (!on || i === 0) { talk.innerHTML = ''; talk.reading = false; for (let n = 0; n < i; n++) add(n, LINES[n][1]); }
+      if (!on || i === 0) { talk.innerHTML = '<p class="m-day">Today</p>'; talk.reading = false; for (let n = 0; n < i; n++) add(n, LINES[n][1]); }
       const slow = on && w === 'mom', out = add(i, slow ? '' : on ? t.split(' ').map(sp).join(' ') : t); $('.m-orb', slot).setAttribute('who', w); EQ_FOLLOW(talk); if (!slow) return t.length * 52;
       let ms = 250; t.split(' ').forEach(x => { later(() => out.insertAdjacentHTML('beforeend', `${sp(x, 0)} `), window.EQ_NET ? EQ_NET.calm(ms) : ms); ms += 130 + x.length * 45; }); return ms;
     }

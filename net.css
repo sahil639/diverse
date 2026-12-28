@@ -6,6 +6,8 @@
 .net-toast{position:absolute;z-index:30;left:50%;top:54px;transform:translateX(-50%);width:max-content;max-width:361px;margin:0;padding:9px 16px;border-radius:20px;background:#222725;color:#fff;font:500 14px/20px system-ui,sans-serif;text-align:center;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
 .net-line{flex:none;align-self:center;max-width:300px;margin:4px auto!important;padding:6px 14px;border-radius:12px;background:color-mix(in srgb,currentColor 9%,transparent);font:400 13px/18px var(--font,system-ui);text-align:center;color:inherit}
 .net-wait{display:block;font-size:12px;line-height:16px;opacity:.75}
+/* Lite is also for low-end phones: nothing moves, and no blur is drawn over other things */
+.net .phone :is(*,*::before,*::after){animation:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* the chat: the same bubbles, without the word animation */
 .net :is([data-talk],[data-tx],.g-say) :is(.w,.g-w,.mw,.v-w,.v-in){animation:none!important;opacity:1;filter:none;transform:none}
 .net .v-msg.todo .v-w{color:inherit}.net.ap .lyr .sing .w{color:inherit;background:none}

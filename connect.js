@@ -83,12 +83,12 @@
         <circle cx="${EI.x}" cy="${EI.y}" r="${EI.r}" fill="url(#${id}g)"/><g>${`<ellipse rx="${DOT}" ry="${DOT}"/>`.repeat(6)}</g></g></svg>`;
       const root = this.querySelector('svg>g'); this.p = { root, blob: root.children[0], eq: root.children[2], dots: [...root.children[3].children] };
       if (!this.hasAttribute('role')) { this.setAttribute('role', 'img'); this.setAttribute('aria-label', 'Equal connecting to Mom'); }
-      this.t0 = 0; this.t = 0; this.boost = 0; this.mix = 0; this.onpointerdown = () => { if (reduce) return; this.boost = 1; this.p.root.animate([{ scale: 1 }, { scale: .93 }, { scale: 1.05 }, { scale: 1 }], { duration: 520, easing: 'ease-out' }); this.p.root.style.transformOrigin = '116px 68px'; }; const mode = this.getAttribute('mode') || 'loop';
+      this.t0 = 0; this.t = 0; this.boost = 0; this.mix = 0; this.onpointerdown = () => { if (reduce || window.EQ_STILL) return; this.boost = 1; this.p.root.animate([{ scale: 1 }, { scale: .93 }, { scale: 1.05 }, { scale: 1 }], { duration: 520, easing: 'ease-out' }); this.p.root.style.transformOrigin = '116px 68px'; }; const mode = this.getAttribute('mode') || 'loop';
       if (mode === 'voice') {
         const svg = this.firstElementChild, box = `position:absolute;left:${-PAD / W * 100}%;top:${-PAD / H * 100}%;width:${(W + 2 * PAD) / W * 100}%;height:${(H + 2 * PAD) / H * 100}%;pointer-events:none`; if (getComputedStyle(this).position === 'static') this.style.position = 'relative';
         this.cvs = [0, 1].map(i => { const c = document.createElement('canvas'); c.style.cssText = box + (i ? `;filter:blur(${Math.max(8, this.clientWidth / 17).toFixed(0)}px)` : ''); svg.before(c); return c; }); this.prepend(this.cvs[1]); svg.style.position = 'relative'; this.p.blob.style.fill = 'none'; this.p.blob.removeAttribute('filter');
       }
-      if (this.closest('.mini') || reduce || this.hasAttribute('still')) { if (mode === 'badge') this.badge(1); else if (mode === 'voice') this.voice(700); else this.loop(reduce ? 0 : 2300); }
+      if (this.closest('.mini') || reduce || window.EQ_STILL || this.hasAttribute('still')) { if (mode === 'badge') this.badge(1); else if (mode === 'voice') this.voice(700); else this.loop(reduce ? 0 : 2300); }
       else { if (mode !== 'voice') this.loop(0); live.add(this); start(); }
     }
     disconnectedCallback() { live.delete(this); }
