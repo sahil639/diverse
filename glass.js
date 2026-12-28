@@ -206,7 +206,7 @@
     document.addEventListener('pointerup', drop); document.addEventListener('pointercancel', drop);
 
     // the person tells Equal something in the chat, and Equal passes it on
-    const tell = (v, t, len) => { t = t.trim(); if (!t) return; const add = h => { v.e.chat.insertAdjacentHTML('beforeend', h); EQ_FOLLOW(v.e.chat); }, safe = t.replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]); v.e.chat.reading = false; add(v.own ? `<div class="g-msg you"><b>You</b>${len ? note(len, 30) : ''}<p>${safe}</p></div>` : bubble('you', safe).replace('<p>', (len ? note(len, 30) : '') + '<p>')); if (v.own) return; setTimeout(() => { if (v.s.isConnected) { const m = `Aunty, Ashish says: “${safe}”`; add(bubble('eq', m, '', long(m))); const was = v.s.dataset.who, set = w => { v.s.dataset.who = w; v.e.dust.setAttribute('who', w); }; if (was !== 'eq') { set('eq'); setTimeout(() => set(was), Math.max(1800, m.length * 52)); } } }, 900); };
+    const tell = (v, t, len) => { t = t.trim(); if (!t) return; const add = h => { v.e.chat.insertAdjacentHTML('beforeend', h); EQ_FOLLOW(v.e.chat); }, safe = t.replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]); v.e.chat.reading = false; add(v.own ? `<div class="g-msg you"><b>You</b>${len ? note(len, 30) : ''}<p>${safe}</p></div>` : bubble('you', safe).replace('<p>', (len ? note(len, 30) : '') + '<p>')); const mine = v.e.chat.lastElementChild, net = window.EQ_NET ? EQ_NET.send : f => f(); if (v.own) { net(() => {}, mine); return; } net(() => setTimeout(() => { if (v.s.isConnected) { const m = `Aunty, Ashish says: “${safe}”`; add(bubble('eq', m, '', long(m))); const was = v.s.dataset.who, set = w => { v.s.dataset.who = w; v.e.dust.setAttribute('who', w); }; if (was !== 'eq') { set('eq'); setTimeout(() => set(was), Math.max(1800, m.length * 52)); } } }, 900), mine); };
     const typed = v => { const f = $('.g-field', v.s); f.parentNode.classList.toggle('typed', !!f.value.trim()); if (v.tq) { const k = $('.g-kb', v.s); if (!f.value && !k.classList.contains('up')) shift(k, true); } };
     const send = v => { const f = $('.g-field', v.s); tell(v, f.value); f.value = ''; typed(v); };
     // the mic in the field: hold it and speak. A quick tap says what to do
@@ -260,7 +260,7 @@
       if (!on || i === 0) { chatEl.innerHTML = ''; chatEl.reading = false; put('mom', ''); put('eq', ''); for (let n = 0; n < i; n++) { add(n, LINES[n][1]); put(LINES[n][0], LINES[n][1]); } }
       const slow = on && w === 'mom', outs = [put(w, slow ? '&nbsp;' : on ? spoken(t) : t), add(i, slow ? '' : t)]; scr.dataset.who = w; $('.g-dust', slot).setAttribute('who', w); if (slow) outs[0].innerHTML = ''; EQ_FOLLOW(chatEl);
       if (!slow) return t.length * 52;
-      let ms = 250; t.split(' ').forEach(x => { later(() => outs.forEach(o => o.insertAdjacentHTML('beforeend', `<span class="g-w">${x}</span> `)), ms); ms += 130 + x.length * 45; }); return ms;
+      let ms = 250; t.split(' ').forEach(x => { later(() => outs.forEach(o => o.insertAdjacentHTML('beforeend', `<span class="g-w">${x}</span> `)), window.EQ_NET ? EQ_NET.calm(ms) : ms); ms += 130 + x.length * 45; }); return ms;
     }
 
     /* ---------- what the page's review panel uses: the variant, the light, and the view ---------- */

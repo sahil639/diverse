@@ -155,11 +155,11 @@
     // what Equal does with the words
     const go = (scr, to) => { const t = document.createElement('button'); t.dataset.to = to; t.hidden = true; scr.append(t); t.click(); t.remove(); };
     function told(scr, k, text) {
-      text = text.trim(); if (!text) return; const safe = text.replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]), talk = $('.m-talk', scr), add = h => { talk.reading = false; talk.insertAdjacentHTML('beforeend', h); EQ_FOLLOW(talk); };
+      text = text.trim(); if (!text) return; const safe = text.replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]), net = window.EQ_NET ? EQ_NET.send : f => f(), talk = $('.m-talk', scr), add = h => { talk.reading = false; talk.insertAdjacentHTML('beforeend', h); EQ_FOLLOW(talk); };
       if (k === 'home') go(scr, 'pre');
       else if (k === 'pre') { const p = $('[data-greet]', scr), s = /tonight/.test(safe) && safe === WORDS.pre ? 'He’ll call you tonight.' : `He says: ${safe}${/[.?!]$/.test(safe) ? '' : '.'}`; p.innerHTML = p.innerHTML.replace(/ ?<mark>.*<\/mark>/, '').replace(/”$/, '') + ` <mark>${s}</mark>”`; }
-      else if (k === 'call') { add(line('you', safe)); const msg = safe === WORDS.call ? 'Aunty, Ashish says he’ll call you tonight.' : `Aunty, Ashish says: “${safe}”`; setTimeout(() => { if (scr.isConnected) add(line('eq', msg)); }, 900); }
-      else add(line('you', safe));
+      else if (k === 'call') { add(line('you', safe)); const msg = safe === WORDS.call ? 'Aunty, Ashish says he’ll call you tonight.' : `Aunty, Ashish says: “${safe}”`; net(() => setTimeout(() => { if (scr.isConnected) add(line('eq', msg)); }, 900), talk.lastElementChild); }
+      else { add(line('you', safe)); net(() => {}, talk.lastElementChild); }
     }
 
     let ringing = 0; const stopRing = scr => { clearTimeout(ringing); ringing = 0; if (!scr) return; $('[data-callst]', scr).textContent = 'Mom'; $('[data-ringm] span', scr).textContent = 'Call Mom'; };
@@ -184,7 +184,7 @@
       const talk = $('.m-talk', slot), [w, t] = LINES[i], add = (n, h) => { talk.insertAdjacentHTML('beforeend', line(LINES[n][0], h)); return $('p', talk.lastElementChild); }, sp = (x, n) => `<span class="mw" style="animation-delay:${n * 70}ms">${x}</span>`;
       if (!on || i === 0) { talk.innerHTML = ''; talk.reading = false; for (let n = 0; n < i; n++) add(n, LINES[n][1]); }
       const slow = on && w === 'mom', out = add(i, slow ? '' : on ? t.split(' ').map(sp).join(' ') : t); $('.m-orb', slot).setAttribute('who', w); EQ_FOLLOW(talk); if (!slow) return t.length * 52;
-      let ms = 250; t.split(' ').forEach(x => { later(() => out.insertAdjacentHTML('beforeend', `${sp(x, 0)} `), ms); ms += 130 + x.length * 45; }); return ms;
+      let ms = 250; t.split(' ').forEach(x => { later(() => out.insertAdjacentHTML('beforeend', `${sp(x, 0)} `), window.EQ_NET ? EQ_NET.calm(ms) : ms); ms += 130 + x.length * 45; }); return ms;
     }
     Object.assign(EQ_GLOWBAR, { pref, mic(on) { end(false); pref.mic = on; tellPage(''); } });
     return {

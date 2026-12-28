@@ -132,7 +132,7 @@
       if (!on) { put(c, done(i)); who(scr, w); return 0; }
       if (w === 'mom') { // her words can't be known ahead, so they arrive as she says them
         who(scr, 'mom'); const p = $('p', put(c, msg('mom', ''))); let ms = 250;
-        t.split(' ').forEach(x => { later(() => { p.insertAdjacentHTML('beforeend', `<span class="v-in">${x}</span> `); EQ_FOLLOW(c); }, ms); ms += 130 + x.length * 45; });
+        t.split(' ').forEach(x => { later(() => { p.insertAdjacentHTML('beforeend', `<span class="v-in">${x}</span> `); EQ_FOLLOW(c); }, window.EQ_NET ? EQ_NET.calm(ms) : ms); ms += 130 + x.length * 45; });
         later(() => who(scr, 'idle'), ms + 200); return ms;
       }
       const ring = i === 0 && performance.now() - dialled < 900 ? RINGING : 0, s = ring && put(c, sys('Ringing Mom…')), el = put(c, msg('eq', words(t), { tick: 'wait' })), ms = t.length * PACE;
@@ -148,11 +148,11 @@
     const safe = t => t.replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]);
     function tell(scr, t, len) {
       t = t.trim(); if (!t) return; const c = $('.v-chat', scr), own = scr.matches('.k-chat'); c.reading = false;
-      const mine = put(c, msg('you', safe(t), { name: own ? 'You' : NAME.you, time: 'Now', tick: own ? 'one' : 'wait', extra: len ? note(len, 24) : '' })); if (own) return;
-      const from = performance.now(), go = () => { if (!scr.isConnected || !mine.isConnected || !scr.offsetParent) return; const w = scr.dataset.who; if (w === 'ring' || w === 'you' || w !== 'idle' && performance.now() - from < 9000) { setTimeout(go, 150); return; }
+      const mine = put(c, msg('you', safe(t), { name: own ? 'You' : NAME.you, time: 'Now', tick: own ? 'one' : 'wait', extra: len ? note(len, 24) : '' })), net = window.EQ_NET ? EQ_NET.send : f => f(); if (own) { net(() => mark2(mine, 'two'), mine); return; }
+      let from = performance.now(); const go = () => { if (!scr.isConnected || !mine.isConnected || !scr.offsetParent) return; const w = scr.dataset.who; if (w === 'ring' || w === 'you' || w !== 'idle' && performance.now() - from < 9000) { setTimeout(go, 150); return; }
         const m = `Aunty, Ashish says: “${t}”`, el = put(c, msg('eq', words(m).replace(/>([^<]*)</g, (a, x) => `>${safe(x)}<`), { tick: 'one' })), ms = m.length * PACE; mark2(mine, 'one'); el.classList.add('todo', 'saying'); who(scr, 'eq');
         setTimeout(() => { if (!el.isConnected) return; el.classList.remove('todo', 'saying'); mark2(el, 'two'); mark2(mine, 'two'); if (scr.dataset.who === 'eq') who(scr, 'idle'); }, ms + 200); };
-      setTimeout(go, 700);
+      net(() => { from = performance.now(); setTimeout(go, 700); }, mine);
     }
     const keys = (scr, on) => { scr.classList.toggle('keys', on); $$('.v-talk,.v-chips', scr).forEach(e => { e.inert = on; }); requestAnimationFrame(() => EQ_FOLLOW($('.v-chat', scr))); };
     const typed = scr => { const f = $('.v-field', scr); f.parentNode.classList.toggle('typed', !!f.value.trim()); if (!f.value) KB.shift($('.g-kb', scr), true); };

@@ -167,7 +167,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     const add = (n, h) => { const [w, t] = LINES[n], d = document.createElement('div'); d.className = `tk ${w}`; d.innerHTML = `<b>${w === 'mom' ? 'Mom' : 'Equal AI'}</b>${w === 'mom' ? pic(44) : `<span class="tkm f c">${mark(20)}</span>`}<p>${h ?? t}</p>`; box.append(d); return d; };
     if (!live || i === 0) { box.innerHTML = ''; box.reading = false; box.removeAttribute('data-reading'); for (let n = 0; n < i; n++) add(n); }
     const old = $$('.tk', box).map(d => [d, d.offsetHeight]); old.forEach(([d]) => d.classList.remove('now')); const now = add(i, html); now.classList.add('now');
-    if (live && !reduce) [...old, [now, 0]].forEach(([d, h]) => { const to = d.offsetHeight; if (Math.abs(to - h) > 1) d.animate([{ height: `${h}px`, minHeight: '0px', flexGrow: 0 }, { height: `${to}px`, minHeight: '0px', flexGrow: 0 }], { duration: 520, easing: 'cubic-bezier(.25,.9,.25,1)' }); });
+    if (live && !reduce && !(window.EQ_NET && EQ_NET.still)) [...old, [now, 0]].forEach(([d, h]) => { const to = d.offsetHeight; if (Math.abs(to - h) > 1) d.animate([{ height: `${h}px`, minHeight: '0px', flexGrow: 0 }, { height: `${to}px`, minHeight: '0px', flexGrow: 0 }], { duration: 520, easing: 'cubic-bezier(.25,.9,.25,1)' }); });
     follow(box); return $('p', now);
   }
   // keep the newest card in view, unless the person has scrolled up to read
@@ -195,7 +195,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     slot.dataset.who = w; if (!live) tx.scrollTop = 1e5; follow(tx); $$('eq-connect, eq-orbit, eq-dots, eq-bubbles, eq-dial, eq-glow', slot).forEach(el => el.setAttribute('who', w));
     const talk = $('.talk', slot); if (talk) outs.push(turn(talk, i, live, slow ? '' : live ? words(t) : t));
     if (!slow) return t.length * 52;
-    let ms = 250; t.split(' ').forEach(x => { later(() => { outs.forEach(o => o.insertAdjacentHTML('beforeend', `<span class="w">${x}</span> `)); }, ms); ms += 130 + x.length * 45; }); return ms;
+    let ms = 250; t.split(' ').forEach(x => { later(() => { outs.forEach(o => o.insertAdjacentHTML('beforeend', `<span class="w">${x}</span> `)); }, window.EQ_NET ? EQ_NET.calm(ms) : ms); ms += 130 + x.length * 45; }); return ms;
   }
 
   /* ---------- touch ---------- */
