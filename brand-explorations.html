@@ -107,7 +107,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 <link rel="stylesheet" href="brand-apps.css?v=1228b">
 <link rel="stylesheet" href="brand-refs.css?v=1228b">
 <link rel="stylesheet" href="glass.css?v=1228b">
-<link rel="stylesheet" href="voice.css?v=1228c">
+<link rel="stylesheet" href="voice.css?v=1228d">
 <link rel="stylesheet" href="voice-dark.css?v=1228b">
 <script src="cards.js?v=1228b"></script>
 <script src="join.js?v=1228b"></script>
@@ -119,7 +119,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 <script src="dots.js?v=1228b"></script>
 <script src="brand-refs.js?v=1228b"></script>
 <script src="glass.js?v=1228b"></script>
-<script src="voice.js?v=1228c"></script>
+<script src="voice.js?v=1228d"></script>
 <script src="voice-dark.js?v=1228b"></script>
 <script src="brand-apps.js?v=1228b"></script>
 <script src="tap.js?v=1228b"></script>
@@ -305,7 +305,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   }
   function show(k, first) {
     const prev = first || st.scr === k ? null : st.scr;
-    stop(); $$('.joinin').forEach(o => { o.parentNode.classList.remove('joining'); o.remove(); }); st.scr = k; st.sec = 'brand'; if (k === 'home' && !first) { st.extras.clear(); st.rate = 0; paint(); }
+    stop(); $$('.joinin').forEach(o => { o.parentNode.classList.remove('joining', 'landing'); o.remove(); }); st.scr = k; st.sec = 'brand'; if (k === 'home' && !first) { st.extras.clear(); st.rate = 0; paint(); }
     $('#stage').hidden = true; $('#stage').innerHTML = ''; $('#phones').hidden = false;
     $$('.slot').forEach(s => s.classList.toggle('on', s.dataset.scr === k));
     history.replaceState(null, '', `#${label(st.style)}-${st.all ? 'all' : k}${st.style === 1 && k === 'pre' && !st.all && st.orb !== 'rings' ? '-' + st.orb : ''}`);
@@ -316,10 +316,10 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   }
   // Celebration starts with Join: the loose dots become the Equal logo, then the screen opens. A tap skips it
   function joinFirst(s, then) {
-    const box = $('.phone>.in', s), o = document.createElement('div'); o.className = 'joinin'; o.innerHTML = `<eq-join style="${at(46.500, 276, 300, 300)}"></eq-join>`; box.append(o); box.classList.add('joining');
-    const to = $('.yy eq-join', box), open = () => { box.classList.remove('joining'); then(); }; let done = false;
+    const box = $('.phone>.in', s), o = document.createElement('div'); o.className = 'joinin'; const to = $('.yy eq-join,.yy eq-six', box), tag = to ? to.localName : 'eq-join'; o.innerHTML = `<${tag} style="${at(46.500, 276, 300, 300)}"></${tag}>`; box.append(o); box.classList.add('joining');
+    const open = () => { box.classList.remove('joining'); then(); }; let done = false;
     const end = () => { if (done || !o.isConnected) return; done = true; o.style.pointerEvents = 'none'; const j = o.firstChild;
-      if (to) { const dy = to.offsetTop + to.offsetHeight / 2 - 426, a = j.animate([{ transform: 'none' }, { transform: `translateY(${dy}px) scale(${to.offsetWidth / 300})` }], { duration: 560, easing: 'cubic-bezier(.5,0,.15,1)', fill: 'forwards' }); later(open, 380); a.onfinish = () => o.remove(); }
+      if (to) { box.classList.add('landing'); const dy = to.offsetTop + to.offsetHeight / 2 - 426, a = j.animate([{ transform: 'none' }, { transform: `translateY(${dy}px) scale(${to.offsetWidth / 300})` }], { duration: 560, easing: 'cubic-bezier(.5,0,.15,1)', fill: 'forwards' }); later(open, 380); a.onfinish = () => { box.classList.remove('landing'); o.remove(); }; }
       else { j.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-60px) scale(.7)', opacity: 0 }], { duration: 340, easing: 'ease-in', fill: 'forwards' }).onfinish = () => o.remove(); later(open, 220); } };
     o.onclick = e => { e.stopPropagation(); end(); }; o.firstChild.addEventListener('landed', end); later(end, 9000); // the timer is only a safety net
   }

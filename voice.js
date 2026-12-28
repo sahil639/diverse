@@ -19,6 +19,29 @@
   const tel = (z = 20, x = '') => `<svg class="v-f" viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true"${x}><path d="${PHONE}"/></svg>`;
   const PLAY = '<svg class="v-f" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg>';
 
+  /* <eq-six>: the join before screen 4. Six loose dots, each in its own shade of blue or green, fly to their places and are the Equal logo. The same logo then moves up and stays on the screen.
+     It plays once and sends "landed". "still", or a small preview, shows only the logo. The dots are always circles, and in the logo they touch */
+  const SHADES = ['#2F7BEA', '#2BA3EA', '#19BCC4', '#12A594', '#1FAE5B', '#7BCB4A'], // top row, then bottom row
+    LOOSE = [[30, 150, 215, 20], [20, 205, 262, 26], [13, 215, 322, 18], [17, 195, 150, 24], [26, 160, 86, 17], [11, 225, 28, 28]], // size, distance, angle, drift
+    SIX = { R: 36, FLOAT: 1300, PULL: 760, EACH: 70, HOLD: 520 }; // dot size in the logo; how long they float; the flight; the delay from one dot to the next; how long the logo stays before it moves up
+  class Six extends HTMLElement {
+    connectedCallback() {
+      this.innerHTML = `<svg viewBox="-285 -285 570 570" role="img" aria-label="Equal logo"><circle class="r" fill="none" stroke="${SHADES[1]}"/><circle class="r" fill="none" stroke="${SHADES[4]}"/><g>${SHADES.map(c => `<circle fill="${c}"/>`).join('')}</g></svg>`;
+      this.g = $('g', this); this.c = $$('g circle', this); this.r = $$('.r', this); this.end = SIX.FLOAT + SIX.EACH * 5 + SIX.PULL;
+      if (reduce || this.hasAttribute('still') || this.closest('.mini')) { this.draw(1e5); return; }
+      let t = 0, last = performance.now(), told = false; this.draw(0);
+      const f = now => { if (!this.isConnected) return; t += Math.max(0, Math.min(50, now - last)); last = now; this.draw(t); if (!told && t > this.end + SIX.HOLD) { told = true; this.dispatchEvent(new Event('landed')); } if (t < this.end + 1000) requestAnimationFrame(f); }; requestAnimationFrame(f);
+    }
+    draw(t) {
+      const c1 = v => Math.max(0, Math.min(1, v));
+      this.c.forEach((c, i) => { const [r, far, a, w] = LOOSE[i], q = c1((t - SIX.FLOAT - i * SIX.EACH) / SIX.PULL), e = q < .5 ? 4 * q ** 3 : 1 - (2 - 2 * q) ** 3 / 2, out = 1 - Math.exp(-t / 190), th = (a - 40 * (1 - out) + w * t / 1000 + 50 * e) * Math.PI / 180;
+        const x = Math.cos(th) * far * out * (1 - e) + (i % 3 - 1) * 2 * SIX.R * e, y = Math.sin(th) * far * out * (1 - e) + (i < 3 ? -1 : 1) * SIX.R * e; c.setAttribute('cx', x.toFixed(2)); c.setAttribute('cy', y.toFixed(2)); c.setAttribute('r', (r * out + (SIX.R - r * out) * e).toFixed(2)); });
+      const s = t - this.end; this.g.setAttribute('transform', `scale(${(1 + .09 * Math.sin(c1(s / 340) * Math.PI)).toFixed(4)})`); // a small beat when the last one lands
+      this.r.forEach((c, i) => { const p = c1((s - i * 110) / 620); c.setAttribute('r', 95 + 130 * (1 - (1 - p) ** 3)); c.setAttribute('stroke-width', 9 - 8 * p); c.setAttribute('opacity', p > 0 && p < 1 ? (.4 * (1 - p)).toFixed(3) : 0); });
+    }
+  }
+  customElements.define('eq-six', Six);
+
   window.EQ_VOICE = ({ pic, mark, GREET, EXTRAS, LINES: ALL, H }) => {
     const MOM = ['Aww, mera beta! But aap kaun bol rahe ho?', 'Usko bolna I’m so proud of him. Aur khana time pe khaye.'];
     let said = 0; const bare = t => t.trim().replace(/^“|”$/g, ''), LINES = ALL.map(([w, t], i) => [w, w === 'mom' ? MOM[said++] || t : i === 0 ? bare(GREET) : t]); // the first line is exactly what screen 2 shows
@@ -43,7 +66,7 @@
       const el = $('.v-orb', scr); if (!el || !scr.closest('.slot')) return; const o = el.wave || (el.wave = { m: 0, t: 0, u: $$('.v-dots u', el), l: SHAPE.map(() => .3) }), z = el.offsetWidth || 96, on = () => scr.dataset.who === 'eq';
       if (reduce) { o.m = +on(); o.l = [.6, .9, .7, 1, .6, .8]; draw(o, z); return; }
       if (o.run) return; o.run = true; let last = performance.now();
-      const f = now => { if (!el.isConnected) { o.run = false; return; } const dt = Math.min(50, now - last); last = now; o.t += dt / 1000; o.m = Math.max(0, Math.min(1, o.m + (on() ? 1 : -1) * dt / WAVE.OPEN)); const e = 1 - Math.exp(-dt / 55); o.l = o.l.map((v, k) => v + (level(o.t, k) - v) * e); draw(o, z);
+      const f = now => { if (!el.isConnected) { o.run = false; return; } const dt = Math.max(0, Math.min(50, now - last)); last = now; o.t += dt / 1000; o.m = Math.max(0, Math.min(1, o.m + (on() ? 1 : -1) * dt / WAVE.OPEN)); const e = 1 - Math.exp(-dt / 55); o.l = o.l.map((v, k) => v + (level(o.t, k) - v) * e); draw(o, z);
         if (o.m > 0 || on()) requestAnimationFrame(f); else o.run = false; };
       requestAnimationFrame(f);
     }
@@ -83,7 +106,7 @@
       ${bar('Tell Equal what to say')}${KB.html()}`;
 
     /* ---------- Celebration, and Mom's chat after the call ---------- */
-    const yay = () => `<div class="v-top end">${round(li('x'), 'Close', 'data-to="home"')}</div>${orb(196.5, 146, 92)}
+    const yay = () => `<div class="v-top end">${round(li('x'), 'Close', 'data-to="home"')}</div><eq-six still></eq-six>
       <h2 class="v-h" style="top:210px">You introduced me to Mom. Next time she calls, she’ll know it’s me.</h2>
       <div class="v-stack">${msg('mom', 'Mom said she’s proud of you and wants you to eat properly.', { name: 'Equal AI', time: '7:44 PM' })}${msg('mom', '', { name: 'The full call', time: '7:44 PM', extra: note('1:10') }).replace('<p></p>', '')}</div>
       <p class="v-q">How did the call with Mom go?</p><div class="faces v-faces">${['😞', '🙁', '😐', '🙂', '😍'].map((e, i) => `<button class="v-face5 press" type="button" data-rate="${i + 1}" aria-label="${i + 1} out of 5">${e}</button>`).join('')}</div>
@@ -163,7 +186,7 @@
       name: 'Voice in chat', say, art: '', bg: () => '', own: { home, pre, call, yay, chat },
       stay: true, // the call goes on until someone ends or joins it
       enter(k, prev, s) {
-        if (reduce || !prev) return; const scr = $('.scr', s), ease = 'cubic-bezier(.3,.7,.15,1)', up = (els, d = 0) => els.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: d + i * 45, easing: ease, fill: 'backwards' }));
+        if (reduce || !prev && k !== 'yay') return; const scr = $('.scr', s), ease = 'cubic-bezier(.3,.7,.15,1)', up = (els, d = 0) => els.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: d + i * 45, easing: ease, fill: 'backwards' }));
         if (k === 'call' && prev === 'pre') { // one move: the orb goes down to the message bar, and the draft becomes the first message
           $('.v-orb', scr).animate([{ transform: `translateY(${PRE[1] - DOCK[1]}px) scale(${PRE[2] / DOCK[2]})` }, { transform: 'none' }], { duration: MOVE, easing: ease });
           const m = $('.v-msg', scr), k1 = scr.getBoundingClientRect().width / 393; if (m) { const y = (m.getBoundingClientRect().top - scr.getBoundingClientRect().top) / k1; m.animate([{ transform: `translateY(${394 - y}px)` }, { transform: 'none' }], { duration: MOVE, easing: ease }); }
