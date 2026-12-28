@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   /* ==================== TUNE HERE (times in ms) ==================== */
-  const RINGING = 4800,  // how long it rings before Mom picks up: two runs of the dots
+  const RINGING = 3000,  // how long it rings before Mom picks up. The logo stays still
     PACE = 52,           // Equal's speaking speed, for each letter
     HOLD_MIN = 350,      // a shorter press on the mic is a tap, not a voice message
     MOVE = 620;          // the orb and the first message travel from screen 2 into the chat
@@ -53,8 +53,8 @@
     const KB = window.EQ_GLASS.kb; // the iPhone keyboard of Option 2
 
     /* ---------- the orb: Morning sky's sky, in ChatGPT's place for the voice. It shows who is talking: Equal's six dots, or Mom's photo ---------- */
-    const DOT = .115, RIM = .63, ANG = [210, 270, 330, 150, 90, 30]; // in orb widths. When it rings, the dots leave the logo, run once around the orb, and land as the logo again
-    const dots = ANG.map((a, i) => { const x = (i % 3 - 1) * DOT, y = (i < 3 ? -.5 : .5) * DOT, r = a * Math.PI / 180; return `<i style="--x:${(Math.cos(r) * RIM - x).toFixed(4)};--y:${(Math.sin(r) * RIM - y).toFixed(4)};"><u></u></i>`; }).join('');
+    const DOT = .115; // in orb widths
+    const dots = '<i><u></u></i>'.repeat(6);
     const orb = (x, y, z) => `<div class="v-orb" style="--z:${z}px;left:${x - z / 2}px;top:${y - z / 2}px" aria-hidden="true"><i class="v-ring"></i><i class="v-ring"></i><span class="v-sky"><b></b><b></b><b></b></span><span class="v-face"><img src="${MOM_PIC}" alt=""></span><span class="v-dots">${dots}</span></div>`;
     const PRE = [155.5, 216, 88], DOCK = [196.5, 706, 96];
 
