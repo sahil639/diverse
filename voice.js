@@ -8,6 +8,9 @@
     HOLD_MIN = 350,      // a shorter press on the mic is a tap, not a voice message
     MOVE = 620;          // the orb and the first message travel from screen 2 into the chat
 
+  // the sound wave inside the orb while Equal talks. All sizes are parts of the orb's width
+  const WAVE = { W: .06, GAP: .098, MAX: .5, OPEN: 420 }; // width of a bar, distance between two bars, the tallest bar, and the time (ms) from the logo to the wave
+
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const L = { back: 'M14.800 5l-7 7 7 7', x: 'M6 6l12 12M18 6L6 18', down: 'M6 9l6 6 6-6', send: 'M12 19.500V5M5.500 11.300 12 4.800l6.500 6.500', edit: 'M4.500 19.500l1-4L16 5l3 3L8.500 18.500zM14 7l3 3', mic: 'M12 3.500a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0v-5a3 3 0 0 0-3-3zM5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3', spk: 'M4 9.500v5h3.500l4.500 4v-13l-4.500 4zM15.500 9a4 4 0 0 1 0 6M18.300 6.500a8 8 0 0 1 0 11', wait: 'M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM12 8.500V12l2.500 1.500' };
@@ -24,9 +27,26 @@
 
     /* ---------- the orb: Morning sky's sky, in ChatGPT's place for the voice. It shows who is talking: Equal's six dots, or Mom's photo ---------- */
     const DOT = .115, RIM = .63, ANG = [210, 270, 330, 150, 90, 30]; // in orb widths. When it rings, the dots leave the logo, run once around the orb, and land as the logo again
-    const dots = ANG.map((a, i) => { const x = (i % 3 - 1) * DOT, y = (i < 3 ? -.5 : .5) * DOT, r = a * Math.PI / 180; return `<i style="--x:${(Math.cos(r) * RIM - x).toFixed(4)};--y:${(Math.sin(r) * RIM - y).toFixed(4)};--t:${[760, 620, 880, 690, 940, 800][i]}ms"></i>`; }).join('');
+    const dots = ANG.map((a, i) => { const x = (i % 3 - 1) * DOT, y = (i < 3 ? -.5 : .5) * DOT, r = a * Math.PI / 180; return `<i style="--x:${(Math.cos(r) * RIM - x).toFixed(4)};--y:${(Math.sin(r) * RIM - y).toFixed(4)};"><u></u></i>`; }).join('');
     const orb = (x, y, z) => `<div class="v-orb" style="--z:${z}px;left:${x - z / 2}px;top:${y - z / 2}px" aria-hidden="true"><i class="v-ring"></i><i class="v-ring"></i><span class="v-sky"><b></b><b></b><b></b></span><span class="v-face"><img src="assets/brand/mom.webp" alt=""></span><span class="v-dots">${dots}</span></div>`;
     const PRE = [196.5, 226, 148], DOCK = [196.5, 650, 96];
+
+    /* the logo becomes a sound wave: the six dots glide into one row and each grows into a bar. Only width and height change, never the scale, so the ends always stay perfect half circles */
+    const smooth = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }, SHAPE = [.5, .82, 1, .9, .74, .46];
+    const level = (t, k) => { const syl = .62 + .38 * Math.sin(t * 6.1) * Math.sin(t * 2.3 + 1), own = .5 + .3 * Math.sin(t * 9.2 + k * 1.9) + .2 * Math.sin(t * 13.7 - k * 2.6); return Math.max(.12, syl * own); };
+    function draw(o, z) { // o.m = 0 is the logo, 1 is the wave
+      const go = smooth(o.m / .62), grow = smooth((o.m - .4) / .6), w = DOT + (WAVE.W - DOT) * go;
+      o.u.forEach((u, i) => { const c = i % 3, top = i < 3, k = c * 2 + (top ? 0 : 1), x = ((k - 2.5) * WAVE.GAP - (c - 1) * DOT) * go, y = (top ? .5 : -.5) * DOT * go, h = w + Math.max(0, WAVE.MAX * SHAPE[k] * o.l[k] - w) * grow;
+        u.style.width = `${(w * z).toFixed(2)}px`; u.style.height = `${(h * z).toFixed(2)}px`; u.style.transform = `translate(calc(-50% + ${(x * z).toFixed(2)}px),calc(-50% + ${(y * z).toFixed(2)}px))`; });
+    }
+    function wave(scr) { // runs while Equal talks, and until the dots are the logo again
+      const el = $('.v-orb', scr); if (!el || !scr.closest('.slot')) return; const o = el.wave || (el.wave = { m: 0, t: 0, u: $$('.v-dots u', el), l: SHAPE.map(() => .3) }), z = el.offsetWidth || 96, on = () => scr.dataset.who === 'eq';
+      if (reduce) { o.m = +on(); o.l = [.6, .9, .7, 1, .6, .8]; draw(o, z); return; }
+      if (o.run) return; o.run = true; let last = performance.now();
+      const f = now => { if (!el.isConnected) { o.run = false; return; } const dt = Math.min(50, now - last); last = now; o.t += dt / 1000; o.m = Math.max(0, Math.min(1, o.m + (on() ? 1 : -1) * dt / WAVE.OPEN)); const e = 1 - Math.exp(-dt / 55); o.l = o.l.map((v, k) => v + (level(o.t, k) - v) * e); draw(o, z);
+        if (o.m > 0 || on()) requestAnimationFrame(f); else o.run = false; };
+      requestAnimationFrame(f);
+    }
 
     /* ---------- parts ---------- */
     const round = (html, label, attr, c = '') => `<button class="v-ib press ${c}" type="button" ${attr} aria-label="${label}">${html}</button>`;
@@ -74,7 +94,7 @@
     /* ==================== the call ==================== */
     const STATUS = { ring: 'Ringing…', eq: 'Equal is talking', mom: 'Mom is talking', idle: 'On call', you: 'Listening to you' };
     let dialled = -1e9, draft = null;
-    const who = (scr, w) => { scr.dataset.who = w; const s = $('[data-vs]', scr); if (s) s.textContent = STATUS[w]; };
+    const who = (scr, w) => { scr.dataset.who = w; const s = $('[data-vs]', scr); if (s) s.textContent = STATUS[w]; wave(scr); };
     const words = t => { let n = 0; return t.split(' ').map(w => { const d = n * PACE; n += w.length + 1; return `<span class="v-w" style="--d:${d}ms">${w}</span>`; }).join(' '); };
     const mark2 = (el, k) => { const t = $('.v-tk', el); if (t) t.outerHTML = ticks(k); };
     const put = (c, h) => { c.insertAdjacentHTML('beforeend', h); EQ_FOLLOW(c); return c.lastElementChild; };
