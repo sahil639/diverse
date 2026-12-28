@@ -111,9 +111,7 @@
 
   window.EQ_GLASS = ({ at, pic, mark, GREET, HELLO, EXTRAS, LINES: ALL, H, words }) => {
     // Mom mixes Hindi and English, in English letters, as families write on WhatsApp. Her two lines on the call; the second is also her message
-    const MOM = ['Aww, mera beta! But aap kaun bol rahe ho?', 'Usko bolna I’m so proud of him. Aur khana time pe khaye.'];
-    let said = 0; const LINES = ALL.map(([w, t]) => [w, w === 'mom' ? MOM[said++] || t : t]);
-    const GREET_HI = '“नमस्ते आंटी! मैं Equal हूँ, आशीष का असिस्टेंट। वो अभी काम में व्यस्त हैं, और उन्होंने मुझसे कहा कि आपको कॉल करके बताऊँ कि वो आपको याद कर रहे हैं।”';
+    const { MOM, AFTER } = EQ_TALK, LINES = ALL;
     /* ---------- shared parts ---------- */
     const wave = (n, k = 1) => `<span class="wave" aria-hidden="true">${H.slice(0, n).map(h => `<i style="height:${Math.round(h * k)}px"></i>`).join('')}</span>`;
     // a voice note: play button, waveform, duration
@@ -165,7 +163,7 @@
       <div class="g-stack" style="top:252px"><p class="g-card">Mom said she’s proud of you and wants you to eat properly.</p><div class="g-card greet"><b>The full call</b>${note('1:10')}</div></div>
       <p class="g-q" style="top:560px">How did the call with Mom go?</p><div class="faces g-faces">${['😞', '🙁', '😐', '🙂', '😍'].map((e, i) => `<button class="g-face press" type="button" data-rate="${i + 1}" aria-label="${i + 1} out of 5">${e}</button>`).join('')}</div>
       <button class="g-btn go press" type="button" data-to="chat" style="position:absolute;left:20px;width:353px;top:752px">Next</button>`;
-    const chat = () => `<div class="g-chat still" data-talk role="log" aria-label="Chat with Mom" tabindex="0"><p class="g-day">Today</p>${bubble('eq', HELLO, '7:43 PM')}${bubble('mom', `Aww, mera beta! ${MOM[1]}`, '7:44 PM')}<p class="g-day">Call ended 7:44 PM · 1:10</p><div class="g-msg eq"><b>Mom’s message for you</b>${note('0:06', 30)}<p>“${MOM[1]}”</p></div></div>
+    const chat = () => `<div class="g-chat still" data-talk role="log" aria-label="Chat with Mom" tabindex="0"><p class="g-day">Today</p>${bubble('eq', HELLO, '7:43 PM')}${bubble('mom', AFTER, '7:44 PM')}<p class="g-day">Call ended 7:44 PM · 1:10</p><div class="g-msg eq"><b>Mom’s message for you</b>${note('0:06', 30)}<p>“${MOM[1]}”</p></div></div>
       <div class="g-bar">${icon('back', 'Back to Home', 'data-to="home"')}<p class="g-gl two"><b>Mom</b><span>+91 98201 44562</span></p>${icon('phone', 'Call Mom', 'data-to="pre"')}</div>${pills('top:704px')}${field('Type a message…', true)}${keyboard()}`;
 
     /* ==================== the live call: voice view to chat, by drag or by tap ====================
@@ -207,13 +205,13 @@
     document.addEventListener('pointerup', drop); document.addEventListener('pointercancel', drop);
 
     // the person tells Equal something in the chat, and Equal passes it on
-    const tell = (v, t, len) => { t = t.trim(); if (!t) return; const add = h => { v.e.chat.insertAdjacentHTML('beforeend', h); EQ_FOLLOW(v.e.chat); }, safe = t.replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]); v.e.chat.reading = false; add(v.own ? `<div class="g-msg you"><b>You</b>${len ? note(len, 30) : ''}<p>${safe}</p></div>` : bubble('you', safe).replace('<p>', (len ? note(len, 30) : '') + '<p>')); const mine = v.e.chat.lastElementChild, net = window.EQ_NET ? EQ_NET.send : f => f(); if (v.own) { net(() => {}, mine); return; } net(() => setTimeout(() => { if (v.s.isConnected) { const m = `Aunty, Ashish says: “${safe}”`; add(bubble('eq', m, '', long(m))); const was = v.s.dataset.who, set = w => { v.s.dataset.who = w; v.e.dust.setAttribute('who', w); }; if (was !== 'eq') { set('eq'); setTimeout(() => set(was), Math.max(1800, m.length * 52)); } } }, 900), mine); };
+    const tell = (v, t, len) => { t = t.trim(); if (!t) return; const add = h => { v.e.chat.insertAdjacentHTML('beforeend', h); EQ_FOLLOW(v.e.chat); }, safe = t.replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]); v.e.chat.reading = false; add(v.own ? `<div class="g-msg you"><b>You</b>${len ? note(len, 30) : ''}<p>${safe}</p></div>` : bubble('you', safe).replace('<p>', (len ? note(len, 30) : '') + '<p>')); const mine = v.e.chat.lastElementChild, net = window.EQ_NET ? EQ_NET.send : f => f(); if (v.own) { net(() => {}, mine); return; } net(() => setTimeout(() => { if (v.s.isConnected) { const m = EQ_TALK.relay(safe); add(bubble('eq', m, '', long(m))); const was = v.s.dataset.who, set = w => { v.s.dataset.who = w; v.e.dust.setAttribute('who', w); }; if (was !== 'eq') { set('eq'); setTimeout(() => set(was), Math.max(1800, m.length * 52)); } } }, 900), mine); };
     const typed = v => { const f = $('.g-field', v.s); f.parentNode.classList.toggle('typed', !!f.value.trim()); if (v.tq) { const k = $('.g-kb', v.s); if (!f.value && !k.classList.contains('up')) shift(k, true); } };
     const send = v => { const f = $('.g-field', v.s); tell(v, f.value); f.value = ''; typed(v); };
     // the mic in the field: hold it and speak. A quick tap says what to do
     let rec = null;
     document.addEventListener('pointerdown', e => { const b = e.target.closest('[data-rec]'), v = b && live(b); if (!v || e.button) return; const f = $('.g-field', v.s); rec = { v, b, f, t: e.timeStamp, hint: f.dataset.hint || (f.dataset.hint = f.placeholder) }; f.placeholder = 'Listening…'; b.classList.add('on'); });
-    const recEnd = e => { if (!rec) return; const { v, b, f, t, hint } = rec, ms = e.timeStamp - t; rec = null; b.classList.remove('on'); if (e.type === 'pointerup' && ms >= HOLD_MIN) { f.placeholder = hint; tell(v, 'I’ll call you tonight', `0:${String(Math.min(59, Math.max(1, Math.round(ms / 1000)))).padStart(2, '0')}`); } else { f.placeholder = 'Hold and speak'; setTimeout(() => { if (!rec) f.placeholder = hint; }, 1500); } };
+    const recEnd = e => { if (!rec) return; const { v, b, f, t, hint } = rec, ms = e.timeStamp - t; rec = null; b.classList.remove('on'); if (e.type === 'pointerup' && ms >= HOLD_MIN) { f.placeholder = hint; tell(v, EQ_TALK.TONIGHT, `0:${String(Math.min(59, Math.max(1, Math.round(ms / 1000)))).padStart(2, '0')}`); } else { f.placeholder = 'Hold and speak'; setTimeout(() => { if (!rec) f.placeholder = hint; }, 1500); } };
     document.addEventListener('pointerup', recEnd); document.addEventListener('pointercancel', recEnd);
     document.addEventListener('input', e => { if (!e.target.matches('.s18 .slot .g-field')) return; const v = live(e.target); if (v) { typed(v); if (e.target.value) shift($('.g-kb', v.s), false); } });
     // a tap on the messages puts the keyboard away, as on an iPhone
@@ -250,7 +248,7 @@
     document.addEventListener('pointerup', e => { const t = down; down = 0; if (!t) return; const tx = $('.s18 .slot .k-call [data-holdtx]', document), scr = tx.closest('.scr'); if (e.timeStamp - t < HOLD_MIN) setTimeout(() => { tx.textContent = 'Hold and speak'; }, 0); setTimeout(() => { scr.dataset.held = tx.textContent; setTimeout(() => { delete scr.dataset.held; }, 1700); }, 10); });
     document.addEventListener('contextmenu', e => { if (e.target.closest('.s18 [data-hold]')) e.preventDefault(); });
     // choosing Hindi shows the greeting in Hindi
-    document.addEventListener('click', e => { const b = e.target.closest('.s18 [data-setlang]'), el = b && $('[data-greet]', b.closest('.scr')); if (!el) return; const hi = b.dataset.setlang === 'Hindi'; el.textContent = hi ? GREET_HI : GREET; el.lang = hi ? 'hi' : 'en'; }, true);
+    document.addEventListener('click', e => { const b = e.target.closest('.s18 [data-setlang]'), el = b && $('[data-greet]', b.closest('.scr')); if (!el) return; el.textContent = EQ_TALK.greet(b.dataset.setlang); el.lang = b.dataset.setlang === 'English' ? 'en' : 'hi'; }, true);
 
     // the conversation: the last thing each of them said is around the avatar, and all of it is in the chat
     const spoken = t => t.split(' ').map((w, n) => `<span class="g-w" style="--n:${n}">${w}</span>`).join(' ');
@@ -266,7 +264,7 @@
     /* ---------- what the page's review panel uses: the variant, the light, and the view ---------- */
     const cur = () => document.querySelector('.s18 .slot .k-call');
     Object.assign(EQ_GLASS, {
-      MOM, GREET_HI, pref, VARIANTS, ctl, kb: { html: keyboard, keysIn, shift }, // the keyboard is also used by Option 3 (voice.js)
+      pref, VARIANTS, ctl, kb: { html: keyboard, keysIn, shift }, // the keyboard is also used by Option 3 (voice.js)
       variant(v) { pref.v = v; const s = cur(); if (s) { $('.g-ctls', s).innerHTML = ctl(v); view(s).draw(); } },
       aura(on) { pref.aura = on; const s = cur(); if (s) s.classList.toggle('aura', on); },
       text(on) { const s = cur(); if (s) view(s).to(on); }, isText: () => { const s = cur(); return !!s && s.dataset.mode === 'text'; }

@@ -254,7 +254,6 @@
     /* ---------- 17 · Familiar chat ----------
        From the audience research of 24 Dec: people in smaller cities already know the patterns of chat apps (a list of people, voice notes, bubbles, a round button),
        so this option uses those and adds nothing to learn. Large text, light screens, one main action. The brand is in the dots and the green. */
-    const GREET_HI = '“नमस्ते आंटी! मैं Equal हूँ, आशीष का असिस्टेंट। वो अभी काम में व्यस्त हैं, और उन्होंने मुझसे कहा कि आपको कॉल करके बताऊँ कि वो आपको याद कर रहे हैं।”';
     const person = (c, i) => `<button class="a ppl press" type="button" data-to="pre" aria-label="${c.btn}" style="${at(0, 204 + i * 80, 393, 80)}"><span class="a" style="${at(16, 12)}">${face(c, 56)}</span><b class="a" style="${at(86, 15)}${ty(18, 24, 600)}">${c.one ? 'Mom' : c.of.replace('your', 'Your')}</b><span class="a mu" style="${at(86, 41)}${ty(15, 20)}white-space:nowrap">Introduce Equal assistant ${c.to}</span><span class="a f c pc17" style="${at(333, 18, 44, 44)}">${ic('phone', 20)}</span></button>`;
     const chatty = {
       name: 'Familiar chat', reply: true, stay: true, bg: k => k === 'pre' || k === 'chat' ? '<div class="bar17"></div>' : '',
@@ -264,7 +263,7 @@
         pre: () => `${P.back('home', 'fb')}<span class="a" style="${at(66, 59)}">${pic(42)}</span><b class="a" style="${at(120, 58)}${ty(17, 22, 600)}">Mom</b><span class="a mu" style="${at(120, 81)}${ty(14, 18)}">+91 98201 44562</span>
           <eq-connect class="a" mode="loop" flat style="${at(94, 124, 205, 120.2)}"></eq-connect><h2 class="a ttl" style="${at(20, 254, 353)}${ty(22, 28, 700)}">${P.TITLE}</h2>
           <div class="a bub me vn17" style="${at(45, 334, 332)}"><b>How I’ll greet her</b>${audio('0:10', 'height:64px;margin:6px 0 8px')}<p data-greet>${GREET}</p><button class="ed17 press" type="button" data-edit17 aria-pressed="false">${ic('edit', 18)}<span>Edit response</span></button></div>
-          <button class="a srch f" type="button" data-lang aria-haspopup="dialog" style="${at(16, 680, 361, 52)}justify-content:space-between;padding:0 18px;${ty(16, 22)}"><span>Language</span><span class="f" style="gap:10px"><span class="mu" data-langt>English, Hindi</span>${ic('down', 18)}</span></button>
+          <button class="a srch f" type="button" data-lang aria-haspopup="dialog" style="${at(16, 680, 361, 52)}justify-content:space-between;padding:0 18px;${ty(16, 22)}"><span>Language</span><span class="f" style="gap:10px"><span class="mu" data-langt>English, हिन्दी</span>${ic('down', 18)}</span></button>
           <button class="a cta press f c" type="button" data-to="call" style="${at(16, 748, 361, 60)}gap:10px">${ic('phone', 20)}Call Mom</button>`,
         yay: () => `${P.back('call', 'fb')}${P.prog}${P.x('home', 'fb')}<h2 class="a ttl" style="${at(20, 134, 353)}${ty(25, 32, 700)}">${P.DONE}</h2>
           <span class="a f c av2" style="${at(16, 262, 40, 40)}">${mark(17)}</span><div class="a bub vn17" style="${at(64, 262, 313)}"><b class="g">Equal AI</b><p>${P.SAID}</p></div>
@@ -274,7 +273,7 @@
       enter(k, prev, s) { if (!prev) return; $$('.ppl,.bub,.cta', s).forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: i * 45 })); }
     };
     // choosing Hindi shows the greeting in Hindi, so people can read what Mom will hear
-    document.addEventListener('click', e => { const b = e.target.closest('.s17 [data-setlang]'), g = b && b.closest('.scr').querySelector('[data-greet]'); if (!g) return; const hi = b.dataset.setlang === 'Hindi'; g.textContent = hi ? GREET_HI : GREET; g.lang = hi ? 'hi' : 'en'; }, true);
+    document.addEventListener('click', e => { const b = e.target.closest('.s17 [data-setlang]'), g = b && b.closest('.scr').querySelector('[data-greet]'); if (!g) return; g.textContent = EQ_TALK.greet(b.dataset.setlang); g.lang = b.dataset.setlang === 'English' ? 'en' : 'hi'; }, true);
 
     return { 8: glass, 9: cards, 10: lav, 11: paint, 12: clock, 13: mead, 14: nite, 15: { ...nite, name: 'Morning glass' }, 16: { ...clock, name: 'Day clock' }, 17: chatty };
   };

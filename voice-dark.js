@@ -96,9 +96,8 @@
   customElements.define('eq-glowbar', Glow);
 
   window.EQ_GLOWBAR = ({ pic, mark, ic, GREET, HELLO, EXTRAS, LINES: ALL, H }) => {
-    const { MOM, GREET_HI } = EQ_GLASS; let said = 0; const LINES = ALL.map(([w, t]) => [w, w === 'mom' ? MOM[said++] || t : t]);
+    const { MOM, AFTER, WORDS } = EQ_TALK, LINES = ALL;
     // what the sample words are on each screen. A prototype cannot know the real words without sending the voice to a speech service
-    const WORDS = { home: 'Call Mom and tell her I’m thinking of her', pre: 'Also tell her I’ll call tonight', call: 'Tell her I’ll call her tonight', chat: 'I’ll call you tonight' };
     const HINT = { home: 'Ask Equal', pre: 'Ask Equal', call: 'Ask Equal', chat: 'Message Mom' };
 
     /* ---------- shared parts ---------- */
@@ -120,7 +119,7 @@
     const pre = () => `<div class="m-top">${btn('back', 'Back', 'data-to="home"')}<p><b data-callst>Mom</b><small>+91 98201 44562</small></p><i></i></div>
       <div class="g-hero m-hero"><eq-rings role="img" aria-label="Equal is calling Mom"><eq-connect still flat aria-hidden="true"></eq-connect>${'<i class="g-dot"><i></i></i>'.repeat(6)}</eq-rings></div>
       <div class="m-body"><p class="m-lead">Equal will call Mom and introduce itself.</p>
-        <div class="m-card" style="top:372px"><b>What Equal will say</b><p data-greet>${GREET}</p>${note('0:10')}<button class="m-lang press" type="button" data-lang aria-haspopup="dialog">${ic('globe')}Language<span data-langt>English, Hindi</span>${ic('down', 18)}</button></div></div>
+        <div class="m-card" style="top:372px"><b>What Equal will say</b><p data-greet>${GREET}</p>${note('0:10')}<button class="m-lang press" type="button" data-lang aria-haspopup="dialog">${ic('globe')}Language<span data-langt>English, हिन्दी</span>${ic('down', 18)}</button></div></div>
       <button class="m-cta press" type="button" data-ringm style="top:676px"><span>Call Mom</span></button>${ask('pre')}`;
     const call = () => `<div class="m-top">${btn('spk', 'Speaker', 'data-spkm aria-pressed="true"')}<p><b data-status>Mom · <span data-time>00:19</span></b></p>${btn('phone', 'End call', 'data-to="yay"', 'end')}</div>
       <eq-orbit class="m-orb" mode="call" who="mom" x="196.5" y="118" r="48" rings="14" top="8" bottom="222" aria-hidden="true"></eq-orbit>
@@ -131,7 +130,7 @@
       <p class="m-q">How did the call with Mom go?</p><div class="faces m-faces">${['😞', '🙁', '😐', '🙂', '😍'].map((e, i) => `<button class="press" type="button" data-rate="${i + 1}" aria-label="${i + 1} out of 5">${e}</button>`).join('')}</div>
       <button class="m-cta press" type="button" data-to="chat" style="top:756px">Next</button>`;
     const chat = () => `<div class="m-top">${btn('back', 'Back to Home', 'data-to="home"')}<p><b>Mom</b><small>+91 98201 44562</small></p><i></i></div>
-      <div class="m-talk m-body tall" data-talk role="log" aria-label="Chat with Mom" tabindex="0"><p class="m-day">Today</p>${line('eq', HELLO)}${line('mom', `Aww, mera beta! ${MOM[1]}`)}<p class="m-day">Call ended 7:44 PM · 1:10</p>${line('eq', `Mom’s message for you: “${MOM[1]}”`, note('0:06', 28))}</div>${ask('chat')}`;
+      <div class="m-talk m-body tall" data-talk role="log" aria-label="Chat with Mom" tabindex="0"><p class="m-day">Today</p>${line('eq', HELLO)}${line('mom', AFTER)}<p class="m-day">Call ended 7:44 PM · 1:10</p>${line('eq', `Mom’s message for you: “${MOM[1]}”`, note('0:06', 28))}</div>${ask('chat')}`;
 
     /* ---------- speaking: the bar lights up, the screen steps back, and the words appear above it ---------- */
     let cur = null; // the bar that is listening
@@ -157,8 +156,8 @@
     function told(scr, k, text) {
       text = text.trim(); if (!text) return; const safe = text.replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]), net = window.EQ_NET ? EQ_NET.send : f => f(), talk = $('.m-talk', scr), add = h => { talk.reading = false; talk.insertAdjacentHTML('beforeend', h); EQ_FOLLOW(talk); };
       if (k === 'home') go(scr, 'pre');
-      else if (k === 'pre') { const p = $('[data-greet]', scr), s = /tonight/.test(safe) && safe === WORDS.pre ? 'He’ll call you tonight.' : `He says: ${safe}${/[.?!]$/.test(safe) ? '' : '.'}`; p.innerHTML = p.innerHTML.replace(/ ?<mark>.*<\/mark>/, '').replace(/”$/, '') + ` <mark>${s}</mark>”`; }
-      else if (k === 'call') { add(line('you', safe)); const msg = safe === WORDS.call ? 'Aunty, Ashish says he’ll call you tonight.' : `Aunty, Ashish says: “${safe}”`; net(() => setTimeout(() => { if (scr.isConnected) add(line('eq', msg)); }, 900), talk.lastElementChild); }
+      else if (k === 'pre') { const p = $('[data-greet]', scr), s = safe === WORDS.pre ? 'वो आपको रात को call करेंगे।' : `वो कह रहे हैं: ${safe}${/[.?!।]$/.test(safe) ? '' : '।'}`; p.innerHTML = p.innerHTML.replace(/ ?<mark>.*<\/mark>/, '').replace(/”$/, '') + ` <mark>${s}</mark>”`; }
+      else if (k === 'call') { add(line('you', safe)); const msg = EQ_TALK.relay(safe); net(() => setTimeout(() => { if (scr.isConnected) add(line('eq', msg)); }, 900), talk.lastElementChild); }
       else { add(line('you', safe)); net(() => {}, talk.lastElementChild); }
     }
 
@@ -174,7 +173,7 @@
       else if ('sendm' in d) { const i = $('input', bar), t = i.value; i.value = ''; bar.classList.remove('typed'); told(scr, bar.dataset.k, t); }
       else if ('spkm' in d) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
       else if ('ringm' in d) { if (ringing) { stopRing(scr); return; } $('eq-rings', scr).now(); $('[data-callst]', scr).textContent = 'Ringing Mom…'; $('span', b).textContent = 'Cancel call'; ringing = setTimeout(() => { const live = scr.isConnected && scr.offsetParent; stopRing(scr); if (live) go(scr, 'call'); }, ANSWER); }
-      else if (d.setlang) { const p = $('[data-greet]', scr), hi = d.setlang === 'Hindi'; p.textContent = hi ? GREET_HI : GREET; p.lang = hi ? 'hi' : 'en'; }
+      else if (d.setlang) { const p = $('[data-greet]', scr); p.textContent = EQ_TALK.greet(d.setlang); p.lang = d.setlang === 'English' ? 'en' : 'hi'; }
     }, true);
     document.addEventListener('input', e => { const b = e.target.closest('.s20 .m-ask'); if (b) b.classList.toggle('typed', !!e.target.value.trim()); });
     document.addEventListener('keydown', e => { const b = e.target.closest && e.target.closest('.s20 .slot .m-ask'); if (b && e.key === 'Enter' && e.target.matches('input') && !e.isComposing) $('[data-sendm]', b).click(); if (e.key === 'Escape') end(false); });

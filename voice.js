@@ -47,9 +47,8 @@
   const MOM_PIC = 'data:image/webp;base64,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', pic = z => `<span class="pic v-pic" style="width:${z}px;height:${z}px"><img src="${MOM_PIC}" alt=""></span>`;
 
   window.EQ_VOICE = ({ mark, GREET, EXTRAS, LINES: ALL, H }) => {
-    const MOM = ['Aww, mera beta! But aap kaun bol rahe ho?', 'Usko bolna I’m so proud of him. Aur khana time pe khaye.'];
-    let said = 0; const bare = t => t.trim().replace(/^“|”$/g, ''), LINES = ALL.map(([w, t], i) => [w, w === 'mom' ? MOM[said++] || t : i === 0 ? bare(GREET) : t]); // the first line is exactly what screen 2 shows
-    const GREET_HI = '“नमस्ते आंटी! मैं Equal हूँ, आशीष का असिस्टेंट। वो अभी काम में व्यस्त हैं, और उन्होंने मुझसे कहा कि आपको कॉल करके बताऊँ कि वो आपको याद कर रहे हैं।”';
+    const { MOM } = EQ_TALK;
+    const bare = t => t.trim().replace(/^“|”$/g, ''), LINES = ALL.map(([w, t], i) => [w, i === 0 ? bare(GREET) : t]); // the first line is exactly what screen 2 shows
     const KB = window.EQ_GLASS.kb; // the iPhone keyboard of Option 2
 
     /* ---------- the orb: Morning sky's sky, in ChatGPT's place for the voice. It shows who is talking: Equal's six dots, or Mom's photo ---------- */
@@ -87,7 +86,6 @@
     const head = (sub, left, right) => `<div class="v-head">${left}<span class="v-who">${pic(40)}<span><b>Mom</b><span class="v-sub">${sub}</span></span></span>${right}</div>`;
     const bar = hint => `<div class="v-bar"><input class="v-field" type="text" inputmode="none" autocomplete="off" placeholder="${hint}" aria-label="${hint}">${round(li('mic', 24), 'Hold to record a voice message', 'data-vrec')}${round(li('send'), 'Send', 'data-vsend', 'dark')}</div>`;
     const KEYS = '<svg class="v-l" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="2.500" y="5.500" width="19" height="13" rx="3"/><path d="M6.500 9.500h.01M10.200 9.500h.01M13.800 9.500h.01M17.500 9.500h.01M8.500 14.500h7"/></svg>';
-    const CHIP = { visit: 'I’ll visit Sunday', bp: 'Ask about BP tablet' };
 
     /* ==================== SCREEN 1 · Home ==================== */
     const home = () => `<div class="v-top"><span class="v-logo">${mark(24)}equal ai</span><span class="v-days">7 Days Left</span>${pic(40)}</div>
@@ -112,7 +110,7 @@
     const call = () => `<div class="v-chat" data-talk role="log" aria-label="Chat with Mom, live" tabindex="0"></div><i class="v-fade"></i>
       ${head('<span data-status><span data-vs>On call</span><span data-clk> · 00:19</span></span><span data-time hidden></span>', round(li('back'), 'Back', 'data-to="pre"'), round(li('spk'), 'Speaker', 'data-spk aria-pressed="true"'))}
       ${row(pref.v)}
-      <div class="v-chips" role="group" aria-label="Suggestions">${EXTRAS.map(e => `<button class="v-chip press" type="button" data-vsay="${e[2]}">${CHIP[e[0]] || e[3]}</button>`).join('')}</div>
+      <div class="v-chips" role="group" aria-label="Suggestions">${EXTRAS.map(e => `<button class="v-chip press" type="button" data-vsay="${e[2]}">${e[3]}</button>`).join('')}</div>
       ${bar('Tell Equal what to say').replace(/<button[^>]*data-vrec[^]*?<\/button>/, '')}${KB.html()}`;
 
     /* ---------- Celebration, and Mom's chat after the call ---------- */
@@ -156,7 +154,7 @@
       t = t.trim(); if (!t) return; const c = $('.v-chat', scr), own = scr.matches('.k-chat'); c.reading = false;
       const mine = put(c, msg('you', safe(t), { name: own ? 'You' : NAME.you, time: 'Now', tick: own ? 'one' : 'wait', extra: len ? note(len, 24) : '' })), net = window.EQ_NET ? EQ_NET.send : f => f(); if (own) { net(() => mark2(mine, 'two'), mine); return; }
       let from = performance.now(); const go = () => { if (!scr.isConnected || !mine.isConnected || !scr.offsetParent) return; const w = scr.dataset.who; if (w === 'ring' || w === 'you' || w !== 'idle' && performance.now() - from < 9000) { setTimeout(go, 150); return; }
-        const m = `Aunty, Ashish says: “${t}”`, el = put(c, msg('eq', words(m).replace(/>([^<]*)</g, (a, x) => `>${safe(x)}<`), { tick: 'one' })), ms = m.length * PACE; mark2(mine, 'one'); el.classList.add('todo', 'saying'); who(scr, 'eq');
+        const m = EQ_TALK.relay(t), el = put(c, msg('eq', words(m).replace(/>([^<]*)</g, (a, x) => `>${safe(x)}<`), { tick: 'one' })), ms = m.length * PACE; mark2(mine, 'one'); el.classList.add('todo', 'saying'); who(scr, 'eq');
         setTimeout(() => { if (!el.isConnected) return; el.classList.remove('todo', 'saying'); mark2(el, 'two'); mark2(mine, 'two'); if (scr.dataset.who === 'eq') who(scr, 'idle'); }, ms + 200); };
       net(() => { from = performance.now(); setTimeout(go, 700); }, mine);
     }
@@ -169,7 +167,7 @@
       const b = mine(e, 'button,[data-key],.v-field,.v-chat'); if (!b) return; const d = b.dataset, scr = b.closest('.scr');
       if ('dial' in d) { dialled = performance.now(); const t = $('[data-greet]', scr).textContent.trim(); draft = t === GREET ? null : safe(bare(t)); }
       else if ('vkeys' in d) { keys(scr, true); typed(scr); $('.v-field', scr).focus({ preventScroll: true }); }
-      else if (d.setlang) { const p = $('[data-greet]', scr), hi = d.setlang === 'Hindi'; if (p) { p.textContent = hi ? GREET_HI : GREET; p.lang = hi ? 'hi' : 'en'; } }
+      else if (d.setlang) { const p = $('[data-greet]', scr); if (p) { p.textContent = EQ_TALK.greet(d.setlang); p.lang = d.setlang === 'English' ? 'en' : 'hi'; } }
       else if (d.vsay) { b.hidden = true; tell(scr, d.vsay); }
       else if ('vsend' in d) send(scr);
       else if (b.matches('.v-field')) { keys(scr, true); typed(scr); }
@@ -187,7 +185,7 @@
     let rec = null; const hint = (f, t) => { if (f.say) f.say.textContent = t; else f.box.placeholder = t; };
     document.addEventListener('pointerdown', e => { const b = mine(e, '[data-vrec]'); if (!b || e.button) return; const scr = b.closest('.scr'), f = b.matches('.ins') ? { say: $('span', b), hint: 'Instruct via voice' } : { box: $('.v-field', scr), hint: 'Message' }; rec = { b, scr, f, t: e.timeStamp }; hint(f, 'Listening…'); b.classList.add('on'); if (scr.dataset.who === 'idle') who(scr, 'you'); });
     const end = e => { if (!rec) return; const { b, scr, f, t } = rec, ms = e.timeStamp - t; rec = null; b.classList.remove('on'); if (scr.dataset.who === 'you') who(scr, 'idle');
-      if (e.type === 'pointerup' && ms >= HOLD_MIN) { hint(f, f.hint); tell(scr, 'I’ll call you tonight', `0:${String(Math.min(59, Math.max(1, Math.round(ms / 1000)))).padStart(2, '0')}`); } else { hint(f, 'Hold and speak'); setTimeout(() => { if (!rec) hint(f, f.hint); }, 1500); } };
+      if (e.type === 'pointerup' && ms >= HOLD_MIN) { hint(f, f.hint); tell(scr, EQ_TALK.TONIGHT, `0:${String(Math.min(59, Math.max(1, Math.round(ms / 1000)))).padStart(2, '0')}`); } else { hint(f, 'Hold and speak'); setTimeout(() => { if (!rec) hint(f, f.hint); }, 1500); } };
     document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
     document.addEventListener('contextmenu', e => { if (mine(e, '[data-vrec]')) e.preventDefault(); });
 

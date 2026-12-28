@@ -112,6 +112,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 <link rel="stylesheet" href="voice.css?v=1228p">
 <link rel="stylesheet" href="net.css?v=1228m">
 <link rel="stylesheet" href="voice-dark.css?v=1228g">
+<script src="talk.js?v=1228q"></script>
 <script src="cards.js?v=1228b"></script>
 <script src="join.js?v=1228m"></script>
 <script src="connect.js?v=1228m"></script>
@@ -120,12 +121,12 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 <script src="glow.js?v=1228b"></script>
 <script src="smile.js?v=1228b"></script>
 <script src="dots.js?v=1228b"></script>
-<script src="brand-refs.js?v=1228n"></script>
-<script src="glass.js?v=1228n"></script>
-<script src="voice.js?v=1228p"></script>
-<script src="voice-dark.js?v=1228m"></script>
+<script src="brand-refs.js?v=1228q"></script>
+<script src="glass.js?v=1228q"></script>
+<script src="voice.js?v=1228q"></script>
+<script src="voice-dark.js?v=1228q"></script>
 <script src="edit.js?v=1228n"></script>
-<script src="brand-apps.js?v=1228n"></script>
+<script src="brand-apps.js?v=1228q"></script>
 <script src="tap.js?v=1228b"></script>
 <script src="rate.js?v=1228b"></script>
 </head>
@@ -174,10 +175,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   const sb = c => `<div class="a sb" style="color:${c}" aria-hidden="true"><span>9:41</span><svg width="68" height="14" viewBox="0 0 68 14" fill="currentColor"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="4.500" y="6.500" width="3" height="6.500" rx="1"/><rect x="9" y="4" width="3" height="9" rx="1"/><rect x="13.500" y="1.500" width="3" height="11.500" rx="1"/><path d="M31 13l2.600-3a4 4 0 0 0-5.200 0zM26.700 8l1.500 1.700a4.400 4.400 0 0 1 5.600 0L35.300 8a6.600 6.600 0 0 0-8.600 0zM24 4.900l1.500 1.700a8.300 8.300 0 0 1 11 0L38 4.900a10.600 10.600 0 0 0-14 0z"/><rect x="45" y="2" width="20" height="11" rx="3.500"/><rect x="66" y="5.500" width="1.600" height="4" rx=".8"/></svg></div><i class="a hi"></i>`;
   const H = [6, 10, 14, 9, 18, 12, 7, 15, 20, 11, 8, 16, 13, 19, 9, 12, 17, 8, 14, 10, 18, 11, 7, 15, 12, 16, 9, 13, 8, 11, 14, 9, 17, 12, 8];
   const player = (time, x, n = 34, pre = 0) => `<div class="pl" data-secs="${time}" data-pre="${pre}" style="${x}"><button class="pb press" type="button" data-play aria-label="Play, ${time}">${ic('play')}</button><span class="wave" aria-hidden="true">${H.slice(0, n).map((h, i) => `<i style="height:${h}px"${i < pre ? ' class="on"' : ''}></i>`).join('')}</span><span class="pt">${time}</span></div>`;
-  const EXTRAS = [['visit', '🚗', 'I’ll visit Sunday', 'I’ll visit Sunday'], ['bp', '💊', 'Ask about her BP tablet', 'Ask about BP tablet']];
-  const GREET = '“Namaste Aunty! I’m Equal, Ashish’s assistant. He’s in the middle of his day, and he asked me to call and tell you he’s thinking of you.”';
-  const HELLO = 'Namaste Aunty! I’m Equal, Ashish’s assistant. He asked me to call and tell you he’s thinking of you.';
-  const LINES = [['eq', HELLO], ['mom', 'Aww, my son! But who is this speaking, beta?'], ['eq', 'I’m an AI assistant on his phone, Aunty. When he’s busy, I pick up and pass your message to him.'], ['mom', 'Tell him I’m proud of him. And to eat properly.']];
+  const { EXTRAS, GREET, HELLO, LINES } = EQ_TALK; // the words are in talk.js
 
   /* the airbrushed sky: soft colour under drifting clouds */
   const cloud = (x, y, w, o = 1) => `<span class="cl" style="${at(x, y)}opacity:${o};animation-delay:${-(x % 9)}s">${[[0, 0, 1, .29], [.18, -.155, .42, .42], [.47, -.1, .33, .33]].map(([a, b, c, d]) => `<i style="left:${a * w}px;top:${b * w}px;width:${c * w}px;height:${d * w}px;filter:blur(${w * .045}px)"></i>`).join('')}</span>`;
@@ -213,15 +211,15 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
       <button class="a go press" type="button" data-to="chat" style="${at(24, 756, 345)}">Next</button></div>${sb('#111')}`,
     chat: () => `<button class="a rb press" type="button" data-to="home" aria-label="Back to Home" style="${at(24, 60)}">${ic('back')}</button><button class="a rb press" type="button" data-to="pre" aria-label="Call Mom" style="${at(325, 60)}">${ic('phone', 19)}</button>
       <div class="a" style="${at(87, 56, 220)}text-align:center"><span style="display:block;height:48px;position:relative">${cx(62, -3, 96, 'badge', 'still out="7"')}</span><h2 class="se" style="${ty(25, 32)}margin:3px 0 2px">Mom</h2><span class="m" style="${ty(13, 18)}">+91 98201 44562</span></div>
-      ${msg(87, 180, 282, '#E8F7EC', '#00702B', 'Equal AI', HELLO, '7:43 PM', 22, 500)}${msg(24, 332, 282, '#fff', '#0B6B75', 'Mom', 'Aww, my son! Tell him I’m proud of him. And to eat properly.', '7:44 PM', 22, 500)}
+      ${msg(87, 180, 282, '#E8F7EC', '#00702B', 'Equal AI', HELLO, '7:43 PM', 22, 500)}${msg(24, 332, 282, '#fff', '#0B6B75', 'Mom', EQ_TALK.AFTER, '7:44 PM', 22, 500)}
       <p class="a m" style="${at(24, 460, 345)}${ty(13, 18)}text-align:center">Call ended 7:44 PM · 1:10</p>
-      <div class="a cd" style="${at(24, 494, 345, 202)}border-radius:28px;overflow:hidden">${sky(150, cloud(236, 32, 90) + cloud(-10, 53, 81), '', '', '#fff', 90)}<div class="a" style="${at(20, 22, 305)}"><p style="color:#3F5547;${ty(14, 20, 500)}">Mom’s message for you</p><p class="se" style="font-style:italic;margin:10px 0 13px;${ty(26, 34)}">“Tell him I’m proud of him. And to eat properly.”</p>${player('0:06', '')}</div></div>
+      <div class="a cd" style="${at(24, 494, 345, 202)}border-radius:28px;overflow:hidden">${sky(150, cloud(236, 32, 90) + cloud(-10, 53, 81), '', '', '#fff', 90)}<div class="a" style="${at(20, 22, 305)}"><p style="color:#3F5547;${ty(14, 20, 500)}">Mom’s message for you</p><p class="se" style="font-style:italic;margin:10px 0 13px;${ty(26, 34)}">“${EQ_TALK.MOM[1]}”</p>${player('0:06', '')}</div></div>
       <div class="a f" style="${at(24, 762, 345, 52)}gap:10px"><span class="cd m" style="flex:1;border-radius:26px;padding-left:20px;${ty(16, 52)}">Type a message…</span><span class="gr" style="width:52px;height:52px">${ic('mic', 22)}</span></div>${sb('#111')}`
   };
   function msg(x, y, w, bg, c, who, t, time, r, wt) { return `<div class="a cd" style="${at(x, y, w)}border-radius:${r}px;background:${bg};padding:12px 16px 11px"><b style="display:block;color:${c};${ty(13, 18, wt)}">${who}</b><p style="margin:4px 0;${ty(15, 22)}">${t}</p><span class="m" style="display:block;${ty(12, 16)}">${time}</span></div>`; }
 
   // Mom's message from option 1's chat, for other options to use. The clouds belong to option 1 only
-  const momCard = (x, y, w) => `<div class="a mcard" style="${at(x, y, w, 181)}"><div class="a" style="${at(16, 16, w - 32)}"><p style="color:#3F5547;${ty(14, 20, 500)}">Mom’s message for you</p><p class="mq" style="margin:7px 0 11px;${ty(25, 31)}">“Tell him I’m proud of him. And to eat properly.”</p>${player('0:06', '')}</div></div>`;
+  const momCard = (x, y, w) => `<div class="a mcard" style="${at(x, y, w, 181)}"><div class="a" style="${at(16, 16, w - 32)}"><p style="color:#3F5547;${ty(14, 20, 500)}">Mom’s message for you</p><p class="mq" style="margin:7px 0 11px;${ty(25, 31)}">“${EQ_TALK.MOM[1]}”</p>${player('0:06', '')}</div></div>`;
   // brand options: add the next one here and it gets its own button
   const STYLES = { 1: { name: 'Morning sky', S: S1 }, ...BRAND_APPS({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H, reduce, momCard }) };
   // the options on the page, in order: the first is shown as Option 1, and so on. The code keeps each option's first number (17 = Familiar chat, 18 = Liquid glass, 19 = Voice in chat).

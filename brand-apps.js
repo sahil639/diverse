@@ -43,10 +43,10 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     chat: t => `<button class="a fb press" type="button" data-to="home" aria-label="Back to Home" style="${at(16, 62, 44, 44)}">${ic('back', 24)}</button><div class="a fb tp" style="${at(116, 58, 161, 52)}">${cx(-9, 8, 64, 'badge', 'flat still')}<b class="a" style="${at(47, 7)}${ty(15, 20, 600)}">Mom</b><span class="a mu" style="${at(47, 27)}${ty(13, 18)}white-space:nowrap">+91 98201 44562</span></div><button class="a fb press" type="button" data-to="pre" aria-label="Call Mom" style="${at(333, 62, 44, 44)}">${ic('phone', 22)}</button>
       <span class="a day" style="${at(164, 122, 65, 30)}">Today</span>
       <div class="a bub me" style="${at(99, 164, 278, 113)}"><b>Equal AI</b><p>${HELLO}</p><small>7:43 PM</small></div>
-      <span class="a" style="${at(28 - (t.av || 24) / 2, 289)}">${pic(t.av || 24)}</span><div class="a bub mom" style="${at(52, 289, 278, 93)}"><b>Mom</b><p>Aww, my son! Tell him I’m proud of him. And to eat properly.</p><small>7:44 PM</small></div>
+      <span class="a" style="${at(28 - (t.av || 24) / 2, 289)}">${pic(t.av || 24)}</span><div class="a bub mom" style="${at(52, 289, 278, 93)}"><b>Mom</b><p>${EQ_TALK.AFTER}</p><small>7:44 PM</small></div>
       <span class="a day" style="${at(105, 394, 183, 30)}font-weight:400">Call ended 7:44 PM · 1:10</span>
       <span class="a f c av2" style="${at(28 - (t.av || 24) / 2, 436, t.av || 24, t.av || 24)}">${mark((t.av || 24) * .42)}</span><div class="a bub" style="${at(48, 436, 300, 115)}"><b class="g">Equal AI</b>${audio('1:10', 'width:276px;height:71px;margin-top:8px')}</div>
-      ${t.message || `<span class="a f c av2" style="${at(28 - (t.av || 24) / 2, 563, t.av || 24, t.av || 24)}">${mark((t.av || 24) * .42)}</span><div class="a bub mom2" style="${at(48, 563, 300, 163)}"><b>Mom’s message for you</b>${t.heart || ''}${audio('0:06', 'width:276px;height:71px;margin:8px 0')}<p>“Tell him I’m proud of him. And to eat properly.”</p></div>`}
+      ${t.message || `<span class="a f c av2" style="${at(28 - (t.av || 24) / 2, 563, t.av || 24, t.av || 24)}">${mark((t.av || 24) * .42)}</span><div class="a bub mom2" style="${at(48, 563, 300, 163)}"><b>Mom’s message for you</b>${t.heart || ''}${audio('0:06', 'width:276px;height:71px;margin:8px 0')}<p>“${EQ_TALK.MOM[1]}”</p></div>`}
       <span class="a srch" style="${at(16, 758, 297, 52)}padding-left:21px;${ty(17, 52)}">Type a message…</span><span class="a f c orb" style="${at(325, 758, 52, 52)}">${ic('mic', 22)}</span>`
   };
 
@@ -192,13 +192,13 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
     t = t.trim(); if (!t) return; const tx = $('[data-tx]', scr), safe = x => x.replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]);
     const put = (w, html, who) => { const d = document.createElement('div'); d.className = `ln ${w}`; d.innerHTML = `<p>${html}</p><small>${who}</small>`; tx.append(d); tx.reading = false; follow(tx); return d; };
     const mine = put('you', note + safe(t), 'You to Equal'), send = window.EQ_NET ? EQ_NET.send : f => f();
-    send(() => setTimeout(() => { if (mine.isConnected) put('eq', /BP tablet/.test(t) ? 'Aunty, Ashish is asking: have you taken your BP tablet today?' : `Aunty, Ashish says: “${safe(t)}”`, 'Equal AI'); }, 900), mine);
+    send(() => setTimeout(() => { if (mine.isConnected) put('eq', EQ_TALK.relay(safe(t)), 'Equal AI'); }, 900), mine);
   }
   document.addEventListener('click', e => {
     const pre = e.target.closest('.s17 .slot .k-pre [data-to=call]'); if (pre) { const v = $('[data-greet]', pre.closest('.scr')).textContent.trim(); draft17 = v === GREET ? null : v.replace(/^“|”$/g, '').replace(/[<&]/g, c => ({ '<': '&lt;', '&': '&amp;' })[c]); return; }
     const b = e.target.closest('.s17 .slot .k-call :is([data-extra],[data-kb17],[data-send17],[data-key],[data-tx],.in17 input)'); if (!b) return; const scr = b.closest('.scr'), f = $('.in17 input', scr), d = b.dataset, K = EQ_GLASS.kb, k = $('.g-kb', scr);
     const send = () => { tell17(scr, f.value); f.value = ''; K.shift(k, true); }, open = on => { scr.classList.toggle('typing', on); if (on) f.focus({ preventScroll: true }); else f.blur(); follow($('[data-tx]', scr)); };
-    if (d.extra) { e.stopImmediatePropagation(); b.hidden = true; tell17(scr, d.extra === 'bp' ? 'Ask about her BP tablet' : b.textContent); }
+    if (d.extra) { e.stopImmediatePropagation(); b.hidden = true; tell17(scr, b.textContent); }
     else if ('kb17' in d) open(true); else if ('send17' in d) send();
     else if ('tx' in d) { if (scr.classList.contains('typing')) open(false); }
     else if (d.key) { const up = k.classList.contains('up'); if (d.key === 'shift') K.shift(k, !up); else if (d.key === 'num') { k.classList.toggle('num'); K.keysIn(k); } else if (d.key === 'send') send(); else { f.value = d.key === 'del' ? [...f.value].slice(0, -1).join('') : f.value + (up ? d.key.toUpperCase() : d.key); if (up && d.key !== 'del') K.shift(k, false); } f.focus({ preventScroll: true }); f.setSelectionRange(f.value.length, f.value.length); f.scrollLeft = 1e4; }
@@ -206,7 +206,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('.s17 .slot .in17 input')) { tell17(e.target.closest('.scr'), e.target.value); e.target.value = ''; } });
   // hold the voice button and speak. Letting go sends it, and a quick tap says what to do
   let held17 = null; document.addEventListener('pointerdown', e => { const h = e.target.closest('.s17 .slot .k-call [data-hold]'); if (h && !e.button) held17 = { h, t: e.timeStamp }; });
-  document.addEventListener('pointerup', e => { if (!held17) return; const { h, t } = held17, ms = e.timeStamp - t; held17 = null; if (ms < 350) setTimeout(() => { $('span', h).textContent = 'Hold and speak'; }, 0); else tell17(h.closest('.scr'), 'I’ll call you tonight', `${ic('mic', 16)}0:${String(Math.min(59, Math.max(1, Math.round(ms / 1000)))).padStart(2, '0')} · `); });
+  document.addEventListener('pointerup', e => { if (!held17) return; const { h, t } = held17, ms = e.timeStamp - t; held17 = null; if (ms < 350) setTimeout(() => { $('span', h).textContent = 'Hold and speak'; }, 0); else tell17(h.closest('.scr'), EQ_TALK.TONIGHT, `${ic('mic', 16)}0:${String(Math.min(59, Math.max(1, Math.round(ms / 1000)))).padStart(2, '0')} · `); });
   document.addEventListener('contextmenu', e => { if (e.target.closest('.s17 [data-hold]')) e.preventDefault(); });
 
   function say(slot, i, live, later) {
@@ -234,7 +234,7 @@ window.BRAND_APPS = ({ at, ty, pic, mark, ic, sb, GREET, HELLO, EXTRAS, LINES, H
   document.addEventListener('pointerup', drop); document.addEventListener('pointercancel', drop);
 
   // the language tray
-  const LANGS = ['English, Hindi', 'English', 'Hindi']; let tray = null; const inHindi = (el, l) => el.closest('.s18,.s19') ? l.replace('Hindi', 'हिन्दी') : l; // Options 2 and 3 write Hindi in Hindi
+  const LANGS = ['English, Hindi', 'English', 'Hindi']; let tray = null; const inHindi = (el, l) => el.closest('.s17,.s18,.s19,.s20') ? l.replace('Hindi', 'हिन्दी') : l; // the four options write Hindi in Hindi
   function closeTray() { if (!tray) return; const { el, from } = tray; tray = null; const a = move($('.tray', el), [{ transform: 'none' }, { transform: 'translateY(110%)' }], { duration: 240, easing: 'ease-in', fill: 'both' }); el.classList.add('out'); if (a) a.onfinish = () => el.remove(); else el.remove(); if (from.isConnected) from.focus({ preventScroll: true }); }
   function openTray(b) {
     const scr = b.closest('.scr'), cur = $('[data-langt]', b).textContent, el = document.createElement('div'); el.className = 'scrim';
