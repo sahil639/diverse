@@ -101,7 +101,7 @@
       U(a,length(vec2(length(p.xy-vec2(0,.55))-.055,p.z))-.019,1.,0.);
       vec2 c=vec2(abs(p.x),p.y-.63);float L=.118;vec2 dr=normalize(vec2(.66,.42));float u=dot(c,dr),v=dot(c,vec2(-dr.y,dr.x));float i=clamp(floor(u/L+.5),0.,11.);u-=i*L;vec3 w=vec3(u,v,p.z);if(mod(i,2.)>.5)w.yz=w.zy;w.x-=clamp(w.x,-.028,.028);U(a,length(vec2(length(w.xy)-.036,w.z))-.013,.95,mod(i,2.)>.5?1.:0.);return a;}`,
     mark: `vec3 map(vec3 p){vec3 a=vec3(1e3);p/=1.05;vec2 id=vec2(clamp(floor(p.x/.56+.5),-1.,1.),p.y>0.?.5:-.5);vec3 q=p-vec3(id*.56,0);float w=max(0.,sin(T*2.-(id.x+1.)*.8-(.5-id.y)*2.2));q.z-=.10*w*w;float r=length(q.xy);
-      U(a,ext(r-.284,q.z,.105,.045),.78+.3*w,0.);U(a,ext(abs(r-.205)-.010,q.z-.106,.010,.004),1.1,1.);U(a,length(vec3(q.xy,(q.z-.06)*1.5))-.13,1.,w);U(a,ext(abs(r-.287)-.004,abs(q.z)-.03,.006,.002),.2,1.);return a;}`,
+U(a,ext(r-.284,q.z,.07,.012),1.05+.20*w,0.);return a;}`,
   };
   const GLASS = { hourglass: 1, chai: 1 };
   const TILT = { phone: [.62, .10], telephone: [.55, .34], calendar: [.45, .16], coins: [.30, .24], button: [.62, .22], hourglass: [.40, .20], chai: [.22, .36], locket: [.50, .06], mark: [.60, .18] };
