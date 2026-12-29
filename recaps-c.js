@@ -33,7 +33,7 @@
         () => `<div class="sp-ill"><div class="sp-mom"><i></i><i></i><span>${mom(api.pic)}</span></div></div>` + T(`Mom called ${n(D.mom)} times.`, 'You didn’t miss one.'),
         () => T(`${D.name}’s ${D.year} without spam`) + `<div class="sp-out"><i></i><i></i>${SIX()}</div><dl>${[[D.total, 'spam calls blocked'], [D.time, 'saved'], [D.month, 'noisiest month'], [D.mom, 'calls from Mom']].map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join('')}</dl>`,
       ][i]()}</div>`);
-      const pause = v => stage.getAnimations?.({ subtree: true }).forEach(a => v ? a.pause() : a.play());
+      const pause = v => stage.getAnimations?.({ subtree: true }).forEach(a => { if (v && a.playState === 'running') a.pause(); else if (!v && a.playState === 'paused') a.play(); });
       return { show: i => { bg.style.scale = `${i % 3 === 1 ? -1 : 1} ${i % 3 === 2 ? -1 : 1}`; show(i); }, hold: pause, end() {} };
     },
   });
