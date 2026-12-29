@@ -56,6 +56,14 @@ h2 { margin: 104px 0 8px; font-size: 32px; line-height: 1.1; letter-spacing: -.0
 .big .hit { position: absolute; left: 20px; width: 300px; height: 48px; top: 296px; border-radius: 99px; }
 .big .hit.no { top: 348px; height: 40px; left: 110px; width: 120px; }
 
+/* The way in: the logo in the top bar, with a light running through it */
+.nav-eq { position: absolute; left: 8px; top: 62px; width: 226px; height: 46px; background: #fff; text-align: left; border-radius: 12px; }
+.nav-eq .lg { position: absolute; left: 8px; top: 10.5px; width: 117px; height: 24.6px; color: var(--green); }
+.nav-eq svg { display: block; width: 100%; height: 100%; }
+.nav-eq .sw { position: absolute; inset: 0; color: var(--lime); -webkit-mask: linear-gradient(100deg, transparent 38%, #000 47%, #000 53%, transparent 62%) 120% 0 / 300% 100% no-repeat; mask: linear-gradient(100deg, transparent 38%, #000 47%, #000 53%, transparent 62%) 120% 0 / 300% 100% no-repeat; animation: sweep 3.6s cubic-bezier(.4,0,.3,1) infinite; }
+@keyframes sweep { 0%, 25% { -webkit-mask-position: 120% 0; mask-position: 120% 0; } 75%, 100% { -webkit-mask-position: -20% 0; mask-position: -20% 0; } }
+.nav-eq .tag { position: absolute; left: 134px; top: 10px; height: 26px; padding: 0 10px; border-radius: 99px; background: var(--lime); font-size: 13px; line-height: 26px; font-weight: 600; letter-spacing: -.03em; color: var(--ink); white-space: nowrap; }
+
 /* Entry 1: the same card component as Mom, with its own tint and art */
 .w-card { background: linear-gradient(170deg, #F6FFDF, #CFF584); text-align: center; }
 .w-card .art { position: absolute; left: 104px; top: 20px; width: 132px; height: 136px; }
@@ -224,4 +232,4 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 @media (max-width: 1040px) { .homes { grid-template-columns: minmax(0, 393px); justify-content: center; gap: 72px; } .shares { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .wrap { padding: 28px 24px 64px; } .shares { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; } h2 { margin-top: 80px; } }
-@media (prefers-reduced-motion: reduce) { .story, .story.open, .sheet .pane, .big.away { transition: none !important; } .card.wipe { animation: none; clip-path: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-eq .sw { animation: none; } .story, .story.open, .sheet .pane, .big.away { transition: none !important; } .card.wipe { animation: none; clip-path: none; } }
