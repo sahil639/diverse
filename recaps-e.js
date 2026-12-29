@@ -23,6 +23,7 @@
     float hand(vec2 p){p.y+=.52;float a=abs(length(p)-.58)-.085;a=max(a,dot(vec2(abs(p.x),p.y),vec2(.77,-.64)));vec2 e=vec2(abs(p.x)-.42,p.y-.36);e=ro(.66)*e;return min(a,rr(e,vec2(.125,.115),.04));}
     void U(inout vec3 a,float d,float m,float t){if(d<a.x)a=vec3(d,m,t);}
   `;
+  R.KIT = KIT;
   // each object: map(p) gives (distance, brightness, second colour 0 to 1); glass(p), where there is any, is see-through
   const OBJ = {
     phone: `vec3 map(vec3 p){p.y-=.02*sin(T*1.3);vec3 a=vec3(1e3);float o=ext(rr(p.xy,vec2(.45,.92),.14),p.z,.062,.022);o=max(o,-ext(rr(p.xy,vec2(.408,.878),.105),p.z-.075,.03,.002));U(a,o,p.z>.03&&rr(p.xy,vec2(.40,.87),.1)<0.?.16:.62,0.);

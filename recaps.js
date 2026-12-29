@@ -29,8 +29,8 @@
         if (a !== 'save' && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (x) { if (x.name === 'AbortError') return; } }
         const l = document.createElement('a'), u = URL.createObjectURL(f); l.href = u; l.download = f.name; l.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); msg.textContent = a === 'save' || a === 'more' ? 'Picture saved.' : `Picture saved. Open ${a} to post it.`; };
     };
-    const inst = S.mount(stage, { close, share, step: i => { cur = i; speak(i); } });
-    const go = (i, p) => { i = Math.max(0, Math.min(L - 1, i)); if (i === cur) { t = 0; return; } cur = i; t = 0; inst.show(i, p); speak(i); if (!S.own) $('.act').hidden = i < L - 1; ui.classList.toggle('dark', S.id === 'type' ? i === 1 || i === 4 : !!S.dark); };
+    const inst = S.mount(stage, { close, share, hold: setHold, tap: e => { const b = screen.getBoundingClientRect(); go(cur + ((e.clientX - b.left) * 393 / b.width < 120 ? -1 : 1)); }, step: i => { cur = i; speak(i); } });
+    const go = (i, p) => { i = Math.max(0, Math.min(L - 1, i)); if (i === cur) { t = 0; return; } cur = i; t = 0; inst.show(i, p); speak(i); if (!S.own) $('.act').hidden = i < L - 1; ui.classList.toggle('dark', S.id === 'type' ? i === 1 || i === 4 : S.light?.includes(i) ? false : !!S.dark); };
     let MS = 6500; const tick = now => { MS = S.time?.[cur] || 6500; if (!s.isConnected) return; const dt = Math.min(64, now - last); last = now; if (!hold && !sheet && !document.hidden) t += dt; if (t >= MS) { if (cur < L - 1) go(cur + 1); else t = MS; } fills.forEach((f, k) => { f.style.width = (k < cur ? 100 : k > cur ? 0 : t / MS * 100) + '%'; }); requestAnimationFrame(tick); };
     if (!S.own) { // tap right: next, tap left: back, press and hold: pause
       let timer, held = false, down = false, t0 = 0; const pt = e => { const b = screen.getBoundingClientRect(), k = 393 / b.width; return [(e.clientX - b.left) * k, (e.clientY - b.top) * k]; };
@@ -46,7 +46,7 @@
 
   /* ===== Picture mode ===== */
   const pic = new URLSearchParams(location.search).get('pic'), PS = styles.find(s => s.id === pic);
-  const WEB = { contour: ['500 100px Archivo', '900 100px Archivo'], callback: ['800 100px Archivo', '400 100px Anton'] };   // styles with letters from Google Fonts
+  const WEB = { contour: ['500 100px Archivo', '900 100px Archivo'], callback: ['800 100px Archivo', '400 100px Anton'], charms: ['800 100px "Source Serif 4"'] };   // styles with letters from Google Fonts
   if (PS) {
     document.body.style.background = 'none'; const box = document.createElement('div'); box.className = `rpic rc rc-${PS.id}`; box.style.background = PS.id === 'type' ? '#00B140' : PS.bg; box.innerHTML = '<div class="stage"></div>'; document.body.replaceChildren(box);
     Promise.all([document.fonts.load('800 100px "DM Sans"'), WEB[PS.id] && document.querySelector('link[href*=Archivo]').sheet === null ? new Promise(r => setTimeout(r, 1500)) : 0]).then(() => Promise.all((WEB[PS.id] || []).map(f => document.fonts.load(f)))).then(() => { const inst = PS.mount(box.firstChild, { pic: true, step() {}, close() {}, share() {} }); for (let i = PS.id === 'bill' ? 0 : PS.steps.length - 1; i < PS.steps.length; i++) inst.show(i); if (PS.id !== 'chat' && PS.id !== 'cricket') box.insertAdjacentHTML('beforeend', `<div class="logo plogo" style="color:${PS.dark ? '#BAFF29' : '#111'}">${WORD}</div>`); return Promise.all([...box.querySelectorAll('img')].map(i => i.decode())); }).then(() => setTimeout(() => { document.body.dataset.ready = '1'; }, 900));
