@@ -3,6 +3,7 @@
 Design prototypes for Equal AI (Equal AI × Tibba). Static pages, no build step.
 
 - `index.html`: the index, linking every design.
+- `wrapped.html`: Equal Wrapped, the yearly recap. `?pic=1` to `?pic=9` shows only that card's 9:16 picture; the saved ones are in `assets/wrapped/share/`.
 - `call-card.html`: the unified Call Card (Glow), iOS Live Activity and Android card.
 - `flows.html`: the incoming call, outgoing AI call and messages flows from Figma, clickable on an iPhone. A dropdown switches between them.
 - `outbound-guided.html`: Outbound · Guided, the Android "Introduce Equal to Mom" experiment, on the Pixel mockup.
