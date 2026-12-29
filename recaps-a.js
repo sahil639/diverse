@@ -1,4 +1,4 @@
-/* The yearly recap in 9 styles, part 1: the numbers, shared helpers, and styles 1 to 4.
+/* The yearly recap in several styles, part 1: the numbers, shared helpers, and styles 1 to 4.
    A style is { id, name, why, card, steps, mount(stage, api) }. mount returns { show(i, from), hold(v), end() }. */
 (() => {
   'use strict';

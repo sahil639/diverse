@@ -1,4 +1,4 @@
-/* The yearly recap in 9 styles: Home with the logo as the way in, and the story player they all share.
+/* The yearly recap in several styles: Home with the logo as the way in, and the story player they all share.
    recaps.html            the page
    recaps.html#dots       opens that style; #dots-3 opens its third card
    recaps.html?pic=dots   only the 9:16 picture of its last card (used to make assets/recaps/*.jpg) */
@@ -31,7 +31,7 @@
     };
     const inst = S.mount(stage, { close, share, step: i => { cur = i; speak(i); } });
     const go = (i, p) => { i = Math.max(0, Math.min(L - 1, i)); if (i === cur) { t = 0; return; } cur = i; t = 0; inst.show(i, p); speak(i); if (!S.own) $('.act').hidden = i < L - 1; ui.classList.toggle('dark', S.id === 'type' ? i === 1 || i === 4 : !!S.dark); };
-    const MS = 6500, tick = now => { if (!s.isConnected) return; const dt = Math.min(64, now - last); last = now; if (!hold && !sheet && !document.hidden) t += dt; if (t >= MS) { if (cur < L - 1) go(cur + 1); else t = MS; } fills.forEach((f, k) => { f.style.width = (k < cur ? 100 : k > cur ? 0 : t / MS * 100) + '%'; }); requestAnimationFrame(tick); };
+    let MS = 6500; const tick = now => { MS = S.time?.[cur] || 6500; if (!s.isConnected) return; const dt = Math.min(64, now - last); last = now; if (!hold && !sheet && !document.hidden) t += dt; if (t >= MS) { if (cur < L - 1) go(cur + 1); else t = MS; } fills.forEach((f, k) => { f.style.width = (k < cur ? 100 : k > cur ? 0 : t / MS * 100) + '%'; }); requestAnimationFrame(tick); };
     if (!S.own) { // tap right: next, tap left: back, press and hold: pause
       let timer, held = false, down = false, t0 = 0; const pt = e => { const b = screen.getBoundingClientRect(), k = 393 / b.width; return [(e.clientX - b.left) * k, (e.clientY - b.top) * k]; };
       stage.addEventListener('pointerdown', e => { down = true; t0 = e.timeStamp; held = false; timer = setTimeout(() => { held = true; setHold(true); }, 260); });
@@ -48,7 +48,7 @@
   const pic = new URLSearchParams(location.search).get('pic'), PS = styles.find(s => s.id === pic);
   if (PS) {
     document.body.style.background = 'none'; const box = document.createElement('div'); box.className = `rpic rc rc-${PS.id}`; box.style.background = PS.id === 'type' ? '#00B140' : PS.bg; box.innerHTML = '<div class="stage"></div>'; document.body.replaceChildren(box);
-    document.fonts.load('800 100px "DM Sans"').then(() => { const inst = PS.mount(box.firstChild, { pic: true, step() {}, close() {}, share() {} }); for (let i = PS.id === 'bill' ? 0 : PS.steps.length - 1; i < PS.steps.length; i++) inst.show(i); if (PS.id !== 'chat' && PS.id !== 'cricket') box.insertAdjacentHTML('beforeend', `<div class="logo plogo" style="color:${PS.dark ? '#BAFF29' : '#111'}">${WORD}</div>`); return Promise.all([...box.querySelectorAll('img')].map(i => i.decode())); }).then(() => setTimeout(() => { document.body.dataset.ready = '1'; }, 900));
+    Promise.all([document.fonts.load('800 100px "DM Sans"'), PS.id === 'contour' && document.querySelector('link[href*=Archivo]').sheet === null ? new Promise(r => setTimeout(r, 1500)) : 0]).then(() => PS.id === 'contour' ? Promise.all([500, 900].map(w => document.fonts.load(`${w} 100px Archivo`))) : 0).then(() => { const inst = PS.mount(box.firstChild, { pic: true, step() {}, close() {}, share() {} }); for (let i = PS.id === 'bill' ? 0 : PS.steps.length - 1; i < PS.steps.length; i++) inst.show(i); if (PS.id !== 'chat' && PS.id !== 'cricket') box.insertAdjacentHTML('beforeend', `<div class="logo plogo" style="color:${PS.dark ? '#BAFF29' : '#111'}">${WORD}</div>`); return Promise.all([...box.querySelectorAll('img')].map(i => i.decode())); }).then(() => setTimeout(() => { document.body.dataset.ready = '1'; }, 900));
     return;
   }
 
@@ -66,7 +66,7 @@
     sc.innerHTML = `<div class="h-top"><img src="${A}home-top.webp" alt="7 days left" draggable="false">${window.EQUAL_NAV()}</div><div class="track"><div class="slide"><img src="${A}home-banner.webp" alt="Meet Your Assistant. Call me." draggable="false"></div></div><div class="stack"></div><div class="h-tab"><img src="${A}home-tab.webp" alt="Chats, You, Equal" draggable="false"></div>`;
     const st = sc.querySelector('.stack'); let n = 0;
     const draw = () => { const k = n % 4, tint = j => NEXT[(j + 2) % 4]?.[2] || '#D6CEF7'; st.innerHTML = `<div class="peek b" style="background:${k === 0 ? '#CDE8F0' : tint(k + 1)}"></div><div class="peek" style="background:${k === 0 ? '#D6CEF7' : tint(k)}"></div>${k ? oldCard(NEXT[k - 1]) : recapCard(S)}`;
-      const cv = st.querySelector('.silk'); if (cv) R.silk(cv, 340, 396, ['#FAFFE6', '#DCF88F', '#B9F23F', '#86E38F']); const r = st.querySelector('.ra-mini'); if (r) R.miniRangoli(r); const ty = st.querySelector('.ty-mini'); if (ty) document.fonts.load('800 100px "DM Sans"').then(() => R.miniType(ty)); };
+      const cv = st.querySelector('.silk'); if (cv) R.silk(cv, 340, 396, ['#FAFFE6', '#DCF88F', '#B9F23F', '#86E38F']); const cc = st.querySelector('.co-cv'); if (cc) R.contour(cc, 340, 396, 1); const sv = st.querySelector('.sc-cv'); if (sv) R.scanner(sv, 340, 196, Math.min(2, Math.max(1, devicePixelRatio || 1)), 113).to('telephone', ['#B8FF3C', '#FF6A58']); const r = st.querySelector('.ra-mini'); if (r) R.miniRangoli(r); const ty = st.querySelector('.ty-mini'); if (ty) document.fonts.load('800 100px "DM Sans"').then(() => R.miniType(ty)); };
     st.addEventListener('click', e => { if (!e.target.closest('[data-no]')) return; const old = st.querySelector('.big:not(.away)'); n++; draw(); st.append(old); old.offsetWidth; old.classList.add('away'); setTimeout(() => old.remove(), still ? 0 : 430); }); draw();
     const size = () => { sc.style.transform = `scale(${ph.clientWidth / 393})`; }; new ResizeObserver(size).observe(ph); size();
     ph.addEventListener('click', e => { const o = e.target.closest('[data-open]'); if (!o) return; const b = sc.getBoundingClientRect(), r = o.getBoundingClientRect(), k = 393 / b.width; open(i, [(r.left + r.width / 2 - b.left) * k, (r.top + r.height / 2 - b.top) * k]); });

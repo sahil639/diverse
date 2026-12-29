@@ -1,4 +1,4 @@
-/* The yearly recap in 9 styles, part 2: styles 5 to 8. The numbers and helpers are in recaps-a.js. */
+/* The yearly recap in several styles, part 2: styles 5 to 8. The numbers and helpers are in recaps-a.js. */
 (() => {
   'use strict';
   const R = window.RECAPS, { D, img, still, SIX, el, rng, countUp, loop, layers, mom } = R;
