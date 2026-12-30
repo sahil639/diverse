@@ -5,7 +5,8 @@
   Object.keys(SK).forEach(k => delete SK[k]); Object.defineProperty(SK, 0, { value: { name: 'Equal Gold design' }, enumerable: false }); // only this skin on this page
   const obj = { try: A + 'gcoin.webp', plus: A + 'plus.webp', pro: G + 'crown.webp', biz: G + 'crown.webp' };
   const see = `See plans ${ic('next', 18, 2.4)}`, back = to => btn(to, ic('back', 24), 'ib bk92 press', 'aria-label="Back"');
-  const arcs = '<svg class="arc92" width="120" height="70" viewBox="0 0 120 70" fill="none" stroke="#fff" stroke-opacity=".28" aria-hidden="true"><circle cx="88" cy="70" r="26"/><circle cx="88" cy="70" r="36"/><circle cx="88" cy="70" r="46"/><circle cx="88" cy="70" r="56"/></svg>';
+  // the ring and the blurred gold dot are the user's own assets (Figma 879:734 and 879:893), at the same place in the card
+  const arcs = '<i class="rg92" aria-hidden="true"><i></i><img src="assets/paywall/gold/ring.svg" alt=""></i>';
   SK[92] = {
     name: 'Our flow', idea: 'The same steps, words and prices as our Gold sheet, drawn like the live Equal Gold screens.',
     tips: { trig: ['Pull the sheet down to close it. The gold card on Home opens it again.', 'The bar fills with the calls used this week.'], pay: ['Switch plans: the price on the dark card rolls to the new one.', 'Scroll for benefits and reviews.'], chk: ['Change how to pay and watch the total.', 'Press Pay to see the end.'] },
