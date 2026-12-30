@@ -47,6 +47,7 @@
   /* ===== Picture mode ===== */
   const pic = new URLSearchParams(location.search).get('pic'), PS = styles.find(s => s.id === pic);
   const WEB = { contour: ['500 100px Archivo', '900 100px Archivo'], callback: ['800 100px Archivo', '400 100px Anton'], charms: ['800 100px "Source Serif 4"'] };   // styles with letters from Google Fonts
+  if (+pic) return;   // a picture of Equal Wrapped, made by wrapped.js
   if (PS) {
     document.body.style.background = 'none'; const box = document.createElement('div'); box.className = `rpic rc rc-${PS.id}`; box.style.background = PS.id === 'type' ? '#00B140' : PS.bg; box.innerHTML = '<div class="stage"></div>'; document.body.replaceChildren(box);
     Promise.all([document.fonts.load('800 100px "DM Sans"'), WEB[PS.id] && document.querySelector('link[href*=Archivo]').sheet === null ? new Promise(r => setTimeout(r, 1500)) : 0]).then(() => Promise.all((WEB[PS.id] || []).map(f => document.fonts.load(f)))).then(() => { const inst = PS.mount(box.firstChild, { pic: true, step() {}, close() {}, share() {} }); for (let i = PS.id === 'bill' ? 0 : PS.steps.length - 1; i < PS.steps.length; i++) inst.show(i); if (PS.id !== 'chat' && PS.id !== 'cricket') box.insertAdjacentHTML('beforeend', `<div class="logo plogo" style="color:${PS.dark ? '#BAFF29' : '#111'}">${WORD}</div>`); return Promise.all([...box.querySelectorAll('img')].map(i => i.decode())); }).then(() => setTimeout(() => { document.body.dataset.ready = '1'; }, 900));

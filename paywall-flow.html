@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if (!/[?&](clean|all)\b/.test(location.search)) location.replace('paywall.html');</script><!-- the page around the phone is paywall.html -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paywall in 9 styles · Equal AI</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Poppins:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap">
+<link rel="stylesheet" href="paywall-flow.css">
+<link rel="stylesheet" href="paywall-skins.css">
+<link rel="stylesheet" href="paywall-more.css">
+<script src="join.js"></script>
+<script src="particles.js"></script>
+</head>
+<body>
+<main class="page" id="page">
+  <div class="phones"><div class="fit"><div class="phone" id="phone"></div><i class="fr"></i></div></div>
+  <div class="side">
+    <a class="back" href="index.html">← All prototypes</a>
+    <h1 id="title"></h1><p class="idea" id="idea"></p>
+    <div class="group"><h2>Equal today</h2><div class="pill" data-opts="0"></div></div>
+    <div class="group"><h2>Current options</h2><div class="pill" data-opts="1,2,3,4"></div></div>
+    <div class="group"><h2>Archived options</h2><div class="pill" data-opts="5,6,7,8"></div></div>
+    <div class="group"><h2>Screen</h2><div class="pill" id="scrs"></div></div>
+    <div class="two"><div class="group"><h2>Who is using it</h2><div class="pill" id="who"></div></div>
+    <div class="group"><h2>What opens the paywall</h2><div class="pill" id="why"></div></div></div>
+    <h2 class="mt">What to try</h2><ul id="tryit"></ul>
+    <button class="all-b" id="all" type="button">See all 27 screens</button>
+  </div>
+</main>
+<section class="wall" id="wall" hidden></section>
+<script src="paywall-flow.js"></script>
+<script src="paywall-skins-a.js"></script>
+<script src="paywall-skins-b.js"></script>
+<script src="paywall-more-a.js"></script>
+<script src="paywall-more-b.js"></script>
+<script>PF.start()</script>
+</body>
+</html>

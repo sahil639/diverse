@@ -1,7 +1,7 @@
 /* Equal Wrapped: three ways in from Home, nine story cards, and a 9:16 picture of each card.
-   wrapped.html            the page
-   wrapped.html#card-3     opens card 3 in the first phone
-   wrapped.html?pic=3      only the 9:16 picture of card 3 (used to make assets/wrapped/share/*.jpg) */
+   recaps.html            the page
+   recaps.html#card-3     opens card 3 in the first phone
+   recaps.html?pic=3      only the 9:16 picture of card 3 (used to make assets/wrapped/share/*.jpg) */
 (() => {
   'use strict';
   /* ===== One person's year. SAMPLE NUMBERS: replace with real ones. Everything on the cards comes from here. ===== */
@@ -89,7 +89,7 @@
 
   /* ===== Picture mode ===== */
   const pic = new URLSearchParams(location.search).get('pic');
-  if (pic) {
+  if (+pic) {
     const i = Math.max(1, Math.min(CARDS.length, +pic)) - 1, el = cardEl(i, true), box = document.createElement('div');
     box.className = 'pic'; box.append(el); document.body.replaceChildren(box); document.body.style.background = 'none';
     el.insertAdjacentHTML('beforeend', `<div class="logo plogo" style="color:${CARDS[i].dark ? 'var(--lime)' : 'var(--ink)'}">${LOGO}</div>`);

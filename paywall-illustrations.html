@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Plus and Pro illustrations · Equal AI</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" />
+<style>
+  :root { --bg: #fffaf0; --fg: #33271a; --mu: #76664f; --line: #ecdec3; --br: #8a5418; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 400 16px/1.55 "DM Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 24px 96px; }
+  .back { color: var(--mu); font-size: 14px; text-decoration: none; }
+  h1 { margin: 28px 0 8px; font-size: clamp(30px, 4vw, 44px); line-height: 1.12; letter-spacing: -.025em; font-weight: 600; text-wrap: balance; }
+  h2 { margin: 0 0 10px; font-size: 26px; line-height: 1.2; letter-spacing: -.02em; font-weight: 600; }
+  p { margin: 0 0 14px; max-width: 58ch; color: var(--mu); }
+  p b { color: var(--fg); font-weight: 600; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+  nav a { padding: 8px 14px; border: 1px solid var(--line); border-radius: 99px; background: #fff; color: var(--fg); font-size: 14px; font-weight: 500; text-decoration: none; }
+  nav a:focus-visible, .back:focus-visible { outline: 2px solid var(--br); outline-offset: 2px; }
+  .idea { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 56px; align-items: center; margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--line); scroll-margin-top: 0; }
+  .art { display: flex; gap: 12px; margin: 0 0 22px -12px; }
+  .art img { width: min(46%, 230px); height: auto; aspect-ratio: 1; }
+  .phones { display: flex; gap: 20px; }
+  .ph { position: relative; width: 300px; aspect-ratio: 360 / 800; margin: 0; border-radius: 28px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -18px rgba(90, 55, 15, .35); container-type: inline-size; }
+  .ph > img { display: block; width: 100%; height: 100%; }
+  /* the illustration sits where the gold icon was: centred, 117 px on the 360 px screen */
+  .ph .hero { position: absolute; left: 50%; top: 13cqw; width: 32.5cqw; height: 32.5cqw; transform: translateX(-50%); }
+  .ph .sh { position: absolute; left: 50%; top: 45cqw; width: 19cqw; height: 2.4cqw; transform: translateX(-50%); border-radius: 50%; background: #8a5418; opacity: .24; filter: blur(1cqw); }
+  @media (max-width: 1080px) { .idea { grid-template-columns: 1fr; } }
+  @media (max-width: 680px) { .wrap { padding: 22px 16px 64px; } .phones { gap: 10px; } .ph { width: calc(50% - 5px); border-radius: 18px; } .idea { margin-top: 44px; padding-top: 44px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">‹ All prototypes</a>
+  <h1>Plus and Pro illustrations</h1>
+  <p>Four replacements for the gold plus and crown, each on the real screens. All of them show a call being answered for you, and Pro always looks like a step up from Plus.</p>
+  <nav id="nav" aria-label="Ideas"></nav>
+  <main id="main"></main>
+</div>
+<script>
+  const IDEAS = [
+    { id: 'bot', name: 'Equal picks up', alt: ['Green Equal robot smiling with a gold phone', 'The same robot wearing a gold crown'],
+      text: ['The Equal robot is on the phone, so you don’t have to be. It’s the character people already know from the app, and the gold phone ties it to these screens.', '<b>Plus to Pro:</b> the same robot puts on the crown.'] },
+    { id: 'botgold', name: 'Equal picks up, in gold', alt: ['Gold Equal robot smiling with a phone', 'The same gold robot wearing a crown'],
+      text: ['The same robot, cast in gold. This is the closest to the current icons, and it looks the most premium. It gives up the green that makes the robot easy to recognise.', '<b>Plus to Pro:</b> the crown again.'] },
+    { id: 'handled', name: 'Call handled', alt: ['Gold phone with a green bubble and a tick', 'Gold phone with three green ticked bubbles'],
+      text: ['A gold phone and a green tick: the call came in, and it’s done. There’s no character, so it’s the simplest of the four.', '<b>Plus to Pro:</b> one tick becomes three, because Pro answers more calls.'] },
+    { id: 'desk', name: 'Your front desk', alt: ['Green speech bubble wearing a gold headset', 'The same bubble and headset with a crown'],
+      text: ['A speech bubble wearing a headset, like a receptionist who takes your calls. It’s calm and clear, but it can also look like customer support.', '<b>Plus to Pro:</b> the crown sits on the headset.'] },
+  ];
+  const P = ['plus', 'pro'], T = ['Plus', 'Pro'], A = 'assets/paywall/';
+  const phone = (d, i) => `<figure class="ph"><img src="${A}${P[i]}-${d ? 'screen' : 'today'}.webp" alt="Get Equal ${T[i]} screen${d ? '' : ' today'}">${d ? `<i class="sh"></i><img class="hero" src="${A}${d.id}-${P[i]}.webp" alt="${d.alt[i]}">` : ''}</figure>`;
+  document.getElementById('nav').innerHTML = IDEAS.map((d, n) => `<a href="#${d.id}">${n + 1}. ${d.name}</a>`).join('') + '<a href="#today">Today</a>';
+  document.getElementById('main').innerHTML = IDEAS.map((d, n) => `
+    <section class="idea" id="${d.id}"><div><div class="art">${P.map((p) => `<img src="${A}${d.id}-${p}.webp" alt="">`).join('')}</div><h2>${n + 1}. ${d.name}</h2>${d.text.map((t) => `<p>${t}</p>`).join('')}</div><div class="phones">${phone(d, 0)}${phone(d, 1)}</div></section>`).join('') + `
+    <section class="idea" id="today"><div><h2>Today</h2><p>The gold plus and crown, for comparison. They say “premium”, but nothing about calls.</p></div><div class="phones">${phone(null, 0)}${phone(null, 1)}</div></section>`;
+</script>
+</body>
+</html>

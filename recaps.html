@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Equal recap, 13 styles</title>
-  <meta name="description" content="The Equal yearly recap in 13 styles, each opened from the logo in the top bar." />
+  <title>Equal yearly recap</title>
+  <meta name="description" content="The Equal yearly recap: Equal Wrapped with three ways in from Home and pictures to share, then 13 more styles." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@100..125,400..900&family=Source+Serif+4:wght@800&display=swap" media="print" onload="this.media='all'" />
@@ -14,12 +14,32 @@
 <body>
   <div class="wrap">
     <a class="back" href="index.html">All designs</a>
-    <h1>One year, 13 styles</h1>
-    <p class="lead">Every phone works. Tap the Equal logo in the top bar to open the recap. Tap right for the next card, left to go back, and hold to pause.</p>
+    <h1>Yearly recap</h1>
+    <p class="lead">A year of calls, first as <a href="#wrapped">Equal Wrapped</a>, then in <a href="#styles">13 more styles</a>. Every phone works. Tap the Equal logo in the top bar to open the recap. Tap right for the next card, left to go back, and hold to pause.</p>
+
+    <h2 id="wrapped">Equal Wrapped</h2>
+    <p class="lead">Nine cards, and three ways to open them from Home.</p>
+    <div class="homes">
+      <section><div class="phone"><div class="screen"></div></div>
+        <h3>1. A card in the stack</h3><p>The same card as Mom, Friends and Favourites, placed on top. Not Now sends it away and Mom’s card is next, unchanged.</p></section>
+      <section><div class="phone"><div class="screen"></div></div>
+        <h3>2. The banner at the top</h3><p>The first slide where Meet Your Assistant sits. Swipe to see that banner. The Mom card stays in front.</p></section>
+      <section><div class="phone"><div class="screen"></div></div>
+        <h3>3. A story ring</h3><p>Works like WhatsApp Status. Nothing on Home moves. Once there are chats, the ring sits on Equal AI’s photo.</p>
+        <div class="seg" role="group" aria-label="Home screen"><button data-v="cards" aria-pressed="true">First days</button><button data-v="chats" aria-pressed="false">With chats</button></div></section>
+    </div>
+
+    <h2>Pictures to share</h2>
+    <p class="lead">Every card has one, 1080 × 1920, for WhatsApp Status and Instagram Stories. The last one sums up the year. Tap a picture to play from that card.</p>
+    <ul class="shares"></ul>
+
+    <h2 id="styles">13 more styles</h2>
+    <p class="lead">The same year in thirteen other looks.</p>
     <ol class="styles"></ol>
-    <p class="note">All numbers, and the name Arjun, are samples. The first recap, with the 3D balls, is still at <a href="wrapped.html">Equal Wrapped</a>.</p>
+    <p class="note">All numbers, and the name Arjun, are samples. The shared pictures leave out Mom’s photo and hide most of the caller’s number.</p>
   </div>
   <script src="recap-entry.js?v=1"></script>
+  <script src="wrapped.js?v=3"></script><!-- before the styles: it sets up only the three phones above -->
   <script src="recaps-a.js?v=3"></script>
   <script src="recaps-b.js?v=3"></script>
   <script src="recaps-c.js?v=4"></script>
@@ -27,6 +47,6 @@
   <script src="recaps-e.js?v=3"></script>
   <script src="recaps-f.js?v=1"></script>
   <script src="recaps-g.js?v=1"></script>
-  <script src="recaps.js?v=5"></script>
+  <script src="recaps.js?v=6"></script>
 </body>
 </html>
