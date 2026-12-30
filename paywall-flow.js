@@ -124,5 +124,5 @@
     addEventListener('hashchange', () => { read(); show(); }); addEventListener('resize', fit); fit(); show(); if (Q.has('all')) wall(true); if (Q.has('paid')) { go('chk'); paid(); }
     const y = +Q.get('y'); if (y) setTimeout(() => { const b = $('#phone .body'); if (b) b.scrollTop = y; }, 600);
   }
-  window.PF = { $, $$, st, SK, D, F, f, ic, mark, btn, planBtn, payBtn, rd, picked, price, per, bens, revs, wave, later, loop, count, drag, ids, PLANS, LIMIT, setPlan, setPay, go, paid, toast, cur, once, pay, amount, alive, reduce, start, A: 'assets/paywall/flow/' };
+  window.PF = { $, $$, st, SK, D, F, f, ic, mark, sb, btn, planBtn, payBtn, rd, picked, price, per, bens, revs, wave, later, loop, count, drag, ids, PLANS, LIMIT, setPlan, setPay, go, paid, toast, cur, once, pay, amount, alive, reduce, start, A: 'assets/paywall/flow/' };
 })();
