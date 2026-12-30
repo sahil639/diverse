@@ -37,7 +37,7 @@
   function right() {
     const sets = [...new Set(STYLES.map(s => s.set))];
     $('#opts').innerHTML = sets.map(g => `<section><h2>${g}</h2><ul class="l">${STYLES.filter(s => s.set === g).map(s => { const on = s === st.s; return `<li class="opt ${on ? 'on' : ''}"><button type="button" data-s="${s.id}" aria-pressed="${on}"><img src="assets/paywall/flow/t-${s.img || s.id}.webp" alt=""><span><b>${s.name}</b><small>${s.line}</small></span></button>${on && s.vars.length > 1 ? `<div class="vars">${s.vars.map((v, i) => `<button type="button" data-v="${i}" aria-pressed="${i === st.v}"><b>${v.name}</b>${v.line ? `<small>${v.line}</small>` : ''}</button>`).join('')}</div>` : ''}</li>`; }).join('')}</ul></section>`).join('');
-    const o = $('.opt.on'); if (o) { const box = innerWidth > 1000 ? $('.styles') : $('#opts'), a = o.getBoundingClientRect(), b = box.getBoundingClientRect(); if (a.bottom > b.bottom || a.top < b.top) box.scrollTop += a.top - b.top - 60; if (a.right > b.right || a.left < b.left) box.scrollLeft += a.left - b.left - 16; }
+    const o = $('.opt.on'); if (o) { const box = innerWidth > 1000 ? $('.styles') : $('#opts'), a = o.getBoundingClientRect(), b = box.getBoundingClientRect(); const foot = b.bottom - 90; if (a.top < b.top) box.scrollTop += a.top - b.top - 60; else if (a.bottom > foot) box.scrollTop += Math.min(a.bottom - foot, a.top - b.top - 20); if (a.right > b.right || a.left < b.left) box.scrollLeft += a.left - b.left - 16; }
   }
   function left() {
     if (!info) return; const n = info.now, chat = info.pw === 'chat'; let H = '', g = '';

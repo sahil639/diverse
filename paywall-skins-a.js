@@ -7,7 +7,7 @@
   const see = 'See plans from ₹49';
 
   /* ==================== 0 · Equal today ==================== */
-  const art0 = { try: 'coin', plus: 'plus', pro: 'crown', biz: 'crown' };
+  const art0 = { try: 'gcoin', plus: 'plus', pro: 'crown', biz: 'crown' };
   const spark = '<i class="spk" style="left:86px;top:26px"></i><i class="spk b" style="left:250px;top:14px"></i><i class="spk c" style="left:262px;top:96px"></i><i class="spk d" style="left:74px;top:104px"></i>';
   SK[0] = {
     name: 'Equal today', idea: 'The base. Your current paywall look: warm gold, the crown, and brown buttons. The new flow and words sit inside it, so the other eight can be compared with it.',
