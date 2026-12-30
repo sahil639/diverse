@@ -19,3 +19,5 @@
 .su92{margin:18px 24px 0;padding:16px;border-radius:18px;background:rgba(213,140,20,.1)}.su92 .gr{color:#0B6B31;margin-top:6px}.su92 .t{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(163,113,53,.5)}.su92 .t b{font-size:19px;font-weight:700}.su92 p{color:var(--soft);font-size:14.500px;margin-top:2px}
 .x92 .paid eq-join,.rb92{transition:opacity .35s 1s,transform .5s 1s var(--out)}.rb92{position:absolute;left:86px;top:160px;width:220px;opacity:0;transform:scale(.7)}.paid.on eq-join{opacity:0;transform:scale(.8)}.paid.on .rb92{opacity:1;transform:none}
 .hm92::after{content:"";position:absolute;left:0;right:0;top:0;height:54px;background:#fff}.x92 .auto{text-align:center}
+/* the week's three numbers: a white card, like the Gold sheet */
+.dk92.w{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px #F0E2C2}.dk92.w .st92 span,.dk92.w small{color:var(--soft)}.dk92.w .st92 span+span{border:0}.dk92.w .st92 b{background:none;color:var(--ink)}.dk92.w .m0{background:#F6EBD0}.dk92.w .m0 i{background:linear-gradient(90deg,#FFD65C,#E0A400)}
